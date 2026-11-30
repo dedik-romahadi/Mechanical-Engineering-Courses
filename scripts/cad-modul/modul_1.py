@@ -725,7 +725,7 @@ def tugas_block():
       <div class="comp-hint" id="hint-{qid}">💡 Petunjuk akan dimuat bersama tugas.</div>
       {gambar}
       <div class="comp-code-wrap">
-        <div class="input-label"><span class="col-badge col-badge-code">FreeCAD</span> Berkas model <span id="berkas-syarat-{qid}" style="color:var(--muted);font-size:10px">(.FCStd, maks 8 MB)</span></div>
+        <div class="input-label"><span class="col-badge col-badge-code">FreeCAD</span> Berkas model <span id="berkas-syarat-{qid}" style="color:var(--muted);font-size:10px">(.FCStd, maks 15 MB)</span></div>
         <div class="berkas-row">
           <input type="file" class="berkas-input" id="berkas-{qid}" accept=".FCStd" onchange="pilihBerkas('{qid}')">
           <button class="berkas-btn" id="unggah-{qid}" onclick="unggahBerkas('{qid}')" disabled>⬆ Unggah</button>
@@ -1054,7 +1054,7 @@ doc.recompute()
             <li>Tekan <strong>Ctrl+S</strong>, beri nama <code>Latihan_NIM.FCStd</code> (tanpa spasi), simpan di folder khusus mata kuliah ini.</li>
             <li>Buka berkas itu dengan pengarsip ZIP (klik kanan → Open with → 7-Zip/WinRAR/Archive Utility): harus ada <code>Document.xml</code>. Itulah tanda yang diperiksa server saat unggah.</li>
             <li>Berkas <code>.FCBak</code> yang muncul di folder yang sama adalah cadangan otomatis; jangan diunggah.</li>
-            <li>Di tab <strong>Tugas</strong>, setiap kartu tugas punya tombol <strong>⬆ Unggah</strong> untuk berkas .FCStd (maks 8 MB) dan kolom angka bacaan; berkas boleh diganti sampai Anda menekan <strong>▶ Kirim &amp; Validasi</strong>.</li>
+            <li>Di tab <strong>Tugas</strong>, setiap kartu tugas punya tombol <strong>⬆ Unggah</strong> untuk berkas .FCStd (maks 15 MB) dan kolom angka bacaan; berkas boleh diganti sampai Anda menekan <strong>▶ Kirim &amp; Validasi</strong>.</li>
           </ol>
           <p style="margin-top:1rem;font-size:.9rem;">Sekarang Anda siap mengerjakan tugas pemodelan CAD. Materi Modul 1 menjelaskan setiap perintah yang baru saja dipakai.</p>
         </div>

@@ -3125,7 +3125,7 @@ function _buildTugasCard(q, num, data, sectionLetter, isRakitan) {
   const points = formatPoints(getQPoints(q.id, isRakitan ? 6 : 2));
   const rgb = isRakitan ? '236,72,153' : '249,115,22';
   const warna = isRakitan ? 'pink' : 'amber';
-  const syarat = q.berkas || { ekstensi: ['.FCStd'], maksMB: 8 };
+  const syarat = q.berkas || { ekstensi: ['.FCStd'], maksMB: 15 };
   const N = (typeof window.getN === 'function') ? window.getN() : 0;
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   card.id = 'card-' + q.id;
@@ -3142,7 +3142,7 @@ function _buildTugasCard(q, num, data, sectionLetter, isRakitan) {
     ${data.diagram || ''}
     <div class="comp-hint"><strong style="color:var(--violet)">💡 Petunjuk Pengerjaan di FreeCAD:</strong><br><pre style="margin-top:6px;color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:12px;white-space:pre-wrap;line-height:1.5">${esc(data.hint || 'Kerjakan di FreeCAD lalu baca angkanya dari model.')}</pre></div>
     <div class="comp-code-wrap">
-      <div class="input-label"><span class="col-badge col-badge-code">FreeCAD</span> Berkas model <span id="berkas-syarat-${q.id}" style="color:var(--muted);font-size:10px">(${esc((syarat.ekstensi || ['.FCStd']).join(', '))}, maks ${Number(syarat.maksMB) || 8} MB)</span></div>
+      <div class="input-label"><span class="col-badge col-badge-code">FreeCAD</span> Berkas model <span id="berkas-syarat-${q.id}" style="color:var(--muted);font-size:10px">(${esc((syarat.ekstensi || ['.FCStd']).join(', '))}, maks ${Number(syarat.maksMB) || 15} MB)</span></div>
       <div class="berkas-row">
         <input type="file" class="berkas-input" id="berkas-${q.id}" accept="${esc((syarat.ekstensi || ['.FCStd']).join(','))}" onchange="pilihBerkas('${q.id}')">
         <button class="berkas-btn" id="unggah-${q.id}" onclick="unggahBerkas('${q.id}')" disabled>⬆ Unggah</button>
@@ -3271,7 +3271,7 @@ window._terapkanSyaratBerkas = function(qId, berkas) {
   const inp = document.getElementById('berkas-' + qId);
   if (inp && Array.isArray(berkas.ekstensi)) inp.setAttribute('accept', berkas.ekstensi.join(','));
   const lbl = document.getElementById('berkas-syarat-' + qId);
-  if (lbl) lbl.textContent = '(' + (berkas.ekstensi || ['.FCStd']).join(', ') + ', maks ' + (berkas.maksMB || 8) + ' MB)';
+  if (lbl) lbl.textContent = '(' + (berkas.ekstensi || ['.FCStd']).join(', ') + ', maks ' + (berkas.maksMB || 15) + ' MB)';
 };
 window._kunciTugasCad = function(qId) {
   ['nilai-', 'berkas-', 'unggah-'].forEach((p) => { const el = document.getElementById(p + qId); if (el) { el.disabled = true; el.style.opacity = '.6'; } });
@@ -3305,12 +3305,12 @@ function pilihBerkas(qId) {
   const btn = document.getElementById('unggah-' + qId);
   const f = inp && inp.files && inp.files[0];
   if (!f) { if (btn) btn.disabled = true; return; }
-  const syarat = berkasSyarat[qId] || { ekstensi: ['.FCStd'], maksMB: 8 };
+  const syarat = berkasSyarat[qId] || { ekstensi: ['.FCStd'], maksMB: 15 };
   const ext = '.' + String(f.name.split('.').pop() || '').toLowerCase();
   const boleh = (syarat.ekstensi || ['.FCStd']).map((e) => String(e).toLowerCase()).includes(ext);
-  const maks = (Number(syarat.maksMB) || 8) * 1048576;
+  const maks = (Number(syarat.maksMB) || 15) * 1048576;
   if (!boleh) { _setBerkasStatus(qId, '⚠ Ekstensi harus ' + (syarat.ekstensi || ['.FCStd']).join(', ') + ' (simpan lewat Ctrl+S di FreeCAD, bukan Export).', 'var(--amber)'); if (btn) btn.disabled = true; return; }
-  if (f.size > maks) { _setBerkasStatus(qId, '⚠ Ukuran ' + _fmtKB(f.size) + ' melebihi batas ' + (syarat.maksMB || 8) + ' MB.', 'var(--amber)'); if (btn) btn.disabled = true; return; }
+  if (f.size > maks) { _setBerkasStatus(qId, '⚠ Ukuran ' + _fmtKB(f.size) + ' melebihi batas ' + (syarat.maksMB || 15) + ' MB.', 'var(--amber)'); if (btn) btn.disabled = true; return; }
   _setBerkasStatus(qId, 'Siap diunggah: ' + _escCad(f.name) + ' (' + _fmtKB(f.size) + '). Klik ⬆ Unggah.', 'var(--text)');
   if (btn) btn.disabled = false;
 }
