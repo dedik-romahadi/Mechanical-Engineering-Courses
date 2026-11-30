@@ -213,7 +213,7 @@ window._terapkanSyaratBerkas = function(qId, berkas) {
   const inp = document.getElementById('berkas-' + qId);
   if (inp && Array.isArray(berkas.ekstensi)) inp.setAttribute('accept', berkas.ekstensi.join(','));
   const lbl = document.getElementById('berkas-syarat-' + qId);
-  if (lbl) lbl.textContent = '(' + (berkas.ekstensi || ['.FCStd']).join(', ') + ', maks ' + (berkas.maksMB || 8) + ' MB)';
+  if (lbl) lbl.textContent = '(' + (berkas.ekstensi || ['.FCStd']).join(', ') + ', maks ' + (berkas.maksMB || 15) + ' MB)';
 };
 window._kunciTugasCad = function(qId) {
   ['nilai-', 'berkas-', 'unggah-'].forEach((p) => { const el = document.getElementById(p + qId); if (el) { el.disabled = true; el.style.opacity = '.6'; } });
@@ -268,12 +268,12 @@ function pilihBerkas(qId) {
   const btn = document.getElementById('unggah-' + qId);
   const f = inp && inp.files && inp.files[0];
   if (!f) { if (btn) btn.disabled = true; return; }
-  const syarat = berkasSyarat[qId] || { ekstensi: ['.FCStd'], maksMB: 8 };
+  const syarat = berkasSyarat[qId] || { ekstensi: ['.FCStd'], maksMB: 15 };
   const ext = '.' + String(f.name.split('.').pop() || '').toLowerCase();
   const boleh = (syarat.ekstensi || ['.FCStd']).map((e) => String(e).toLowerCase()).includes(ext);
-  const maks = (Number(syarat.maksMB) || 8) * 1048576;
+  const maks = (Number(syarat.maksMB) || 15) * 1048576;
   if (!boleh) { _setBerkasStatus(qId, '⚠ Ekstensi harus ' + (syarat.ekstensi || ['.FCStd']).join(', ') + ' (simpan lewat Ctrl+S di FreeCAD, bukan Export).', 'var(--amber)'); btn.disabled = true; return; }
-  if (f.size > maks) { _setBerkasStatus(qId, '⚠ Ukuran ' + _fmtKB(f.size) + ' melebihi batas ' + (syarat.maksMB || 8) + ' MB.', 'var(--amber)'); btn.disabled = true; return; }
+  if (f.size > maks) { _setBerkasStatus(qId, '⚠ Ukuran ' + _fmtKB(f.size) + ' melebihi batas ' + (syarat.maksMB || 15) + ' MB.', 'var(--amber)'); btn.disabled = true; return; }
   _setBerkasStatus(qId, 'Siap diunggah: ' + _escCad(f.name) + ' (' + _fmtKB(f.size) + '). Klik ⬆ Unggah.', 'var(--text)');
   btn.disabled = false;
 }
