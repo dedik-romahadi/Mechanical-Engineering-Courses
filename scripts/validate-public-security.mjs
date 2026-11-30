@@ -2570,6 +2570,41 @@ for (const course of courseRoots) {
     }
   }
 }
+// VIDEO-TUTORIAL: video tutorial pengerjaan tugas di kartu tugas modul CAD (scripts/video-tutorial-tugas.mjs; dosen, 30 Nov 2026).
+{
+  const { KURSUS: vtKursus, VIDEO_TUTORIAL: vtDaftar, pasang: vtPasang } = await import("./video-tutorial-tugas.mjs");
+  for (const v of vtDaftar) {
+    const rel = `${vtKursus}/Modul/Modul-${v.modul}.html`;
+    const html = fs.readFileSync(path.join(root, rel), "utf8");
+    const awal = html.split(`<!-- VIDEO-TUTORIAL:BLOK BEGIN ${v.tugas} `).length - 1;
+    const akhir = html.split(`<!-- VIDEO-TUTORIAL:BLOK END ${v.tugas} `).length - 1;
+    if (awal !== 1 || akhir !== 1) throw new Error(`VIDEO-TUTORIAL: ${rel} harus memuat tepat satu blok ${v.tugas} (BEGIN ${awal}, END ${akhir}); jalankan node scripts/video-tutorial-tugas.mjs`);
+    if (vtPasang(html, v) !== html) throw new Error(`VIDEO-TUTORIAL: blok ${v.tugas} di ${rel} tidak sama dengan keluaran scripts/video-tutorial-tugas.mjs; jalankan skrip itu`);
+    if (!html.includes('id="video-praktik-style"')) throw new Error(`VIDEO-TUTORIAL: ${rel} tidak memuat CSS video-praktik-style yang dipakai kartu tutorial`);
+    const b0 = html.indexOf(`<!-- VIDEO-TUTORIAL:BLOK BEGIN ${v.tugas} `);
+    const blokVideo = html.slice(b0, html.indexOf(`<!-- VIDEO-TUTORIAL:BLOK END ${v.tugas} `));
+    if (/https?:\/\//.test(blokVideo)) throw new Error(`VIDEO-TUTORIAL: blok ${v.tugas} di ${rel} tidak boleh memanggil host luar`);
+    const g = html.indexOf(`id="gambar-${v.tugas}"`);
+    const isian = html.indexOf(`id="berkas-${v.tugas}"`);
+    if (!(g >= 0 && g < b0 && b0 < isian)) throw new Error(`VIDEO-TUTORIAL: blok ${v.tugas} di ${rel} harus berada di kartu tugasnya, sesudah gambar soal dan sebelum isian berkas`);
+    for (const f of [v.berkas, v.poster]) {
+      const berkas = path.join(root, vtKursus, "Video", f);
+      const ukuran = fs.existsSync(berkas) ? fs.statSync(berkas).size : -1;
+      if (ukuran < 1024) throw new Error(`VIDEO-TUTORIAL: ${vtKursus}/Video/${f} tidak ada atau kosong`);
+      if (ukuran > 60 * 1024 * 1024) throw new Error(`VIDEO-TUTORIAL: ${vtKursus}/Video/${f} melebihi 60 MB (batas wajar Pages)`);
+      if (!blokVideo.includes(`../Video/${f}`)) throw new Error(`VIDEO-TUTORIAL: ${rel} tidak merujuk ../Video/${f}`);
+    }
+    const kepala = Buffer.alloc(12);
+    const fd = fs.openSync(path.join(root, vtKursus, "Video", v.berkas), "r");
+    fs.readSync(fd, kepala, 0, 12, 0);
+    fs.closeSync(fd);
+    if (kepala.subarray(4, 8).toString("latin1") !== "ftyp") throw new Error(`VIDEO-TUTORIAL: ${v.berkas} bukan berkas MP4 (tanda ftyp tidak ada)`);
+    const waktu = v.bab.map((x) => x[1]);
+    if (waktu.some((t, i) => !(t >= 0) || (i > 0 && t <= waktu[i - 1]))) throw new Error(`VIDEO-TUTORIAL: waktu bab ${v.tugas} modul ${v.modul} harus menaik`);
+    const tanpa = html.replace(new RegExp(`[ \\t]*<!-- VIDEO-TUTORIAL:BLOK BEGIN ${v.tugas} v\\d+ -->[\\s\\S]*?<!-- VIDEO-TUTORIAL:BLOK END ${v.tugas} v\\d+ -->\\n`), "");
+    if (tanpa === html || vtPasang(tanpa, v) !== html) throw new Error(`VIDEO-TUTORIAL: uji mutasi gagal — pemasang tidak memulihkan blok ${v.tugas} di ${rel}`);
+  }
+}
 // VIDEO-SIMULASI: video penjelasan simulasi modul TTL (scripts/video-simulasi.mjs + video-simulasi-data.mjs)
 // dan halaman tonton publiknya (tujuan tombol Bagikan, tanpa login). Kartu di halaman modul hanya memakai
 // jalur relatif; halaman tonton ditulis utuh oleh pemasang dan tidak boleh memuat jalur login/admin.
