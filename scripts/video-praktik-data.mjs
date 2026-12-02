@@ -2,7 +2,7 @@
  * Data rekaman layar Praktik Terbimbing (Bagian 09) tiap modul CAD.
  * Dibaca scripts/video-praktik.mjs (pemasang) dan scripts/validate-public-security.mjs (validator).
  *
- * `narasi: true` = video bernarasi suara (Edge TTS id-ID-ArdiNeural) + caption; catatan panel menyesuaikan.
+ * `narasi: true` = video bernarasi suara (Edge TTS id-ID-ArdiNeural; Modul 10–14 ElevenLabs sejak 2 Des 2026) + caption; catatan panel menyesuaikan.
  * `bab` = [label, detik mulai]; waktu mengikuti komposisi Remotion (repo video terpisah,
  * C:\Video-Remotion, komposisi PraktikModul<N>). Berkas MP4 + poster JPG berada di
  * Pemodelan-Computer-Aided-Design/Video/ dan ikut tersebar lewat rsync folder kursus di deploy-slides.yml.
@@ -169,18 +169,18 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-10-Praktik-Braket-Iteratif.mp4",
     poster: "Modul-10-Praktik-Braket-Iteratif.jpg",
     judul: "Optimasi Braket L Berbasis Spreadsheet",
-    durasi: "37:05",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul10Narasi)
+    durasi: "37:44",
+    narasi: true, // 2 Des 2026: narasi ElevenLabs (komposisi PraktikModul10El)
     bab: [
-      ["1 · Parameter Spreadsheet", 4],
-      ["1 · Model parametrik", 97.9],
-      ["2 · FEM iterasi 0", 456.3],
-      ["3 · Fillet daerah kritis", 693],
-      ["4 · Rusuk untuk kekakuan", 831.5],
-      ["4 · Singularitas dan fillet rusuk", 1141.4],
-      ["5 · Pengurangan massa", 1423.5],
-      ["6 · Alternatif material", 1754.4],
-      ["7 · Tabel iterasi dan simpan", 1954.4],
+      ["1 · Parameter Spreadsheet", 18.7],
+      ["1 · Model parametrik", 112.6],
+      ["2 · FEM iterasi 0", 471],
+      ["3 · Fillet daerah kritis", 712.5],
+      ["4 · Rusuk untuk kekakuan", 853.4],
+      ["4 · Singularitas dan fillet rusuk", 1164.6],
+      ["5 · Pengurangan massa", 1453.9],
+      ["6 · Alternatif material", 1791.7],
+      ["7 · Tabel iterasi dan simpan", 1996.5],
     ],
   },
   {
@@ -188,18 +188,18 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-11-Praktik-Rakitan-Engkol-Peluncur.mp4",
     poster: "Modul-11-Praktik-Rakitan-Engkol-Peluncur.jpg",
     judul: "Rakitan Engkol-Peluncur",
-    durasi: "19:36",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul11Narasi)
+    durasi: "19:55",
+    narasi: true, // 2 Des 2026: narasi ElevenLabs (komposisi PraktikModul11El)
     bab: [
-      ["1 · Dasar beralur rel", 4],
-      ["1 · Engkol, batang, peluncur", 157.8],
-      ["2 · Rakitan dan acuan", 459.7],
-      ["3 · Joint engkol", 524.2],
-      ["4 · Joint batang dan peluncur", 574.2],
-      ["5 · Kunci dan ukur", 697.1],
-      ["6 · Titik mati dan tabrakan", 752.2],
-      ["7 · BOM dan gambar rakitan", 841.4],
-      ["7 · Massa dan simpan", 1088.5],
+      ["1 · Dasar beralur rel", 13.4],
+      ["1 · Engkol, batang, peluncur", 170.9],
+      ["2 · Rakitan dan acuan", 474.9],
+      ["3 · Joint engkol", 537.8],
+      ["4 · Joint batang dan peluncur", 587.9],
+      ["5 · Kunci dan ukur", 711.9],
+      ["6 · Titik mati dan tabrakan", 766.8],
+      ["7 · BOM dan gambar rakitan", 856.1],
+      ["7 · Massa dan simpan", 1103.2],
     ],
   },
   {
@@ -207,16 +207,16 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-12-Praktik-Audit-Dokumen.mp4",
     poster: "Modul-12-Praktik-Audit-Dokumen.jpg",
     judul: "Audit Satu Dokumen dari Fit sampai Gerak",
-    durasi: "17:20",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul12Narasi)
+    durasi: "17:33",
+    narasi: true, // 2 Des 2026: narasi ElevenLabs (komposisi PraktikModul12El)
     bab: [
-      ["1–2 · Tabrakan A–B", 4],
-      ["3 · Perbaiki lalu verifikasi", 128.9],
-      ["4 · Fit ekstrem ⌀12 H7/g6", 196.9],
-      ["5 · Rumah berdinding tipis", 392.3],
-      ["6 · Slot dan jarak tepi", 608.6],
-      ["7 · Jarak bebas gerak", 801],
-      ["7 · Check Geometry dan simpan", 980.2],
+      ["1–2 · Tabrakan A–B", 13.5],
+      ["3 · Perbaiki lalu verifikasi", 141.4],
+      ["4 · Fit ekstrem ⌀12 H7/g6", 205.9],
+      ["5 · Rumah berdinding tipis", 402.2],
+      ["6 · Slot dan jarak tepi", 618.4],
+      ["7 · Jarak bebas gerak", 810.9],
+      ["7 · Check Geometry dan simpan", 992.3],
     ],
   },
   {
@@ -224,16 +224,16 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-13-Praktik-Housing-Jejak.mp4",
     poster: "Modul-13-Praktik-Housing-Jejak.jpg",
     judul: "Housing Ringan Berlabel Jejak",
-    durasi: "11:11",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul13Narasi)
+    durasi: "11:28",
+    narasi: true, // 2 Des 2026: narasi ElevenLabs (komposisi PraktikModul13El)
     bab: [
-      ["1 · Body housing dan Spreadsheet", 4],
-      ["2 · Massa pejal", 148],
-      ["3 · Cangkang Thickness", 182],
-      ["4 · Sapuan tebal dinding", 255.7],
-      ["5 · Neraca jejak", 375.1],
-      ["6 · Alternatif material", 489.2],
-      ["7 · Dokumentasi dan simpan", 617.9],
+      ["1 · Body housing dan Spreadsheet", 15.2],
+      ["2 · Massa pejal", 159.1],
+      ["3 · Cangkang Thickness", 193.2],
+      ["4 · Sapuan tebal dinding", 267.1],
+      ["5 · Neraca jejak", 387.8],
+      ["6 · Alternatif material", 508.7],
+      ["7 · Dokumentasi dan simpan", 634.8],
     ],
   },
   {
@@ -241,17 +241,17 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-14-Praktik-Lengan-Braket.mp4",
     poster: "Modul-14-Praktik-Lengan-Braket.jpg",
     judul: "Optimasi Lengan Braket dari Rumusan sampai Laporan",
-    durasi: "23:37",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul14Narasi)
+    durasi: "24:03",
+    narasi: true, // 2 Des 2026: narasi ElevenLabs (komposisi PraktikModul14El)
     bab: [
-      ["1 · Rumuskan masalahnya", 4],
-      ["2 · Model parametrik", 242.3],
-      ["3 · Tinggi dari kendala", 362.6],
-      ["4 · Sapu parameter", 470.4],
-      ["5 · Bandingkan alternatif", 527.6],
-      ["6 · Matriks keputusan", 611.7],
-      ["7 · Desain pemenang (profil I)", 803.6],
-      ["8 · Gambar kerja sudut ketiga", 1068.5],
+      ["1 · Rumuskan masalahnya", 16.5],
+      ["2 · Model parametrik", 256],
+      ["3 · Tinggi dari kendala", 376.2],
+      ["4 · Sapu parameter", 491.4],
+      ["5 · Bandingkan alternatif", 548.7],
+      ["6 · Matriks keputusan", 633],
+      ["7 · Desain pemenang (profil I)", 824.9],
+      ["8 · Gambar kerja sudut ketiga", 1093.3],
     ],
   },
 ];
