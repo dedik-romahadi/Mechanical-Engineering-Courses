@@ -24,7 +24,7 @@ export const VIDEO_PRAKTIK = [
       ["4 · Lubang", 102.5],
       ["5 · Cut", 142.1],
       ["6 · Baca luas", 188.8],
-      ["7 · Simpan", 215.2],
+      ["7 · Simpan", 214.4],
     ],
   },
   {
@@ -32,7 +32,7 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-2-Praktik-Flens-Delapan-Baut.mp4",
     poster: "Modul-2-Praktik-Flens-Delapan-Baut.jpg",
     judul: "Flens Pelat Delapan Baut",
-    durasi: "9:35",
+    durasi: "9:34",
     narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul2El)
     bab: [
       ["1 · Dokumen dan layer", 12.4],
@@ -117,7 +117,7 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-7-Praktik-Braket-Flens.mp4",
     poster: "Modul-7-Praktik-Braket-Flens.jpg",
     judul: "Braket Flens dengan Pola Lubang dan Link Boss",
-    durasi: "12:14",
+    durasi: "12:15",
     narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul7El)
     bab: [
       ["1 · Body Flens", 12.7],
@@ -134,7 +134,7 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-8-Praktik-Kantilever-FEM.mp4",
     poster: "Modul-8-Praktik-Kantilever-FEM.jpg",
     judul: "Kantilever Statik, Termal, dan Frekuensi",
-    durasi: "12:11",
+    durasi: "12:10",
     narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul8El)
     bab: [
       ["1 · Geometri dan massa", 16.2],
@@ -241,7 +241,7 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-14-Praktik-Lengan-Braket.mp4",
     poster: "Modul-14-Praktik-Lengan-Braket.jpg",
     judul: "Optimasi Lengan Braket dari Rumusan sampai Laporan",
-    durasi: "24:03",
+    durasi: "24:02",
     narasi: true, // 2 Des 2026: narasi ElevenLabs (komposisi PraktikModul14El)
     bab: [
       ["1 · Rumuskan masalahnya", 16.5],
