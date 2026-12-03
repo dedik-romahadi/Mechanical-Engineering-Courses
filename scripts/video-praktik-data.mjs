@@ -2,7 +2,7 @@
  * Data rekaman layar Praktik Terbimbing (Bagian 09) tiap modul CAD.
  * Dibaca scripts/video-praktik.mjs (pemasang) dan scripts/validate-public-security.mjs (validator).
  *
- * `narasi: true` = video bernarasi suara (Edge TTS id-ID-ArdiNeural; Modul 10–14 ElevenLabs sejak 2 Des 2026) + caption; catatan panel menyesuaikan.
+ * `narasi: true` = video bernarasi suara (ElevenLabs sejak Des 2026; sebelumnya Edge TTS id-ID-ArdiNeural) + caption; catatan panel menyesuaikan.
  * `bab` = [label, detik mulai]; waktu mengikuti komposisi Remotion (repo video terpisah,
  * C:\Video-Remotion, komposisi PraktikModul<N>). Berkas MP4 + poster JPG berada di
  * Pemodelan-Computer-Aided-Design/Video/ dan ikut tersebar lewat rsync folder kursus di deploy-slides.yml.
@@ -15,16 +15,16 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-1-Praktik-Pelat-Berlubang.mp4",
     poster: "Modul-1-Praktik-Pelat-Berlubang.jpg",
     judul: "Pelat Berlubang",
-    durasi: "3:43",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul1Narasi)
+    durasi: "4:03",
+    narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul1El)
     bab: [
-      ["1 · Siapkan dokumen", 4],
-      ["2 · Bidang kerja", 37.1],
-      ["3 · Pelat", 52.1],
-      ["4 · Lubang", 91.8],
-      ["5 · Cut", 130.8],
-      ["6 · Baca luas", 180.8],
-      ["7 · Simpan", 200.2],
+      ["1 · Siapkan dokumen", 15.2],
+      ["2 · Bidang kerja", 44.1],
+      ["3 · Pelat", 58.4],
+      ["4 · Lubang", 102.5],
+      ["5 · Cut", 142.1],
+      ["6 · Baca luas", 188.8],
+      ["7 · Simpan", 215.2],
     ],
   },
   {
@@ -32,16 +32,16 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-2-Praktik-Flens-Delapan-Baut.mp4",
     poster: "Modul-2-Praktik-Flens-Delapan-Baut.jpg",
     judul: "Flens Pelat Delapan Baut",
-    durasi: "9:04",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul2Narasi)
+    durasi: "9:35",
+    narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul2El)
     bab: [
-      ["1 · Dokumen dan layer", 4],
-      ["2 · Acuan konstruksi", 115.8],
-      ["3 · Lubang baut", 189.4],
-      ["4 · Kontur flens", 236],
-      ["5 · Potong", 279.7],
-      ["6 · Dimensi", 329.3],
-      ["7 · Simpan", 516],
+      ["1 · Dokumen dan layer", 12.4],
+      ["2 · Acuan konstruksi", 130],
+      ["3 · Lubang baut", 205.7],
+      ["4 · Kontur flens", 253.9],
+      ["5 · Potong", 301],
+      ["6 · Dimensi", 355.9],
+      ["7 · Simpan", 547.1],
     ],
   },
   {
@@ -49,16 +49,16 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-3-Praktik-Panel-Heksagon.mp4",
     poster: "Modul-3-Praktik-Panel-Heksagon.jpg",
     judul: "Panel Heksagon dengan Tiga Transformasi",
-    durasi: "6:55",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul3Narasi)
+    durasi: "7:14",
+    narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul3El)
     bab: [
-      ["1 · Dokumen, layer, dan panel", 4],
-      ["2 · Heksagon induk", 117.5],
-      ["3 · Salin dengan Move", 160.5],
-      ["4 · Putar", 216.3],
-      ["5 · Skala", 301.6],
-      ["6 · Periksa BoundBox", 369.1],
-      ["7 · Simpan", 391.3],
+      ["1 · Dokumen, layer, dan panel", 15],
+      ["2 · Heksagon induk", 131.2],
+      ["3 · Salin dengan Move", 173.9],
+      ["4 · Putar", 233.3],
+      ["5 · Skala", 318.1],
+      ["6 · Periksa BoundBox", 386.5],
+      ["7 · Simpan", 409.8],
     ],
   },
   {
@@ -66,16 +66,16 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-4-Praktik-Gambar-Kerja-Pelat.mp4",
     poster: "Modul-4-Praktik-Gambar-Kerja-Pelat.jpg",
     judul: "Gambar Kerja Pelat Berpinggul",
-    durasi: "13:51",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul4Narasi)
+    durasi: "14:08",
+    narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul4El)
     bab: [
-      ["1 · Dokumen, layer, gaya", 4],
-      ["2 · Kontur, lubang, sumbu", 157.6],
-      ["3 · Dimensi Draft", 313.9],
-      ["4 · Label dan teks", 487.9],
-      ["5 · Periksa", 564.8],
-      ["6 · Lembar TechDraw", 589.5],
-      ["7 · Simpan dan ekspor", 796.9],
+      ["1 · Dokumen, layer, gaya", 11.8],
+      ["2 · Kontur, lubang, sumbu", 168],
+      ["3 · Dimensi Draft", 324.7],
+      ["4 · Label dan teks", 498.3],
+      ["5 · Periksa", 575.2],
+      ["6 · Lembar TechDraw", 603],
+      ["7 · Simpan dan ekspor", 813.1],
     ],
   },
   {
@@ -83,16 +83,16 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-6-Praktik-Balok-Bertingkat.mp4",
     poster: "Modul-6-Praktik-Balok-Bertingkat.jpg",
     judul: "Gambar Kerja Balok Bertingkat",
-    durasi: "13:04",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul6Narasi)
+    durasi: "13:21",
+    narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul6El)
     bab: [
-      ["1 · Model balok", 4],
-      ["2 · Pandangan dan kamera", 251.4],
-      ["3 · Lembar dan Projection Group", 280.9],
-      ["4 · Isometrik padat", 371.6],
-      ["5 · Section View A-A", 467.6],
-      ["6 · Kepala gambar dan dimensi", 522.8],
-      ["7 · Bacaan, simpan, ekspor", 713.2],
+      ["1 · Model balok", 13.1],
+      ["2 · Pandangan dan kamera", 264.5],
+      ["3 · Lembar dan Projection Group", 294.6],
+      ["4 · Isometrik padat", 386.2],
+      ["5 · Section View A-A", 483.1],
+      ["6 · Kepala gambar dan dimensi", 538.3],
+      ["7 · Bacaan, simpan, ekspor", 728.7],
     ],
   },
   {
@@ -100,16 +100,16 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-5-Praktik-Braket-L.mp4",
     poster: "Modul-5-Praktik-Braket-L.jpg",
     judul: "Braket L Tiga Dimensi",
-    durasi: "7:59",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul5Narasi)
+    durasi: "8:21",
+    narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul5El)
     bab: [
-      ["1 · Body dan sketsa", 4],
-      ["2 · Pad", 118],
-      ["3 · Lubang", 154.1],
-      ["4 · Fillet dalam", 309.5],
-      ["5 · Chamfer luar", 350.7],
-      ["6 · Ubah parameter", 383.6],
-      ["7 · Massa dan simpan", 444.7],
+      ["1 · Body dan sketsa", 16.7],
+      ["2 · Pad", 130.7],
+      ["3 · Lubang", 168.9],
+      ["4 · Fillet dalam", 331.3],
+      ["5 · Chamfer luar", 372.5],
+      ["6 · Ubah parameter", 405],
+      ["7 · Massa dan simpan", 465.9],
     ],
   },
   {
@@ -117,16 +117,16 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-7-Praktik-Braket-Flens.mp4",
     poster: "Modul-7-Praktik-Braket-Flens.jpg",
     judul: "Braket Flens dengan Pola Lubang dan Link Boss",
-    durasi: "11:56",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul7Narasi)
+    durasi: "12:14",
+    narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul7El)
     bab: [
-      ["1 · Body Flens", 4],
-      ["2 · Lubang pusat", 103],
-      ["3 · Lubang baut dan Polar Pattern", 184],
-      ["4 · Boss sekali saja", 323.8],
-      ["5 · Link boss ×2", 431.9],
-      ["6 · Part container dan rakitan", 560.9],
-      ["7 · Periksa dan simpan", 647.5],
+      ["1 · Body Flens", 12.7],
+      ["2 · Lubang pusat", 111.8],
+      ["3 · Lubang baut dan Polar Pattern", 193.5],
+      ["4 · Boss sekali saja", 333.3],
+      ["5 · Link boss ×2", 441.5],
+      ["6 · Part container dan rakitan", 571.2],
+      ["7 · Periksa dan simpan", 661.9],
     ],
   },
   {
@@ -134,17 +134,17 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-8-Praktik-Kantilever-FEM.mp4",
     poster: "Modul-8-Praktik-Kantilever-FEM.jpg",
     judul: "Kantilever Statik, Termal, dan Frekuensi",
-    durasi: "11:45",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul8Narasi)
+    durasi: "12:11",
+    narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul8El)
     bab: [
-      ["1 · Geometri dan massa", 4],
-      ["2 · Analysis dan material", 66.7],
-      ["3 · Tumpuan dan beban", 115.7],
-      ["4 · Mesh Gmsh", 193.1],
-      ["5 · Solver statik", 230.2],
-      ["6 · Validasi dan konvergensi", 296.9],
-      ["7 · Termal", 485.7],
-      ["7 · Frekuensi dan simpan", 621.9],
+      ["1 · Geometri dan massa", 16.2],
+      ["2 · Analysis dan material", 79],
+      ["3 · Tumpuan dan beban", 128.6],
+      ["4 · Mesh Gmsh", 206],
+      ["5 · Solver statik", 243.1],
+      ["6 · Validasi dan konvergensi", 313.1],
+      ["7 · Termal", 502.1],
+      ["7 · Frekuensi dan simpan", 641.3],
     ],
   },
   {
@@ -152,16 +152,16 @@ export const VIDEO_PRAKTIK = [
     berkas: "Modul-9-Praktik-Pelat-Berlubang-FEM.mp4",
     poster: "Modul-9-Praktik-Pelat-Berlubang-FEM.jpg",
     judul: "Pelat Berlubang Tarik",
-    durasi: "11:24",
-    narasi: true, // 21 Okt 2026: versi bernarasi (komposisi PraktikModul9Narasi)
+    durasi: "11:53",
+    narasi: true, // 3 Des 2026: narasi ElevenLabs (komposisi PraktikModul9El)
     bab: [
-      ["1 · Model pelat", 4],
-      ["2 · Analysis dan material", 194.3],
-      ["3 · Tumpuan dan beban", 232],
-      ["4 · Mesh awal dan solver", 296.5],
-      ["5 · Membaca hasil", 357.9],
-      ["6 · Konvergensi", 406.2],
-      ["7 · Kesimpulan dan simpan", 586.9],
+      ["1 · Model pelat", 22],
+      ["2 · Analysis dan material", 215.6],
+      ["3 · Tumpuan dan beban", 253.6],
+      ["4 · Mesh awal dan solver", 318.1],
+      ["5 · Membaca hasil", 379.5],
+      ["6 · Konvergensi", 429.1],
+      ["7 · Kesimpulan dan simpan", 615],
     ],
   },
   {
