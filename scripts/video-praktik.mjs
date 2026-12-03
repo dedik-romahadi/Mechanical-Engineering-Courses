@@ -17,7 +17,7 @@
  *                        Siapa pun boleh menambah (tanpa login); aturan RTDB hanya menerima +1
  *                        (backend database.rules.json, scripts/verify-tayang-video.js).
  * Video bernarasi (21 Okt 2026, pilot Modul 1; `narasi: true` di data): klip FreeCAD yang sama, gambar ditahan
- * sampai narasi Edge TTS id-ID-ArdiNeural tiap caption selesai; catatan panel menyebut narasi suara.
+ * sampai narasi tiap caption selesai (ElevenLabs sejak Des 2026); catatan panel menyebut narasi suara.
  * VIDEO-PRAKTIK:BAGIKAN (21 Okt 2026, permintaan dosen, sama dengan video simulasi TTL): tombol "Bagikan video" di
  *                        kartu (ponsel: lembar bagikan bawaan; desktop: salin tautan) menuju halaman tonton publik
  *                        <KURSUS>/Video/Modul-<N>-Praktik.html yang ditulis utuh oleh skrip ini (tanpa login, tanpa
