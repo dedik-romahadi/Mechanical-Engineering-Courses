@@ -19,7 +19,7 @@
       <div class="sp-a">Dedik Romahadi, S.T., M.Sc.</div>
     </main>
     <svg class="sp-rak" viewBox="0 0 980 14" aria-hidden="true"><path :d="rak" fill="#ffd60a" /></svg>
-    <footer><span>Semester Gasal 2026/2027</span><div class="sp-b"><TombolJendela terang /><TombolKamera terang /></div></footer>
+    <footer><span>Semester Gasal 2026/2027</span><div class="sp-b"><TombolPintasan /><TombolKamera terang /></div></footer>
   </div>
 </template>
 
