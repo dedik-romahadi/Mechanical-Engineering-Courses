@@ -9,7 +9,7 @@
     <div class="sisi">
       <Angka label="lendutan ujung <i class='m'>δ</i>" :nilai="fx(del, 2)" satuan="mm" :status="del <= 0.8 ? 'ok' : 'gagal'" ket="boleh sampai 0,80 mm" />
       <Angka label="lebih kaku" :nilai="fx(I / I0, 1)" satuan="×" />
-      <Angka label="tambahan massa" :nilai="'+' + fx(((6 * hr) / 560) * 100, 0)" satuan="%" ket="menebalkan pelat 2×: hanya 8× kaku, massa +100%" />
+      <Angka label="tambahan massa" :nilai="'+' + fx(((6 * hr) / 560) * 100, 0)" satuan="%" ket="pelat 2× lebih tebal: 8× kaku,<br>massanya +100%" />
     </div>
   </div>
 </template>

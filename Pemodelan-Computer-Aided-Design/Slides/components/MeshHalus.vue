@@ -1,12 +1,12 @@
 <!-- MeshHalus.vue — mesh makin halus → hasil makin dekat nilai sebenarnya (Modul 8 & 9, tabel konvergensi pelat berlubang). -->
 <template>
   <div class="dua">
-    <canvas ref="el" class="kv" style="width:590px;height:330px"></canvas>
+    <canvas ref="el" class="kv" style="width:590px;height:284px"></canvas>
     <div class="sisi">
       <div class="pil"><button v-for="(d, i) in D" :key="i" :class="{ on: i === n }" @click="pilih(i)">{{ d.h }} mm</button></div>
       <Angka label="tegangan hasil simulasi" :nilai="fx(D[n].s, 1)" satuan="MPa" :status="n === 3 ? 'ok' : ''" :ket="'nilai rumus: ' + fx(53.83, 1) + ' MPa'" />
       <Angka label="selisih dari rumus" :nilai="fx(D[n].e, 1)" satuan="%" :status="n === 3 ? 'ok' : ''" />
-      <Angka label="jumlah elemen" :nilai="D[n].N" ket="makin banyak = makin lama dihitung" />
+      <Angka label="jumlah elemen" :nilai="D[n].N" />
     </div>
   </div>
 </template>
@@ -18,7 +18,7 @@ const D = [{ h: 8, N: '900', s: 45.76, e: 15.0, k: 3, r: 2 }, { h: 4, N: '3.600'
 const n = ref(0)
 let tahan = false
 function pilih(i) { n.value = i; tahan = true }
-const cx = 295, cy = 165, R = 62, B = 270, T = 150
+const cx = 295, cy = 142, R = 56, B = 270, T = 136
 // Titik mesh: dari tepi lubang (u = 0) ke tepi pelat (u = 1), k ruas tiap seperempat keliling.
 function titik(i, j, d) {
   const sisi = Math.floor(i / d.k) % 4, v = (i % d.k) / d.k, u = Math.pow(j / d.r, 1.35), a = ((sisi - 0.5 + v) * Math.PI) / 2
@@ -31,7 +31,7 @@ function tegangan(x, y) {
   const dx = x - cx, dy = y - cy, r = Math.max(R, Math.hypot(dx, dy)), a = Math.atan2(dy, dx), k = (R / r) ** 2
   return 1 - k * (1.5 * Math.cos(2 * a) + Math.cos(4 * a)) + 1.5 * k * k * Math.cos(4 * a)
 }
-const el = useKanvas(590, 330, (ctx, t) => {
+const el = useKanvas(590, 284, (ctx, t) => {
   if (!tahan) n.value = Math.min(3, Math.floor(t / 2.2) % 5)
   const d = D[n.value], g = 4 * d.k
   for (let i = 0; i < g; i++) for (let j = 0; j < d.r; j++) {

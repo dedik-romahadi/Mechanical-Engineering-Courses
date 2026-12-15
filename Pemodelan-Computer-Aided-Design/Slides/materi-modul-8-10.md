@@ -67,11 +67,17 @@ title: "Modul 8 · Cara Kerja Simulasi"
 
 <div class="kunci">Benda dipotong <em>kecil-kecil</em>, lalu dihitung satu per satu</div>
 
+<div class="rumus">
+
+$[K]\cdot\{u\}=\{F\}$
+
+</div>
+
 <LimaLangkah />
 
 <div class="ket">
 
-**FEM** *finite element method* (metode elemen hingga) · **mesh** kumpulan potongan kecil · **CalculiX** mesin hitung di FreeCAD · $F$ gaya
+**FEM** *finite element method* (metode elemen hingga) · **mesh** kumpulan potongan · **CalculiX** mesin hitung FreeCAD<br>$[K]$ kekakuan semua potongan · $\{u\}$ pergeseran tiap titik · $\{F\}$ gaya di tiap titik
 
 </div>
 
@@ -82,11 +88,17 @@ title: "Modul 8 · Mesh"
 
 <div class="kunci">Potongan makin halus, hasil <em>makin tepat</em></div>
 
+<div class="rumus">
+
+$e=\dfrac{|\sigma_{simulasi}-\sigma_{rumus}|}{\sigma_{rumus}}\cdot 100\%$
+
+</div>
+
 <MeshHalus />
 
 <div class="ket">
 
-Cukup berhenti saat hasilnya hampir tidak berubah lagi (di bawah 2–5%). **MPa** megapascal, satuan tegangan
+$e$ selisih dari rumus · $\sigma$ tegangan, gaya dalam bahan per luas (**MPa** = megapascal). Berhenti menghaluskan saat hasilnya berubah di bawah 2–5%.
 
 </div>
 
@@ -101,7 +113,7 @@ title: "Modul 8 · Tiga Pertanyaan"
 
 <div class="ket">
 
-Balok baja yang sama, 180 × 30 × 15 mm. Selalu cocokkan hasil simulasi dengan rumus sederhana dulu.
+$\delta$ lendutan · $F$ gaya · $L$ panjang · $E$ kekakuan bahan · $I$ momen inersia (kekakuan bentuk) · $q$ laju kalor · $k$ daya hantar kalor · $A$ luas penampang · $\Delta T$ beda suhu · $f_1$ frekuensi alami pertama · $\beta_1$ = 1,875 · $\rho$ massa jenis
 
 </div>
 
@@ -112,11 +124,17 @@ title: "Modul 9 · Membaca Warna"
 
 <div class="kunci">Merah = <em>paling tertekan</em>, bukan otomatis rusak</div>
 
+<div class="rumus">
+
+$\sigma=\dfrac{6\cdot F\cdot L}{b\cdot h^2}\qquad SF=\dfrac{\sigma_y}{\sigma}\geq 2$
+
+</div>
+
 <BacaWarna />
 
 <div class="ket">
 
-$\sigma$ tegangan, gaya dalam bahan per luas · $SF$ *safety factor* $= 250 : \sigma$, targetnya minimal 2
+$b,\ h$ lebar, tebal balok · $SF$ faktor keamanan (*safety factor*) · $\sigma_y$ batas luluh, tegangan saat bahan mulai rusak: 250 MPa untuk baja ini
 
 </div>
 
@@ -127,11 +145,17 @@ title: "Modul 9 · Kuat dan Kaku"
 
 <div class="kunci">Tidak patah saja <em>belum cukup</em></div>
 
+<div class="rumus">
+
+$\dfrac{6\cdot F\cdot L}{b\cdot h^2}\leq\dfrac{\sigma_y}{SF}\qquad \dfrac{4\cdot F\cdot L^3}{E\cdot b\cdot h^3}\leq\dfrac{L}{250}$
+
+</div>
+
 <KuatKaku />
 
 <div class="ket">
 
-**kuat** tidak rusak · **kaku** tidak banyak melengkung · $\delta$ lendutan ujung balok. Coba geser ke 17 mm.
+Kiri syarat **kuat** (tidak rusak), kanan syarat **kaku** (tidak banyak melengkung). Coba geser ke 17 mm.
 
 </div>
 
@@ -142,11 +166,17 @@ title: "Modul 9 · Lubang"
 
 <div class="kunci">Lubang membuat gaya <em>berdesakan</em>, seperti air di sela batu</div>
 
+<div class="rumus">
+
+$\sigma_{maks}=K_t\cdot\sigma_{nom}\qquad \sigma_{nom}=\dfrac{F}{(W-d)\cdot t}$
+
+</div>
+
 <LubangAliran />
 
 <div class="ket">
 
-$K_t$ faktor konsentrasi tegangan: berapa kali lipat tegangan naik di tepi lubang
+$K_t$ faktor konsentrasi tegangan · $\sigma_{nom}$ tegangan rata-rata · $W,\ t$ lebar, tebal pelat · $d$ diameter lubang
 
 </div>
 
@@ -157,11 +187,17 @@ title: "Modul 9 · Tekuk"
 
 <div class="kunci">Batang langsing bisa gagal <em>sebelum bahannya rusak</em></div>
 
+<div class="rumus">
+
+$P_{cr}=\dfrac{\pi^2\cdot E\cdot I}{(K\cdot L)^2}$
+
+</div>
+
 <TekukKolom />
 
 <div class="ket">
 
-$P_{cr}$ beban kritis tekuk · **kN** kilonewton, 1 kN setara berat sekitar 100 kg
+$P_{cr}$ beban kritis tekuk · $K$ faktor tumpuan, bernilai 1 bila kedua ujung berengsel · **kN** kilonewton, setara berat sekitar 100 kg
 
 </div>
 
@@ -186,11 +222,17 @@ title: "Modul 10 · Fillet"
 
 <div class="kunci">Bulatkan sudutnya, <em>titik merah mereda</em></div>
 
+<div class="rumus">
+
+$\sigma_{maks}=K_t\cdot\sigma_{nom}\qquad K_t\approx 1+0{,}5\cdot\sqrt{\dfrac{h}{r}}$
+
+</div>
+
 <FilletKt />
 
 <div class="ket">
 
-**fillet** sudut dalam yang dibulatkan · $r$ radius fillet. Hampir tanpa tambahan bahan.
+**fillet** sudut dalam yang dibulatkan · $r$ radius fillet · $h$ tinggi undakan poros (5 mm)
 
 </div>
 
@@ -201,11 +243,17 @@ title: "Modul 10 · Rusuk"
 
 <div class="kunci">Rusuk tipis, <em>kekakuan melonjak</em></div>
 
+<div class="rumus">
+
+$\delta=\dfrac{F\cdot L^3}{3\cdot E\cdot I}\qquad I=\sum\left(I_i+A_i\cdot d_i^2\right)$
+
+</div>
+
 <RusukTumbuh />
 
 <div class="ket">
 
-Seperti kertas: lembaran datar melambai, begitu dilipat tegak langsung kaku. Pelat 70 × 8 mm, rusuk setebal 6 mm.
+$I_i,\ A_i$ momen inersia dan luas tiap bagian · $d_i$ jaraknya dari garis tengah. Makin jauh, makin kaku, seperti kertas dilipat tegak.
 
 </div>
 
@@ -220,7 +268,7 @@ title: "Modul 10 · Lebih Ringan"
 
 <div class="ket">
 
-Taruh bahan jauh dari tengah penampang, karena di situlah bahan paling banyak menahan lentur.
+$I_x$ momen inersia profil I · $B,\ H$ lebar, tinggi profil · $t_f,\ t_w$ tebal sayap, badan · $h$ tebal balok · indeks $Al$ aluminium
 
 </div>
 
@@ -231,11 +279,17 @@ title: "Modul 10 · Model Parametrik"
 
 <div class="kunci">Ubah <em>satu angka</em>, seluruh model ikut berubah</div>
 
+<div class="rumus">
+
+$h_{perlu}=\sqrt{\dfrac{6\cdot F\cdot L}{b\cdot\sigma_{izin}}}$
+
+</div>
+
 <SatuSel />
 
 <div class="ket">
 
-**parametrik** ukuran model diikat ke tabel Spreadsheet. Ubah satu hal tiap putaran, supaya tahu mana yang bekerja.
+**parametrik** ukuran model diikat ke tabel Spreadsheet · $h_{perlu}$ tebal minimum (21,5 mm) · $\sigma_{izin}=\sigma_y:SF$ tegangan yang dibolehkan
 
 </div>
 

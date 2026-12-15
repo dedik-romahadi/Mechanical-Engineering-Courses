@@ -130,10 +130,10 @@ onBeforeUnmount(() => unregisterVideo(camVideo.value))
   position: fixed;
   /* right/bottom tetap (bukan left/top) supaya saat diperbesar, framenya
      "tumbuh" ke arah kiri & atas — sudut kanan-bawah tetap jadi jangkar. */
-  right: 23px;
-  bottom: 55px;
-  width: 165px;
-  height: 165px;
+  right: 16px;
+  bottom: 47px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   background: rgba(255,255,255,.02);
   display: flex;
@@ -143,18 +143,18 @@ onBeforeUnmount(() => unregisterVideo(camVideo.value))
   pointer-events: none;
 }
 /* Di cover (slide 1) frame digeser sedikit ke atas agar tak menimpa footer cover. */
-.cam-space.on-cover { bottom: 61px; }
+.cam-space.on-cover { bottom: 60px; }
 /* Bingkai kamera = roda gigi SOLID yang berputar pelan, warna selaras tema
    (gradien cyan→ungu→amber). Lebih besar dari lingkaran webcam (122px) agar
    gigi-giginya tetap terlihat mengelilingi kamera saat webcam menyala. */
 .cam-gear {
   position: absolute;
-  /* SVG dipusatkan pada .cam-space (165px) dgn rasio yg sama spt semula
-     (166/122 ≈ 1.36) → 165*1.36 ≈ 225px, inset (165-225)/2 = -30px.
+  /* SVG dipusatkan pada .cam-space (72px) dgn rasio
+     166/122 ≈ 1.36 → 72*1.36 ≈ 98px, inset (72-98)/2 = -13px.
      inset simetris di 4 sisi -> tetap center thd .cam-space walau membesar. */
-  inset: -30px;
-  width: 225px;
-  height: 225px;
+  inset: -13px;
+  width: 98px;
+  height: 98px;
   z-index: 1;
   overflow: visible;
   /* bayangan gelap tipis untuk kesan logam timbul (bukan glow buram) */
@@ -172,9 +172,9 @@ onBeforeUnmount(() => unregisterVideo(camVideo.value))
 .cam-ic { font-size: 20px; line-height: 1; }
 .cam-lb { font-size: 8.5px; letter-spacing: .08em; text-transform: uppercase; color: #d1d1d6; }
 
-/* Webcam terkunci: mengisi lingkaran 165px, di belakang bingkai roda gigi. */
+/* Webcam terkunci: mengisi lingkaran 72px, di belakang bingkai roda gigi. */
 .cam-video {
-  position: absolute; top: 50%; left: 50%; width: 167px; height: 167px;
+  position: absolute; top: 50%; left: 50%; width: 74px; height: 74px;
   border-radius: 50%; object-fit: cover; z-index: 0;
   transform: translate(-50%, -50%) rotateY(180deg); background: #06091a;
 }

@@ -2,18 +2,21 @@
      bentuk: persegi pejal 50 × 67,1 vs profil I 50 × 90 × 6 × 5 (3.354 vs 990 mm², massa 3,4 : 1);
      bahan: baja h = 12 (754 g) vs aluminium h = 17,3 (374 g), E·I sama. -->
 <template>
-  <div>
+  <div class="tb">
     <div class="pil tengah"><button v-for="(m, i) in M" :key="i" :class="{ on: i === n }" @click="pilih(i)">{{ m.nama }}</button></div>
+    <div class="tb-r" v-html="tex(M[n].r)"></div>
     <canvas ref="el" class="kv" style="width:868px;height:306px"></canvas>
   </div>
 </template>
 
 <script setup>
+import katex from 'katex'
 import { ref } from 'vue'
 import { useKanvas, halus, tulis, KUNING, PUTIH, ABU, rgb, BAJA } from '../lib/kanvas'
+const tex = (t) => katex.renderToString(t, { throwOnError: false })
 const M = [
-  { nama: 'Ganti bentuk', a: ['Balok pejal', 'massa 3,4×'], b: ['Profil I', 'massa 1×'], s: 0.18 },
-  { nama: 'Ganti bahan', a: ['Baja', '754 g'], b: ['Aluminium', '374 g'], s: 0.14 },
+  { nama: 'Ganti bentuk', a: ['Balok pejal', 'massa 3,4×'], b: ['Profil I', 'massa 1×'], s: 0.18, r: String.raw`I_x=\dfrac{B\cdot H^3-\left(B-t_w\right)\cdot\left(H-2\cdot t_f\right)^3}{12}` },
+  { nama: 'Ganti bahan', a: ['Baja', '754 g'], b: ['Aluminium', '374 g'], s: 0.14, r: String.raw`h_{Al}=h_{baja}\cdot\sqrt[3]{\dfrac{E_{baja}}{E_{Al}}}` },
 ]
 const n = ref(0)
 let mulai = null, tahan = false, saat = 0
@@ -52,6 +55,11 @@ const el = useKanvas(868, 306, (ctx, t) => {
     const yl = i ? p[1] + 34 : p[1] + 30
     tulis(ctx, lb[0], p[0], yl, { besar: 18 }); tulis(ctx, lb[1], p[0], yl + 30, { besar: 28, tebal: 700, warna: i ? KUNING : PUTIH })
   })
-  tulis(ctx, 'kekakuan sama', cx, 60, { besar: 18, warna: ABU, tebal: 500 })
 })
 </script>
+
+<style scoped>
+.tb { position: relative; }
+/* Persamaan menempati ruang kosong di atas titik tumpu timbangan. */
+.tb-r { position: absolute; left: 49%; top: 46px; transform: translateX(-50%); font-size: 16px; color: #fff; background: #1a1a1b; border: 1px solid #3a3a3e; border-radius: 16px; padding: 8px 18px; white-space: nowrap; }
+</style>
