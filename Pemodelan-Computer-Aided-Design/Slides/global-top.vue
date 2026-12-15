@@ -25,10 +25,16 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, onBeforeUnmount } from 'vue'
 import { useNav } from '@slidev/client'
 const { currentPage, currentSlideRoute } = useNav()
 const bagian = computed(() => (currentSlideRoute.value?.meta?.slide?.title || '').split(' · '))
+
+// Slidev mengabaikan tombol panah selama sebuah tombol atau slider berfokus. Lepaskan fokusnya setelah
+// dipakai dengan mouse, supaya panah langsung memindahkan slide lagi.
+const lepas = (e) => { const t = e.target.closest?.('button, input[type=range]'); if (t && (e.type === 'change' || e.detail)) setTimeout(() => t.blur()) }
+onMounted(() => { for (const n of ['click', 'change']) document.addEventListener(n, lepas, true) })
+onBeforeUnmount(() => { for (const n of ['click', 'change']) document.removeEventListener(n, lepas, true) })
 
 const m = 2.5, p = Math.PI * m, T = 12 // modul gigi (px), jarak antargigi, waktu satu putaran roda utama (detik)
 const N = [15, 11, 9]
