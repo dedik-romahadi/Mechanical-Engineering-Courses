@@ -3,9 +3,9 @@
 <template>
   <div v-if="!aplikasi" class="tp-w">
     <div v-if="pesan" class="tp-p" role="status">{{ pesan }}</div>
-    <button class="tp" @click.stop="tekan" title="Buat pintasan slide di komputer ini">
+    <button class="tp" @click.stop="tekan" title="Buat Pintasan slide di komputer ini">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v10.5m0 0l-4.5-4.5m4.5 4.5l4.5-4.5M4 16v2.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V16" /></svg>
-      Buat pintasan
+      Buat Pintasan
     </button>
   </div>
 </template>
