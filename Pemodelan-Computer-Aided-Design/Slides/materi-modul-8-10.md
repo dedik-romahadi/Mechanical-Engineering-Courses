@@ -62,6 +62,33 @@ title: "Tiga Modul, Satu Siklus"
 
 ---
 transition: slide-left
+title: "Arti Simbol · Ukuran Benda"
+---
+
+<div class="kunci">Simbol untuk <em>ukuran</em></div>
+
+<KamusSimbol bagian="ukuran" />
+
+---
+transition: slide-left
+title: "Arti Simbol · Beban, Bahan, dan Tanda"
+---
+
+<div class="kunci">Simbol untuk <em>beban, bahan, dan tanda hitung</em></div>
+
+<KamusSimbol bagian="beban" />
+
+---
+transition: slide-left
+title: "Arti Simbol · Hasil Perhitungan"
+---
+
+<div class="kunci">Simbol untuk <em>hasil</em></div>
+
+<KamusSimbol bagian="hasil" />
+
+---
+transition: slide-left
 title: "Modul 8 · Cara Kerja Simulasi"
 ---
 
