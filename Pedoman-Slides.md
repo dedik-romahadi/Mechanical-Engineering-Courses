@@ -12,12 +12,15 @@ Dokumen ini adalah quick-start untuk sesi Codex yang mengerjakan slide Slidev di
 | Optimalisasi & Otomasi | `Optimalisasi-dan-Automasi/Slides/` | `penerapan-machine-learning.md` | 3031 | `.../Optimalisasi-dan-Automasi/Slides/penerapan-machine-learning/` |
 | PDD-UKTPT (Serdos) | `PDD-UKTPT/Slides/` | `pembukaan-pdd-uktpt-bidang-pengajaran.md` | 3032 | `.../PDD-UKTPT/Slides/pembukaan-pdd-uktpt-bidang-pengajaran/` |
 | Teknik Tenaga Listrik | `Teknik-Tenaga-Listrik/Slides/` | `materi-uts.md` | 3033 | `.../Teknik-Tenaga-Listrik/Slides/materi-uts/` |
+| Pemodelan CAD | `Pemodelan-Computer-Aided-Design/Slides/` | `materi-modul-8-10.md` | 3034 | `.../Pemodelan-Computer-Aided-Design/Slides/materi-modul-8-10/` |
 
 > Deck Opto `penerapan-machine-learning.md`: **23 slide**. Brand di SLIDE memakai **"Optimalisasi & Automasi"** (huruf A — sengaja beda dari LMS lain yang "Otomasi", atas permintaan dosen). Punya **2 sesi kuis interaktif** (§17) + **webcam terkunci** (§16). Penyesuaian per-slide via `.slidev-page-N` (§14).
 
 > Deck TTL `materi-uts.md` (31 Okt 2026; semula `materi-penting-uts`, alamat lamanya kini halaman pengalih yang dibuat workflow): **24 slide** ringkasan materi UTS (Modul 1–4 dan 6, sesuai matriks UTS SIA), 4 kuis, kalimat analogi singkat tanpa label (`.mudah`) di atas tiap slide materi, keterangan singkatan & simbol (`.ket`) hanya pada kemunculan pertamanya di deck (padding atas slide 58px agar muat), titik perkalian (`\cdot`) di semua rumus, dan satu animasi relevan per slide: komponen `PowerTriangle`, `LossVoltage`, `GeneratorSpin`, `LoadCurve`, `ConductorR`, `TrafoEff`, `CircuitFlow`, `MaxPower`, `MeshLoops`, `NodeFlow`, `TheveninMorph`, `LineModels`, `PhasorDrop`, `PDelta`, `SurgeWave` (angka berkoma desimal) serta animasi CSS page-agnostic di `style.css` (`.chain`, `.uts-map`, `.rumus-tbl`, `.anim-list`, kuis). Tata letak rumus kiri + animasi kanan memakai `.duo`/`.stack`. Kerangkanya disalin dari deck Opto (header/footer, kamera dengan kunci `ttl-cam-on`, `Callout`, `Quiz`). Tanpa aturan `.slidev-page-N` spesifik, jadi sisip/hapus slide tidak perlu renumber.
 
-> Hanya empat deck ini yang ada. Matematika 4, Sistem Kendali Cerdas, dan Pemodelan CAD **tidak punya** folder `Slides/`; materi kuliahnya memakai halaman modul HTML dan `Modul-Word/`. `PDD-UKTPT/` bukan mata kuliah (portofolio Serdos) — jangan ditiru strukturnya untuk course.
+> Deck CAD `materi-modul-8-10.md` (15 Des 2026, Pertemuan 13): **16 slide** ringkasan Modul 8–10 dengan warna **Tema Premium** halaman modul (Pedoman-Modul §6.9: hitam, kuning `#FFD60A`, putih; hijau/merah hanya untuk makna; peta warna FEM asli), bukan palet navy §5. Pola slide: satu `.kunci` (kalimat kunci), satu animasi besar, satu `.ket` (keterangan pada kemunculan pertama). Animasi digambar di kanvas lewat `lib/kanvas.js` (`useKanvas` mulai dari awal setiap slide dibuka; `balok`/`dinding` = balok 3D bermesh). Tombolnya di banner Pertemuan 13 (`SLIDE_URL` di `scripts/cad-banner.mjs`).
+
+> Hanya lima deck ini yang ada. Matematika 4 dan Sistem Kendali Cerdas **tidak punya** folder `Slides/`; materi kuliahnya memakai halaman modul HTML dan `Modul-Word/`. `PDD-UKTPT/` bukan mata kuliah (portofolio Serdos) — jangan ditiru strukturnya untuk course.
 
 ### Struktur tiap deck
 ```
@@ -325,6 +328,7 @@ cd Optimalisasi-dan-Automasi/Slides && npm run dev   # → port 3031
 cd Getaran-Mekanik/Slides && npm run dev              # → port 3030
 cd PDD-UKTPT/Slides && npm run dev                    # → port 3032
 cd Teknik-Tenaga-Listrik/Slides && npm run dev        # → port 3033
+cd Pemodelan-Computer-Aided-Design/Slides && npm run dev   # → port 3034
 
 # Build manual
 npm run build   # output ke dist/
@@ -337,7 +341,7 @@ Deploy ke GitHub Pages: **otomatis** setiap ada commit masuk `main` (merge PR, u
 
 Cara kerjanya (sama dengan hosting LMS, lihat `Pedoman-Modul.md` §1.1):
 
-- workflow membangun keempat deck dengan `npx slidev build --base <path>` lalu **hanya menyalin deck yang berhasil build** (dicek dari `dist/index.html`) ke artefak situs bersama allowlist frontend LMS;
+- workflow membangun kelima deck dengan `npx slidev build --base <path>` lalu **hanya menyalin deck yang berhasil build** (dicek dari `dist/index.html`) ke artefak situs bersama allowlist frontend LMS;
 - publikasi memakai **push ke branch `gh-pages`** (Pages Source: branch `gh-pages`, root), **bukan** `actions/deploy-pages` — jalur artefak itu punya batas keras 10 menit yang berulang kali terlampaui oleh ukuran situs;
 - satu deck yang gagal build tidak menggagalkan deck lain maupun LMS, tetapi deck itu tidak diperbarui di situs — periksa log langkah build-nya;
 - `dist/` tidak pernah di-commit; workflow membangunnya ulang setiap kali.

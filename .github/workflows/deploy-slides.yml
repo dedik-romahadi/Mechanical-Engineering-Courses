@@ -42,6 +42,7 @@ jobs:
             Optimalisasi-dan-Automasi/Slides/package-lock.json
             PDD-UKTPT/Slides/package-lock.json
             Teknik-Tenaga-Listrik/Slides/package-lock.json
+            Pemodelan-Computer-Aided-Design/Slides/package-lock.json
 
       - name: Validasi keamanan frontend
         run: |
@@ -111,6 +112,20 @@ jobs:
             --base /Mechanical-Engineering-Courses/Teknik-Tenaga-Listrik/Slides/materi-uts/ \
             --out dist
 
+      # ── Pemodelan CAD — Ringkasan Modul 8–10 ──
+      - name: Install dependencies — Pemodelan CAD
+        working-directory: Pemodelan-Computer-Aided-Design/Slides
+        continue-on-error: true
+        run: npm ci
+
+      - name: Build Slidev — Pemodelan CAD (Ringkasan Modul 8–10)
+        working-directory: Pemodelan-Computer-Aided-Design/Slides
+        continue-on-error: true
+        run: |
+          npx slidev build materi-modul-8-10.md \
+            --base /Mechanical-Engineering-Courses/Pemodelan-Computer-Aided-Design/Slides/materi-modul-8-10/ \
+            --out dist
+
       - name: Siapkan direktori Pages
         run: |
           mkdir -p _site
@@ -127,7 +142,7 @@ jobs:
           rsync -a --exclude='Slides/' --exclude='Modul-Word/*.docx' Getaran-Mekanik/ _site/Getaran-Mekanik/
           rsync -a --exclude='Slides/' --exclude='Modul-Word/*.docx' Optimalisasi-dan-Automasi/ _site/Optimalisasi-dan-Automasi/
           rsync -a --exclude='Modul-Word/*.docx' Sistem-Kendali-Cerdas/ _site/Sistem-Kendali-Cerdas/
-          rsync -a --exclude='Modul-Word/*.docx' Pemodelan-Computer-Aided-Design/ _site/Pemodelan-Computer-Aided-Design/
+          rsync -a --exclude='Slides/' --exclude='Modul-Word/*.docx' Pemodelan-Computer-Aided-Design/ _site/Pemodelan-Computer-Aided-Design/
           rsync -a --exclude='Slides/' --exclude='Modul-Word/*.docx' Teknik-Tenaga-Listrik/ _site/Teknik-Tenaga-Listrik/
           rsync -a --exclude='Slides/' PDD-UKTPT/ _site/PDD-UKTPT/
           rsync -a Admin/ _site/Admin/
@@ -187,6 +202,15 @@ jobs:
             built=$((built+1))
           else
             echo "::warning title=TTL::Build GAGAL — dilewati. Deck lain tetap deploy."
+          fi
+
+          if [ -f Pemodelan-Computer-Aided-Design/Slides/dist/index.html ]; then
+            mkdir -p _site/Pemodelan-Computer-Aided-Design/Slides/materi-modul-8-10
+            cp -r Pemodelan-Computer-Aided-Design/Slides/dist/. _site/Pemodelan-Computer-Aided-Design/Slides/materi-modul-8-10/
+            echo "::notice title=CAD::Build sukses — disertakan ke Pages."
+            built=$((built+1))
+          else
+            echo "::warning title=CAD::Build GAGAL — dilewati. Deck lain tetap deploy."
           fi
 
           if [ "$built" -eq 0 ]; then
