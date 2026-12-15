@@ -14,6 +14,8 @@ lineNumbers: false
 drawings:
   persist: false
 transition: slide-left
+# Alamat slide memakai #/N: GitHub Pages tidak punya halaman /N, jadi F5 di tengah deck dulu 404.
+routerMode: hash
 mdc: true
 fonts:
   sans: 'Inter'
