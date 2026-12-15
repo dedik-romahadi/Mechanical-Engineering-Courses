@@ -23,25 +23,9 @@ fonts:
 layout: none
 ---
 
-<div class="cover">
-  <RodaGigi class="cv-kanan" :a="24" :b="14" :sudut="145" :periode="60" />
-  <RodaGigi class="cv-kiri" :a="18" :b="10" :sudut="-40" :periode="46" />
-  <header class="cv-h">
-    <img src="./Logo/Logo-UMB.png" alt="Universitas Mercu Buana" />
-    <span><b>Universitas Mercu Buana</b>Program Studi Teknik Mesin</span>
-    <em>Pemodelan CAD</em>
-  </header>
-  <main>
-    <div class="cv-tag">Ringkasan Modul 8–10</div>
-    <h1>Simulasi sampai <em>Optimasi</em></h1>
-    <p>Uji di komputer, baca hasilnya, perbaiki desainnya</p>
-    <div class="cv-au">Dedik Romahadi, S.T., M.Sc.</div>
-  </main>
-  <footer class="cv-f">
-    <span>Semester Gasal 2026/2027</span>
-    <button class="cam-btn" :class="{ on: camOn }" @click.stop="toggleCam" :title="camOn ? 'Matikan kamera' : 'Nyalakan kamera'">📷</button>
-  </footer>
-</div>
+<Sampul>
+  <button class="cam-btn" :class="{ on: camOn }" @click.stop="toggleCam" :title="camOn ? 'Matikan kamera' : 'Nyalakan kamera'">📷</button>
+</Sampul>
 
 <script setup>
 import { camOn, toggleCam } from './useCamera'
