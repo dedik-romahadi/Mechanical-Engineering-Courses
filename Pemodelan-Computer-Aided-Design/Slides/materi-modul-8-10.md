@@ -1,0 +1,270 @@
+---
+theme: default
+title: Simulasi sampai Optimasi
+titleTemplate: '%s — Pemodelan CAD'
+info: |
+  ## Simulasi sampai Optimasi
+  Ringkasan Modul 8–10, Pemodelan Computer Aided Design (CAD)
+  S1 Teknik Mesin, Universitas Mercu Buana
+author: Dedik Romahadi
+colorSchema: dark
+highlighter: shiki
+lineNumbers: false
+drawings:
+  persist: false
+transition: slide-left
+mdc: true
+fonts:
+  sans: 'Plus Jakarta Sans'
+  custom: 'Outfit'
+  weights: '400,500,600,700,800'
+layout: none
+---
+
+<div class="cover">
+  <RodaGigi class="cv-kanan" :a="24" :b="14" :sudut="145" :periode="60" />
+  <RodaGigi class="cv-kiri" :a="18" :b="10" :sudut="-40" :periode="46" />
+  <header class="cv-h">
+    <img src="./Logo/Logo-UMB.png" alt="Universitas Mercu Buana" />
+    <span><b>Universitas Mercu Buana</b>Program Studi Teknik Mesin</span>
+    <em>Pemodelan CAD</em>
+  </header>
+  <main>
+    <div class="cv-tag">Ringkasan Modul 8–10</div>
+    <h1>Simulasi sampai <em>Optimasi</em></h1>
+    <p>Uji di komputer, baca hasilnya, perbaiki desainnya</p>
+    <div class="cv-au">Dedik Romahadi, S.T., M.Sc.</div>
+  </main>
+  <footer class="cv-f">
+    <span>Semester Gasal 2026/2027</span>
+    <button class="cam-btn" :class="{ on: camOn }" @click.stop="toggleCam" :title="camOn ? 'Matikan kamera' : 'Nyalakan kamera'">📷</button>
+  </footer>
+</div>
+
+<script setup>
+import { camOn, toggleCam } from './useCamera'
+</script>
+
+---
+transition: fade
+title: "Tiga Modul, Satu Siklus"
+---
+
+<div class="kunci">Desain yang baik lahir dari <em>tiga langkah yang diulang</em></div>
+
+<SiklusDesain />
+
+<div class="ket">
+
+**CAD** *computer aided design*, menggambar dan menguji benda di komputer
+
+</div>
+
+---
+transition: slide-left
+title: "Modul 8 · Cara Kerja Simulasi"
+---
+
+<div class="kunci">Benda dipotong <em>kecil-kecil</em>, lalu dihitung satu per satu</div>
+
+<LimaLangkah />
+
+<div class="ket">
+
+**FEM** *finite element method* (metode elemen hingga) · **mesh** kumpulan potongan kecil · **CalculiX** mesin hitung di FreeCAD · $F$ gaya
+
+</div>
+
+---
+transition: zoom
+title: "Modul 8 · Mesh"
+---
+
+<div class="kunci">Potongan makin halus, hasil <em>makin tepat</em></div>
+
+<MeshHalus />
+
+<div class="ket">
+
+Cukup berhenti saat hasilnya hampir tidak berubah lagi (di bawah 2–5%). **MPa** megapascal, satuan tegangan
+
+</div>
+
+---
+transition: slide-up
+title: "Modul 8 · Tiga Pertanyaan"
+---
+
+<div class="kunci">Satu model bisa menjawab <em>tiga pertanyaan</em></div>
+
+<TigaUji />
+
+<div class="ket">
+
+Balok baja yang sama, 180 × 30 × 15 mm. Selalu cocokkan hasil simulasi dengan rumus sederhana dulu.
+
+</div>
+
+---
+transition: slide-left
+title: "Modul 9 · Membaca Warna"
+---
+
+<div class="kunci">Merah = <em>paling tertekan</em>, bukan otomatis rusak</div>
+
+<BacaWarna />
+
+<div class="ket">
+
+$\sigma$ tegangan, gaya dalam bahan per luas · $SF$ *safety factor* $= 250 : \sigma$, targetnya minimal 2
+
+</div>
+
+---
+transition: glide
+title: "Modul 9 · Kuat dan Kaku"
+---
+
+<div class="kunci">Tidak patah saja <em>belum cukup</em></div>
+
+<KuatKaku />
+
+<div class="ket">
+
+**kuat** tidak rusak · **kaku** tidak banyak melengkung · $\delta$ lendutan ujung balok. Coba geser ke 17 mm.
+
+</div>
+
+---
+transition: slide-right
+title: "Modul 9 · Lubang"
+---
+
+<div class="kunci">Lubang membuat gaya <em>berdesakan</em>, seperti air di sela batu</div>
+
+<LubangAliran />
+
+<div class="ket">
+
+$K_t$ faktor konsentrasi tegangan: berapa kali lipat tegangan naik di tepi lubang
+
+</div>
+
+---
+transition: flip
+title: "Modul 9 · Tekuk"
+---
+
+<div class="kunci">Batang langsing bisa gagal <em>sebelum bahannya rusak</em></div>
+
+<TekukKolom />
+
+<div class="ket">
+
+$P_{cr}$ beban kritis tekuk · **kN** kilonewton, 1 kN setara berat sekitar 100 kg
+
+</div>
+
+---
+transition: swirl
+title: "Cek Pemahaman 1"
+class: qz
+---
+
+<Quiz
+  :n="1"
+  q="Simulasi menunjukkan warna merah di dekat jepitan, dengan faktor keamanan 3. Apa artinya?"
+  :options="['Komponen pasti patah di situ', 'Bagian itu paling tertekan, tetapi masih aman', 'Simulasinya salah dan harus diulang', 'Bahannya harus diganti']"
+  :answer="1"
+  explain="Merah hanya menandai nilai <b>tertinggi</b> pada gambar. Faktor keamanan 3 berarti bahannya masih sanggup menahan 3 kali tegangan itu."
+/>
+
+---
+transition: slide-left
+title: "Modul 10 · Fillet"
+---
+
+<div class="kunci">Bulatkan sudutnya, <em>titik merah mereda</em></div>
+
+<FilletKt />
+
+<div class="ket">
+
+**fillet** sudut dalam yang dibulatkan · $r$ radius fillet. Hampir tanpa tambahan bahan.
+
+</div>
+
+---
+transition: zoom
+title: "Modul 10 · Rusuk"
+---
+
+<div class="kunci">Rusuk tipis, <em>kekakuan melonjak</em></div>
+
+<RusukTumbuh />
+
+<div class="ket">
+
+Seperti kertas: lembaran datar melambai, begitu dilipat tegak langsung kaku. Pelat 70 × 8 mm, rusuk setebal 6 mm.
+
+</div>
+
+---
+transition: slide-up
+title: "Modul 10 · Lebih Ringan"
+---
+
+<div class="kunci">Sama kakunya, <em>jauh lebih ringan</em></div>
+
+<Timbangan />
+
+<div class="ket">
+
+Taruh bahan jauh dari tengah penampang, karena di situlah bahan paling banyak menahan lentur.
+
+</div>
+
+---
+transition: glide
+title: "Modul 10 · Model Parametrik"
+---
+
+<div class="kunci">Ubah <em>satu angka</em>, seluruh model ikut berubah</div>
+
+<SatuSel />
+
+<div class="ket">
+
+**parametrik** ukuran model diikat ke tabel Spreadsheet. Ubah satu hal tiap putaran, supaya tahu mana yang bekerja.
+
+</div>
+
+---
+transition: swirl
+title: "Cek Pemahaman 2"
+class: qz
+---
+
+<Quiz
+  :n="2"
+  q="Sebuah pelat sudah kuat, tetapi terlalu banyak melengkung. Perbaikan mana yang paling hemat bahan?"
+  :options="['Menambah rusuk', 'Menebalkan seluruh pelat', 'Membuat lubang', 'Memperhalus mesh']"
+  :answer="0"
+  explain="Rusuk 30 mm membuat pelat contoh <b>22 kali</b> lebih kaku dengan tambahan massa 32%. Menebalkan pelat dua kali hanya 8 kali lebih kaku, massanya naik 100%."
+/>
+
+---
+transition: fade
+title: "Ingat Tiga Ini"
+class: akhir
+---
+
+<div class="kunci">Uji, baca, perbaiki, <em>ulangi</em></div>
+
+<div class="tiga">
+  <div><i>1</i><b>Uji</b><span>Potong jadi mesh, beri tumpuan dan beban, lalu hitung</span></div>
+  <div><i>2</i><b>Baca</b><span>Cari titik merah, cek kuat, kaku, dan tekuk</span></div>
+  <div><i>3</i><b>Perbaiki</b><span>Fillet, rusuk, bentuk, atau bahan, satu per satu</span></div>
+</div>
+
+<div class="tutup"><RodaGigi :a="18" :b="10" :sudut="-12" :periode="30" /><span>Terima kasih</span></div>
