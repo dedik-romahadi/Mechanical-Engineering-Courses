@@ -2,7 +2,7 @@
      Berjalan sendiri; klik langkah untuk berhenti di sana. -->
 <template>
   <div class="tg">
-    <canvas ref="el" class="kv" style="width:868px;height:270px"></canvas>
+    <canvas ref="el" class="kv" style="width:868px;height:270px;margin-top:-30px"></canvas>
     <div class="ll">
       <button v-for="(s, i) in L5" :key="i" :class="{ on: i === kini, lewat: i < kini }" @click="pilih(i)"><i>{{ i + 1 }}</i><span><b>{{ s[0] }}</b><small>{{ s[1] }}</small></span></button>
     </div>
