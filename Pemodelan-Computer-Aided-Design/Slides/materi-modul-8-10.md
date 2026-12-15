@@ -322,10 +322,4 @@ class: akhir
 
 <div class="kunci">Uji, baca, perbaiki, <em>ulangi</em></div>
 
-<div class="tiga">
-  <div><i>1</i><b>Uji</b><span>Potong jadi mesh, beri tumpuan dan beban, lalu hitung</span></div>
-  <div><i>2</i><b>Baca</b><span>Cari titik merah, cek kuat, kaku, dan tekuk</span></div>
-  <div><i>3</i><b>Perbaiki</b><span>Fillet, rusuk, bentuk, atau bahan, satu per satu</span></div>
-</div>
-
-<div class="tutup"><RodaGigi :a="18" :b="10" :sudut="-12" :periode="30" /><span>Terima kasih</span></div>
+<Penutup />
