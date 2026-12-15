@@ -43,6 +43,9 @@ Dokumen ini adalah quick-start untuk sesi Codex yang mengerjakan slide Slidev di
 ### Slide pertama (cover) — `layout: none`
 Selalu gunakan `layout: none` dan tulis HTML mentah (lihat cover di `penerapan-machine-learning.md`). Cover **tidak** memiliki header/footer global.
 
+### Alamat slide (`routerMode: hash`)
+Deck baru wajib menulis `routerMode: hash` di frontmatter global (sudah dipakai deck CAD dan TTL). Tanpa itu alamat slide berbentuk `.../3`, yang tidak ada di GitHub Pages, sehingga memuat ulang halaman di tengah presentasi atau membuka `.../presenter/` menghasilkan 404. Dengan hash: `.../#/3` dan `.../#/presenter/1`.
+
 ### Slide konten — frontmatter minimal
 ```yaml
 ---
