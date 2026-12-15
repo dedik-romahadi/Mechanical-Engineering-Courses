@@ -19,7 +19,7 @@
       <div class="sp-a">Dedik Romahadi, S.T., M.Sc.</div>
     </main>
     <svg class="sp-rak" viewBox="0 0 980 14" aria-hidden="true"><path :d="rak" fill="#ffd60a" /></svg>
-    <footer><span>Semester Gasal 2026/2027</span><TombolKamera terang /></footer>
+    <footer><span>Semester Gasal 2026/2027</span><div class="sp-b"><TombolJendela terang /><TombolKamera terang /></div></footer>
   </div>
 </template>
 
@@ -138,6 +138,7 @@ main p { font-size: 19px; line-height: 1.45; color: #d1d1d6 !important; margin: 
 .sp-t b { position: relative; z-index: 1; width: 29px; height: 29px; border-radius: 50%; display: grid; place-items: center; background: #3a3a3e; color: #fff; font-size: 14px; transition: all .3s; }
 .sp-t u { position: absolute; left: 0; bottom: 0; height: 3px; background: #ffd60a; } .sp-t .on { border-color: #ffd60a; color: #fff; } .sp-t .on b { background: #ffd60a; color: #0a0a0a; }
 .sp-a { margin-top: 24px; font-weight: 700; font-size: 16px; }
+.sp-b { display: flex; gap: 8px; }
 .sp-rak { position: absolute; left: 0; bottom: 33px; width: 100%; overflow: visible; animation: sp-rak .9s linear infinite; } @keyframes sp-rak { to { transform: translateX(-12px); } }
 footer { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; padding: 0 20px 0 44px; display: flex; align-items: center; justify-content: space-between; background: #ffd60a; color: #0a0a0a; font-size: 12.5px; font-weight: 700; }
 </style>

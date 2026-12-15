@@ -16,7 +16,7 @@
       </span>
     </div>
     <div class="footer-right">
-      <TombolKamera />
+      <TombolJendela /><TombolKamera />
       <span class="footer-page">{{ $slidev.nav.currentPage }} / {{ $slidev.nav.total }}</span>
     </div>
   </div>
@@ -54,6 +54,7 @@
 
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import TombolJendela from './components/TombolJendela.vue'
 import TombolKamera from './components/TombolKamera.vue'
 import { camOn, registerVideo, unregisterVideo, resumeCam } from './useCamera'
 
