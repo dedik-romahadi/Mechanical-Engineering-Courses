@@ -23,13 +23,7 @@ fonts:
 layout: none
 ---
 
-<Sampul>
-  <button class="cam-btn" :class="{ on: camOn }" @click.stop="toggleCam" :title="camOn ? 'Matikan kamera' : 'Nyalakan kamera'">📷</button>
-</Sampul>
-
-<script setup>
-import { camOn, toggleCam } from './useCamera'
-</script>
+<Sampul />
 
 ---
 transition: fade

@@ -16,7 +16,7 @@
       </span>
     </div>
     <div class="footer-right">
-      <button class="cam-btn" :class="{ on: camOn }" @click.stop="toggleCam" :title="camOn ? 'Matikan kamera' : 'Nyalakan kamera'"><span class="cam-ico">📷</span></button>
+      <TombolKamera />
       <span class="footer-page">{{ $slidev.nav.currentPage }} / {{ $slidev.nav.total }}</span>
     </div>
   </div>
@@ -54,7 +54,8 @@
 
 <script setup>
 import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
-import { camOn, toggleCam, registerVideo, unregisterVideo, resumeCam } from './useCamera'
+import TombolKamera from './components/TombolKamera.vue'
+import { camOn, registerVideo, unregisterVideo, resumeCam } from './useCamera'
 
 // State kamera dipusatkan di ./useCamera agar tombol di cover pun bisa toggle.
 const camVideo = ref(null)
@@ -179,16 +180,4 @@ onBeforeUnmount(() => unregisterVideo(camVideo.value))
   transform: translate(-50%, -50%) rotateY(180deg); background: #06091a;
 }
 
-/* Tombol nyala/mati kamera (footer kanan). */
-.cam-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  background: transparent; border: 1px solid rgba(255, 255, 255, .2);
-  border-radius: 6px; padding: 0 7px; height: 22px; line-height: 1;
-  font-size: 15.5px; cursor: pointer; color: #d1d1d6; opacity: .7;
-  pointer-events: auto; transition: opacity .15s, border-color .15s, color .15s, background .15s;
-}
-.cam-btn:hover { opacity: 1; border-color: #ffd60a; }
-.cam-btn.on { opacity: 1; border-color: #ffd60a; color: #ffd60a; background: rgba(255,214,10,.18); }
-/* Koreksi optik: glyph emoji 📷 sedikit turun dalam line-box-nya → naikkan. */
-.cam-btn .cam-ico { display: inline-block; transform: translateY(-2px); }
 </style>
