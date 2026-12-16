@@ -49,8 +49,8 @@
     { sec: 14, id: 75904, p: 13, tipe: "TMV", tgl: "2026-12-15", modul: 12, judul: "Identifikasi Masalah Desain dan Solusi Optimasi" },
     { sec: 15, id: 75905, p: 14, tipe: "DARING", tgl: "2026-12-22", modul: 13, judul: "Prinsip Desain Berkelanjutan dalam CAD" },
     { sec: 16, id: 75906, p: 15, tipe: "TMV", tgl: "2026-12-29", modul: 14, judul: "Optimasi Desain untuk Efisiensi dan Lingkungan" },
-    { sec: 17, id: 75907, p: 16, tipe: "UAS", tgl: "2027-01-05", akhir: "2027-01-18" },
-    { sec: 18, id: 75908, p: 16, tipe: "UAS2", tgl: "2027-01-12", akhir: "2027-01-18" },
+    { sec: 17, id: 75907, p: 16, tipe: "UAS", tgl: "2027-01-11", akhir: "2027-01-23" },
+    { sec: 18, id: 75908, p: 16, tipe: "UAS2", tgl: "2027-01-18", akhir: "2027-01-23" },
   ];
 
   const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];

@@ -48,8 +48,8 @@
     { sec: 14, id: 110276, p: 13, tipe: "TMV", tgl: "2026-12-19", modul: 12, judul: "Aliran Daya, Peralatan, dan Pengembangan Sistem Distribusi" },
     { sec: 15, id: 110277, p: 14, tipe: "DARING", tgl: "2026-12-26", modul: 13, judul: "Metode Single Line Diagram" },
     { sec: 16, id: 110278, p: 15, tipe: "TMV", tgl: "2027-01-02", modul: 14, judul: "Metode Analisis Aliran Daya (Load Flow)" },
-    { sec: 17, id: 110279, p: 16, tipe: "UAS", tgl: "2027-01-09", akhir: "2027-01-22" },
-    { sec: 18, id: 110280, p: 16, tipe: "UAS2", tgl: "2027-01-16", akhir: "2027-01-22" },
+    { sec: 17, id: 110279, p: 16, tipe: "UAS", tgl: "2027-01-11", akhir: "2027-01-23" },
+    { sec: 18, id: 110280, p: 16, tipe: "UAS2", tgl: "2027-01-18", akhir: "2027-01-23" },
   ];
 
   const HARI = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];

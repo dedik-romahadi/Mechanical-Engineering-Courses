@@ -39,7 +39,8 @@ const RPS_URL = "https://dedik-romahadi.github.io/Mechanical-Engineering-Courses
 export const PUBLISHED = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]; // nomor modul yang halamannya sudah terbit
 export const EXAM_PUBLISHED = { UTS: true, UAS: false };
 // Jadwal resmi ujian menurut web SIA (dosen, 12 Okt 2026) dan durasi pengerjaan (keputusan dosen, 12 Okt 2026).
-// Ujian yang tidak ada di sini (UAS) tetap menulis "mengikuti jadwal resmi di web SIA" dan durasi 180 + 120 menit.
+// Ujian yang tidak ada di sini (UAS) tetap menulis "mengikuti jadwal resmi di web SIA" dan durasi 120 + 120 menit
+// (Surat Edaran 01-1/936/B-Ed/XI/2026: waktu ujian 100-120 menit, periode UAS Reguler 2 11-23 Januari 2027).
 export const JADWAL_UJIAN = {
   UTS: { tgl: "2026-11-10", jam: "19.30–22.00 WIB", ruang: "VE-023", durasi: 120, perpanjangan: 120 },
 };
@@ -73,7 +74,7 @@ export const KALENDER = [
   { p: 13, tipe: "TMV", tgl: "2026-12-15", modul: 12 },
   { p: 14, tipe: "DARING", tgl: "2026-12-22", modul: 13 },
   { p: 15, tipe: "TMV", tgl: "2026-12-29", modul: 14 },
-  { p: 16, tipe: "UAS", tgl: "2027-01-05", akhir: "2027-01-18" },
+  { p: 16, tipe: "UAS", tgl: "2027-01-11", akhir: "2027-01-23" },
 ];
 
 // ---------- materi per modul (Modul N = Sub-CPMK ke-N; judul mengikuti daftar topik
@@ -215,7 +216,7 @@ ${WRAP_OPEN}<table width="100%" cellpadding="0" cellspacing="0" border="0" role=
 
 // ---------- banner UTS / UAS (gaya section UTS/UAS Sisken) ----------
 const hariJamUjian = (k) => { const j = JADWAL_UJIAN[k.tipe]; return j ? `${fmtPanjang(j.tgl)}, ${j.jam} &middot; ${j.ruang} (sesuai web SIA)` : "mengikuti jadwal resmi di web SIA"; };
-const durasiUjian = (k) => { const j = JADWAL_UJIAN[k.tipe]; return `${j ? j.durasi : 180} menit + perpanjangan ${j ? j.perpanjangan : 120} menit (terlambat, potongan 35%)`; };
+const durasiUjian = (k) => { const j = JADWAL_UJIAN[k.tipe]; return `${j ? j.durasi : 120} menit + perpanjangan ${j ? j.perpanjangan : 120} menit (terlambat, potongan 35%)`; };
 export function bannerUjian(k) {
   const uts = k.tipe === "UTS";
   const warna = uts
