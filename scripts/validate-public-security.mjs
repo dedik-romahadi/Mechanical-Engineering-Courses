@@ -2338,7 +2338,9 @@ for (const course of courseRoots) {
         "function _adminAuthErrorText()",
         "errEl.textContent = _adminAuthErrorText()",
         "Terlalu banyak percobaan, coba lagi dalam",
-        "scheduleDuration').value='180'",
+        // CAD dan TTL 120 menit (Surat Edaran UMB 01-1/936/B-Ed/XI/2026: 100-120 menit).
+        /^(Pemodelan-Computer-Aided-Design|Teknik-Tenaga-Listrik)[\\/]/.test(relative)
+          ? "scheduleDuration').value='120'" : "scheduleDuration').value='180'",
         "scheduleDue').value=_todayAtWibString(19, 30)",
         "scheduleExtension').value='120'",
       ]) {
