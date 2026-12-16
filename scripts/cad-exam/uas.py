@@ -25,9 +25,9 @@ RAKITAN = "c11"                  # tugas rakitan, bobot tipe 6
 N_SOAL = N_MC + N_TUGAS + 1      # 31
 N_BAGIAN = 3
 
-DURASI = "180 menit + perpanjangan 120 menit"
+DURASI = "120 menit + perpanjangan 120 menit"
 PENALTI = "35 persen"
-MASA_UJIAN = "5–18 Januari 2027"
+MASA_UJIAN = "11–23 Januari 2027"
 BOBOT_SIA = "23%"
 CAKUPAN = "Modul 8 hingga Modul 12 (Sub-CPMK 3.1–4.2)"
 
