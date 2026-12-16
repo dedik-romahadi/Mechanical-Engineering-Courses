@@ -112,8 +112,9 @@ Khusus course Optimalisasi:
 </head>"` jatuh di dalam templat JS popup "Copy Forum HTML" (dokumen terpisah di body halaman), sehingga di ke-14 modul CAD kolom angka dan berkas tampil bergaya bawaan peramban; `validate-public-security.mjs` (`periksaCssTugasCad`) menolak CSS itu di luar `<head>` atau bila ganda. UTS/UAS CAD (`cad-exam/kartu.py`) sudah memasangnya di `<head>`.
 - **UTS/UAS CAD (20 September 2026).** `Pemodelan-Computer-Aided-Design/Exam/UTS.html` dan `UAS.html`
   dibangun `python scripts/cad-exam/bangun.py uts|uas` dari kerangka ujian Teknik Tenaga Listrik.
-  Bentuknya berbeda dari ujian lain: UTS 30 soal (mc1–mc20 lalu c1–c10 tugas unggah model), UAS 31 soal
-  (tambahan c11 tugas rakitan, soal bernilai tertinggi 10,43 poin). Tidak ada soal benar-salah dan tidak
+  Bentuknya berbeda dari ujian lain: UTS 30 soal (mc1–mc20 lalu c1–c10 tugas unggah model), UAS 27 soal
+  (mc1–mc20, c1–c6 sub-model, lalu c11 tugas rakitan lima komponen, soal bernilai tertinggi 13,04 poin; sampai
+  16 Desember 2026 bentuknya 31 soal dengan c1–c10. Id rakitan tetap c11 supaya ledger dan pemeriksa tidak berubah). Tidak ada soal benar-salah dan tidak
   ada Pyodide; soal komputasi memakai kartu unggah `.FCStd` + kolom angka seperti kartu tugas modul,
   tetapi memanggil `unggahBerkasTugas` dengan `examId` (bukan `modulId`) dan dinilai `checkExamAnswer`.
   Pemeriksanya `python scripts/cad-exam/periksa_exam.py` (gagal keras bila sisa Pyodide/benar-salah
@@ -1105,7 +1106,7 @@ Struktur semua exam:
 | Komputasi Hard | 5 | 4 |
 | **Total** | **45** |  |
 
-Pengecualian: UTS/UAS Pemodelan CAD memakai bentuk sendiri tanpa True/False dan tanpa Pyodide — UTS 30 soal (`mc1`–`mc20` + `c1`–`c10` tugas unggah model `.FCStd` + angka bacaan), UAS 31 soal (tambahan `c11` tugas rakitan). Bobot tipenya PG 1, tugas unggah 2, rakitan 6 (`_qTypeWeightByIdx`); lihat §2 dan §7.5.
+Pengecualian: UTS/UAS Pemodelan CAD memakai bentuk sendiri tanpa True/False dan tanpa Pyodide — UTS 30 soal (`mc1`–`mc20` + `c1`–`c10` tugas unggah model `.FCStd` + angka bacaan), UAS 27 soal (`mc1`–`mc20` + `c1`–`c6` sub-model + `c11` tugas rakitan). Bobot tipenya PG 1, tugas unggah 2, rakitan 6 (`_qTypeWeightByIdx`); lihat §2 dan §7.5.
 
 Bobot tipe 1:1:2:4 digunakan untuk membagi bobot di dalam Sub-CPMK. Nilai tiap soal bukan angka tetap 1/1/2/4. Backend menghitungnya dari:
 
@@ -1141,7 +1142,7 @@ Tabel itu **tidak boleh disunting tangan**. Jalankan `node scripts/bangkitkan-po
 
 **Seed pengocokan opsi MC wajib berbeda tiap soal.** `shuffleSeed(opts, seed)` dengan `seed = N` saja menghasilkan permutasi yang identik untuk seluruh soal; karena opsi benar lazim ditulis paling pertama, satu mahasiswa akan melihat SELURUH kunci di huruf yang sama dan menjawab satu huruf terus memberi nilai penuh bagian pilihan ganda. Bedakan seednya per soal — mis. lewat sidik isi opsi seperti `uas-sisken-v2.js` — dan jangan mengandalkan sebaran kunci gabungan lintas `N` sebagai bukti sehat: sebaran itu tetap tampak seimbang justru ketika cacatnya ada, sebab hurufnya berpindah antar-`N`. Yang benar memeriksa satu `N` pada satu waktu.
 
-**Partial credit exam membaca `partialPoints` dari kunci** (kini 0,5 seragam di semua course; satu-satunya pengecualian adalah tugas rakitan `c11` UAS Pemodelan CAD, yang partial-nya 3 poin dari 10,43). Sebelumnya `checkExamAnswer` mematoknya 1 dan mengabaikan `partialPoints`, sehingga kebijakan per-course tidak pernah berlaku di exam; sekarang hanya status `correct` yang ditimpa bobot OBE. Jalur `recomputeExamPoints` memakai aturan yang sama — bila salah satunya kembali mematok 1, rescale akan menimpa poin partial yang sudah benar.
+**Partial credit exam membaca `partialPoints` dari kunci** (kini 0,5 seragam di semua course; satu-satunya pengecualian adalah tugas rakitan `c11` UAS Pemodelan CAD, yang partial-nya 3 poin dari 13,04). Sebelumnya `checkExamAnswer` mematoknya 1 dan mengabaikan `partialPoints`, sehingga kebijakan per-course tidak pernah berlaku di exam; sekarang hanya status `correct` yang ditimpa bobot OBE. Jalur `recomputeExamPoints` memakai aturan yang sama — bila salah satunya kembali mematok 1, rescale akan menimpa poin partial yang sudah benar.
 
 **Partial credit tetap hanya diberikan sebelum deadline.** Begitu masuk fase perpanjangan (exam) atau fase terlambat (modul), `computeOutcome` mengembalikan status `wrong` bernilai 0 — bukan partial yang dipotong. Yang dikenai potongan keterlambatan (0,65 di semua course) adalah **jawaban benar**. Contoh Sisken UTS `c15`: benar tepat waktu 2,797 poin; benar saat perpanjangan 2,797 × 0,65 = 1,818; kode disubmit tetapi salah → 0,5 bila tepat waktu, dan 0 bila sudah masuk perpanjangan.
 
@@ -1165,7 +1166,7 @@ Urutan konseptual adalah Q1–Q45:
 - Q31–Q40: komputasi Easy/Medium;
 - Q41–Q45: komputasi Hard.
 
-Semua exam memakai `c1`–`c15` untuk komputasi, dengan dua pengecualian. Opto UTS memakai `ce1`–`ce10` untuk Easy/Medium dan `ch1`–`ch5` untuk Hard. Pemodelan CAD tidak punya `tf`: UTS `mc1`–`mc20` lalu `c1`–`c10` (Q1–Q30), UAS ditambah `c11` (Q31), dan urutannya ditulis eksplisit di `OBE_ORDER` backend. Reset, mapping OBE, urutan backend, dan frontend harus memahami pengecualian ini.
+Semua exam memakai `c1`–`c15` untuk komputasi, dengan dua pengecualian. Opto UTS memakai `ce1`–`ce10` untuk Easy/Medium dan `ch1`–`ch5` untuk Hard. Pemodelan CAD tidak punya `tf`: UTS `mc1`–`mc20` lalu `c1`–`c10` (Q1–Q30), UAS `mc1`–`mc20`, `c1`–`c6`, lalu `c11` (Q27), dan urutannya ditulis eksplisit di `OBE_ORDER` backend. Reset, mapping OBE, urutan backend, dan frontend harus memahami pengecualian ini.
 
 ### 7.3 Aturan submit
 
@@ -1227,7 +1228,7 @@ Status bank per exam saat ini:
 | `teknik-tenaga-listrik-uts` | ditulis (19 September 2026) | 45 soal, 40 parametrik, cakupan Modul 1–4 dan 6 (Sub-CPMK 1.1, 1.2, 1.3, 2.1, 3.1); Modul 5 (2.2) dinilai lewat Tugas |
 | `teknik-tenaga-listrik-uas` | ditulis (20 September 2026) | 45 soal, cakupan Modul 7–9 dan 11–14 (Sub-CPMK 3.2, 4.1, 4.2, 5.2, 6.1, 7.1, 7.2); Modul 10 (5.1) dinilai lewat Tugas |
 | `pemodelan-cad-uts` | ditulis (20 September 2026) | 30 soal tanpa TF: `mc1`–`mc20` + `c1`–`c10` tugas unggah model `.FCStd` + angka bacaan, seluruhnya parametrik; cakupan Modul 3–7 (Sub-CPMK 2.1–2.5) |
-| `pemodelan-cad-uas` | ditulis (20 September 2026) | 31 soal tanpa TF: `mc1`–`mc20` + `c1`–`c10` sub-model komponen kompresor KT-40 + `c11` rakitan (10,43 poin, partial 3); cakupan Modul 8–12 (Sub-CPMK 3.1–4.2) |
+| `pemodelan-cad-uas` | ditulis (20 September 2026), diringkas 16 Desember 2026 | 27 soal tanpa TF: `mc1`–`mc20` + `c1`–`c6` sub-model komponen kompresor KT-40 + `c11` rakitan lima komponen (13,04 poin, partial 3); cakupan Modul 8–12 (Sub-CPMK 3.1–4.2) |
 
 Cakupan exam Sisken **tidak** mengikuti urutan pertemuan, melainkan matriks OBE di SIA: UTS 22% hanya menilai Sub-CPMK 1.1/1.2/2.1/2.2, dan UAS 30% menilai 4.1–4.3/5.1–5.4. Sub-CPMK 3.1–3.3 (Modul 5–7) dinilai **hanya lewat Tugas**. Menulis soal Modul 5–7 di UTS akan membuat jawabannya dihitung sebagai nilai Sub-CPMK lain, karena pemetaan OBE berbasis **posisi** soal (1–45), bukan topiknya.
 
@@ -1253,7 +1254,7 @@ pemodelan-cad-uas
              4.1 → 15-16, 28, 31               4.2 → 17-20, 29-30
 ```
 
-Urutan posisi mengikuti `OBE_EXAM_ORDER`: `tf1..tf10`, `mc1..mc20`, `c1..c10`, `c11..c15`. Pemodelan CAD memakai urutan eksplisit `mc1..mc20`, `c1..c10` (UAS: lalu `c11`), karena `OBE_EXAM_ORDER` selalu menaruh `tf1..tf10` di depan.
+Urutan posisi mengikuti `OBE_EXAM_ORDER`: `tf1..tf10`, `mc1..mc20`, `c1..c10`, `c11..c15`. Pemodelan CAD memakai urutan eksplisit `mc1..mc20`, `c1..c10` (UAS: `mc1..mc20`, `c1..c6`, `c11`), karena `OBE_EXAM_ORDER` selalu menaruh `tf1..tf10` di depan.
 
 ### 7.6 Sumber nilai dan konsistensi
 
