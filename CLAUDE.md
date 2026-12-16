@@ -117,7 +117,7 @@ Total berkas HTML utama: **84 modul + 12 exam + 6 OBE**. Pemodelan CAD: Modul 1�
 `.FCStd` + angka bacaan yang wajib terbaca dari geometri berkas (divalidasi server sejak 24 September 2026;
 tugas modul yang salah boleh dikirim ulang dengan nilai maksimal 65%), generator `scripts/cad-modul/bangun-modul-1.py`; berkas dosen
 di `Admin/berkas-tugas.html`), **UTS dan UAS terbit 20 September 2026** dengan bentuk
-sendiri: UTS 30 soal (20 PG + 10 tugas unggah model), UAS 31 soal (20 PG + 10 sub-model
+sendiri: UTS 30 soal (20 PG + 10 tugas unggah model), UAS 27 soal (20 PG + 6 sub-model
 komponen kompresor KT-40 + 1 tugas rakitan). Tanpa soal benar-salah dan tanpa Pyodide;
 generatornya `scripts/cad-exam/bangun.py uts|uas` dengan pemeriksa `periksa_exam.py`.
 **Modul-Word/PDF CAD terbit 21 September 2026** dari `scripts/cad-modul/buat-modul-word.py`
@@ -227,7 +227,7 @@ repo publik ini.
   Exam: TF=1, MC=1, Comp Easy=2, Comp Hard=4; total 100. Pengecualian
   Pemodelan CAD: modul 15 soal (10 PG + 5 tugas pemodelan 6/6/6/11/11 = 50,
   kirim ulang maksimal 65%, tanpa partial — juga saat rescale, sejak cabang
-  backend `fix/rescale-cad-kirim-ulang` di-deploy, Pedoman §5.4); UTS 30 / UAS 31 soal tanpa TF
+  backend `fix/rescale-cad-kirim-ulang` di-deploy, Pedoman §5.4); UTS 30 / UAS 27 soal tanpa TF
   (bobot tipe PG 1, tugas unggah 2, rakitan `c11` 6 dengan partial 3).
   Nilai modul (forum, sejak 15 Okt 2026; CAD sejak Pertemuan 5): Tugas 48 + Forum 2. **Praktik
   terbimbing CAD** (sejak Modul 6, 19 Okt 2026; semester berikutnya semua modul berkriteria): Tugas 45 +
