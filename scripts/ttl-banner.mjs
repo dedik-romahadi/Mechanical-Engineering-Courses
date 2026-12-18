@@ -38,7 +38,10 @@ export const JADWAL_UJIAN = {
 // Pertemuan yang belum ada di sini memakai tombol nonaktif "Google Meet belum dibuka".
 export const MEET_URL = { 1: "https://meet.google.com/kpn-jaex-kxg", 3: "https://meet.google.com/dni-uqub-heu", 5: "https://meet.google.com/ttj-afpv-ovs", 7: "https://meet.google.com/cdz-txak-bej", 9: "https://meet.google.com/fgd-fbgu-ver", 11: "https://meet.google.com/scs-pfcb-buh" };
 // Tombol tambahan deck slide (Teknik-Tenaga-Listrik/Slides) per pertemuan — permintaan dosen 31 Okt 2026.
-export const SLIDE_URL = { 7: { href: `${BASE}/Slides/materi-uts/`, teks: "Slide Materi UTS" } };
+export const SLIDE_URL = {
+  7: { href: `${BASE}/Slides/materi-uts/`, teks: "Slide Materi UTS" },
+  13: { href: `${BASE}/Slides/materi-modul-8-11/`, teks: "Slide Ringkasan Modul 8–11" },
+};
 export const WA_URL = "https://chat.whatsapp.com/ELpExbiM33dBebdXJMzYFx"; // grup WhatsApp kelas 2F
 export const RUANG = "B-304-2";
 export const JAM = "12:00–13:40 WIB";
