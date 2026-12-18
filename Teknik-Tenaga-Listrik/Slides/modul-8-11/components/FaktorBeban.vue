@@ -32,7 +32,7 @@ const el = useKanvas(590, 290, (c, t) => {
   if (n.value > 40) tulisK(c, `+ ${n.value - 40} rumah lagi`, 560, 96, 12.5, ABU, 'right')
   // Kurva beban harian gabungan.
   panel(c, 14, 108, 562, 176)
-  const x0 = 60, x1 = 560, y0 = 122, y1 = 258, maks = 156, Y = (kw) => y1 - ((y1 - y0) * kw) / maks, X = (h) => x0 + ((x1 - x0) * h) / 24
+  const x0 = 60, x1 = 560, y0 = 122, y1 = 258, maks = n.value * 1.3 * 1.22, Y = (kw) => y1 - ((y1 - y0) * kw) / maks, X = (h) => x0 + ((x1 - x0) * h) / 24
   c.strokeStyle = '#6b6c74'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, y1); c.lineTo(x1, y1); c.stroke()
   const semua = n.value * 1.3
   c.setLineDash([6, 5]); c.strokeStyle = ABU; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x0, Y(semua)); c.lineTo(x1, Y(semua)); c.stroke(); c.setLineDash([])

@@ -58,7 +58,9 @@ const el = useKanvas(590, 290, (c, t, dt) => {
   const xc = skala(d.vc)
   c.strokeStyle = KUNING; c.lineWidth = 3; c.beginPath(); c.moveTo(xc, y - 16); c.lineTo(xc, y + 16); c.stroke()
   simbol(c, 'V', 'c', xc, y - 22, 16, KUNING)
-  if (d.vc > 200) tulisK(c, '672,8 kV →', x1 - 4, y + 30, 12.5, KUNING, 'right')
-  tulisK(c, '0', x0, y + 28, 12, ABU); tulisK(c, '200 kV', x1 - 30, y + 28, 12, ABU)
+  tulisK(c, '0', x0, y + 28, 12, ABU)
+  // Bila Vc melewati ujung mistar, nilai ditulis menggantikan label 200 kV agar tidak bertumpuk.
+  if (d.vc > 200) tulisK(c, '672,8 kV, di luar mistar →', x1, y + 28, 12.5, KUNING, 'right', 700)
+  else tulisK(c, '200 kV', x1 - 30, y + 28, 12, ABU)
 })
 </script>

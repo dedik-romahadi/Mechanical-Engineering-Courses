@@ -25,14 +25,16 @@ let ff = 1
 
 const el = useKanvas(590, 290, (c, t, dt) => {
   ff += (f.value - ff) * Math.min(1, dt * 6)
-  const x0 = 150, x1 = 560, y0 = 34, y1 = 250, Y = (v) => y1 - ((y1 - y0) * (v - 18)) / 4
+  const x0 = 150, x1 = 560, y0 = 58, y1 = 250, Y = (v) => y1 - ((y1 - y0) * (v - 17)) / 5
   const V = (u, g) => (19.4 - 0.5 * (2 * u - u * u)) * g
   panel(c, 104, 22, 476, 240)
   c.fillStyle = 'rgba(34,197,94,.1)'; c.fillRect(x0, Y(21), x1 - x0, Y(19) - Y(21))
   c.setLineDash([5, 5]); c.strokeStyle = HIJAU; c.lineWidth = 1.2; for (const v of [19, 21]) { c.beginPath(); c.moveTo(x0, Y(v)); c.lineTo(x1, Y(v)); c.stroke() } c.setLineDash([])
   c.strokeStyle = '#6b6c74'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0, y1); c.lineTo(x1, y1); c.stroke()
-  for (const v of [18, 19, 20, 21, 22]) tulisK(c, v + ' kV', x0 - 10, Y(v) + 5, 13, ABU, 'right')
-  tulisK(c, 'batas aman', x1 - 8, Y(20) + 5, 13, HIJAU, 'right', 700)
+  for (const v of [17, 18, 19, 20, 21, 22]) tulisK(c, v + ' kV', x0 - 10, Y(v) + 5, 13, ABU, 'right')
+  // Legenda batas aman di baris atas panel, di luar area kurva.
+  c.fillStyle = 'rgba(34,197,94,.35)'; c.fillRect(x1 - 156, 32, 18, 12)
+  tulisK(c, 'batas aman 19–21 kV', x1 - 132, 43, 13, HIJAU, 'left', 700)
   // Profil sebelum (abu) dan sesudah diatur (kuning); bentuknya sama, hanya bergeser.
   c.setLineDash([5, 5]); c.strokeStyle = ABU; c.lineWidth = 1.6; c.beginPath(); for (let i = 0; i <= 40; i++) { const u = i / 40; i ? c.lineTo(x0 + (x1 - x0) * u, Y(V(u, 1))) : c.moveTo(x0, Y(V(0, 1))) } c.stroke(); c.setLineDash([])
   const ok = aman.value, w = ok ? KUNING : MERAH
