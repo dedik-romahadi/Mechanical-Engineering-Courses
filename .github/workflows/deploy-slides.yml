@@ -43,6 +43,7 @@ jobs:
             PDD-UKTPT/Slides/package-lock.json
             Teknik-Tenaga-Listrik/Slides/package-lock.json
             Pemodelan-Computer-Aided-Design/Slides/package-lock.json
+            Teknik-Tenaga-Listrik/Slides/modul-8-11/package-lock.json
 
       - name: Validasi keamanan frontend
         run: |
@@ -124,6 +125,19 @@ jobs:
         run: |
           npx slidev build materi-modul-8-10.md \
             --base /Mechanical-Engineering-Courses/Pemodelan-Computer-Aided-Design/Slides/materi-modul-8-10/ \
+            --out dist
+
+      - name: Install dependencies — Teknik Tenaga Listrik (Ringkasan Modul 8–11)
+        working-directory: Teknik-Tenaga-Listrik/Slides/modul-8-11
+        continue-on-error: true
+        run: npm ci
+
+      - name: Build Slidev — Teknik Tenaga Listrik (Ringkasan Modul 8–11)
+        working-directory: Teknik-Tenaga-Listrik/Slides/modul-8-11
+        continue-on-error: true
+        run: |
+          npx slidev build materi-modul-8-11.md \
+            --base /Mechanical-Engineering-Courses/Teknik-Tenaga-Listrik/Slides/materi-modul-8-11/ \
             --out dist
 
       - name: Siapkan direktori Pages
@@ -211,6 +225,15 @@ jobs:
             built=$((built+1))
           else
             echo "::warning title=CAD::Build GAGAL — dilewati. Deck lain tetap deploy."
+          fi
+
+          if [ -f Teknik-Tenaga-Listrik/Slides/modul-8-11/dist/index.html ]; then
+            mkdir -p _site/Teknik-Tenaga-Listrik/Slides/materi-modul-8-11
+            cp -r Teknik-Tenaga-Listrik/Slides/modul-8-11/dist/. _site/Teknik-Tenaga-Listrik/Slides/materi-modul-8-11/
+            echo "::notice title=TTL 8-11::Build sukses — disertakan ke Pages."
+            built=$((built+1))
+          else
+            echo "::warning title=TTL 8-11::Build GAGAL — dilewati. Deck lain tetap deploy."
           fi
 
           if [ "$built" -eq 0 ]; then

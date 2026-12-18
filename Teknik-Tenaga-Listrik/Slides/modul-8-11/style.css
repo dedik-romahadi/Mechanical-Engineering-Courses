@@ -1,0 +1,56 @@
+/* Deck TTL Modul 8–11 — warna Tema Premium halaman modul (Pedoman-Modul §6.9):
+   hitam, kuning, putih; hijau/merah hanya untuk makna; peta warna FEM memakai warna aslinya. */
+:root {
+  --hitam: #0a0a0a; --arang: #141414; --kartu: #1a1a1b; --garis: #3a3a3e;
+  --kuning: #ffd60a; --teks: #f5f5f5; --abu: #d1d1d6; --abu2: #a1a1a6;
+  --slidev-transition-duration: 480ms;
+}
+#slide-content, .slidev-slide-content { background: var(--hitam) !important; }
+.slidev-layout { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--teks); }
+.slidev-page-1 .slidev-layout { padding: 0 !important; background: var(--hitam) !important; }
+
+/* Area isi: header 44 px, footer 32 px (garis footer y = 520 dari 552). */
+.slidev-layout.default { background: var(--hitam) !important; padding: 59px 56px 40px !important; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.slidev-layout p { color: var(--teks); }
+
+/* Satu kalimat kunci per slide. */
+.kunci { font: 600 29px/1.15 'Outfit', sans-serif; letter-spacing: -.02em; color: #fff; text-align: center; animation: masuk .6s cubic-bezier(.22,1,.36,1) both; }
+.kunci em { font-style: normal; font-weight: 700; color: var(--kuning); }
+@keyframes masuk { from { opacity: 0; transform: translateY(-10px); } }
+
+/* Persamaan inti. */
+.rumus { align-self: center; background: var(--kartu); border: 1px solid var(--garis); border-left: 4px solid var(--kuning); border-radius: 14px; padding: 5px 24px; font-size: 16px; animation: masuk .6s .12s cubic-bezier(.22,1,.36,1) both; }
+.rumus p { margin: 0 !important; line-height: 1.2 !important; } .rumus .katex { color: #fff; }
+
+/* Keterangan singkatan dan simbol, sekali pada kemunculan pertamanya. */
+.ket { font-size: 12.5px; line-height: 1.4; color: var(--abu2); text-align: center; align-self: center; max-width: 776px; } /* tidak masuk ke area kamera di kanan bawah */
+.ket p { margin: 0 !important; color: var(--abu2) !important; line-height: 1.4 !important; }
+.ket strong { color: var(--teks); } .ket em { color: var(--abu); } .ket .katex { color: var(--teks); font-size: 1.12em; }
+
+/* Gambar kiri, bacaan kanan. */
+.kv { display: block; margin: 0 auto; }
+.dua { display: grid; grid-template-columns: 590px 1fr; gap: 22px; align-items: center; }
+.sisi { display: grid; gap: 9px; }
+.m { font-family: KaTeX_Math, 'Times New Roman', serif; font-style: italic; font-size: 1.12em; color: #fff; }
+.m sub { font-family: KaTeX_Main, serif; font-style: italic; font-size: .72em; }
+.vonis { border-radius: 999px; background: var(--kuning); color: var(--hitam); font: 700 17px/1.2 'Outfit', sans-serif; text-align: center; padding: 10px 14px; transition: background .25s; }
+.vonis.ok { background: #22c55e; } .vonis.gagal { background: #ff5c5c; }
+.pil { display: flex; gap: 6px; justify-content: space-between; } .pil.tengah { justify-content: center; }
+.pil button { white-space: nowrap; border: 1px solid var(--garis); background: var(--kartu); color: var(--abu); border-radius: 999px; padding: 5px 12px; font: 600 13.5px 'Outfit', sans-serif; transition: all .2s; }
+.pil button.on { background: var(--kuning); border-color: var(--kuning); color: var(--hitam); font-weight: 700; }
+
+/* Kuis */
+.slidev-layout.qz .quiz { width: 700px; margin: 0 auto; }
+
+/* Penutup: gaya komponen ada di components/Penutup.vue; keyframes naik dipakai bersama */
+@keyframes naik { from { opacity: 0; transform: translateY(18px); } }
+
+/* Transisi tambahan */
+.zoom-enter-active, .zoom-leave-active, .flip-enter-active, .flip-leave-active, .glide-enter-active, .glide-leave-active, .swirl-enter-active, .swirl-leave-active { transition: all var(--slidev-transition-duration) cubic-bezier(.22,1,.36,1); }
+.zoom-enter-from { opacity: 0; transform: scale(.86); } .zoom-leave-to { opacity: 0; transform: scale(1.08); }
+.flip-enter-from { opacity: 0; transform: perspective(1400px) rotateY(38deg) scale(.92); } .flip-leave-to { opacity: 0; transform: perspective(1400px) rotateY(-38deg) scale(.92); }
+.glide-enter-from { opacity: 0; transform: translateX(64px) scale(.96); } .glide-leave-to { opacity: 0; transform: translateX(-64px) scale(.96); }
+.swirl-enter-from { opacity: 0; transform: rotate(-6deg) scale(.84); } .swirl-leave-to { opacity: 0; transform: rotate(6deg) scale(1.1); }
+
+/* Sembunyikan daftar "Go to slide" bawaan Slidev. */
+#slidev-goto-dialog { display: none !important; }
