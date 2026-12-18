@@ -54,6 +54,8 @@ title: "Modul 8 · Tegangan Tinggi"
 
 $I=\dfrac{P}{\sqrt{3}\cdot V_L\cdot\cos\varphi}\qquad P_{rugi}=3\cdot I^2\cdot R\ \propto\ \dfrac{1}{V_L^2}$
 
+<DataContoh :isi="['@P = 300@ MW (PLTU)', '@\\cos\\varphi = 0{,}9@', 'panjang 120 km', '@R = 9{,}6\\ \\Omega@ tiap fasa']" />
+
 </div>
 
 <RugiTegangan />
@@ -75,6 +77,8 @@ title: "Modul 8 · Andongan"
 
 $S=\dfrac{w\cdot L^2}{8\cdot T}$
 
+<DataContoh :isi="['@w = 9@ N/m', '@L = 350@ m', '@T = 25@ kN (30 °C) → 21 kN (75 °C)', 'tinggi tiang 30 m']" />
+
 </div>
 
 <Andongan />
@@ -95,6 +99,8 @@ title: "Modul 8 · Korona"
 <div class="rumus">
 
 $V_c=21{,}1\cdot m\cdot\delta\cdot r\cdot\ln\dfrac{D}{r}$
+
+<DataContoh :isi="['@m = 0{,}87@', '@\\delta = 1@', '@r = 1{,}05@ cm', '@D = 500@ cm', 'jarak kawat berkas 40 cm']" />
 
 </div>
 
@@ -151,6 +157,8 @@ title: "Modul 9 · Parameter dari Geometri"
 
 $L=0{,}2\cdot\ln\dfrac{\text{GMD}}{\text{GMR}}\ \text{mH/km}\qquad C=\dfrac{0{,}05563}{\ln(\text{GMD}/r)}\ \mu\text{F/km}$
 
+<DataContoh :isi="['ACSR 240, @r = 1{,}09@ cm', 'berkas: jarak 40 cm', '@V_L = 150@ kV']" />
+
 </div>
 
 <Parameter />
@@ -171,6 +179,8 @@ title: "Modul 9 · Model π"
 <div class="rumus">
 
 $\mathbf{V}_S=\left(1+\dfrac{Y\cdot Z}{2}\right)\cdot\mathbf{V}_R+Z\cdot\mathbf{I}_R$
+
+<DataContoh :isi="['ACSR 240', '@V_L = 150@ kV', '@C = 8{,}50@ nF/km', 'frekuensi 50 Hz']" />
 
 </div>
 
@@ -193,13 +203,15 @@ title: "Modul 9 · Beban Alami"
 
 $\text{SIL}=\dfrac{V_L^2}{Z_c}$
 
+<DataContoh :isi="['ACSR 240, @V_L = 150@ kV', '@Z_c = 400\\ \\Omega@', '@\\text{SIL} = 56{,}3@ MW', 'panjang 400 km, tanpa rugi', '@\\mathbf{V}_S@ tetap, beban @\\cos\\varphi = 1@']" />
+
 </div>
 
 <ProfilSIL />
 
 <div class="ket">
 
-Saluran 400 km. Di bawah SIL, C menghasilkan Q lebih banyak daripada yang diserap L; di atas SIL sebaliknya.
+Di bawah SIL, C menghasilkan Q lebih banyak daripada yang diserap L; di atas SIL sebaliknya.
 
 </div>
 
@@ -248,13 +260,15 @@ title: "Modul 10 · Kapasitor Shunt"
 
 $Q_C=P\cdot(\tan\varphi_1-\tan\varphi_2)\qquad I_2=I_1\cdot\dfrac{\cos\varphi_1}{\cos\varphi_2}$
 
+<DataContoh :isi="['@P = 4@ MW di ujung', '@\\cos\\varphi_1 = 0{,}8@', '@V_L = 20@ kV', '@R = 3{,}2\\ \\Omega@ penyulang']" />
+
 </div>
 
 <SegitigaDaya />
 
 <div class="ket">
 
-Beban 4 MW di ujung penyulang 20 kV; $P$ tetap. Dari 0,95 ke 1,0 hematnya kecil, jadi sasaran praktis 0,90–0,95. **M** motor
+$P$ tetap. Dari 0,95 ke 1,0 hematnya kecil, jadi sasaran praktis 0,90–0,95. **M** motor
 
 </div>
 
@@ -269,13 +283,15 @@ title: "Modul 10 · Aturan Dua Pertiga"
 
 $Q_C=\tfrac{2}{3}\cdot Q_{beban}\ \text{pada}\ \tfrac{2}{3}\cdot\ell\ \Rightarrow\ \text{rugi reaktif turun}\ \tfrac{8}{9}$
 
+<DataContoh :isi="['beban reaktif merata sepanjang @\\ell@', '@Q_{beban} = 1@ dan @\\ell = 1@ (per satuan)']" />
+
 </div>
 
 <DuaPertiga />
 
 <div class="ket">
 
-Berlaku untuk beban merata. Luas kuning menggambarkan arus reaktif yang masih mengalir; coba pasang di ujung atau penuh 100 %.
+Luas kuning menggambarkan arus reaktif yang masih mengalir; coba pasang di ujung atau penuh 100 %.
 
 </div>
 
@@ -289,6 +305,8 @@ title: "Modul 10 · Regulator Tegangan"
 <div class="rumus">
 
 $V_{out}=V_{in}\cdot(1+0{,}00625\cdot n),\quad n=-16\ldots+16$
+
+<DataContoh :isi="['penyulang 20 kV, @\\ell = 12@ km', 'rel 19,4 kV dan ujung 18,9 kV pada @n = 0@']" />
 
 </div>
 
@@ -345,6 +363,8 @@ title: "Modul 11 · Dua Tingkat Tegangan"
 
 $S=\sqrt{3}\cdot V_L\cdot I$
 
+<DataContoh :isi="['gardu 250 kVA', 'JTM @V_L = 20@ kV', 'JTR @V_L = 400@ V']" />
+
 </div>
 
 <DuaTingkat />
@@ -366,13 +386,15 @@ title: "Modul 11 · Memilih Trafo"
 
 $P_{serempak}=\dfrac{n\cdot d}{F_{krg}}\qquad S_{gardu}=\dfrac{P_{serempak}}{\cos\varphi}$
 
+<DataContoh :isi="['@d = 1{,}3@ kW (rumah 1300 VA)', '@F_{krg} = 2{,}0@', '@\\cos\\varphi = 0{,}9@', 'trafo standar 25–250 kVA']" />
+
 </div>
 
 <FaktorBeban />
 
 <div class="ket">
 
-Rumah 1300 VA: $d=1{,}3$ kW, $F_{krg}=2{,}0$, $\cos\varphi=0{,}9$. Trafo dipilih dari puncak serempak, bukan daya terpasang.
+Trafo dipilih dari puncak serempak, bukan daya terpasang.
 
 </div>
 
@@ -386,6 +408,8 @@ title: "Modul 11 · Keandalan"
 <div class="rumus">
 
 $\text{SAIFI}=\dfrac{\sum N_i}{N}\qquad \text{SAIDI}=\dfrac{\sum N_i\cdot t_i}{N}$
+
+<DataContoh :isi="['4 seksi × 6 rumah, @N = 24@', 'gangguan di seksi 2']" />
 
 </div>
 
