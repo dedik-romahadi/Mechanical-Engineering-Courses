@@ -112,6 +112,8 @@ title: "Cek Pemahaman 1"
 class: qz
 ---
 
+<div class="qa">
+<QuizAnim jenis="rugi" />
 <Quiz
   :n="1"
   q="Daya dan kawatnya sama, tetapi tegangan transmisi dinaikkan dua kali lipat. Rugi daya saluran menjadi …"
@@ -119,6 +121,24 @@ class: qz
   :answer="1"
   explain="Rugi sebanding dengan 1/V<sub>L</sub><sup>2</sup>, jadi tegangan 2 kali membuat rugi tinggal <b>¼</b>. Contoh: 150 kV rugi 47,4 MW, 500 kV hanya 4,3 MW."
 />
+</div>
+
+---
+transition: swirl
+title: "Cek Pemahaman 2"
+class: qz
+---
+
+<div class="qa">
+<QuizAnim jenis="berkas" />
+<Quiz
+  :n="2"
+  q="Mengapa SUTET 275 kV dan 500 kV memakai kawat berkas, bukan satu kawat besar?"
+  :options="['Agar kawat lebih ringan dipasang', 'Agar tegangan kritis korona naik dan korona hilang', 'Agar resistansi kawat naik', 'Agar andongan nol']"
+  :answer="1"
+  explain="Berkas memperbesar jari-jari efektif kawat, sehingga <b>tegangan kritis korona V<sub>c</sub> naik</b>. Contoh modul: tunggal 118,8 kV berkorona pada 275 kV, berkas 2 naik menjadi 672,8 kV."
+/>
+</div>
 
 ---
 transition: slide-left
@@ -185,17 +205,37 @@ Saluran 400 km. Di bawah SIL, C menghasilkan Q lebih banyak daripada yang disera
 
 ---
 transition: swirl
-title: "Cek Pemahaman 2"
+title: "Cek Pemahaman 3"
 class: qz
 ---
 
+<div class="qa">
+<QuizAnim jenis="sil" />
 <Quiz
-  :n="2"
+  :n="3"
   q="Saluran transmisi panjang dibebani tepat sebesar SIL. Bagaimana profil tegangannya?"
   :options="['Naik ke ujung terima', 'Turun ke ujung terima', 'Rata dari ujung ke ujung', 'Nol di tengah saluran']"
   :answer="2"
   explain="Pada beban = SIL, daya reaktif yang dihasilkan C <b>sama</b> dengan yang diserap L, sehingga besar tegangan sama di sepanjang saluran."
 />
+</div>
+
+---
+transition: swirl
+title: "Cek Pemahaman 4"
+class: qz
+---
+
+<div class="qa">
+<QuizAnim jenis="ferranti" />
+<Quiz
+  :n="4"
+  q="Saluran 400 km diberi tegangan di ujung kirim, tetapi ujung terima belum dibebani. Tegangan ujung terima menjadi …"
+  :options="['Lebih tinggi dari ujung kirim', 'Lebih rendah dari ujung kirim', 'Sama dengan ujung kirim', 'Nol karena tidak ada beban']"
+  :answer="0"
+  explain="Kapasitansi saluran tetap mengalirkan arus pengisian walau beban nol, sehingga tegangan ujung terima <b>naik sekitar 9,9 %</b>. Inilah efek Ferranti; penangkalnya reaktor shunt."
+/>
+</div>
 
 ---
 transition: slide-left
@@ -262,17 +302,37 @@ Batas wajar ±5 % dari 20 kV. Kapasitor untuk Q dan rugi, regulator untuk profil
 
 ---
 transition: swirl
-title: "Cek Pemahaman 3"
+title: "Cek Pemahaman 5"
 class: qz
 ---
 
+<div class="qa">
+<QuizAnim jenis="duapertiga" />
 <Quiz
-  :n="3"
+  :n="5"
   q="Beban reaktif tersebar merata sepanjang penyulang. Di mana satu kapasitor paling banyak mengurangi rugi?"
   :options="['Di rel gardu, ukuran penuh', 'Di ujung penyulang, ukuran penuh', '⅔ ukuran, di ⅔ panjang penyulang', '½ ukuran, di tengah penyulang']"
   :answer="2"
   explain="Aturan dua pertiga memberi pengurangan rugi reaktif terbesar, <b>8/9 atau 88,9 %</b>. Di ujung atau berukuran penuh hanya 66,7 %; di rel gardu rugi penyulang tidak berkurang."
 />
+</div>
+
+---
+transition: swirl
+title: "Cek Pemahaman 6"
+class: qz
+---
+
+<div class="qa">
+<QuizAnim jenis="segitiga" />
+<Quiz
+  :n="6"
+  q="Kapasitor dipasang untuk memperbaiki cos φ dari 0,8 menjadi 0,95. Besaran mana yang tidak berubah?"
+  :options="['Arus penyulang', 'Daya aktif P', 'Daya semu S', 'Rugi penyulang']"
+  :answer="1"
+  explain="Kapasitor hanya memasok daya reaktif Q. <b>Daya aktif P tetap</b>, sedangkan Q, S, arus, dan rugi turun. Contoh modul: arus 144,3 A menjadi 121,5 A."
+/>
+</div>
 
 ---
 transition: slide-left
@@ -339,17 +399,36 @@ $\text{SAIFI}=\dfrac{\sum N_i}{N}\qquad \text{SAIDI}=\dfrac{\sum N_i\cdot t_i}{N
 
 ---
 transition: swirl
-title: "Cek Pemahaman 4"
+title: "Cek Pemahaman 7"
 class: qz
 ---
 
+<div class="qa">
+<QuizAnim jenis="trafo" />
 <Quiz
-  :n="4"
+  :n="7"
+  q="Gardu memasok 80 rumah, masing-masing 1300 VA. Ukuran trafo ditentukan oleh …"
+  :options="['Jumlah daya terpasang, 80 × 1300 VA', 'Energi listrik sebulan', 'Puncak serempak semua rumah', 'Jumlah rumah saja']"
+  :answer="2"
+  explain="Tidak semua rumah mencapai puncak bersamaan. Dengan faktor keragaman 2,0, <b>puncak serempak</b> 52 kW atau 57,8 kVA, jadi trafo 100 kVA cukup, bukan 104 kVA terpasang."
+/>
+</div>
+---
+transition: swirl
+title: "Cek Pemahaman 8"
+class: qz
+---
+
+<div class="qa">
+<QuizAnim jenis="loop" />
+<Quiz
+  :n="8"
   q="Penyulang radial diubah menjadi loop dengan titik NO. Indeks mana yang membaik?"
   :options="['SAIFI turun, SAIDI tetap', 'SAIDI turun, SAIFI tetap', 'Keduanya tetap', 'Keduanya naik']"
   :answer="1"
   explain="Semua pelanggan tetap sempat padam saat PMT trip, jadi <b>SAIFI tetap</b>. Hilir cepat dipulihkan dari arah lain, jadi <b>SAIDI turun</b>."
 />
+</div>
 
 ---
 transition: fade
