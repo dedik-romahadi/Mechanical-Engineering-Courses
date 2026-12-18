@@ -24,7 +24,7 @@ let pisah = 0
 
 const el = useKanvas(590, 290, (c, t, dt) => {
   pisah += (k.value - pisah) * Math.min(1, dt * 5)
-  const y = 92, gy = 262, xs = [125, 295, 465], r = 9
+  const y = 92, gy = 262, xs = [125, 295, 465], r = 11
   // Tanah sebagai pasangan kapasitor.
   c.fillStyle = '#1f1f22'; c.fillRect(0, gy, 590, 28); c.fillStyle = '#3a3a3e'; c.fillRect(0, gy, 590, 3)
   for (const [i, x] of xs.entries()) {
