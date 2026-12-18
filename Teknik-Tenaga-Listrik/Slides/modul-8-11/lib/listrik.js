@@ -106,3 +106,20 @@ export function sumbu(c, [x0, y0, x1, y1], { gx = 4, gy = 4 } = {}) {
 }
 
 export { fx }
+
+// Panel gelap berbingkai untuk grafik, agar bidang plot terbaca tegas.
+export function panel(c, x, y, w, h, r = 14) {
+  c.fillStyle = '#141416'; c.strokeStyle = '#2e2e33'; c.lineWidth = 1
+  c.beginPath(); c.roundRect(x, y, w, h, r); c.fill(); c.stroke()
+}
+// Garis bercahaya: digambar dua kali, lebar redup di bawah dan tajam di atas.
+export function garisNyala(c, titik, warna, tebal = 3, sampai = 1) {
+  const n = Math.max(2, Math.round(titik.length * sampai))
+  for (const [lebar, alfa] of [[tebal * 3.2, 0.18], [tebal, 1]]) {
+    c.save(); c.globalAlpha = alfa; c.strokeStyle = warna; c.lineWidth = lebar; c.lineCap = 'round'; c.lineJoin = 'round'
+    c.beginPath(); for (let i = 0; i < n; i++) i ? c.lineTo(...titik[i]) : c.moveTo(...titik[i]); c.stroke(); c.restore()
+  }
+  return titik[n - 1]
+}
+// Faktor masuk 0..1 untuk menggambar kurva bertahap saat slide dibuka.
+export const masuk = (t, lama = 1.2) => { const x = Math.min(1, Math.max(0, t / lama)); return x * x * (3 - 2 * x) }

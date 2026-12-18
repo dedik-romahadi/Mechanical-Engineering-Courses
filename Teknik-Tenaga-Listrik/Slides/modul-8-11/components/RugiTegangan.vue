@@ -17,7 +17,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useKanvas, fx, halus, KUNING, ABU, MERAH, PUTIH } from '../lib/kanvas'
-import { menara, kawat, titikKawat, denyut, rumah, tulisK } from '../lib/listrik'
+import { menara, kawat, titikKawat, denyut, rumah, tulisK, panel } from '../lib/listrik'
 const V = [70, 150, 275, 500], P = 300e6, PF = 0.9, R = 9.6
 const I = (i) => P / (Math.sqrt(3) * V[i] * 1e3 * PF)
 const rugi = (i) => (3 * I(i) ** 2 * R) / 1e6
@@ -26,11 +26,11 @@ let tampil = rugi(1), arus = I(1)
 
 const el = useKanvas(590, 268, (c, t, dt) => {
   tampil += (rugi(k.value) - tampil) * Math.min(1, dt * 5); arus += (I(k.value) - arus) * Math.min(1, dt * 5)
-  const panas = Math.min(1, tampil / 120), gy = 150
+  const panas = Math.min(1, tampil / 120), gy = 132
   // Pembangkit di kiri, kota di kanan.
   c.fillStyle = '#3a3a3e'; c.fillRect(14, gy - 46, 54, 46); c.fillRect(24, gy - 78, 12, 32); c.fillRect(44, gy - 70, 12, 24)
   for (let i = 0; i < 3; i++) { const u = (t * 0.4 + i / 3) % 1; c.fillStyle = `rgba(209,209,214,${0.35 * (1 - u)})`; c.beginPath(); c.arc(30 + u * 14, gy - 84 - u * 30, 6 + u * 10, 0, 6.283); c.fill() }
-  tulisK(c, '300 MW', 41, gy + 18, 13, ABU)
+  tulisK(c, '300 MW', 41, gy + 14, 13, ABU, 'center', 700)
   const a = menara(c, 120, gy, 0.3), b = menara(c, 470, gy, 0.3)
   for (let i = 0; i < 3; i++) {
     const p = a[3 + i], q = b[i], sag = 16
@@ -43,13 +43,15 @@ const el = useKanvas(590, 268, (c, t, dt) => {
   // Gelombang panas yang naik dari kawat.
   for (let j = 0; j < Math.round(panas * 9); j++) { const u = (t * 0.6 + j * 0.37) % 1, x = 170 + ((j * 97) % 260); c.fillStyle = `rgba(255,92,92,${0.5 * (1 - u)})`; c.beginPath(); c.arc(x, 66 - u * 40, 2.2, 0, 6.283); c.fill() }
   // Grafik batang rugi untuk empat tegangan.
-  const x0 = 130, y0 = 262, tinggi = 84
+  panel(c, 20, 152, 550, 116)
+  const x0 = 140, y0 = 244, tinggi = 76
   c.strokeStyle = '#3a3a3e'; c.lineWidth = 1; c.beginPath(); c.moveTo(60, y0); c.lineTo(540, y0); c.stroke()
-  tulisK(c, 'rugi', 40, y0 - 34, 13, ABU)
+  tulisK(c, 'rugi daya', 34, 172, 13, ABU, 'left', 700)
   V.forEach((v, i) => {
-    const x = x0 + i * 110, h = Math.max(2, (rugi(i) / 217.7) * tinggi), on = i === k.value
+    const x = x0 + i * 112, h = Math.max(2, (rugi(i) / 217.7) * tinggi), on = i === k.value
     c.fillStyle = on ? KUNING : '#3a3a3e'; c.beginPath(); c.roundRect(x - 22, y0 - h * halus(Math.min(1, t * 1.5)), 44, h * halus(Math.min(1, t * 1.5)), [6, 6, 0, 0]); c.fill()
-    tulisK(c, `${fx(rugi(i), 1)} MW`, x + 30, y0 - Math.max(h, 8) + 12, 12.5, on ? KUNING : ABU, 'left')
+    tulisK(c, `${fx(rugi(i), 1)} MW`, x + 28, y0 - Math.max(h, 8) + 12, 13, on ? KUNING : ABU, 'left', on ? 800 : 600)
+    tulisK(c, `${v} kV`, x, y0 + 17, 13, on ? KUNING : PUTIH, 'center', 700)
   })
 })
 </script>

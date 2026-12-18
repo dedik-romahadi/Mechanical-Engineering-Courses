@@ -88,7 +88,7 @@ const GAMBAR = {
     for (let s = 0; s < 4; s++) {
       const a = x0 + s * w, on = !gangguan
       c.strokeStyle = on ? KUNING : '#3a3a3e'; c.lineWidth = 3; c.beginPath(); c.moveTo(a + 4, y); c.lineTo(a + w - 4, y); c.stroke()
-      for (let r = 0; r < 2; r++) rumah(c, a + 16 + r * 24, y + 44, 17, on)
+      for (let r = 0; r < 2; r++) rumah(c, a + 14 + r * 27, y + 50, 17, on)
     }
     if (gangguan) { const gx = x0 + w * 1.5; c.fillStyle = MERAH; c.beginPath(); c.moveTo(gx + 5, y - 36); c.lineTo(gx - 5, y - 14); c.lineTo(gx + 2, y - 14); c.lineTo(gx - 5, y - 1); c.lineTo(gx + 9, y - 21); c.lineTo(gx + 2, y - 21); c.closePath(); c.fill() }
     c.setLineDash([5, 5]); c.strokeStyle = '#6b6c74'; c.lineWidth = 2; c.beginPath(); c.moveTo(x1, y); c.lineTo(x1 + 20, y); c.lineTo(x1 + 20, 200); c.lineTo(x0 - 20, 200); c.lineTo(x0 - 20, y + 30); c.stroke(); c.setLineDash([])

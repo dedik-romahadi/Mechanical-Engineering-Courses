@@ -52,6 +52,8 @@ const el = useKanvas(590, 290, (c, t) => {
     c.fillStyle = tutup ? HIJAU : '#0a0a0a'; c.strokeStyle = tutup ? HIJAU : PUTIH; c.lineWidth = 2; c.beginPath(); c.rect(x1 + 24, 52, 12, 12); c.fill(); c.stroke()
     tulisK(c, 'NO', x1 + 44, 63, 12.5, tutup ? HIJAU : PUTIH, 'left', 700)
   }
+  // Penanda tahap: tiga titik di atas label.
+  for (let i = 1; i <= 3; i++) { c.fillStyle = i <= tahap ? KUNING : '#3a3a3e'; c.beginPath(); c.arc(265 + (i - 1) * 30, 238, 6, 0, 6.283); c.fill() }
   const label = ['Normal', '1 · Gangguan: PMT trip, semua padam', '2 · Seksi 2 dipisah, PMT masuk lagi', loop ? '3 · Pemulihan dari dua arah' : '3 · Pemulihan hanya dari hulu']
   chipK(c, 295, 264, label[tahap], 1, { isi: tahap === 0 ? '#3a3a3e' : tahap === 3 ? KUNING : '#3a3a3e', warna: tahap === 3 ? '#0a0a0a' : PUTIH, besar: 14 })
 })
