@@ -187,7 +187,7 @@ function gambarKompensasi(c, a, dtk, aktif) {
   c.strokeStyle = 'rgba(214,215,222,.8)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(B.ujung[5][0], B.ujung[5][1]); c.quadraticCurveTo(500, 370, 493, GY - 36); c.stroke()
   // Pengukur tegangan ujung terima.
   const gx = 524, gy = 150, r = 50
-  c.fillStyle = 'rgba(10,10,10,.92)'; c.strokeStyle = KUNING; c.lineWidth = 1.6; c.beginPath(); c.roundRect(gx - r - 16, gy - r - 14, 2 * r + 32, r + 50, 14); c.fill(); c.stroke()
+  c.fillStyle = 'rgba(10,10,10,.92)'; c.strokeStyle = KUNING; c.lineWidth = 1.6; c.beginPath(); c.roundRect(gx - r - 22, gy - r - 14, 2 * r + 44, r + 70, 14); c.fill(); c.stroke()
   const sudut = (v) => Math.PI + ((v - 0.85) / 0.2) * Math.PI
   c.lineWidth = 8; c.lineCap = 'butt'
   c.strokeStyle = MERAH; c.beginPath(); c.arc(gx, gy, r - 8, sudut(0.85), sudut(0.95)); c.stroke()
@@ -195,8 +195,8 @@ function gambarKompensasi(c, a, dtk, aktif) {
   const v = 0.9 + 0.1 * p, s = sudut(v)
   c.strokeStyle = '#f5f5f5'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + (r - 14) * Math.cos(s), gy + (r - 14) * Math.sin(s)); c.stroke()
   c.fillStyle = '#f5f5f5'; c.beginPath(); c.arc(gx, gy, 4, 0, 6.283); c.fill()
-  c.font = '700 14px Outfit, sans-serif'; c.textAlign = 'center'; c.fillStyle = v > 0.95 ? HIJAU : MERAH
-  c.fillText(`Tegangan ujung ${Math.round(v * 100)} %`, gx, gy + 26)
+  c.textAlign = 'center'; c.font = '600 12.5px Outfit, sans-serif'; c.fillStyle = '#d1d1d6'; c.fillText('Tegangan ujung', gx, gy + 24)
+  c.font = '800 19px Outfit, sans-serif'; c.fillStyle = v > 0.95 ? HIJAU : MERAH; c.fillText(`${Math.round(v * 100)} %`, gx, gy + 46)
   c.restore()
 }
 </script>

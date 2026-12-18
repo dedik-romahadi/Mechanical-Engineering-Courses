@@ -34,7 +34,7 @@ const el = useKanvas(590, 250, (c, t) => {
   c.save(); c.translate(0, -36); kapasitor(c, xc, fy + 6, 0.9 + 0.5 * cq.value, KUNING); c.restore()
   // Grafik arus reaktif sepanjang penyulang: rugi ∝ luas kuadratnya.
   panel(c, 22, 80, 546, 156)
-  const gy0 = 92, gy1 = 222, Y = (v) => (gy0 + gy1) / 2 - ((gy1 - gy0) / 2) * v
+  const gy0 = 110, gy1 = 222, Y = (v) => (gy0 + gy1) / 2 - ((gy1 - gy0) / 2) * v
   c.strokeStyle = '#6b6c74'; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x0, gy0); c.lineTo(x0, gy1); c.moveTo(x0, Y(0)); c.lineTo(x1, Y(0)); c.stroke()
   c.setLineDash([5, 5]); c.strokeStyle = ABU; c.beginPath(); c.moveTo(X(0), Y(1)); c.lineTo(X(1), Y(0)); c.stroke(); c.setLineDash([])
   c.fillStyle = 'rgba(255,214,10,.22)'; c.beginPath(); c.moveTo(X(0), Y(0))
@@ -43,7 +43,11 @@ const el = useKanvas(590, 250, (c, t) => {
   garisNyala(c, titik, KUNING, 3.2, masuk(t))
   c.setLineDash([3, 4]); c.strokeStyle = 'rgba(255,214,10,.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(xc, fy + 26); c.lineTo(xc, gy1); c.stroke(); c.setLineDash([])
   for (const f of [1 / 3, 2 / 3]) { c.fillStyle = ABU; c.beginPath(); c.arc(X(f), Y(0), 2.5, 0, 6.283); c.fill() }
-  tulisK(c, '⅔ ℓ', X(2 / 3), gy1 + 24, 14, HIJAU, 'center', 700); tulisK(c, 'arus reaktif sepanjang penyulang', x1 - 4, gy0 + 4, 13, ABU, 'right')
-  tulisK(c, 'tanpa kapasitor', X(0.6) + 8, Y(0.4) - 8, 12, ABU, 'left')
+  tulisK(c, '⅔ ℓ', X(2 / 3), gy1 + 24, 14, HIJAU, 'center', 700); tulisK(c, 'arus reaktif', x1 - 4, 99, 13, ABU, 'right', 700)
+  // Legenda di baris atas panel, tidak menumpuk kurva.
+  c.setLineDash([5, 5]); c.strokeStyle = ABU; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x0 + 4, 95); c.lineTo(x0 + 28, 95); c.stroke(); c.setLineDash([])
+  tulisK(c, 'tanpa kapasitor', x0 + 34, 99, 12.5, ABU, 'left')
+  c.strokeStyle = KUNING; c.lineWidth = 3; c.beginPath(); c.moveTo(x0 + 150, 95); c.lineTo(x0 + 174, 95); c.stroke()
+  tulisK(c, 'dengan kapasitor', x0 + 180, 99, 12.5, KUNING, 'left')
 })
 </script>

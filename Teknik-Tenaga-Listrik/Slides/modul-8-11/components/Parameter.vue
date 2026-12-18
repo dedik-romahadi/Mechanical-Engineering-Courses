@@ -49,6 +49,6 @@ const el = useKanvas(590, 290, (c, t, dt) => {
   c.strokeStyle = ABU; c.lineWidth = 1.2
   for (const [a, b] of [[xs[0], xs[1]], [xs[1], xs[2]]]) { c.beginPath(); c.moveTo(a, 178); c.lineTo(b, 178); c.moveTo(a, 172); c.lineTo(a, 184); c.moveTo(b, 172); c.lineTo(b, 184); c.stroke(); tulisK(c, '6 m', (a + b) / 2, 172, 13, ABU) }
   c.fillStyle = '#0a0a0a'; c.fillRect(176, 188, 238, 24); tulisK(c, 'GMD = ∛(6 · 6 · 12) = 7,56 m', 295, 205, 13.5, PUTIH)
-  tulisK(c, 'magnet → L', 580, 24, 13, KUNING, 'right'); tulisK(c, 'medan listrik ke tanah → C', 48, 240, 13, ABU, 'left')
+  tulisK(c, 'magnet → L', 580, 18, 13, KUNING, 'right'); tulisK(c, 'medan listrik ke tanah → C', 10, 18, 13, ABU, 'left')
 })
 </script>

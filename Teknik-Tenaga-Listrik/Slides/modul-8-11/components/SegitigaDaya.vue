@@ -31,7 +31,7 @@ const el = useKanvas(590, 290, (c, t, dt) => {
   // Segitiga daya: P mendatar, Q tegak, S miring.
   const ox = 70, oy = 248, s = 0.066, px = ox + P * s, q1y = oy - 3000 * s, q2y = oy - q2 * s
   c.setLineDash([5, 5]); c.strokeStyle = ABU; c.lineWidth = 1.4; c.beginPath(); c.moveTo(ox, oy); c.lineTo(px, q1y); c.lineTo(px, oy); c.stroke(); c.setLineDash([])
-  tulisK(c, 'sebelum', (ox + px) / 2 - 40, (oy + q1y) / 2 - 8, 12.5, ABU)
+  tulisK(c, 'sebelum', px - 14, q1y + 4, 12.5, ABU, 'right')
   c.fillStyle = 'rgba(255,214,10,.12)'; c.beginPath(); c.moveTo(ox, oy); c.lineTo(px, q2y); c.lineTo(px, oy); c.closePath(); c.fill()
   c.lineWidth = 4; c.lineCap = 'round'
   c.strokeStyle = KUNING; c.beginPath(); c.moveTo(ox, oy); c.lineTo(px, oy); c.stroke()

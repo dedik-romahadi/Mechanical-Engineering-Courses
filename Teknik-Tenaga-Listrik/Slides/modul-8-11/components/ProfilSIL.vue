@@ -31,7 +31,7 @@ const el = useKanvas(590, 290, (c, t, dt) => {
   tulisK(c, 'ujung kirim', 64, 22, 13, ABU, 'left'); tulisK(c, 'ujung terima, 400 km', 526, 22, 13, ABU, 'right')
   // Grafik profil tegangan.
   panel(c, 22, 84, 546, 166)
-  const x0 = 70, x1 = 540, y0 = 96, y1 = 236, Y = (v) => y1 - ((y1 - y0) * (v - 0.78)) / 0.36
+  const x0 = 70, x1 = 500, y0 = 96, y1 = 236, Y = (v) => y1 - ((y1 - y0) * (v - 0.78)) / 0.36
   c.fillStyle = 'rgba(34,197,94,.10)'; c.fillRect(x0, Y(1.05), x1 - x0, Y(0.95) - Y(1.05))
   c.setLineDash([6, 5]); c.strokeStyle = PUTIH; c.globalAlpha = 0.6; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x0, Y(1)); c.lineTo(x1, Y(1)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1
   for (const v of [0.8, 0.9, 1, 1.1]) tulisK(c, fx(v, 1), x0 - 10, Y(v) + 5, 13, ABU, 'right')
@@ -43,7 +43,8 @@ const el = useKanvas(590, 290, (c, t, dt) => {
   const ujung = garisNyala(c, titik, warna, 3.4, masuk(t))
   for (let j = 0; j < 6; j++) { const u = (t * 0.22 + j / 6) % 1; if (u < masuk(t)) denyut(c, [x0 + (x1 - x0) * u, Y(V(u))], 1, 3.4, warna) }
   c.fillStyle = warna; c.beginPath(); c.arc(...ujung, 7 + Math.sin(t * 5), 0, 6.283); c.fill()
-  chipK(c, ujung[0] - 52, Math.max(y0 + 12, ujung[1] - 24), fx(VR, 3), masuk(t), { isi: warna, besar: 13 })
+  // Nilai ujung ditulis di kanan titik ujung, di luar area kurva.
+  c.globalAlpha = masuk(t); tulisK(c, fx(VR, 3), x1 + 14, ujung[1] + 5, 15, warna, 'left', 800); c.globalAlpha = 1
   // Neraca daya reaktif: C membangkitkan, L menyerap.
   const bx = 295, by = 272, lebar = 150, wC = lebar * 0.5, wL = lebar * Math.min(1, (kk * kk) / 2)
   c.fillStyle = '#26262b'; c.beginPath(); c.roundRect(bx - lebar - 4, by - 9, 2 * lebar + 8, 18, 9); c.fill()
