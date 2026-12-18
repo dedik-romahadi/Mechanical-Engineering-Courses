@@ -2,6 +2,59 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<!-- KONEKSI-LOGIN --><style id="koneksi-login-gaya">
+#koneksiLoginPesan{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:.86rem;line-height:1.5;text-align:left;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff}
+#koneksiLoginPesan.gagal{border-color:#ffd400;background:rgba(255,212,0,.1)}
+#koneksiLoginPesan ul{margin:6px 0 8px;padding-left:18px}
+#koneksiLoginPesan button{margin-top:4px;padding:6px 14px;border-radius:8px;border:none;background:#ffd400;color:#111;font-weight:700;cursor:pointer}
+</style><script id="koneksi-login">
+/* KONEKSI-LOGIN (scripts/pesan-koneksi-login.mjs): pesan bila pustaka login (Firebase,
+   dari server Google) belum atau gagal dimuat, supaya tombol peran tidak diam saja. */
+(function () {
+  var FN = ["choseMahasiswa", "choseDosen", "enterPreviewMode", "submitVisitor"];
+  var pengganti = {};
+  var gagalTampil = false;
+  function asli(n) { return typeof window[n] === "function" && window[n] !== pengganti[n]; }
+  function semuaPengganti() { return FN.every(function (n) { return !!pengganti[n] && !asli(n); }); }
+  function pesan(html, gagal) {
+    var modal = document.querySelector("#roleChooserOverlay .visitor-modal");
+    if (!modal) return;
+    var el = document.getElementById("koneksiLoginPesan");
+    if (!el) { el = document.createElement("div"); el.id = "koneksiLoginPesan"; el.setAttribute("role", "alert"); modal.appendChild(el); }
+    el.className = gagal ? "gagal" : "";
+    el.innerHTML = html;
+  }
+  function hapusPesan() { var el = document.getElementById("koneksiLoginPesan"); if (el) el.remove(); }
+  function gagal() {
+    if (gagalTampil) return;
+    gagalTampil = true;
+    pesan("⚠️ <strong>Koneksi ke server login gagal.</strong> Halaman tidak dapat menghubungi server Google (Firebase), jadi login belum bisa dilakukan." +
+      "<ul><li>Periksa koneksi internet Anda.</li><li>Coba jaringan lain (mis. hotspot ponsel) atau aktifkan VPN bila jaringan ini memblokir layanan Google.</li><li>Lalu muat ulang halaman.</li></ul>" +
+      "<button type=\"button\" onclick=\"location.reload()\">↻ Muat ulang</button>", true);
+  }
+  function tunggu(n, args) {
+    if (gagalTampil) return;
+    pesan("⏳ Menghubungkan ke server login… Mohon tunggu sebentar.", false);
+    var mulai = Date.now();
+    (function cek() {
+      if (asli(n)) { hapusPesan(); window[n].apply(window, args); return; }
+      if (gagalTampil) return;
+      if ((document.readyState === "complete" && Date.now() - mulai > 3000) || Date.now() - mulai > 60000) { gagal(); return; }
+      setTimeout(cek, 300);
+    })();
+  }
+  FN.forEach(function (n) {
+    if (typeof window[n] === "function") return;
+    pengganti[n] = function () { tunggu(n, Array.prototype.slice.call(arguments)); };
+    window[n] = pengganti[n];
+  });
+  document.addEventListener("error", function (e) {
+    var t = e.target;
+    if (t && t.tagName === "SCRIPT" && t.type === "module") setTimeout(function () { if (semuaPengganti()) gagal(); }, 0);
+  }, true);
+  window.addEventListener("load", function () { setTimeout(function () { if (semuaPengganti()) gagal(); }, 3000); });
+})();
+</script><!-- /KONEKSI-LOGIN -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modul 14 — Optimasi Desain untuk Efisiensi dan Lingkungan | Pemodelan CAD</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
