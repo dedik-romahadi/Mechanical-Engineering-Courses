@@ -54,7 +54,7 @@ title: "Modul 8 · Tegangan Tinggi"
 
 $I=\dfrac{P}{\sqrt{3}\cdot V_L\cdot\cos\varphi}\qquad P_{rugi}=3\cdot I^2\cdot R\ \propto\ \dfrac{1}{V_L^2}$
 
-<DataContoh :isi="['@P = 300@ MW (PLTU)', '@\\cos\\varphi = 0{,}9@', 'panjang 120 km', '@R = 9{,}6\\ \\Omega@ tiap fasa']" />
+<DataContoh :pecah="2" :isi="['@P = 300@ MW (PLTU)', '@\\cos\\varphi = 0{,}9@', 'panjang 120 km', '@R = 9{,}6\\ \\Omega@ tiap fasa']" />
 
 </div>
 
@@ -157,7 +157,7 @@ title: "Modul 9 · Parameter dari Geometri"
 
 $L=0{,}2\cdot\ln\dfrac{\text{GMD}}{\text{GMR}}\ \text{mH/km}\qquad C=\dfrac{0{,}05563}{\ln(\text{GMD}/r)}\ \mu\text{F/km}$
 
-<DataContoh :isi="['ACSR 240, @r = 1{,}09@ cm', 'berkas: jarak 40 cm', '@V_L = 150@ kV']" />
+<DataContoh :pecah="1" :isi="['ACSR 240, @r = 1{,}09@ cm', 'berkas: jarak 40 cm', '@V_L = 150@ kV']" />
 
 </div>
 
@@ -260,7 +260,7 @@ title: "Modul 10 · Kapasitor Shunt"
 
 $Q_C=P\cdot(\tan\varphi_1-\tan\varphi_2)\qquad I_2=I_1\cdot\dfrac{\cos\varphi_1}{\cos\varphi_2}$
 
-<DataContoh :isi="['@P = 4@ MW di ujung', '@\\cos\\varphi_1 = 0{,}8@', '@V_L = 20@ kV', '@R = 3{,}2\\ \\Omega@ penyulang']" />
+<DataContoh :pecah="2" :isi="['@P = 4@ MW di ujung', '@\\cos\\varphi_1 = 0{,}8@', '@V_L = 20@ kV', '@R = 3{,}2\\ \\Omega@ penyulang']" />
 
 </div>
 
@@ -283,7 +283,7 @@ title: "Modul 10 · Aturan Dua Pertiga"
 
 $Q_C=\tfrac{2}{3}\cdot Q_{beban}\ \text{pada}\ \tfrac{2}{3}\cdot\ell\ \Rightarrow\ \text{rugi reaktif turun}\ \tfrac{8}{9}$
 
-<DataContoh :isi="['beban reaktif merata sepanjang @\\ell@', '@Q_{beban} = 1@ dan @\\ell = 1@ (per satuan)']" />
+<DataContoh :pecah="1" :isi="['beban reaktif merata sepanjang @\\ell@', '@Q_{beban} = 1@ dan @\\ell = 1@ (per satuan)']" />
 
 </div>
 
@@ -306,7 +306,7 @@ title: "Modul 10 · Regulator Tegangan"
 
 $V_{out}=V_{in}\cdot(1+0{,}00625\cdot n),\quad n=-16\ldots+16$
 
-<DataContoh :isi="['penyulang 20 kV, @\\ell = 12@ km', 'rel 19,4 kV dan ujung 18,9 kV pada @n = 0@']" />
+<DataContoh :pecah="1" :isi="['penyulang 20 kV, @\\ell = 12@ km', 'rel 19,4 kV dan ujung 18,9 kV pada @n = 0@']" />
 
 </div>
 
@@ -386,7 +386,7 @@ title: "Modul 11 · Memilih Trafo"
 
 $P_{serempak}=\dfrac{n\cdot d}{F_{krg}}\qquad S_{gardu}=\dfrac{P_{serempak}}{\cos\varphi}$
 
-<DataContoh :isi="['@d = 1{,}3@ kW (rumah 1300 VA)', '@F_{krg} = 2{,}0@', '@\\cos\\varphi = 0{,}9@', 'trafo standar 25–250 kVA']" />
+<DataContoh :pecah="2" :isi="['@d = 1{,}3@ kW (rumah 1300 VA)', '@F_{krg} = 2{,}0@', '@\\cos\\varphi = 0{,}9@', 'trafo standar 25–250 kVA']" />
 
 </div>
 
