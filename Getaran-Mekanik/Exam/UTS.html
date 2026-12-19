@@ -6198,7 +6198,7 @@ window.EXAM_ID = EXAM_ID;
 
 const _functions = getFunctions(app, 'asia-southeast1');
 const _auth = getAuth(app);
-const _createAdminSessionCallable = httpsCallable(_functions, 'createAdminSession');
+const _createAdminSessionCallable = httpsCallable(_functions, 'createAdminSession', { timeout: 25000 });
 const _checkExamAnswerCallable = httpsCallable(_functions, 'checkExamAnswer');
 const _verifyPinCallable = httpsCallable(_functions, 'verifyPin');
 window._callVerifyPin = async (nim, pinHash) => {
@@ -7938,6 +7938,11 @@ function _adminAuthErrorText() {
   if (code.includes('permission-denied')) return '\u26a0 Password admin salah.';
   if (code.includes('invalid-argument')) return '\u26a0 Password admin harus terdiri dari 8–256 karakter.';
   if (code.includes('failed-precondition')) return '\u26a0 Konfigurasi autentikasi admin belum siap.';
+  // Jaringan: timeout callable (deadline-exceeded), server tak terjangkau (unavailable), fetch
+  // gagal (SDK Functions melaporkannya sebagai internal), atau Firebase Auth gagal tersambung.
+  if (/deadline-exceeded|unavailable|internal|network-request-failed/.test(code) || /network|fetch|timeout|timed out/i.test(raw)) {
+    return '\u26a0 Tidak dapat menghubungi server verifikasi (layanan Google). Periksa koneksi internet; bila jaringan Anda memblokir layanan Google, aktifkan VPN atau pakai jaringan lain, lalu coba lagi.';
+  }
   return '\u26a0 Login admin gagal. Periksa koneksi lalu coba kembali.';
 }
 // ═══════════════════════════════════════════════════════
