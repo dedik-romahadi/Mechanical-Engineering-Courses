@@ -9156,7 +9156,7 @@ window.MODUL_ID = MODUL_ID;
 
 const _functions = getFunctions(app, 'asia-southeast1');
 const _auth = getAuth(app);
-const _createAdminSessionCallable = httpsCallable(_functions, 'createAdminSession');
+const _createAdminSessionCallable = httpsCallable(_functions, 'createAdminSession', { timeout: 25000 });
 const _checkModulAnswerCallable = httpsCallable(_functions, 'checkModulAnswer');
 const _verifyPinCallable = httpsCallable(_functions, 'verifyPin');
 window._callVerifyPin = async (nim, pinHash) => {
@@ -12262,12 +12262,35 @@ async function _verifyAdminPw(input) {
     await setPersistence(_auth, browserSessionPersistence);
     await signInWithCustomToken(_auth, token);
     window._lastAdminAuthError = '';
+    window._lastAdminAuthCode = '';
+    window._lastAdminAuthDetails = null;
     return true;
   } catch(e) {
     window._lastAdminAuthError = e && e.message ? e.message : String(e);
+    window._lastAdminAuthCode = e && e.code ? String(e.code) : '';
+    window._lastAdminAuthDetails = e && e.details ? e.details : null;
     console.error('[Auth] Server authentication failed:', e);
     return false;
   }
+}
+
+function _adminAuthErrorText() {
+  const code = String(window._lastAdminAuthCode || '');
+  const raw = String(window._lastAdminAuthError || '');
+  if (code.includes('resource-exhausted')) {
+    const match = raw.match(/Terlalu banyak percobaan, coba lagi dalam \d+ detik/i);
+    const seconds = Number(window._lastAdminAuthDetails && window._lastAdminAuthDetails.remainingSeconds);
+    return '\u26a0 ' + (match ? match[0] : `Terlalu banyak percobaan, coba lagi dalam ${Number.isFinite(seconds) ? Math.max(1, Math.ceil(seconds)) : 60} detik`);
+  }
+  if (code.includes('permission-denied')) return '\u26a0 Password admin salah.';
+  if (code.includes('invalid-argument')) return '\u26a0 Password admin harus terdiri dari 8–256 karakter.';
+  if (code.includes('failed-precondition')) return '\u26a0 Konfigurasi autentikasi admin belum siap.';
+  // Jaringan: timeout callable (deadline-exceeded), server tak terjangkau (unavailable), fetch
+  // gagal (SDK Functions melaporkannya sebagai internal), atau Firebase Auth gagal tersambung.
+  if (/deadline-exceeded|unavailable|internal|network-request-failed/.test(code) || /network|fetch|timeout|timed out/i.test(raw)) {
+    return '\u26a0 Tidak dapat menghubungi server verifikasi (layanan Google). Periksa koneksi internet; bila jaringan Anda memblokir layanan Google, aktifkan VPN atau pakai jaringan lain, lalu coba lagi.';
+  }
+  return '\u26a0 Login admin gagal. Periksa koneksi lalu coba kembali.';
 }
 // ═══════════════════════════════════════════════════════
 // STUDENT PIN SYSTEM (6-digit, SHA-256 hashed)
@@ -12504,7 +12527,7 @@ async function submitDosenLogin() {
     try {
       const ok = await _verifyAdminPw(pw);
       if (!ok) {
-        if (errEl) { errEl.textContent = 'Password admin salah.'; errEl.style.display = 'block'; }
+        if (errEl) { errEl.textContent = _adminAuthErrorText(); errEl.style.display = 'block'; }
         return;
       }
       // OK password — tapi cek schedule dulu sebelum izinkan login dosen
@@ -12706,7 +12729,7 @@ function hideResetModal(){document.getElementById('resetOverlay').classList.add(
 async function confirmReset(){
   const errEl = document.getElementById('resetError');
   const ok = await _verifyAdminPw(document.getElementById('resetPw').value);
-  if(!ok){errEl.textContent='\u26a0 Password salah.';errEl.style.display='block';return;}
+  if(!ok){errEl.textContent=_adminAuthErrorText();errEl.style.display='block';return;}
   errEl.style.display='none';
   // Disable button to prevent double-click
   const btns = document.querySelectorAll('#resetOverlay button');
@@ -12901,7 +12924,7 @@ async function saveSchedule(){
     ? window._pendingDosenPw
     : document.getElementById('schedulePw').value;
   const ok = await _verifyAdminPw(pw);
-  if(!ok){errEl.textContent='\u26a0 Password salah.';errEl.style.display='block';return;}
+  if(!ok){errEl.textContent=_adminAuthErrorText();errEl.style.display='block';return;}
   const dur=parseInt(document.getElementById('scheduleDuration').value), due=_readScheduleDueWib();
   if(!dur||dur<1){errEl.textContent='\u26a0 Durasi harus diisi (minimal 1 hari).';errEl.style.display='block';return;}
   if(!due){errEl.textContent='\u26a0 Isi tanggal dan waktu WIB dalam format 24 jam (HH:mm), contoh 22:00.';errEl.style.display='block';return;}
