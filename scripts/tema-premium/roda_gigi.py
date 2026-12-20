@@ -32,7 +32,7 @@ def _roda(n, m, periode, arah, fase, kelas):
         f'cy="{0.68 * rf * math.sin(k * math.pi / 3):.1f}" r="{0.14 * rf:.1f}"/>'
         for k in range(6)) if n >= 16 else ""
     return (f'<g transform="rotate({fase:.2f})"><g class="tp-gigi {kelas}" '
-            f'style="--tp-putar:{periode:.1f}s;--tp-arah:{arah}">'
+            f'style="--tp-putar:{periode:g}s;--tp-arah:{arah}">'
             f'<path d="{d}"/><circle r="{rf * 0.86:.1f}"/><circle r="{hub:.1f}"/>'
             f'<circle r="{lubang:.1f}"/>{jari}</g></g>')
 
@@ -47,6 +47,10 @@ def _pasangan(ga, gb, m, sudut_deg, periode_a, kelas):
     fase_a = sudut_deg % pa                       # gigi A menghadap B
     fase_b = (sudut_deg + 180 + pb / 2) % pb      # celah B menghadap A
     periode_b = periode_a * nb / na
+    # Periode harus tepat: pembulatan (dulu 46 s x 10/18 = 25,555 s ditulis 25.6 s) membuat roda kecil
+    # tertinggal 0,17 % dan lama-lama giginya tidak lagi berkait (keluhan dosen 20 Des 2026).
+    if abs(periode_b - round(periode_b, 3)) > 1e-9:
+        raise ValueError(f"periode roda {nb} gigi tidak tepat: {periode_b} s; pilih periode_a kelipatan {na}")
     a = _roda(na, m, periode_a, "normal", fase_a, kelas + "-a")
     b = _roda(nb, m, periode_b, "reverse", fase_b, kelas + "-b")
     return a, (bx, by), b
@@ -57,7 +61,7 @@ def svg_roda_gigi():
     # Kelompok kanan atas: 24 gigi + 14 gigi.
     a1, (bx1, by1), b1 = _pasangan(24, 14, m, 145, 60, "k1")
     # Kelompok kiri bawah: 18 gigi + 10 gigi.
-    a2, (bx2, by2), b2 = _pasangan(18, 10, m, -40, 46, "k2")
+    a2, (bx2, by2), b2 = _pasangan(18, 10, m, -40, 45, "k2")   # 45 s -> roda 10 gigi tepat 25 s
     kanan = (f'<svg class="tp-gigi-kanan" viewBox="-290 -165 455 395" aria-hidden="true" '
              f'focusable="false" xmlns="http://www.w3.org/2000/svg">'
              f'<g>{a1}<g transform="translate({bx1:.1f} {by1:.1f})">{b1}</g></g></svg>')
