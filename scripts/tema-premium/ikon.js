@@ -80,6 +80,37 @@
     }
   }
 
+  /* Merek bilah atas "NAMA // KODE": kode (M1, P2, UTS) dipisah ke chip .tp-brand-mod. */
+  function merek() {
+    var s = document.querySelector('#navTop .nav-brand > span:not(.pulse)');
+    if (!s || s.querySelector('.tp-brand-mod')) return;
+    var t = s.textContent, i = t.lastIndexOf('//');
+    if (i < 0) return;
+    var kode = t.slice(i + 2).trim();
+    if (!kode) return;
+    s.textContent = t.slice(0, i).trim();
+    var c = document.createElement('span');
+    c.className = 'tp-brand-mod';
+    c.textContent = kode;
+    s.appendChild(c);
+  }
+
+  /* Tab bilah atas yang meluap (layar sempit) digulir: tepi yang masih menyimpan tab dipudarkan
+     (.tp-gulir-kiri / .tp-gulir-kanan), hanya saat memang ada yang tersembunyi. */
+  function tepiTab() {
+    var t = document.querySelector('#navTop .nav-tabs');
+    if (!t) return;
+    var f = function () {
+      t.classList.toggle('tp-gulir-kiri', t.scrollLeft > 2);
+      t.classList.toggle('tp-gulir-kanan', t.scrollLeft + t.clientWidth < t.scrollWidth - 2);
+    };
+    f();
+    t.addEventListener('scroll', f, { passive: true });
+    window.addEventListener('resize', f);
+    if (window.ResizeObserver) new ResizeObserver(f).observe(t);
+    new MutationObserver(f).observe(t, { attributes: true, subtree: true, childList: true, attributeFilter: ['style', 'class'] });
+  }
+
   function proses(akar) { bungkus(akar); rapikan(akar); }
 
   var antre = new Set(), tunggu = null;
@@ -103,9 +134,11 @@
     }, 520);  /* sesudah transisi warna latar (.3 s) selesai */
   }
 
-  function bersih(kelas) { return (kelas || '').replace(/\s*\btp-(?:teks-gelap|min|emoji-gelap)\b/g, '').trim(); }
+  function bersih(kelas) { return (kelas || '').replace(/\s*\btp-(?:teks-gelap|min|emoji-gelap|gulir-kiri|gulir-kanan)\b/g, '').trim(); }
 
   function mulai() {
+    merek();
+    tepiTab();
     proses(document.body);
     new MutationObserver(function (ms) {
       for (var i = 0; i < ms.length; i++) {

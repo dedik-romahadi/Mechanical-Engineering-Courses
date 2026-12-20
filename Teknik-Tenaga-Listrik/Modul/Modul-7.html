@@ -14989,6 +14989,88 @@ table th *{color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;opa
    (:where), jadi aturan tautan milik halaman tetap menang. */
 :where(a:link),:where(a:visited){color:#ffd60a}
 
+/* v2.6 — bilah atas premium (20 Des 2026, permintaan dosen "lebih premium dan solid"):
+   tab dalam satu kapsul arang dengan label sebaris (dulu turun dua baris sehingga tab aktif
+   menjadi gumpalan kuning setinggi bilah), tab aktif kuning bergradasi tegas, tombol kanan
+   setinggi dan sebentuk, kode modul dalam chip kuning (dipisah ikon.js), garis emas tipis di
+   bawah bilah. Lebar sempit: Export/Log Out menjadi ikon (<= 1280 px), nama mata kuliah
+   disembunyikan (<= 1200 px), chip identitas disembunyikan (<= 900 px); <= 700 px mengikuti
+   aturan halaman (tombol kanan disembunyikan; Logout halaman ujian menjadi ikon) dan merek
+   tinggal chip kode. */
+#navTop{padding:0 20px!important;gap:10px!important;justify-content:flex-start!important;
+  background:linear-gradient(180deg,#161618 0%,#0b0b0c 100%)!important;border-bottom:1px solid #26262b!important;
+  box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#navTop::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,214,10,0) 0%,rgba(255,214,10,.55) 50%,rgba(255,214,10,0) 100%)}
+#navTop>*{background-color:transparent!important}
+#navTop .nav-brand{flex:0 0 auto;gap:11px!important;font-family:'Outfit','Plus Jakarta Sans',sans-serif!important;font-size:14px!important;
+  font-weight:700!important;letter-spacing:.14em!important;color:#fff!important}
+#navTop .nav-brand .pulse{width:9px!important;height:9px!important;border-radius:2px!important;transform:rotate(45deg);animation:none!important;
+  background:#ffd60a!important;box-shadow:none}
+#navTop .tp-brand-mod{display:inline-flex;align-items:center;margin-left:10px;padding:3px 8px;border-radius:6px;background:#ffd60a;
+  color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;font-size:12px!important;font-weight:800;letter-spacing:.08em;line-height:1.25;
+  box-shadow:none}
+#navTop .nav-tabs{margin:0 auto!important;gap:2px!important;padding:4px!important;min-width:0;overflow-x:auto;scrollbar-width:none;
+  border-radius:14px!important;background:#141416!important;border:1px solid #2a2a2f!important;
+  box-shadow:none}
+#navTop .nav-tabs::-webkit-scrollbar{display:none}
+#navTop .nav-tab{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto!important;height:36px!important;padding:0 14px!important;
+  border:0!important;border-radius:10px!important;white-space:nowrap!important;background:transparent!important;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-size:13px!important;font-weight:600!important;letter-spacing:.01em!important;
+  color:#c7c7cc!important;transition:background .2s,color .2s,box-shadow .2s!important}
+#navTop .nav-tab .tp-emoji{font-size:14px!important;line-height:1}
+#navTop .nav-tab:hover:not(.active){background:#222226!important;color:#fff!important}
+#navTop .nav-tab.active{background:linear-gradient(180deg,#ffe24d 0%,#ffd60a 55%,#f5c400 100%)!important;color:#0a0a0a!important;font-weight:700!important;
+  box-shadow:none}
+#navTop :is(.nav-badge,.nav-export-pdf,.nav-switch-role,.nav-logout){flex:0 0 auto;height:36px!important;padding:0 14px!important;box-sizing:border-box;
+  border-radius:10px!important;font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-size:12.5px!important;font-weight:600!important;
+  letter-spacing:.02em!important;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+#navTop :is(.nav-badge,.nav-export-pdf,.nav-switch-role,.nav-logout) .tp-emoji{font-size:14px!important}
+/* Tampil (display) hanya di layar lebar dan tanpa !important: aturan <= 700 px halaman dan gaya
+   sebaris skrip (mis. chip identitas disembunyikan) tetap berlaku. */
+@media (min-width:701px){
+  #navTop .nav-badge{display:inline-block;line-height:34px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+  #navTop :is(.nav-export-pdf,.nav-switch-role,.nav-logout){display:inline-flex;align-items:center;justify-content:center;gap:7px}
+}
+#navTop .nav-badge{background:#141416!important;border:1px solid #2a2a2f!important;color:#f5f5f5!important}
+#navTop .nav-export-pdf{background:rgba(255,214,10,.06)!important;border:1px solid rgba(255,214,10,.5)!important;color:#ffd60a!important}
+#navTop .nav-export-pdf:hover:not(:disabled){background:rgba(255,214,10,.14)!important;border-color:#ffd60a!important}
+#navTop .nav-export-pdf:disabled{opacity:.4}
+#navTop :is(.nav-switch-role,.nav-logout){background:#141416!important;border:1px solid #2a2a2f!important;color:#f5f5f5!important}
+#navTop :is(.nav-switch-role,.nav-logout):hover{background:rgba(229,72,77,.12)!important;border-color:#e5484d!important;color:#ff6b6f!important}
+@media (max-width:1280px) and (min-width:701px){
+  #navTop :is(.nav-export-pdf,.nav-switch-role,.nav-logout){width:36px;padding:0!important;font-size:0!important;gap:0}
+  #navTop :is(.nav-export-pdf,.nav-switch-role,.nav-logout) .tp-emoji{font-size:15px!important}
+  #navTop .nav-badge{max-width:170px}
+}
+@media (max-width:1200px) and (min-width:701px){
+  #navTop .nav-brand>span:not(.pulse){font-size:0!important;letter-spacing:0!important}
+  #navTop .tp-brand-mod{margin-left:0}
+  #navTop .nav-tab{padding:0 12px!important}
+  #navTop .nav-badge{max-width:180px}
+}
+@media (max-width:1060px) and (min-width:701px){#navTop .nav-tab{padding:0 10px!important}#navTop .nav-badge{max-width:120px}}
+@media (max-width:900px) and (min-width:701px){#navTop .nav-badge{display:none}}
+@media (max-width:700px){
+  #navTop{padding:0 10px!important}
+  #navTop .nav-brand .pulse{display:none!important}
+  #navTop .nav-brand>span:not(.pulse){display:inline!important;font-size:0!important;letter-spacing:0!important}
+  #navTop .tp-brand-mod{margin-left:0}
+  #navTop .nav-tabs{margin:0 0 0 auto!important;padding:3px!important;border-radius:12px!important}
+  #navTop .nav-tab{height:34px!important;padding:0 11px!important;font-size:12.5px!important;gap:6px}
+  /* Halaman ujian: tombol Logout tetap tampil di ponsel, sebagai ikon. */
+  #navTop .nav-logout{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px!important;padding:0!important;font-size:0!important}
+  #navTop .nav-logout .tp-emoji{font-size:15px!important}
+}
+/* Tab yang meluap: tepi yang masih menyimpan tab memudar (kelas dipasang ikon.js). */
+#navTop .nav-tabs.tp-gulir-kanan{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+#navTop .nav-tabs.tp-gulir-kiri{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px);mask-image:linear-gradient(90deg,transparent,#000 32px)}
+#navTop .nav-tabs.tp-gulir-kiri.tp-gulir-kanan{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}
+/* Subnav bagian modul: huruf yang sama dengan bilah atas, latar sedikit lebih terang dari halaman. */
+#modulSubnav.subnav-bar{background:#0e0e10!important;border-bottom:1px solid #26262b!important;box-shadow:none}
+#modulSubnav a{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:700!important;color:#a1a1a6!important}
+#modulSubnav a:hover,#modulSubnav a.is-current{color:#fff!important}
+
 </style>
 <style id="tema-premium-ikon">
 /* TEMA-PREMIUM: emoji berwarna -> ikon garis satu warna berdetail (font Noto Emoji,
@@ -15505,6 +15587,37 @@ window.__tpGigi = "<div class=\"hero-waves tp-roda-gigi\"><svg class=\"tp-gigi-k
     }
   }
 
+  /* Merek bilah atas "NAMA // KODE": kode (M1, P2, UTS) dipisah ke chip .tp-brand-mod. */
+  function merek() {
+    var s = document.querySelector('#navTop .nav-brand > span:not(.pulse)');
+    if (!s || s.querySelector('.tp-brand-mod')) return;
+    var t = s.textContent, i = t.lastIndexOf('//');
+    if (i < 0) return;
+    var kode = t.slice(i + 2).trim();
+    if (!kode) return;
+    s.textContent = t.slice(0, i).trim();
+    var c = document.createElement('span');
+    c.className = 'tp-brand-mod';
+    c.textContent = kode;
+    s.appendChild(c);
+  }
+
+  /* Tab bilah atas yang meluap (layar sempit) digulir: tepi yang masih menyimpan tab dipudarkan
+     (.tp-gulir-kiri / .tp-gulir-kanan), hanya saat memang ada yang tersembunyi. */
+  function tepiTab() {
+    var t = document.querySelector('#navTop .nav-tabs');
+    if (!t) return;
+    var f = function () {
+      t.classList.toggle('tp-gulir-kiri', t.scrollLeft > 2);
+      t.classList.toggle('tp-gulir-kanan', t.scrollLeft + t.clientWidth < t.scrollWidth - 2);
+    };
+    f();
+    t.addEventListener('scroll', f, { passive: true });
+    window.addEventListener('resize', f);
+    if (window.ResizeObserver) new ResizeObserver(f).observe(t);
+    new MutationObserver(f).observe(t, { attributes: true, subtree: true, childList: true, attributeFilter: ['style', 'class'] });
+  }
+
   function proses(akar) { bungkus(akar); rapikan(akar); }
 
   var antre = new Set(), tunggu = null;
@@ -15528,9 +15641,11 @@ window.__tpGigi = "<div class=\"hero-waves tp-roda-gigi\"><svg class=\"tp-gigi-k
     }, 520);  /* sesudah transisi warna latar (.3 s) selesai */
   }
 
-  function bersih(kelas) { return (kelas || '').replace(/\s*\btp-(?:teks-gelap|min|emoji-gelap)\b/g, '').trim(); }
+  function bersih(kelas) { return (kelas || '').replace(/\s*\btp-(?:teks-gelap|min|emoji-gelap|gulir-kiri|gulir-kanan)\b/g, '').trim(); }
 
   function mulai() {
+    merek();
+    tepiTab();
     proses(document.body);
     new MutationObserver(function (ms) {
       for (var i = 0; i < ms.length; i++) {
