@@ -2757,6 +2757,8 @@ for (const course of courseRoots) {
     if (/^\s*import\b/m.test(kode)) throw new Error(`VIDEO-MATERI: penyimpan tontonan ${rel}: impor tak terduga`);
     const gagal = (pesan) => { throw new Error(`VIDEO-MATERI: penyimpan tontonan ${rel}: ${pesan}`); };
     const N = vmDetik(v), BYTE = Math.ceil(N / 8);
+    // Titik uji ditulis untuk video ≥ 1500 detik; video lebih pendek (mis. versi premium ±16 menit) diskalakan.
+    const d = (x) => (N >= 1500 ? x : Math.round((x * N) / 1500));
     const b64 = (a, b) => { const buf = Buffer.alloc(BYTE); for (let i = a; i <= b; i += 1) buf[i >> 3] |= 1 << (i & 7); return buf.toString("base64"); };
     const bitDari = (s) => { const buf = Buffer.from(s, "base64"); return (i) => (buf[i >> 3] >> (i & 7)) & 1; };
     const alir = async () => { for (let i = 0; i < 6; i += 1) await new Promise((r) => setImmediate(r)); };
@@ -2791,29 +2793,29 @@ for (const course of courseRoots) {
     const diterapkan = (progres) => (dengarWin["progres-modul:diterapkan"] || []).forEach((fn) => fn({ detail: { ok: true, progres } }));
     const syarat = () => win._pmSyarat[0]();
     // Peta server (perangkat lain) dipulihkan; tanpa detik baru tidak ada kiriman.
-    diterapkan({ tontonMateri: { peta: b64(0, 999), detik: N } });
+    diterapkan({ tontonMateri: { peta: b64(0, d(999)), detik: N } });
     await alir();
-    if (!String(syarat()).includes(`· ${Math.floor((100 * 1000) / N)}%`) || panggilan.length) gagal(`peta server harus digabung tanpa kiriman ulang (syarat ${syarat()}, ${panggilan.length} panggilan)`);
+    if (!String(syarat()).includes(`· ${Math.floor((100 * (d(999) + 1)) / N)}%`) || panggilan.length) gagal(`peta server harus digabung tanpa kiriman ulang (syarat ${syarat()}, ${panggilan.length} panggilan)`);
     // Detik baru → satu kiriman berisi gabungan; jeda kedua tanpa detik baru tidak mengirim.
-    putar(1000, 1200); await alir();
+    putar(d(1000), d(1200)); await alir();
     if (panggilan.length !== 1 || panggilan[0].nama !== "saveModulTonton" || panggilan[0].data.modulId !== "uji-materi" || panggilan[0].data.nim !== "41300000123") gagal(`detik baru harus dikirim sekali ke saveModulTonton: ${JSON.stringify(panggilan.map((x) => x.nama))}`);
     const ada = bitDari(panggilan[0].data.peta);
-    if (Buffer.from(panggilan[0].data.peta, "base64").length !== BYTE || !ada(0) || !ada(999) || !ada(1200) || ada(1300)) gagal("peta kiriman harus bitset base64 gabungan (bit rendah lebih dulu)");
+    if (Buffer.from(panggilan[0].data.peta, "base64").length !== BYTE || !ada(0) || !ada(d(999)) || !ada(d(1200)) || ada(d(1300))) gagal("peta kiriman harus bitset base64 gabungan (bit rendah lebih dulu)");
     picu("pause"); await alir();
     if (panggilan.length !== 1) gagal("tanpa detik baru tidak boleh mengirim lagi");
     // Dibatasi server → dijadwalkan ulang 60 detik.
-    jawaban.push({ data: { peta: b64(0, 1250), detik: N, dibatasi: true } });
-    putar(1201, 1300); await alir();
+    jawaban.push({ data: { peta: b64(0, d(1250)), detik: N, dibatasi: true } });
+    putar(d(1201), d(1300)); await alir();
     if (panggilan.length !== 2 || !timer.some((t) => t.ms === 60000)) gagal("kiriman yang dibatasi server harus dijadwalkan ulang 60 detik");
     // Tanpa sesi PIN: tidak mengirim.
     const pin = win._sessionPinHash; win._sessionPinHash = null;
-    putar(1301, 1350); await alir();
+    putar(d(1301), d(1350)); await alir();
     if (panggilan.length !== 2) gagal("tanpa sesi PIN tidak boleh mengirim");
     win._sessionPinHash = pin;
     // Backend tanpa callable (not-found): berhenti mengirim.
     jawaban.push({ galat: "functions/not-found" });
-    putar(1351, 1400); await alir();
-    putar(1401, 1450); await alir();
+    putar(d(1351), d(1400)); await alir();
+    putar(d(1401), d(1450)); await alir();
     if (panggilan.length !== 3) gagal(`not-found harus menghentikan kiriman (${panggilan.length} panggilan)`);
   }
   // Pelacak tontonan (VIDEO-MATERI:TONTON) dengan video/DOM/localStorage tiruan: hanya detik yang benar-benar
