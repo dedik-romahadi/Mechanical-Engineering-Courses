@@ -140,6 +140,30 @@
     s.appendChild(teks);
   }
 
+  /* Label tab dua kata atau lebih (Setup Python, Pembagian Kelompok, Setup FreeCAD) ditulis dua
+     baris supaya hemat tempat (permintaan dosen 20 Des 2026): kata pertama, lalu sisanya. */
+  function tabDuaBaris() {
+    var tab = document.querySelectorAll('#navTop :is(#tab-setup,#tab-kelompok,#tab-python)');
+    for (var i = 0; i < tab.length; i++) {
+      var t = tab[i];
+      if (t.querySelector('.tp-tab-dua')) continue;
+      var simpul = [];
+      for (var c = t.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim()) simpul.push(c);
+      if (simpul.length !== 1) continue;
+      var kata = simpul[0].nodeValue.trim().split(/\s+/);
+      var emoji = /^[^A-Za-z0-9]+$/.test(kata[0]) ? kata.shift() + ' ' : '';
+      if (kata.length < 2) continue;
+      var w = document.createElement('span');
+      w.className = 'tp-tab-dua';
+      w.appendChild(document.createTextNode(kata[0]));
+      w.appendChild(document.createElement('br'));
+      w.appendChild(document.createTextNode(kata.slice(1).join(' ')));
+      simpul[0].nodeValue = emoji;
+      t.insertBefore(w, simpul[0].nextSibling);
+      if (!t.title) t.title = kata.join(' ');
+    }
+  }
+
   /* Tab bilah atas yang meluap (layar sempit) digulir: tepi yang masih menyimpan tab dipudarkan
      (.tp-gulir-kiri / .tp-gulir-kanan), hanya saat memang ada yang tersembunyi. */
   function tepiTab() {
@@ -183,6 +207,7 @@
 
   function mulai() {
     merek();
+    tabDuaBaris();
     tepiTab();
     proses(document.body);
     new MutationObserver(function (ms) {
