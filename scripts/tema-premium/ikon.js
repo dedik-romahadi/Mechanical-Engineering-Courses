@@ -88,14 +88,24 @@
     'Optimalisasi-dan-Automasi': 'Optimalisasi & Otomasi', 'Pemodelan-Computer-Aided-Design': 'Pemodelan CAD',
     'Sistem-Kendali-Cerdas': 'Sistem Kendali Cerdas', 'Teknik-Tenaga-Listrik': 'Teknik Tenaga Listrik'
   };
+  /* Nama dan label pendek untuk ponsel (dipakai CSS lewat data-pendek). */
+  var NAMA_PENDEK = {
+    'Teknik Tenaga Listrik': 'Tenaga Listrik', 'Optimalisasi & Otomasi': 'Optimalisasi',
+    'Sistem Kendali Cerdas': 'Kendali Cerdas'
+  };
+  function labelPendek(k) {
+    if (k === 'UTS') return 'Ujian Tengah';
+    if (k === 'UAS') return 'Ujian Akhir';
+    return labelKode(k);
+  }
   function namaMK(cadangan) {
     var seg = decodeURIComponent(location.pathname).split('/');
     for (var k = 0; k < seg.length; k++) if (NAMA_MK.hasOwnProperty(seg[k])) return NAMA_MK[seg[k]];
     return cadangan;
   }
   function labelKode(k) {
-    var m = /^([MP])(\d+)$/.exec(k);
-    if (m) return (m[1] === 'M' ? 'Modul ' : 'Pertemuan ') + m[2];
+    var m = /^M(\d+)$/.exec(k);
+    if (m) return 'Modul ' + m[1];
     if (k === 'UTS') return 'Ujian Tengah Semester';
     if (k === 'UAS') return 'Ujian Akhir Semester';
     return k;
@@ -107,6 +117,9 @@
     if (i < 0) return;
     var kode = t.slice(i + 2).trim(), nama = t.slice(0, i).trim();
     if (!kode) return;
+    /* Kode diseragamkan (keputusan dosen 20 Des 2026): P1 (Pertemuan) ditampilkan M1 (Modul) seperti
+       mata kuliah lain. Teks sumber "NAMA // P1" tidak diubah karena dibaca skrip lain. */
+    kode = kode.replace(/^P(\d+)$/, 'M$1');
     var buat = function (kelas, isi) {
       var e = document.createElement('span');
       e.className = kelas;
@@ -116,8 +129,11 @@
     var ubin = buat('tp-brand-mod', kode);
     if (kode.length > 2) ubin.classList.add('tp-brand-mod-panjang');
     var mk = namaMK(nama), teks = buat('tp-brand-teks');
-    teks.appendChild(buat('tp-brand-mk', mk));
-    teks.appendChild(buat('tp-brand-lbl', labelKode(kode)));
+    var eMk = buat('tp-brand-mk', mk), eLbl = buat('tp-brand-lbl', labelKode(kode));
+    eMk.setAttribute('data-pendek', NAMA_PENDEK[mk] || mk);
+    eLbl.setAttribute('data-pendek', labelPendek(kode));
+    teks.appendChild(eMk);
+    teks.appendChild(eLbl);
     s.textContent = '';
     s.title = mk + ' \u2014 ' + labelKode(kode);
     s.appendChild(ubin);

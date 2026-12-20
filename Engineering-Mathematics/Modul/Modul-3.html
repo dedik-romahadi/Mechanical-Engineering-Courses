@@ -17157,9 +17157,12 @@ table th *{color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;opa
 
 /* v2.7 — merek bilah atas bergaya logo (20 Des 2026, permintaan dosen "lebih menarik" dan
    "bergaya logo"): titik belah ketupat + chip kecil diganti lambang roda gigi kuning (motif Tema
-   Premium) berisi kode (M2, P5, UTS) dengan titik hidup, berputar sedikit saat disorot; di
+   Premium) berisi kode (M2, P5, UTS), berputar sedikit saat disorot (titik putih
+   berdenyut di sudutnya dihapus atas permintaan dosen, 20 Des 2026); di
    sampingnya wordmark dua baris: nama mata kuliah dan label kode ("Pertemuan 2", "Ujian Tengah
-   Semester"). Struktur dibuat ikon.js. Lebar sempit (<= 1260 px) dan ponsel: tinggal lambang. */
+   Semester"). Struktur dibuat ikon.js. Logo + label tampil di semua lebar (keputusan dosen 20 Des
+   2026: "seragamkan semua desainnya seperti ini"); di <= 1260 px dan ponsel hurufnya mengecil dan
+   tab yang tidak muat digulir. */
 #navTop .nav-brand{position:relative;letter-spacing:0!important}
 #navTop .nav-brand .pulse{display:none!important}
 #navTop .nav-brand>span:not(.pulse){display:inline-flex!important;align-items:center;gap:11px;font-size:14px!important;letter-spacing:0!important;line-height:1}
@@ -17175,21 +17178,32 @@ table th *{color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;opa
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M20.33 4.75 L21.44 0.14 L26.56 0.14 L27.67 4.75 L32.35 6.27 L35.96 3.19 L40.10 6.20 L38.29 10.58 L41.18 14.56 L45.90 14.19 L47.49 19.06 L43.45 21.54 L43.45 26.46 L47.49 28.94 L45.90 33.81 L41.18 33.44 L38.29 37.42 L40.10 41.80 L35.96 44.81 L32.35 41.73 L27.67 43.25 L26.56 47.86 L21.44 47.86 L20.33 43.25 L15.65 41.73 L12.04 44.81 L7.90 41.80 L9.71 37.42 L6.82 33.44 L2.10 33.81 L0.51 28.94 L4.55 26.46 L4.55 21.54 L0.51 19.06 L2.10 14.19 L6.82 14.56 L9.71 10.58 L7.90 6.20 L12.04 3.19 L15.65 6.27 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M20.33 4.75 L21.44 0.14 L26.56 0.14 L27.67 4.75 L32.35 6.27 L35.96 3.19 L40.10 6.20 L38.29 10.58 L41.18 14.56 L45.90 14.19 L47.49 19.06 L43.45 21.54 L43.45 26.46 L47.49 28.94 L45.90 33.81 L41.18 33.44 L38.29 37.42 L40.10 41.80 L35.96 44.81 L32.35 41.73 L27.67 43.25 L26.56 47.86 L21.44 47.86 L20.33 43.25 L15.65 41.73 L12.04 44.81 L7.90 41.80 L9.71 37.42 L6.82 33.44 L2.10 33.81 L0.51 28.94 L4.55 26.46 L4.55 21.54 L0.51 19.06 L2.10 14.19 L6.82 14.56 L9.71 10.58 L7.90 6.20 L12.04 3.19 L15.65 6.27 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
   transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 #navTop .nav-brand:hover .tp-brand-mod::before{transform:rotate(36deg)}
-#navTop .tp-brand-mod::after{content:'';position:absolute;top:1px;right:1px;width:9px;height:9px;border-radius:50%;
-  background:#fff;border:2px solid #111113;box-shadow:none;animation:tpDenyut 2.4s ease-out infinite}
-@keyframes tpDenyut{0%{box-shadow:none}70%,100%{box-shadow:none}}
-@media (prefers-reduced-motion:reduce){#navTop .tp-brand-mod::after{animation:none}#navTop .tp-brand-mod::before{transition:none}}
+@media (prefers-reduced-motion:reduce){#navTop .tp-brand-mod::before{transition:none}}
 #navTop .tp-brand-teks{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
 #navTop .tp-brand-mk{display:block;font-family:'Outfit','Plus Jakarta Sans',sans-serif!important;font-size:16px!important;font-weight:800;
   letter-spacing:.01em;color:#fff!important;-webkit-text-fill-color:#fff!important;white-space:nowrap}
 #navTop .tp-brand-lbl,#navTop .tp-brand-lbl.tp-min{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-size:11px!important;
   font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd60a!important;-webkit-text-fill-color:#ffd60a!important;white-space:nowrap}
 @media (max-width:1200px) and (min-width:701px){#navTop .nav-brand>span:not(.pulse){font-size:14px!important}}
-@media (max-width:1260px){#navTop .tp-brand-teks{display:none}}
+@media (max-width:1260px) and (min-width:701px){
+  #navTop .nav-brand>span:not(.pulse){gap:9px}
+  #navTop .tp-brand-mk{font-size:14px!important}
+  #navTop .tp-brand-teks{gap:4px}
+}
 @media (max-width:700px){
   #navTop .nav-brand>span:not(.pulse){font-size:14px!important}
   #navTop .tp-brand-mod{width:40px;height:40px;font-size:13px!important}
   #navTop .tp-brand-mod.tp-brand-mod-panjang{font-size:10.5px!important}
+  /* Ponsel: merek selebar tetap dengan nama dan label pendek (data-pendek dari ikon.js);
+     tab mengisi sisa ruang dan digulir. */
+  #navTop .nav-brand{flex:0 0 auto}
+  #navTop .nav-brand>span:not(.pulse){gap:8px}
+  #navTop .tp-brand-teks{gap:4px;max-width:104px}
+  #navTop .tp-brand-mk,#navTop .tp-brand-mk.tp-min,#navTop .tp-brand-lbl,#navTop .tp-brand-lbl.tp-min{font-size:0!important;letter-spacing:0;
+    overflow:hidden;text-overflow:ellipsis;max-width:104px}
+  #navTop .tp-brand-mk::before{content:attr(data-pendek);font-size:13px;letter-spacing:.01em}
+  #navTop .tp-brand-lbl::before{content:attr(data-pendek);font-size:10.5px;letter-spacing:.1em}
+  #navTop .nav-tabs{min-width:0;flex:1 1 auto}
   #navTop .tp-brand-mod::before{background:linear-gradient(transparent,transparent),
     linear-gradient(145deg,#fff27a 0%,#ffd60a 45%,#e3b300 100%)}
 }
@@ -17718,14 +17732,24 @@ window.__tpGigi = "<div class=\"hero-waves tp-roda-gigi\"><svg class=\"tp-gigi-k
     'Optimalisasi-dan-Automasi': 'Optimalisasi & Otomasi', 'Pemodelan-Computer-Aided-Design': 'Pemodelan CAD',
     'Sistem-Kendali-Cerdas': 'Sistem Kendali Cerdas', 'Teknik-Tenaga-Listrik': 'Teknik Tenaga Listrik'
   };
+  /* Nama dan label pendek untuk ponsel (dipakai CSS lewat data-pendek). */
+  var NAMA_PENDEK = {
+    'Teknik Tenaga Listrik': 'Tenaga Listrik', 'Optimalisasi & Otomasi': 'Optimalisasi',
+    'Sistem Kendali Cerdas': 'Kendali Cerdas'
+  };
+  function labelPendek(k) {
+    if (k === 'UTS') return 'Ujian Tengah';
+    if (k === 'UAS') return 'Ujian Akhir';
+    return labelKode(k);
+  }
   function namaMK(cadangan) {
     var seg = decodeURIComponent(location.pathname).split('/');
     for (var k = 0; k < seg.length; k++) if (NAMA_MK.hasOwnProperty(seg[k])) return NAMA_MK[seg[k]];
     return cadangan;
   }
   function labelKode(k) {
-    var m = /^([MP])(\d+)$/.exec(k);
-    if (m) return (m[1] === 'M' ? 'Modul ' : 'Pertemuan ') + m[2];
+    var m = /^M(\d+)$/.exec(k);
+    if (m) return 'Modul ' + m[1];
     if (k === 'UTS') return 'Ujian Tengah Semester';
     if (k === 'UAS') return 'Ujian Akhir Semester';
     return k;
@@ -17737,6 +17761,9 @@ window.__tpGigi = "<div class=\"hero-waves tp-roda-gigi\"><svg class=\"tp-gigi-k
     if (i < 0) return;
     var kode = t.slice(i + 2).trim(), nama = t.slice(0, i).trim();
     if (!kode) return;
+    /* Kode diseragamkan (keputusan dosen 20 Des 2026): P1 (Pertemuan) ditampilkan M1 (Modul) seperti
+       mata kuliah lain. Teks sumber "NAMA // P1" tidak diubah karena dibaca skrip lain. */
+    kode = kode.replace(/^P(\d+)$/, 'M$1');
     var buat = function (kelas, isi) {
       var e = document.createElement('span');
       e.className = kelas;
@@ -17746,8 +17773,11 @@ window.__tpGigi = "<div class=\"hero-waves tp-roda-gigi\"><svg class=\"tp-gigi-k
     var ubin = buat('tp-brand-mod', kode);
     if (kode.length > 2) ubin.classList.add('tp-brand-mod-panjang');
     var mk = namaMK(nama), teks = buat('tp-brand-teks');
-    teks.appendChild(buat('tp-brand-mk', mk));
-    teks.appendChild(buat('tp-brand-lbl', labelKode(kode)));
+    var eMk = buat('tp-brand-mk', mk), eLbl = buat('tp-brand-lbl', labelKode(kode));
+    eMk.setAttribute('data-pendek', NAMA_PENDEK[mk] || mk);
+    eLbl.setAttribute('data-pendek', labelPendek(kode));
+    teks.appendChild(eMk);
+    teks.appendChild(eLbl);
     s.textContent = '';
     s.title = mk + ' \u2014 ' + labelKode(kode);
     s.appendChild(ubin);
