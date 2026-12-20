@@ -80,19 +80,48 @@
     }
   }
 
-  /* Merek bilah atas "NAMA // KODE": kode (M1, P2, UTS) dipisah ke chip .tp-brand-mod. */
+  /* Merek bilah atas "NAMA // KODE" menjadi logo: lambang roda gigi kuning berisi kode
+     (.tp-brand-mod, bertitik hidup) dan wordmark dua baris: nama mata kuliah (.tp-brand-mk) dan
+     label kode (.tp-brand-lbl). Nama diambil dari folder mata kuliah di alamat halaman. */
+  var NAMA_MK = {
+    'Engineering-Mathematics': 'Matematika 4', 'Getaran-Mekanik': 'Getaran Mekanik',
+    'Optimalisasi-dan-Automasi': 'Optimalisasi & Otomasi', 'Pemodelan-Computer-Aided-Design': 'Pemodelan CAD',
+    'Sistem-Kendali-Cerdas': 'Sistem Kendali Cerdas', 'Teknik-Tenaga-Listrik': 'Teknik Tenaga Listrik'
+  };
+  function namaMK(cadangan) {
+    var seg = decodeURIComponent(location.pathname).split('/');
+    for (var k = 0; k < seg.length; k++) if (NAMA_MK.hasOwnProperty(seg[k])) return NAMA_MK[seg[k]];
+    return cadangan;
+  }
+  function labelKode(k) {
+    var m = /^([MP])(\d+)$/.exec(k);
+    if (m) return (m[1] === 'M' ? 'Modul ' : 'Pertemuan ') + m[2];
+    if (k === 'UTS') return 'Ujian Tengah Semester';
+    if (k === 'UAS') return 'Ujian Akhir Semester';
+    return k;
+  }
   function merek() {
     var s = document.querySelector('#navTop .nav-brand > span:not(.pulse)');
     if (!s || s.querySelector('.tp-brand-mod')) return;
     var t = s.textContent, i = t.lastIndexOf('//');
     if (i < 0) return;
-    var kode = t.slice(i + 2).trim();
+    var kode = t.slice(i + 2).trim(), nama = t.slice(0, i).trim();
     if (!kode) return;
-    s.textContent = t.slice(0, i).trim();
-    var c = document.createElement('span');
-    c.className = 'tp-brand-mod';
-    c.textContent = kode;
-    s.appendChild(c);
+    var buat = function (kelas, isi) {
+      var e = document.createElement('span');
+      e.className = kelas;
+      if (isi) e.textContent = isi;
+      return e;
+    };
+    var ubin = buat('tp-brand-mod', kode);
+    if (kode.length > 2) ubin.classList.add('tp-brand-mod-panjang');
+    var mk = namaMK(nama), teks = buat('tp-brand-teks');
+    teks.appendChild(buat('tp-brand-mk', mk));
+    teks.appendChild(buat('tp-brand-lbl', labelKode(kode)));
+    s.textContent = '';
+    s.title = mk + ' \u2014 ' + labelKode(kode);
+    s.appendChild(ubin);
+    s.appendChild(teks);
   }
 
   /* Tab bilah atas yang meluap (layar sempit) digulir: tepi yang masih menyimpan tab dipudarkan
@@ -134,7 +163,7 @@
     }, 520);  /* sesudah transisi warna latar (.3 s) selesai */
   }
 
-  function bersih(kelas) { return (kelas || '').replace(/\s*\btp-(?:teks-gelap|min|emoji-gelap|gulir-kiri|gulir-kanan)\b/g, '').trim(); }
+  function bersih(kelas) { return (kelas || '').replace(/\s*\btp-(?:teks-gelap|min|emoji-gelap|gulir-kiri|gulir-kanan|brand-mod-panjang)\b/g, '').trim(); }
 
   function mulai() {
     merek();
