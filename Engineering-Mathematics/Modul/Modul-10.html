@@ -2606,7 +2606,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-wronskian">Invers L⁻¹</a>
   <a href="#m-ivp">Pecahan Parsial</a>
   <a href="#m-analogi">Aplikasi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2643,8 +2642,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2866,6 +2865,33 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     Penurunan keenam entri di atas dilakukan langsung dari definisi integral tak wajar, biasanya dengan trik substitusi <code>u = st</code> atau integrasi parsial berulang. Saat dipadukan dengan sifat <em>linieritas</em>, satu kombinasi tabel sudah cukup untuk menghitung ekspresi gabungan seperti <code>L{2t³ + 3 cos 2t}</code>, <code>L{4t² − 3 sin 2t}</code>, atau \(\mathcal{L}\{\sin 3t + 2e^{3t}\}\). Tabel 10 entri yang ditampilkan di atas merupakan perluasan dari enam entri dasar ini, empat entri tambahan (<code>sinh</code>, <code>cosh</code>, \(t^{n} \cdot e^{at}\), \(e^{at} \cdot \sin/\cos\)) berasal dari penerapan <strong>sifat pergeseran sumbu s</strong> (first-shifting theorem) yang dibahas di Bagian 03.
   </p>
 
+  <!-- Animasi 1: Laplace Pairs Visualizer (M10-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 1 — Laplace Pairs: f(t) ↔ F(s) Side-by-Side Visualizer</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m10cvLapTable" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih Laplace pair (preset push buttons):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="m10pair-pbtn" onclick="window.m10SetPair('exp')" data-p="exp" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,107,179,.4);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">e<sup>−2t</sup> ↔ 1/(s+2) ✓</button>
+            <button class="m10pair-pbtn" onclick="window.m10SetPair('sin')" data-p="sin" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">sin(2t) ↔ 2/(\(s^2\)+4)</button>
+            <button class="m10pair-pbtn" onclick="window.m10SetPair('cos')" data-p="cos" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">cos(2t) ↔ s/(\(s^2\)+4)</button>
+            <button class="m10pair-pbtn" onclick="window.m10SetPair('t')" data-p="t" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">t ↔ 1/\(s^2\)</button>
+            <button class="m10pair-pbtn" onclick="window.m10SetPair('damp')" data-p="damp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">e<sup>−t</sup>·sin(2t)</button>
+          </div>
+        </div>
+      </div>
+      <div id="m10LapTableInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Layout split: kiri = <em>f(t)</em> di domain waktu, kanan = magnitude <em>|F(s)|</em> di s-plane (heatmap). Pole F(s) tampil sebagai bright spot. <strong>Insight kunci:</strong> Setiap fungsi waktu punya signature di s-plane berupa lokasi pole. Ini fondasi untuk identifikasi sistem dari frequency response.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Tabel Transformasi Laplace — Fungsi Dasar yang Wajib Dihafal</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2940,6 +2966,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Strategi pakai sifat:</strong> <strong>(1)</strong> Identifikasi fungsi dasar (eksp, sin, cos, polinomial). <strong>(2)</strong> Cek apakah ada faktor \(e^{at}\) (gunakan first shift). <strong>(3)</strong> Cek apakah ada Heaviside H(t−a) (gunakan second shift). <strong>(4)</strong> Cek apakah ada faktor t (gunakan multiplikasi t). <strong>(5)</strong> Bila kompleks, pecah fungsi jadi jumlah term sederhana via linieritas. SymPy <code>sp.laplace_transform(f, t, s)</code> sebagai backup verifikasi.
+  </div>
+
+  <!-- Animasi 2: Toggle Shift Theorem (M10-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi \(2\;\text{---}\) Shift Theorems: First Shift \(\mathcal{L}\{e^{at} \cdot f(t)\} = F(s-a)\) (Toggle)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m10cvShift" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
+            Theorem:
+            <button type="button" onclick="window.m10ToggleShift()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+              <span id="m10_shift_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
+                <span id="m10_shift_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
+              </span>
+              <span id="m10_shift_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">FIRST SHIFT: \(\mathcal{L}\{e^{at} \cdot f(t)\} = F(s-a)\)</span>
+            </button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Shift parameter <strong>a</strong> — <span class="ctrl-val" id="m10_a_v">1.00</span></label>
+          <input type="range" id="m10_a" min="-2" max="2" step="0.05" value="1.0">
+        </div>
+      </div>
+      <div id="m10ShiftInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> <strong>FIRST SHIFT</strong> (s-shift): mengalikan f(t) dengan \(e^{at}\) menggeser F(s) menjadi F(s−a). Visualisasi: pole sin(2t)/(\(s^2\)+4) di s = ±2i, setelah dikalikan \(e^{at}\) menjadi pole di s = a ± 2i (geser horizontal sebesar a). <strong>SECOND SHIFT</strong> (t-shift): f(t−c)·u(t−c) ↔ e<sup>−cs</sup>·F(s), translasi waktu menjadi pengalian eksponensial di s-domain.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Sifat-Sifat Laplace — Linieritas, Shift, Skala</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
@@ -3289,6 +3347,32 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     Pendekatan dekomposisi serupa dapat dipadukan dengan <strong>first-shifting theorem</strong> untuk kasus seperti \(\mathcal{L}^{-1}\{1/[s^2(s^2 - 4s + 5)]\}\). Karena <code>s² − 4s + 5 = (s − 2)² + 1</code>, bentuk ini menghasilkan basis \(e^{2t} \sin t\), lalu integrasi berlapis dua kali (sifat \(\mathcal{L}^{-1}\{F(s)/s\} = \int _0^{t} f(u) du\)) memberi solusi akhir berupa kombinasi polinomial-eksponensial. Untuk denominator yang lebih kompleks seperti <code>F(s) = 1/[s³(s² − 5s + 6)]</code>, gunakan dekomposisi pecahan parsial penuh, metode ini setara dengan algoritma <code>sp.apart()</code> di SymPy yang akan dibahas pada Bagian 08.
   </p>
 
+  <!-- Animasi 3: Pole-Zero Plot di s-plane (M10-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi \(3\;\text{---}\) Pole-Zero Plot: Geser Pole, Lihat Response \(y(t)\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m10cvPole" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Pole real <strong>\(\alpha\)</strong> = Re(s) — <span class="ctrl-val" id="m10alphaV">−0.50</span></label>
+          <input type="range" id="m10slAlpha" min="-2" max="1" step="0.05" value="-0.5">
+        </div>
+        <div class="ctrl-group">
+          <label>Pole imag <strong>\(\beta\)</strong> = Im(s) — <span class="ctrl-val" id="m10betaV">2.00</span></label>
+          <input type="range" id="m10slBeta" min="0" max="4" step="0.05" value="2.0">
+        </div>
+        <button class="btn-anim" id="m10btnPole" onclick="window.m10TogglePole()">⏸ PAUSE</button>
+      </div>
+      <div id="m10PoleInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Layout split: kiri = <em>s-plane</em> dengan dua pole konjugat di α ± βi (drag via slider), kanan = <em>response \(y(t) = e^{\alpha t} \cdot \cos(\beta t)\)</em>. <strong>\(\alpha\) &lt; \(0\)</strong>: stable, decay; <strong>\(\alpha = 0\)</strong>: marginal, osilasi pure; <strong>\(\alpha\) &gt; \(0\)</strong>: unstable, growth. <strong>\(\beta\)</strong>: frekuensi osilasi. Inilah peta fundamental sistem dinamis: lokasi pole = karakter response.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Invers Laplace L⁻¹ — Mengembalikan F(s) ke f(t)</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
@@ -3371,6 +3455,41 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     ⚠ <strong>Pitfall pecahan parsial:</strong> <strong>(1) Pastikan derajat numerator &lt; derajat denominator</strong>, bila tidak, lakukan pembagian polinomial dulu. <strong>(2) Untuk akar berulang multiplisitas m, sertakan SEMUA term hingga pangkat m</strong>, tidak boleh skip. <strong>(3) Untuk akar kompleks, JANGAN paksa faktorkan ke akar kompleks</strong>, biarkan denominator quadratic dan lengkapi kuadrat. <strong>(4) Setelah dapat A, B, C, …, verifikasi</strong> dengan substitusi balik. <strong>(5) Untuk denominator orde tinggi (3+), pakai SymPy <code>sp.apart(F, s)</code></strong> sebagai shortcut.
   </div>
 
+  <!-- Animasi 4: Pecahan Parsial Cases (Radio, M10-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 4 — Pecahan Parsial: 4 Kasus Decomposition F(s) → f(t)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m10cvDecomp" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih kasus pecahan parsial (radio):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m10_decomp_radio" id="m10_d1" checked onchange="window.m10SetDecomp('distinct')" style="display:none;">
+            <label for="m10_d1" class="m10-decomp-lbl" data-c="distinct" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">🔵 Real Distinct: 1/((s+1)(s+3)) ✓</label>
+            <input type="radio" name="m10_decomp_radio" id="m10_d2" onchange="window.m10SetDecomp('repeated')" style="display:none;">
+            <label for="m10_d2" class="m10-decomp-lbl" data-c="repeated" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🟣 Real Repeated: 1/(s+2)²</label>
+            <input type="radio" name="m10_decomp_radio" id="m10_d3" onchange="window.m10SetDecomp('complex')" style="display:none;">
+            <label for="m10_d3" class="m10-decomp-lbl" data-c="complex" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🔶 Complex: s/(\(s^2\)+2s+5)</label>
+            <input type="radio" name="m10_decomp_radio" id="m10_d4" onchange="window.m10SetDecomp('mixed')" style="display:none;">
+            <label for="m10_d4" class="m10-decomp-lbl" data-c="mixed" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:#00e09e;">🎯 Mixed: 1/(s(\(s^2\)+1))</label>
+          </div>
+        </div>
+      </div>
+      <div id="m10DecompInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Empat kasus dekomposisi pecahan parsial untuk invers Laplace:
+        (1) <strong>Real Distinct</strong>: F(s) = A/(s+a) + B/(s+b);
+        (2) <strong>Real Repeated</strong>: F(s) = A/(s+a) + B/(s+a)²;
+        (3) <strong>Complex Conjugate</strong>: pakai completing-the-square menjadi (s+α)/((s+α)²+β²);
+        (4) <strong>Mixed</strong>: kombinasi distinct real + complex.
+        Canvas tampilkan F(s) decomposed + corresponding f(t) hasil invers.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Pecahan Parsial — Teknik Wajib untuk Invers Laplace</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
@@ -3415,136 +3534,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Sintesis Pertemuan 11:</strong> <strong>Transformasi Laplace</strong> mengubah PD diferensial menjadi <em>aljabar</em> dengan keuntungan: (1) syarat awal otomatis masuk via rumus turunan, (2) handle input diskontinu (step, impulse, square wave) yang gagal di UC/VoP, (3) sistematik untuk PD orde tinggi dan sistem multi-PD. Workflow 4 langkah: <em>transformasi → solve aljabar → pecahan parsial → invers via tabel</em>. Inilah bahasa universal control theory, sirkuit, sinyal, dan analisis sistem dinamis modern. Penguasaan Laplace = passport ke teknik kendali, DSP, dan analisis frekuensi yang akan dipelajari di mata kuliah lanjut. Bersama dengan UC/VoP/invers operator dari Pertemuan 9–9, kotak alat PD linier sekarang lengkap untuk semua kasus engineering.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Transformasi Laplace di Engineering Modern</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Transformasi Laplace: Pole, Tabel &amp; Aplikasi</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 11 — Transformasi Laplace</strong>: (1) <strong>Pole-Zero Plot di s-plane</strong> dengan response y(t) live, (2) <strong>Laplace Pairs Visualizer</strong> menampilkan f(t) ↔ F(s), (3) <strong>toggle First/Second Shift Theorem</strong> e<sup>at</sup>·f(t) ↔ F(s−a), (4) <strong>radio Pecahan Parsial</strong> 4 kasus (real distinct, repeated, complex, mixed), (5) <strong>dropdown aplikasi engineering</strong> (RLC step, control system, impulse, switching).</p>
-
-  <!-- Animasi 1: Pole-Zero Plot di s-plane (M10-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi \(1\;\text{---}\) Pole-Zero Plot: Geser Pole, Lihat Response \(y(t)\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m10cvPole" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Pole real <strong>\(\alpha\)</strong> = Re(s) — <span class="ctrl-val" id="m10alphaV">−0.50</span></label>
-          <input type="range" id="m10slAlpha" min="-2" max="1" step="0.05" value="-0.5">
-        </div>
-        <div class="ctrl-group">
-          <label>Pole imag <strong>\(\beta\)</strong> = Im(s) — <span class="ctrl-val" id="m10betaV">2.00</span></label>
-          <input type="range" id="m10slBeta" min="0" max="4" step="0.05" value="2.0">
-        </div>
-        <button class="btn-anim" id="m10btnPole" onclick="window.m10TogglePole()">⏸ PAUSE</button>
-      </div>
-      <div id="m10PoleInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Layout split: kiri = <em>s-plane</em> dengan dua pole konjugat di α ± βi (drag via slider), kanan = <em>response \(y(t) = e^{\alpha t} \cdot \cos(\beta t)\)</em>. <strong>\(\alpha\) &lt; \(0\)</strong>: stable, decay; <strong>\(\alpha = 0\)</strong>: marginal, osilasi pure; <strong>\(\alpha\) &gt; \(0\)</strong>: unstable, growth. <strong>\(\beta\)</strong>: frekuensi osilasi. Inilah peta fundamental sistem dinamis: lokasi pole = karakter response.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Laplace Pairs Visualizer (M10-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 2 — Laplace Pairs: f(t) ↔ F(s) Side-by-Side Visualizer</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m10cvLapTable" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih Laplace pair (preset push buttons):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="m10pair-pbtn" onclick="window.m10SetPair('exp')" data-p="exp" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,107,179,.4);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">e<sup>−2t</sup> ↔ 1/(s+2) ✓</button>
-            <button class="m10pair-pbtn" onclick="window.m10SetPair('sin')" data-p="sin" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">sin(2t) ↔ 2/(\(s^2\)+4)</button>
-            <button class="m10pair-pbtn" onclick="window.m10SetPair('cos')" data-p="cos" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">cos(2t) ↔ s/(\(s^2\)+4)</button>
-            <button class="m10pair-pbtn" onclick="window.m10SetPair('t')" data-p="t" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">t ↔ 1/\(s^2\)</button>
-            <button class="m10pair-pbtn" onclick="window.m10SetPair('damp')" data-p="damp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">e<sup>−t</sup>·sin(2t)</button>
-          </div>
-        </div>
-      </div>
-      <div id="m10LapTableInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Layout split: kiri = <em>f(t)</em> di domain waktu, kanan = magnitude <em>|F(s)|</em> di s-plane (heatmap). Pole F(s) tampil sebagai bright spot. <strong>Insight kunci:</strong> Setiap fungsi waktu punya signature di s-plane berupa lokasi pole. Ini fondasi untuk identifikasi sistem dari frequency response.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Toggle Shift Theorem (M10-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi \(3\;\text{---}\) Shift Theorems: First Shift \(\mathcal{L}\{e^{at} \cdot f(t)\} = F(s-a)\) (Toggle)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m10cvShift" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
-            Theorem:
-            <button type="button" onclick="window.m10ToggleShift()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-              <span id="m10_shift_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
-                <span id="m10_shift_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
-              </span>
-              <span id="m10_shift_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">FIRST SHIFT: \(\mathcal{L}\{e^{at} \cdot f(t)\} = F(s-a)\)</span>
-            </button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Shift parameter <strong>a</strong> — <span class="ctrl-val" id="m10_a_v">1.00</span></label>
-          <input type="range" id="m10_a" min="-2" max="2" step="0.05" value="1.0">
-        </div>
-      </div>
-      <div id="m10ShiftInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> <strong>FIRST SHIFT</strong> (s-shift): mengalikan f(t) dengan \(e^{at}\) menggeser F(s) menjadi F(s−a). Visualisasi: pole sin(2t)/(\(s^2\)+4) di s = ±2i, setelah dikalikan \(e^{at}\) menjadi pole di s = a ± 2i (geser horizontal sebesar a). <strong>SECOND SHIFT</strong> (t-shift): f(t−c)·u(t−c) ↔ e<sup>−cs</sup>·F(s), translasi waktu menjadi pengalian eksponensial di s-domain.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Pecahan Parsial Cases (Radio, M10-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Pecahan Parsial: 4 Kasus Decomposition F(s) → f(t)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m10cvDecomp" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih kasus pecahan parsial (radio):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m10_decomp_radio" id="m10_d1" checked onchange="window.m10SetDecomp('distinct')" style="display:none;">
-            <label for="m10_d1" class="m10-decomp-lbl" data-c="distinct" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">🔵 Real Distinct: 1/((s+1)(s+3)) ✓</label>
-            <input type="radio" name="m10_decomp_radio" id="m10_d2" onchange="window.m10SetDecomp('repeated')" style="display:none;">
-            <label for="m10_d2" class="m10-decomp-lbl" data-c="repeated" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🟣 Real Repeated: 1/(s+2)²</label>
-            <input type="radio" name="m10_decomp_radio" id="m10_d3" onchange="window.m10SetDecomp('complex')" style="display:none;">
-            <label for="m10_d3" class="m10-decomp-lbl" data-c="complex" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🔶 Complex: s/(\(s^2\)+2s+5)</label>
-            <input type="radio" name="m10_decomp_radio" id="m10_d4" onchange="window.m10SetDecomp('mixed')" style="display:none;">
-            <label for="m10_d4" class="m10-decomp-lbl" data-c="mixed" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:#00e09e;">🎯 Mixed: 1/(s(\(s^2\)+1))</label>
-          </div>
-        </div>
-      </div>
-      <div id="m10DecompInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Empat kasus dekomposisi pecahan parsial untuk invers Laplace:
-        (1) <strong>Real Distinct</strong>: F(s) = A/(s+a) + B/(s+b);
-        (2) <strong>Real Repeated</strong>: F(s) = A/(s+a) + B/(s+a)²;
-        (3) <strong>Complex Conjugate</strong>: pakai completing-the-square menjadi (s+α)/((s+α)²+β²);
-        (4) <strong>Mixed</strong>: kombinasi distinct real + complex.
-        Canvas tampilkan F(s) decomposed + corresponding f(t) hasil invers.
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 5: Aplikasi Laplace di Engineering (Dropdown, M10-specific) -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3572,15 +3561,14 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Transformasi Laplace: Pole, Tabel &amp;amp; Aplikasi</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Transformasi Laplace di Engineering Modern</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Komputasi Python untuk<br>Transformasi Laplace</h2>
   <p class="section-desc reveal">Python mempercepat workflow Laplace: <code>sympy.laplace_transform()</code> dan <code>sympy.inverse_laplace_transform()</code> handle transformasi simbolik, <code>sympy.apart()</code> untuk pecahan parsial, dan <code>sympy.dsolve()</code> dengan ICS untuk verifikasi. Empat cell di bawah menunjukkan workflow Laplace, invers Laplace, pecahan parsial, dan plot solusi PD.</p>
 
@@ -3795,7 +3783,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     🔬 <strong>Pemetaan Cell SymPy ↔ Topik Konseptual:</strong> Empat cell Python di atas mereproduksi seluruh alur kerja Laplace yang dibahas di Bagian 01–07, derivasi \(\mathcal{L}\{e^{at}\}, \mathcal{L}\{\cos bt\}, \mathcal{L}\{t^{n}\}\) langsung dari definisi integral, penerapan linieritas pada ekspresi gabungan seperti <code>L{2t³ + 3 cos 2t}</code>, first-shifting theorem untuk \(\mathcal{L}\{t^4e^{-3t}\}\) dan \(\mathcal{L}\{(t^3 - 4t^2)e^{2t}\}\), transformasi turunan untuk <code>L{cos² t}</code> dan \(\mathcal{L}\{e^{t}\cos^2 t\}\), hingga invers Laplace dengan teknik dekomposisi numerator, integrasi berlapis, dan pecahan parsial. Gunakan <code>sp.laplace_transform()</code> dan <code>sp.inverse_laplace_transform()</code> di Cell 1 dan 2 sebagai alat verifikasi cepat untuk seluruh latihan tugas.
   </div>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk Transformasi Laplace</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk Transformasi Laplace</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 
@@ -3925,7 +3913,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 10:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 10:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.2);border-left:4px solid var(--cyan);border-radius:12px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px">
@@ -4134,7 +4122,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="info-box" style="margin-bottom:28px">
       <strong>📌 PD Referensi:</strong> &nbsp;<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">y'' + 4y' + 13y = 0</code> &nbsp;dengan IVP&nbsp; <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">y(0) = 1, y'(0) = 0</code><br>
       Polinomial karakteristik <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">P(s) = s² + 4s + 13</code> (lengkapi kuadrat → <code>(s+2)² + 9</code>), pole kompleks <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">s = −2 ± 3j</code><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">PD ref untuk Pertemuan 11 adalah sistem orde 2 underdamped, ideal untuk demo Laplace lengkap: (1) transformasi PD ke aljabar dengan IVP, (2) lengkapi kuadrat di denominator, (3) invers Laplace via first shift theorem. Solusi: <code>Y(s) = (s + 4)/[(s+2)² + 9]</code>; lalu \(y(t) = e^{-2t} \cdot [\cos(3t) + (2/3) \cdot \sin(3t)]\). Gunakan PD ini untuk C1–C7. Lihat <strong>Bagian 10</strong> untuk contoh kode SymPy Laplace.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">PD ref untuk Pertemuan 11 adalah sistem orde 2 underdamped, ideal untuk demo Laplace lengkap: (1) transformasi PD ke aljabar dengan IVP, (2) lengkapi kuadrat di denominator, (3) invers Laplace via first shift theorem. Solusi: <code>Y(s) = (s + 4)/[(s+2)² + 9]</code>; lalu \(y(t) = e^{-2t} \cdot [\cos(3t) + (2/3) \cdot \sin(3t)]\). Gunakan PD ini untuk C1–C7. Lihat <strong>Bagian 09</strong> untuk contoh kode SymPy Laplace.</span>
     </div>
 
     <!-- COMP 1 — L{e^(at)} -->
@@ -4412,7 +4400,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

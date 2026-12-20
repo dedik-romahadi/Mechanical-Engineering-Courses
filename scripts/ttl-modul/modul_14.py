@@ -245,7 +245,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-gs">Gauss–Seidel</a>
   <a href="#m-nr">Newton–Raphson</a>
   <a href="#m-hasil">Hasil &amp; Aplikasi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -356,6 +355,10 @@ def materi():
     isi += tabel(["Elemen Y<sub>bus</sub> sistem contoh", "Susunan", "Nilai (pu)", "Dengan jB/2 = j0,03 tiap ujung", "Dengan R = 0,2X"],
                  [["Y₁₁", "y₁₂ + y₁₃", "−j14", f"−j{ind(14 - 0.06, 2)}", fmtc(1 / complex(0.02, 0.1) + 1 / complex(0.05, 0.25), 3)], ["Y₂₂", "y₁₂ + y₂₃", "−j15", f"−j{ind(15 - 0.06, 2)}", fmtc(1 / complex(0.02, 0.1) + 1 / complex(0.04, 0.2), 3)], ["Y₃₃", "y₁₃ + y₂₃", "−j9", f"−j{ind(9 - 0.06, 2)}", fmtc(1 / complex(0.05, 0.25) + 1 / complex(0.04, 0.2), 3)], ["Y₁₂ = Y₂₁", "−y₁₂", "j10", "j10", fmtc(-1 / complex(0.02, 0.1), 3)], ["Y₁₃ = Y₃₁", "−y₁₃", "j4", "j4", fmtc(-1 / complex(0.05, 0.25), 3)], ["Y₂₃ = Y₃₂", "−y₂₃", "j5", "j5", fmtc(-1 / complex(0.04, 0.2), 3)]])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> shunt hanya menggeser diagonal sedikit (arus pengisian kecil), resistansi menambahkan bagian nyata G pada semua elemen; keduanya diperlukan untuk aliran daya yang teliti tetapi diabaikan pada hubung singkat (Modul 13). Soal C1, C2, dan C11 memakai Persamaan (2).")
+    isi += anim_panel(1, "cyan", r"Menyusun Y<sub>bus</sub> Tiga Bus dengan Aturan Inspeksi", "cvYbus",
+                     [("sl_yb_x12", "v_yb_x12", "X saluran 1–2 (pu)", 0.05, 0.5, 0.01, 0.1, "0.10"), ("sl_yb_x13", "v_yb_x13", "X saluran 1–3 (pu)", 0.05, 0.5, 0.01, 0.25, "0.25"), ("sl_yb_x23", "v_yb_x23", "X saluran 2–3 (pu)", 0.05, 0.5, 0.01, 0.2, "0.20"), ("sl_yb_r", "v_yb_r", "Rasio R/X semua saluran", 0, 0.5, 0.05, 0, "0.00"), ("sl_yb_b", "v_yb_b", "Admitansi pengisian jB/2 tiap ujung (pu)", 0, 0.1, 0.01, 0, "0.00")],
+                     "btnYbus", "toggleYbus", "ybusInfo",
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Kiri jaringan tiga bus dengan bus yang sedang 'diinspeksi' berkedip kuning dan cabang-cabangnya disorot; kanan matriks Y<sub>bus</sub> 3×3 (diagonal kuning, luar-diagonal cyan) beserta besarnya.<br>Amati: (1) <strong style=\"color:var(--cyan)\">R/X = 0</strong>: semua elemen imajiner murni, jumlah baris nol. (2) Naikkan R/X: muncul bagian nyata (konduktansi). (3) Tambahkan jB/2: hanya diagonal berubah, jumlah baris tidak lagi nol. Soal C1, C2, dan C11.")
     m += bagian(2, "m-ybus", "Matriks Admitansi<br>Bus (Y<sub>bus</sub>)",
                 "Semua persamaan aliran daya bertumpu pada satu matriks yang merangkum topologi dan impedansi jaringan: Y<sub>bus</sub>. Persamaan (2) memberi aturan inspeksi untuk menyusunnya langsung dari diagram impedansi, dan Gambar 2 mengerjakannya untuk sistem contoh.",
                 isi, "MATRIKS Y_BUS")
@@ -377,6 +380,10 @@ def materi():
     isi += tabel(["Dua bus (V₁ = 1, |V₂| = 0,96, X = 0,2)", "δ (°)", "P₁₂ (pu)", "Q₂ diterima (pu)", "∂P/∂δ (pu/rad)", "Catatan"],
                  [[f"kasus {i + 1}", ind(d, 0), ind(V1_2B * V2_2B * math.sin(d * DEG) / X_2B, 4), ind((V1_2B * V2_2B * math.cos(d * DEG) - V2_2B ** 2) / X_2B, 4), ind(V1_2B * V2_2B * math.cos(d * DEG) / X_2B, 4), ket] for i, (d, ket) in enumerate([(0, "tanpa aliran P; Q₂ = (V₂ − V₂²)/X: bus 2 menerima Q"), (12, "kasus contoh"), (30, "beban sedang"), (60, "mendekati batas; Jacobian mengecil"), (90, "P<sub>maks</sub>; ∂P/∂δ = 0, NR singular")])])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> menaikkan δ menaikkan P tetapi menurunkan Q yang diterima bus 2 dan menurunkan kemiringan ∂P/∂δ; di 90° kemiringan nol sehingga Newton–Raphson tidak dapat melangkah: batas statis sekaligus batas konvergensi. Soal C3, C4, dan C10 memakai Persamaan (3).")
+    isi += anim_panel(2, "amber", r"Persamaan Aliran Daya Dua Bus: P, Q, dan Rugi terhadap Sudut δ", "cvDuaBus",
+                      [("sl_db_v2", "v_db_v2", "|V₂| (pu)", 0.85, 1.05, 0.01, 0.96, "0.96"), ("sl_db_x", "v_db_x", "X saluran (pu)", 0.05, 0.6, 0.01, 0.2, "0.20"), ("sl_db_r", "v_db_r", "R saluran (pu)", 0, 0.1, 0.005, 0.02, "0.020"), ("sl_db_dmax", "v_db_dmax", "Rentang δ (°)", 20, 90, 5, 40, "40")],
+                      "btnDuaBus", "toggleDuaBus", "duaBusInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Hijau P kirim (tebal) dan terima (putus), kuning Q kirim dan terima, merah rugi (×10) terhadap sudut δ; garis vertikal berjalan menandai δ saat ini dengan nilainya.<br>Amati: (1) <strong style=\"color:var(--amber)\">R = 0</strong>: P kirim = P terima (tanpa rugi), Q₂ = (V₁V₂ cos δ − V₂²)/X. (2) Rentang 90°: P mencapai maksimum V₁V₂/X. (3) Turunkan |V₂|: Q₂ makin negatif (bus 2 harus memasok Q) — dasar kompensasi. Soal C3, C4, C7, dan C10.")
     m += bagian(3, "m-persamaan", "Persamaan<br>Aliran Daya",
                 "Menggabungkan I = Y<sub>bus</sub> V dengan S = V I<sup>*</sup> menghasilkan persamaan daya tiap bus dalam tegangan dan sudut semua bus: nonlinear, tetapi berstruktur jelas. Persamaan (3) menuliskannya dalam bentuk polar dan bentuk dua bus yang dapat dihitung dengan tangan; Gambar 3 memperlihatkan kurva P–δ dan Q–δ yang menjadi intuisi operator sistem.",
                 isi, "PERSAMAAN ALIRAN DAYA")
@@ -398,6 +405,11 @@ def materi():
     isi += tabel(["Iterasi (sistem contoh, α = 1)", "|V₂| (pu)", "|V₃| (pu)", "Δ|V₂| terhadap iterasi sebelumnya", "Keterangan"],
                  [[str(k), ind(HIST[k][0], 5), ind(HIST[k][1], 5), ("—" if k == 0 else f"{abs(HIST[k][0] - HIST[k - 1][0]):.1e}"), ket] for k, ket in [(0, "tebakan datar"), (1, "langkah terbesar"), (2, ""), (3, ""), (5, ""), (10, "≈ konvergen 10⁻⁴"), (20, "konvergen 10⁻⁶")]])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> selisih antar-iterasi menyusut dengan rasio hampir tetap: itulah konvergensi linear. Untuk tugas, kerjakan iterasi 1 dengan tangan (bilangan kompleks) lalu biarkan Python melanjutkan. Soal C5, C6, C8, dan C13 memakai Persamaan (4).")
+    isi += anim_panel(3, "green", r"Iterasi Gauss–Seidel pada Sistem Tiga Bus Contoh", "cvGaussSeidel",
+                      [("sl_gs_p2", "v_gs_p2", "Beban P₂ (pu)", 0.1, 2.5, 0.05, 0.8, "0.80"), ("sl_gs_q2", "v_gs_q2", "Beban Q₂ (pu)", 0, 1.5, 0.05, 0.4, "0.40"), ("sl_gs_p3", "v_gs_p3", "Beban P₃ (pu)", 0.1, 2.0, 0.05, 0.6, "0.60"), ("sl_gs_alpha", "v_gs_alpha", "Faktor percepatan α", 0.6, 2.0, 0.05, 1.0, "1.00"), ("sl_gs_n", "v_gs_n", "Jumlah iterasi", 2, 40, 1, 12, "12")],
+                      "btnGaussSeidel", "toggleGaussSeidel", "gaussSeidelInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kurva |V₂| (cyan) dan |V₃| (kuning) tiap iterasi digambar bertahap; panel kanan mencatat mismatch |ΔP₂| dan iterasi saat toleransi 10⁻⁴ tercapai.<br>Amati: (1) <strong style=\"color:var(--green)\">α = 1</strong>: konvergensi linear ± 10 iterasi. (2) α = 1,5: lebih cepat; α = 1,9: berosilasi. (3) Naikkan beban P₂ ke > 2 pu: tegangan runtuh dan iterasi tidak konvergen (batas statis). Soal C5, C6, C8, C9, dan C13.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 3 atur beban 0,8 + j0,4 dan 0,6 + j0,3 dengan α = 1 dan cocokkan |V₂| iterasi 1 = {ind(HIST[1][0], 4)} dan nilai akhir {ind(abs(V2F), 4)} dengan Bagian 04; lalu cari α yang memberi konvergensi tercepat. Pada Animasi 4 atur P = 1,2, X = 0,3 dan cocokkan urutan δ dengan Gambar 5.")
     m += bagian(4, "m-gs", "Metode<br>Gauss–Seidel",
                 "Cara paling sederhana menyelesaikan persamaan nonlinear adalah menebak, menghitung ulang, dan mengulang sampai tidak berubah. Persamaan (4) menuliskan pembaruan tegangan bus Gauss–Seidel beserta faktor percepatannya, dan Gambar 4 memperlihatkan bagaimana tegangan sistem contoh merapat ke solusi iterasi demi iterasi.",
                 isi, "GAUSS–SEIDEL")
@@ -424,6 +436,10 @@ def materi():
         ["Sweep radial (Modul 12)", "murah", "2–5", "penuh (AC)", "distribusi radial ribuan bus", "hanya jaringan tanpa loop"],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> pilihan metode mengikuti pertanyaan: hasil operasi teliti → NR/FDLF; ribuan kontingensi dalam hitungan detik → DC; penyulang radial → sweep; sistem kecil untuk belajar → GS. Soal C12 dan C15 memakai Persamaan (5).")
+    isi += anim_panel(4, "pink", r"Newton–Raphson vs Iterasi Titik-Tetap pada Masalah Dua Bus", "cvNewton",
+                      [("sl_nr_p", "v_nr_p", "P terjadwal (pu)", 0.2, 4.0, 0.05, 1.2, "1.20"), ("sl_nr_x", "v_nr_x", "X saluran (pu)", 0.1, 0.6, 0.01, 0.3, "0.30"), ("sl_nr_d0", "v_nr_d0", "Tebakan awal δ⁽⁰⁾ (°)", -30, 80, 1, 0, "0"), ("sl_nr_v2", "v_nr_v2", "|V₂| (pu)", 0.85, 1.05, 0.01, 1.0, "1.00")],
+                      "btnNewton", "toggleNewton", "newtonInfo",
+                      "<strong>📊 Cara Membaca Animasi 4:</strong> Kurva P(δ) cyan, target hijau putus; langkah Newton–Raphson digambar sebagai garis singgung kuning bertahap; panel kanan mencantumkan δ<sub>k</sub> dan mismatch tiap langkah serta jumlah langkah iterasi titik-tetap (lambat) sebagai pembanding.<br>Amati: (1) <strong style=\"color:var(--pink)\">Konvergensi kuadratis</strong>: mismatch 10⁻¹ → 10⁻³ → 10⁻⁷. (2) Tebakan awal 70°: langkah melompat ke sisi lain karena Jacobian kecil. (3) P > V₂/X: tidak ada solusi, NR menyimpang. Soal C10 dan C12.")
     m += bagian(5, "m-nr", "Newton–Raphson, Fast Decoupled,<br>dan Aliran Daya DC",
                 "Gauss–Seidel cukup untuk tiga bus, tetapi sistem ribuan bus memerlukan metode yang konvergen dalam beberapa langkah. Persamaan (5) memperkenalkan Newton–Raphson dengan matriks Jacobian, penyederhanaannya fast decoupled, dan bentuk linearnya aliran daya DC; Gambar 5 memperlihatkan geometri garis singgung yang membuat NR konvergen kuadratis.",
                 isi, "NEWTON–RAPHSON")
@@ -449,29 +465,7 @@ def materi():
                 "Setelah iterasi konvergen, tegangan bus diterjemahkan menjadi aliran tiap cabang, rugi, dan daya slack, lalu dibandingkan dengan batas tegangan dan kapasitas: inilah keluaran yang dipakai operator, perencana, dan konsultan. Persamaan (6) memberi rumus aliran cabang dan neraca daya, dan Gambar 6 merangkum hasil sistem contoh.",
                 isi, "HASIL DAN APLIKASI")
 
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Menyusun Y<sub>bus</sub> Tiga Bus dengan Aturan Inspeksi", "cvYbus",
-                     [("sl_yb_x12", "v_yb_x12", "X saluran 1–2 (pu)", 0.05, 0.5, 0.01, 0.1, "0.10"), ("sl_yb_x13", "v_yb_x13", "X saluran 1–3 (pu)", 0.05, 0.5, 0.01, 0.25, "0.25"), ("sl_yb_x23", "v_yb_x23", "X saluran 2–3 (pu)", 0.05, 0.5, 0.01, 0.2, "0.20"), ("sl_yb_r", "v_yb_r", "Rasio R/X semua saluran", 0, 0.5, 0.05, 0, "0.00"), ("sl_yb_b", "v_yb_b", "Admitansi pengisian jB/2 tiap ujung (pu)", 0, 0.1, 0.01, 0, "0.00")],
-                     "btnYbus", "toggleYbus", "ybusInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Kiri jaringan tiga bus dengan bus yang sedang 'diinspeksi' berkedip kuning dan cabang-cabangnya disorot; kanan matriks Y<sub>bus</sub> 3×3 (diagonal kuning, luar-diagonal cyan) beserta besarnya.<br>Amati: (1) <strong style=\"color:var(--cyan)\">R/X = 0</strong>: semua elemen imajiner murni, jumlah baris nol. (2) Naikkan R/X: muncul bagian nyata (konduktansi). (3) Tambahkan jB/2: hanya diagonal berubah, jumlah baris tidak lagi nol. Soal C1, C2, dan C11.")
-    isi += anim_panel(2, "amber", r"Persamaan Aliran Daya Dua Bus: P, Q, dan Rugi terhadap Sudut δ", "cvDuaBus",
-                      [("sl_db_v2", "v_db_v2", "|V₂| (pu)", 0.85, 1.05, 0.01, 0.96, "0.96"), ("sl_db_x", "v_db_x", "X saluran (pu)", 0.05, 0.6, 0.01, 0.2, "0.20"), ("sl_db_r", "v_db_r", "R saluran (pu)", 0, 0.1, 0.005, 0.02, "0.020"), ("sl_db_dmax", "v_db_dmax", "Rentang δ (°)", 20, 90, 5, 40, "40")],
-                      "btnDuaBus", "toggleDuaBus", "duaBusInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Hijau P kirim (tebal) dan terima (putus), kuning Q kirim dan terima, merah rugi (×10) terhadap sudut δ; garis vertikal berjalan menandai δ saat ini dengan nilainya.<br>Amati: (1) <strong style=\"color:var(--amber)\">R = 0</strong>: P kirim = P terima (tanpa rugi), Q₂ = (V₁V₂ cos δ − V₂²)/X. (2) Rentang 90°: P mencapai maksimum V₁V₂/X. (3) Turunkan |V₂|: Q₂ makin negatif (bus 2 harus memasok Q) — dasar kompensasi. Soal C3, C4, C7, dan C10.")
-    isi += anim_panel(3, "green", r"Iterasi Gauss–Seidel pada Sistem Tiga Bus Contoh", "cvGaussSeidel",
-                      [("sl_gs_p2", "v_gs_p2", "Beban P₂ (pu)", 0.1, 2.5, 0.05, 0.8, "0.80"), ("sl_gs_q2", "v_gs_q2", "Beban Q₂ (pu)", 0, 1.5, 0.05, 0.4, "0.40"), ("sl_gs_p3", "v_gs_p3", "Beban P₃ (pu)", 0.1, 2.0, 0.05, 0.6, "0.60"), ("sl_gs_alpha", "v_gs_alpha", "Faktor percepatan α", 0.6, 2.0, 0.05, 1.0, "1.00"), ("sl_gs_n", "v_gs_n", "Jumlah iterasi", 2, 40, 1, 12, "12")],
-                      "btnGaussSeidel", "toggleGaussSeidel", "gaussSeidelInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kurva |V₂| (cyan) dan |V₃| (kuning) tiap iterasi digambar bertahap; panel kanan mencatat mismatch |ΔP₂| dan iterasi saat toleransi 10⁻⁴ tercapai.<br>Amati: (1) <strong style=\"color:var(--green)\">α = 1</strong>: konvergensi linear ± 10 iterasi. (2) α = 1,5: lebih cepat; α = 1,9: berosilasi. (3) Naikkan beban P₂ ke > 2 pu: tegangan runtuh dan iterasi tidak konvergen (batas statis). Soal C5, C6, C8, C9, dan C13.")
-    isi += anim_panel(4, "pink", r"Newton–Raphson vs Iterasi Titik-Tetap pada Masalah Dua Bus", "cvNewton",
-                      [("sl_nr_p", "v_nr_p", "P terjadwal (pu)", 0.2, 4.0, 0.05, 1.2, "1.20"), ("sl_nr_x", "v_nr_x", "X saluran (pu)", 0.1, 0.6, 0.01, 0.3, "0.30"), ("sl_nr_d0", "v_nr_d0", "Tebakan awal δ⁽⁰⁾ (°)", -30, 80, 1, 0, "0"), ("sl_nr_v2", "v_nr_v2", "|V₂| (pu)", 0.85, 1.05, 0.01, 1.0, "1.00")],
-                      "btnNewton", "toggleNewton", "newtonInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Kurva P(δ) cyan, target hijau putus; langkah Newton–Raphson digambar sebagai garis singgung kuning bertahap; panel kanan mencantumkan δ<sub>k</sub> dan mismatch tiap langkah serta jumlah langkah iterasi titik-tetap (lambat) sebagai pembanding.<br>Amati: (1) <strong style=\"color:var(--pink)\">Konvergensi kuadratis</strong>: mismatch 10⁻¹ → 10⁻³ → 10⁻⁷. (2) Tebakan awal 70°: langkah melompat ke sisi lain karena Jacobian kecil. (3) P > V₂/X: tidak ada solusi, NR menyimpang. Soal C10 dan C12.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 3 atur beban 0,8 + j0,4 dan 0,6 + j0,3 dengan α = 1 dan cocokkan |V₂| iterasi 1 = {ind(HIST[1][0], 4)} dan nilai akhir {ind(abs(V2F), 4)} dengan Bagian 04; lalu cari α yang memberi konvergensi tercepat. Pada Animasi 4 atur P = 1,2, X = 0,3 dan cocokkan urutan δ dengan Gambar 5.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Aliran Daya",
-                "Susun Y<sub>bus</sub> sambil mengubah impedansi, putar sudut dua bus dan lihat P, Q, dan rugi, jalankan Gauss–Seidel dengan faktor percepatan berbeda, lalu bandingkan Newton–Raphson dengan iterasi titik-tetap. Empat animasi ini memvisualkan Persamaan (2)–(5) pada sistem contoh.",
-                isi, "ANIMASI")
-
-    # 08 — python
+    # 07 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; perhatikan satuan (pu, MW, derajat) dan jumlah desimal yang diminta (banyak soal pu meminta 5 desimal).")
     isi += kode("Cell 1 — Menyusun Y<sub>bus</sub> dan Persamaan Dua Bus", '''import numpy as np
 
@@ -561,7 +555,7 @@ I = (V1 - V2)/Z; print(f"I = {I:.4f} pu, P_rugi = {abs(I)**2*Z.real*100:.4f} MW,
 # soal: iterasi konvergensi linear
 print(f"k = ln(1e-4/0.1)/ln(0.6) = {np.log(1e-4/0.1)/np.log(0.6):.4f} iterasi")''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan Bagian 02–06: Y₁₁ = −j14, P₁₂ (12°) = {ind(P_2B, 4)}, |V₂| iterasi 1 = {ind(HIST[1][0], 4)}, hasil akhir {ind(abs(V2F), 4)}∠{ind(cmath.phase(V2F) / DEG, 2)}°, NR {ind(D_EXACT, 4)}°, δ₂ DC = {ind(D2_DC, 3)}°, S slack {fmtc(S_SLACK, 3)}. Cell 1–4 memuat pola penyelesaian soal Hard C11–C15; ubah angkanya sesuai soal Anda, jangan hanya menyalin.")
-    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut mengerjakan seluruh contoh modul ini: penyusunan Y<sub>bus</sub> dan persamaan dua bus, Gauss–Seidel dengan faktor percepatan, Newton–Raphson dan aliran daya DC, serta aliran cabang dan neraca daya. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
                 isi, "IMPLEMENTASI PYTHON")
 

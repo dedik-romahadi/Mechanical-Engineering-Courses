@@ -2623,9 +2623,9 @@ for (const course of courseRoots) {
     const b0 = html.indexOf("<!-- VIDEO-SIMULASI:BLOK BEGIN");
     const b1 = html.indexOf("<!-- VIDEO-SIMULASI:BLOK END");
     const blokVideo = html.slice(b0, b1);
-    const iAn = html.indexOf('id="m-animasi"');
-    const iPanel = html.indexOf('<div class="anim-panel', iAn);
-    if (!(iAn >= 0 && iAn < b0 && b1 < iPanel)) throw new Error(`VIDEO-SIMULASI: blok di ${rel} harus berada di #m-animasi, sebelum panel animasi pertama`);
+    const iMod = html.indexOf('<div class="page active" id="page-modul">');
+    const iPanel = html.indexOf('<div class="anim-panel', iMod);
+    if (!(iMod >= 0 && iMod < b0 && b1 < iPanel && html.lastIndexOf('<div class="anim-panel', b0) < iMod)) throw new Error(`VIDEO-SIMULASI: blok di ${rel} harus tepat sebelum panel animasi pertama halaman modul`);
     if (/https?:\/\//i.test(blokVideo)) throw new Error(`VIDEO-SIMULASI: blok di ${rel} tidak boleh memuat host luar`);
     if (!html.includes(`'tayang/${vsCourse}/modul-${v.modul}'`)) throw new Error(`VIDEO-SIMULASI: ${rel} tidak memuat penghitung tayang tayang/${vsCourse}/modul-${v.modul}`);
     for (const f of [v.berkas, v.poster]) {

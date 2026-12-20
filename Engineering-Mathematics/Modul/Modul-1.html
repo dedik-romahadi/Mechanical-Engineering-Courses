@@ -2614,7 +2614,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-wronskian">Verifikasi</a>
   <a href="#m-ivp">Solusi Umum</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2651,8 +2650,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2812,6 +2811,37 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Hati-hati!</strong> <code>(y''')²</code> berarti <em>kuadrat dari turunan ketiga</em>, bukan turunan keenam! Pangkat 2 di sini menentukan <strong>derajat</strong>, sedangkan turunan ketiga (<code>'''</code>) menentukan <strong>orde</strong>. Jangan tertukar!
   </div>
 
+  <!-- Animasi 1: Orde & Derajat Visualizer (M1-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 1 — Orde &amp; Derajat: Visualisasi Turunan f(x), f'(x), f''(x), f'''(x)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m1cvOrde" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih fungsi uji <strong>f(x)</strong>, preset push buttons:</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="m1orde-pbtn" onclick="window.m1SetFunc('sin')" data-f="sin" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">sin(x) ✓</button>
+            <button class="m1orde-pbtn" onclick="window.m1SetFunc('exp')" data-f="exp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">e<sup>x/2</sup></button>
+            <button class="m1orde-pbtn" onclick="window.m1SetFunc('poly')" data-f="poly" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">\(x^3\) − 2x</button>
+            <button class="m1orde-pbtn" onclick="window.m1SetFunc('damp')" data-f="damp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">e<sup>−x/3</sup>·sin(x)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Tampilkan turunan ke-<strong>n</strong> — <span class="ctrl-val" id="m1OrdeN">3</span></label>
+          <input type="range" id="m1slOrde" min="1" max="3" step="1" value="3">
+        </div>
+        <button class="btn-anim" id="m1btnOrde" onclick="window.m1ToggleOrde()">⏸ PAUSE</button>
+      </div>
+      <div id="m1OrdeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Setiap kurva = turunan ke-n dari f(x). Garis biru = f, hijau = f', amber = f'', pink = f'''. <strong>Orde PD</strong> = pangkat turunan tertinggi yang muncul. Bola putih bergerak menyusuri kurva untuk visualisasi perubahan slope vs nilai vs lengkung. Coba pilih sin(x): perhatikan bagaimana turunannya bergeser fase 90° tiap orde, pola sinusoidal "berputar" via diferensiasi.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Orde &amp;amp; Derajat Persamaan Diferensial</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2862,6 +2892,34 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Mengapa pembedaan penting?</strong> PD <strong>linier</strong> punya teori kuat, solusi superposisi, persamaan karakteristik, transform Laplace berlaku semua. PD <strong>non-linier</strong> umumnya tidak punya solusi analitik dan harus diselesaikan secara numerik. Sebagian besar metode di Matematika 4 berlaku <em>hanya</em> untuk PD linier.
+  </div>
+
+  <!-- Animasi 2: Linier vs Non-Linier toggle (M1-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 2 — Linier vs Non-Linier (Toggle): Bandingkan Perilaku</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m1cvLin" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
+            Tipe PD:
+            <button type="button" onclick="window.m1ToggleLin()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+              <span id="m1_lin_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
+                <span id="m1_lin_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
+              </span>
+              <span id="m1_lin_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">LINIER: \(y' + 2y = x\) (closed-form ada)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="m1LinInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Toggle membandingkan dua PD nyata. <strong>Linier</strong> (y' + 2y = x): solusi rapi y(x) = (x − ½)/1 + Ce<sup>−2x</sup>, kombinasi linier dari solusi homogen. <strong>Non-Linier</strong> (y' = \(y^2\)): solusi y(x) = 1/(C − x) yang <em>blow up</em> ke ∞ pada x = C. Inilah ciri non-linieritas: solusi bisa singular dalam waktu hingga, dan superposition tidak berlaku.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>PD Linier vs Non-Linier</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
@@ -2967,6 +3025,39 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Strategi Penyelesaian:</strong> PD <strong>linier homogen koefisien konstan</strong> adalah yang termudah, ada metode standar persamaan karakteristik. PD <strong>Cauchy</strong> (variabel khusus) bisa diubah jadi koefisien konstan via substitusi. PD koefisien variabel umum biasanya butuh metode advanced seperti Laplace, deret pangkat, atau numerik.
+  </div>
+
+  <!-- Animasi 3: Klasifikasi Builder (M1-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 3 — Klasifikasi PD: Pilih Ciri-ciri, Lihat Hasilnya</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m1cvKlas" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Orde — <span class="ctrl-val" id="m1KlasOrde">2</span></label>
+          <input type="range" id="m1slKlasOrde" min="1" max="4" step="1" value="2">
+        </div>
+        <div class="ctrl-group">
+          <label>Tipe, <span class="ctrl-val" id="m1KlasTipe">ODE</span></label>
+          <input type="range" id="m1slKlasTipe" min="0" max="1" step="1" value="0">
+        </div>
+        <div class="ctrl-group">
+          <label>Linearity, <span class="ctrl-val" id="m1KlasLin">Linear</span></label>
+          <input type="range" id="m1slKlasLin" min="0" max="1" step="1" value="0">
+        </div>
+        <div class="ctrl-group">
+          <label>Homogenitas, <span class="ctrl-val" id="m1KlasHom">Homogen</span></label>
+          <input type="range" id="m1slKlasHom" min="0" max="1" step="1" value="0">
+        </div>
+      </div>
+      <div id="m1KlasInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Geser keempat slider untuk membangun PD. Canvas menampilkan: (kiri) <em>kartu klasifikasi</em> dengan badge ciri-ciri, (kanan) <em>contoh PD</em> hasil pilihan + grafik solusi tipikal. Kombinasi ekstrem (orde 4 + non-linear + non-homogen) menghasilkan PD sangat kompleks tanpa solusi closed-form. Mulailah dengan kombinasi sederhana dulu.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Koefisien Konstan vs Variabel</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
@@ -3126,6 +3217,36 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     Contoh ini memperkenalkan konsep <strong>penyelesaian implisit</strong> (vs eksplisit), penting menjelang Modul 2 tentang PD eksak &amp; faktor integrasi.
   </p>
 
+  <!-- Animasi 4: Verifikasi Solusi via Substitusi (M1-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 4 — Verifikasi Solusi: Apakah Kandidat Memenuhi PD?</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m1cvVer" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>PD target: \(y'' + y = 0\) , lalu pilih kandidat solusi (radio group):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m1_ver_radio" id="m1_v1" checked onchange="window.m1SetVer('cos')" style="display:none;">
+            <label for="m1_v1" class="m1-ver-lbl" data-c="cos" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">y = cos(x) ✓</label>
+            <input type="radio" name="m1_ver_radio" id="m1_v2" onchange="window.m1SetVer('sin')" style="display:none;">
+            <label for="m1_v2" class="m1-ver-lbl" data-c="sin" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">y = sin(x)</label>
+            <input type="radio" name="m1_ver_radio" id="m1_v3" onchange="window.m1SetVer('exp')" style="display:none;">
+            <label for="m1_v3" class="m1-ver-lbl" data-c="exp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">y = \(e^x\)</label>
+            <input type="radio" name="m1_ver_radio" id="m1_v4" onchange="window.m1SetVer('poly')" style="display:none;">
+            <label for="m1_v4" class="m1-ver-lbl" data-c="poly" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">y = \(x^2\)</label>
+          </div>
+        </div>
+      </div>
+      <div id="m1VerInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Untuk verifikasi, hitung y'' + y dan periksa apakah hasilnya = 0. Canvas menampilkan dua kurva: <em>kurva kandidat \(y(x)\)</em> dan <em>kurva residual R(x) = y'' + y</em>. Jika R(x) ≡ 0 (garis lurus di sumbu), kandidat adalah solusi sejati. Cos(x) dan sin(x), keduanya valid karena sin/cos saling jadi turunan kedua negatifnya. \(e^x\) dan \(x^2\), gagal verifikasi.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Solusi PD &amp;amp; Cara Verifikasi</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
@@ -3211,138 +3332,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Pola Universal:</strong> PD muncul kapan pun ada <strong>perubahan</strong>, perubahan posisi (kinematika), suhu (perpindahan panas), populasi (biologi), tegangan (elektronika), arus (fluida), dsb. Mengklasifikasikan PD (orde, linier/non-linier, koefisien) adalah langkah pertama untuk memilih metode penyelesaian yang tepat.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Pengenalan PD: Klasifikasi &amp; Pengenalan</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 1 — Pengenalan PD</strong>: (1) <strong>Orde &amp; Derajat Visualizer</strong> menampilkan derivatif tingkat 0–3 untuk fungsi uji, (2) <strong>Klasifikasi Builder</strong> membangun PD dari pilihan ciri-ciri, (3) <strong>toggle Linier vs Non-Linier</strong> dengan dua contoh PD nyata, (4) <strong>radio Verifikasi Solusi</strong> menguji apakah kandidat memenuhi PD via substitusi, (5) <strong>dropdown PD Dunia Nyata</strong> menampilkan PD klasik dari fisika, biologi, kimia, dan teknik.</p>
-
-  <!-- Animasi 1: Orde & Derajat Visualizer (M1-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Orde &amp; Derajat: Visualisasi Turunan f(x), f'(x), f''(x), f'''(x)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m1cvOrde" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih fungsi uji <strong>f(x)</strong>, preset push buttons:</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="m1orde-pbtn" onclick="window.m1SetFunc('sin')" data-f="sin" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">sin(x) ✓</button>
-            <button class="m1orde-pbtn" onclick="window.m1SetFunc('exp')" data-f="exp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">e<sup>x/2</sup></button>
-            <button class="m1orde-pbtn" onclick="window.m1SetFunc('poly')" data-f="poly" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">\(x^3\) − 2x</button>
-            <button class="m1orde-pbtn" onclick="window.m1SetFunc('damp')" data-f="damp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">e<sup>−x/3</sup>·sin(x)</button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Tampilkan turunan ke-<strong>n</strong> — <span class="ctrl-val" id="m1OrdeN">3</span></label>
-          <input type="range" id="m1slOrde" min="1" max="3" step="1" value="3">
-        </div>
-        <button class="btn-anim" id="m1btnOrde" onclick="window.m1ToggleOrde()">⏸ PAUSE</button>
-      </div>
-      <div id="m1OrdeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Setiap kurva = turunan ke-n dari f(x). Garis biru = f, hijau = f', amber = f'', pink = f'''. <strong>Orde PD</strong> = pangkat turunan tertinggi yang muncul. Bola putih bergerak menyusuri kurva untuk visualisasi perubahan slope vs nilai vs lengkung. Coba pilih sin(x): perhatikan bagaimana turunannya bergeser fase 90° tiap orde, pola sinusoidal "berputar" via diferensiasi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Klasifikasi Builder (M1-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 2 — Klasifikasi PD: Pilih Ciri-ciri, Lihat Hasilnya</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m1cvKlas" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Orde — <span class="ctrl-val" id="m1KlasOrde">2</span></label>
-          <input type="range" id="m1slKlasOrde" min="1" max="4" step="1" value="2">
-        </div>
-        <div class="ctrl-group">
-          <label>Tipe, <span class="ctrl-val" id="m1KlasTipe">ODE</span></label>
-          <input type="range" id="m1slKlasTipe" min="0" max="1" step="1" value="0">
-        </div>
-        <div class="ctrl-group">
-          <label>Linearity, <span class="ctrl-val" id="m1KlasLin">Linear</span></label>
-          <input type="range" id="m1slKlasLin" min="0" max="1" step="1" value="0">
-        </div>
-        <div class="ctrl-group">
-          <label>Homogenitas, <span class="ctrl-val" id="m1KlasHom">Homogen</span></label>
-          <input type="range" id="m1slKlasHom" min="0" max="1" step="1" value="0">
-        </div>
-      </div>
-      <div id="m1KlasInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Geser keempat slider untuk membangun PD. Canvas menampilkan: (kiri) <em>kartu klasifikasi</em> dengan badge ciri-ciri, (kanan) <em>contoh PD</em> hasil pilihan + grafik solusi tipikal. Kombinasi ekstrem (orde 4 + non-linear + non-homogen) menghasilkan PD sangat kompleks tanpa solusi closed-form. Mulailah dengan kombinasi sederhana dulu.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Linier vs Non-Linier toggle (M1-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — Linier vs Non-Linier (Toggle): Bandingkan Perilaku</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m1cvLin" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
-            Tipe PD:
-            <button type="button" onclick="window.m1ToggleLin()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-              <span id="m1_lin_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
-                <span id="m1_lin_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
-              </span>
-              <span id="m1_lin_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">LINIER: \(y' + 2y = x\) (closed-form ada)</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div id="m1LinInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Toggle membandingkan dua PD nyata. <strong>Linier</strong> (y' + 2y = x): solusi rapi y(x) = (x − ½)/1 + Ce<sup>−2x</sup>, kombinasi linier dari solusi homogen. <strong>Non-Linier</strong> (y' = \(y^2\)): solusi y(x) = 1/(C − x) yang <em>blow up</em> ke ∞ pada x = C. Inilah ciri non-linieritas: solusi bisa singular dalam waktu hingga, dan superposition tidak berlaku.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Verifikasi Solusi via Substitusi (M1-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Verifikasi Solusi: Apakah Kandidat Memenuhi PD?</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m1cvVer" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>PD target: \(y'' + y = 0\) , lalu pilih kandidat solusi (radio group):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m1_ver_radio" id="m1_v1" checked onchange="window.m1SetVer('cos')" style="display:none;">
-            <label for="m1_v1" class="m1-ver-lbl" data-c="cos" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">y = cos(x) ✓</label>
-            <input type="radio" name="m1_ver_radio" id="m1_v2" onchange="window.m1SetVer('sin')" style="display:none;">
-            <label for="m1_v2" class="m1-ver-lbl" data-c="sin" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">y = sin(x)</label>
-            <input type="radio" name="m1_ver_radio" id="m1_v3" onchange="window.m1SetVer('exp')" style="display:none;">
-            <label for="m1_v3" class="m1-ver-lbl" data-c="exp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">y = \(e^x\)</label>
-            <input type="radio" name="m1_ver_radio" id="m1_v4" onchange="window.m1SetVer('poly')" style="display:none;">
-            <label for="m1_v4" class="m1-ver-lbl" data-c="poly" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">y = \(x^2\)</label>
-          </div>
-        </div>
-      </div>
-      <div id="m1VerInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Untuk verifikasi, hitung y'' + y dan periksa apakah hasilnya = 0. Canvas menampilkan dua kurva: <em>kurva kandidat \(y(x)\)</em> dan <em>kurva residual R(x) = y'' + y</em>. Jika R(x) ≡ 0 (garis lurus di sumbu), kandidat adalah solusi sejati. Cos(x) dan sin(x), keduanya valid karena sin/cos saling jadi turunan kedua negatifnya. \(e^x\) dan \(x^2\), gagal verifikasi.
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 5: PD Dunia Nyata Dropdown (M1-specific) -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3370,14 +3359,13 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Pengenalan PD: Klasifikasi &amp;amp; Pengenalan</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Verifikasi PD<br>dengan Python &amp; SymPy</h2>
   <p class="section-desc reveal">Python dengan library <strong>SymPy</strong> dapat memverifikasi solusi PD secara simbolik, silakan turunkan, substitusi, dan sederhanakan otomatis. Berikut implementasi verifikasi tiga contoh dari Bagian 06.</p>
 
@@ -3459,7 +3447,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
     💡 <strong>Catatan workflow simbolik:</strong> Tiga Cell di atas memverifikasi <strong>Contoh 1.1 — 1.2, dan 1.3</strong> dengan SymPy yang menjalankan langkah <em>"turunkan → substitusi → sederhanakan → cek identitas"</em> secara otomatis. Untuk PD eksak <strong>Contoh 1.4</strong> (<code>f(x,y) = x² − 4xy − y³ + c</code> sebagai solusi implisit dari <code>dy/dx = (2x − 4y)/(4x + 3y²)</code>), gunakan <code>sp.diff(f, x)</code> dan <code>sp.diff(f, y)</code> lalu cek apakah \(-f_{x}/f_{y}\) sama dengan ruas kanan PD. Sekuens "verifikasi simbolik" ini akan dipakai berulang di Modul 2 saat membahas faktor integrasi PD eksak.
   </div>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Verifikasi PD dengan Python &amp;amp; SymPy</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Verifikasi PD dengan Python &amp;amp; SymPy</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3574,7 +3562,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 1:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 1:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div class="tip-box reveal" style="margin-bottom:24px">
@@ -4060,7 +4048,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

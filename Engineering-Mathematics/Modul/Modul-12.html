@@ -2606,7 +2606,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-wronskian">Square Wave Periodik</a>
   <a href="#m-ivp">Solve PD Step Input</a>
   <a href="#m-analogi">Aplikasi Switching</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2643,8 +2642,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2886,6 +2885,33 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <br>
 
     <strong style="color:var(--cyan)">✓ Hasil:   \(f(t) = (t - 1) \cdot u(t - 1) - (t - 1) \cdot u(t - 2) - u(t - 2)\)</strong>
+  </div>
+
+  <!-- Animasi 1: Sinyal Builder (M12-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 1 — Sinyal Builder: Komposisi Heaviside H(t−a)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m12cvSignal" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih sinyal yang dibangun dari kombinasi H(t−a):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="m12sig-pbtn" onclick="window.m12SetSignal('rect')" data-s="rect" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">Rectangular Pulse: H(t−1) − H(t−4) ✓</button>
+            <button class="m12sig-pbtn" onclick="window.m12SetSignal('ramp')" data-s="ramp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">Ramp: \(t \cdot H(t)\)</button>
+            <button class="m12sig-pbtn" onclick="window.m12SetSignal('stair')" data-s="stair" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">Staircase: ΣH(t−n)</button>
+            <button class="m12sig-pbtn" onclick="window.m12SetSignal('triangle')" data-s="triangle" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">Triangle Pulse</button>
+          </div>
+        </div>
+        <button class="btn-anim" id="m12btnSig" onclick="window.m12ToggleSig()">⏸ PAUSE</button>
+      </div>
+      <div id="m12SigInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Heaviside H(t−a) adalah <em>building block</em> sinyal diskontinu. Dari kombinasi H(t−a₁), H(t−a₂), ..., kita bisa bangun pulse rectangular, ramp, staircase, dan bentuk arbitrary. Canvas tampilkan sinyal final + komponen H(t−aᵢ) individual (faded). Inilah trick utama: di Laplace, semua bentuk ini menjadi e<sup>−aᵢ·s</sup> per komponen, algebra sederhana.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Visualisasi &amp;amp; Konstruksi Sinyal — Membaca Grafik Heaviside</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
@@ -3149,6 +3175,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong style="color:var(--cyan)">✓ Hasil:   \(y(t) = \sin t - \sin(t - \pi ) \cdot u(t - \pi ) - \cos(t - 2\pi ) \cdot u(t - 2\pi )\)</strong>
   </div>
 
+  <!-- Animasi 2: Toggle Second Shift Theorem (M12-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi \(2\;\text{---}\) Second Shift Theorem: \(f(t-c) \cdot u(t-c) \leftrightarrow e^{-cs} \cdot F(s)\) (Toggle)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m12cvSecondShift" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
+            View:
+            <button type="button" onclick="window.m12ToggleSS()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+              <span id="m12_ss_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
+                <span id="m12_ss_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
+              </span>
+              <span id="m12_ss_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">T-DOMAIN: \(f(t)\) vs \(f(t-c) \cdot u(t-c)\)</span>
+            </button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Delay <strong>c</strong> — <span class="ctrl-val" id="m12cV">2.0</span></label>
+          <input type="range" id="m12slC" min="0" max="5" step="0.1" value="2.0">
+        </div>
+      </div>
+      <div id="m12SSInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Second Shift theorem: <strong>\(f(t-c) \cdot u(t-c) \leftrightarrow e^{-cs} \cdot F(s)\)</strong>. Translasi waktu di t-domain menjadi pengalian eksponensial di s-domain. <strong>T-DOMAIN view</strong>: bandingkan f(t) original dengan f(t−c)·u(t−c) shifted. <strong>S-DOMAIN view</strong>: Bode phase plot, abu-abu = ∠F(jω) asli (0°→−180°), amber = ∠F(jω) − c·ω (makin curam saat c besar). Magnitude |F(jω)| tidak berubah; geser slider c untuk melihat efek pada fase.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Second Shift Theorem — Sinyal Berbentuk dengan Delay</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -3307,6 +3365,31 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     ⚠ <strong>Tips fungsi periodik:</strong> <strong>(1)</strong> Verifikasi periodicity sebelum apply theorem, silakan pastikan f(t) = f(t+T) untuk semua t. <strong>(2)</strong> F₀(s) hanya integral di <em>satu periode</em>, bukan tak hingga. <strong>(3)</strong> Bila satu periode mengandung jump, pakai pulse rectangular dan gabungkan via linieritas. <strong>(4)</strong> Untuk invers Laplace dari F(s) periodik, sering muncul deret geometri di domain t yang dapat ditampilkan via \(\mathcal{L}^{-1}\{1/(1-e^{-Ts})\} = \sum \delta (t-nT)\). <strong>(5)</strong> SymPy ada modul Fourier untuk pecahan periodik, alternatif pendekatan untuk sinyal periodik kompleks.
   </div>
 
+  <!-- Animasi 3: Square Wave & Pulse Train (M12-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 3 — Square Wave &amp; Pulse Train: Slider Periode &amp; Duty Cycle</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m12cvSquare" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Periode <strong>T</strong> — <span class="ctrl-val" id="m12tV">2.0</span></label>
+          <input type="range" id="m12slT" min="0.5" max="4" step="0.1" value="2.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Duty Cycle <strong>D</strong> — <span class="ctrl-val" id="m12dV">0.50</span></label>
+          <input type="range" id="m12slD" min="0.05" max="0.95" step="0.01" value="0.50">
+        </div>
+      </div>
+      <div id="m12SquareInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Square wave / pulse train periode T dan duty cycle D = pulse_width/T. Slider mengontrol kedua. <strong>Konstruksi:</strong> ΣH(t−nT) − H(t−nT−DT) untuk n=0,1,2,... <strong>Average voltage:</strong> \(V_{\text{avg}}\) = \(D \cdot V\)_peak (penting untuk PWM motor control). <strong>Laplace:</strong> per pulse = e<sup>−nTs</sup>·(1−e<sup>−DTs</sup>)/s. Periodic signals memiliki representasi 1/(1−e<sup>−Ts</sup>) di s-domain.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Square Wave &amp;amp; Sinyal Periodik — Pulse Train Berulang</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
@@ -3384,6 +3467,36 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     ⚠ <strong>Tips solve PD dengan Heaviside:</strong> <strong>(1)</strong> Pisahkan term dengan e<sup>−as</sup> dari yang tanpa <em>sebelum</em> invers Laplace. <strong>(2)</strong> Simpan F(s) yang sama untuk multiple steps, lalu hitung sekali, pakai berulang. <strong>(3)</strong> Hasil akhir SELALU berupa fungsi piecewise (mengandung H(t−aᵢ)). Tulis lengkap dengan H untuk klaritas. <strong>(4)</strong> Verifikasi: sebelum step pertama, y(t) hanya bergantung pada IVP. <strong>(5)</strong> SymPy <code>sp.dsolve</code> dengan <code>sp.Heaviside</code> sebagai input langsung memberi solusi piecewise.
   </div>
 
+  <!-- Animasi 4: Step-Input Response Patterns (Radio, M12-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 4 — Step-Input Response: 4 Pattern Berbeda (Radio)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m12cvPDStep" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih input pattern (radio):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m12_pat_radio" id="m12_p1" checked onchange="window.m12SetPattern('single')" style="display:none;">
+            <label for="m12_p1" class="m12-pat-lbl" data-c="single" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">📐 Single Step: u(t−1) ✓</label>
+            <input type="radio" name="m12_pat_radio" id="m12_p2" onchange="window.m12SetPattern('pulse')" style="display:none;">
+            <label for="m12_p2" class="m12-pat-lbl" data-c="pulse" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">📦 Rectangular Pulse</label>
+            <input type="radio" name="m12_pat_radio" id="m12_p3" onchange="window.m12SetPattern('staircase')" style="display:none;">
+            <label for="m12_p3" class="m12-pat-lbl" data-c="staircase" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🪜 Staircase 3 levels</label>
+            <input type="radio" name="m12_pat_radio" id="m12_p4" onchange="window.m12SetPattern('square')" style="display:none;">
+            <label for="m12_p4" class="m12-pat-lbl" data-c="square" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🌊 Square Wave</label>
+          </div>
+        </div>
+      </div>
+      <div id="m12PatInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Sistem orde 2 <code>y'' + 0.4y' + 4y = f(t)</code> dengan 4 input pattern berbeda yang dibangun dari Heaviside. Layout split: kiri = input f(t), kanan = output y(t) (RK4 numerical solver). <strong>Insight:</strong> Linearity → response staircase = jumlah response single step delayed. Square wave excite resonansi jika frekuensi pulse mendekati \(\omega _n\).
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Solve PD dengan Input Step — Workflow End-to-End</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
@@ -3428,130 +3541,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Sintesis Pertemuan 13:</strong> <strong>Fungsi tangga satuan (Heaviside)</strong> adalah <em>language of switching</em>, bahasa matematis untuk semua fenomena diskontinu di engineering. (1) Konstruksi sinyal kompleks dari kombinasi H(t−aᵢ): pulse, step ber-tingkat, square wave, gigi gergaji. (2) Transformasi Laplace memberi rumus yang rapi: \(\mathcal{L}\{H(t-a)\} = e^{-as}/s\), konsisten dengan delay operator. (3) Second shift theorem handle sinyal berbentuk dengan delay. (4) Fungsi periodik diselesaikan via periodicity theorem. (5) Solve PD dengan input switching memberi solusi piecewise yang berisi H di domain waktu. Penguasaan Heaviside = penguasaan analisis sistem dengan input nyata yang penuh switching. Pertemuan 14 akan beralih ke topik selanjutnya yang memperluas kotak peralatan analisis sinyal.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Switching di Engineering — Heaviside dalam Sistem Nyata</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Heaviside, Pulse, Square Wave &amp; PWM</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 13 — Fungsi Tangga Satuan</strong>: (1) <strong>Sinyal Builder</strong> komposisi H(t−a) untuk konstruksi pulse rectangular &amp; ramp, (2) <strong>Pulse Train &amp; Square Wave</strong> dengan slider periode &amp; duty cycle, (3) <strong>toggle Second Shift Theorem</strong> visualisasi t-domain ↔ s-domain, (4) <strong>radio Step-Input Response</strong> 4 patterns (single step, pulse, ramp, staircase), (5) <strong>dropdown PWM Motor Control</strong> dengan duty cycle dan averaged voltage.</p>
-
-  <!-- Animasi 1: Sinyal Builder (M12-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Sinyal Builder: Komposisi Heaviside H(t−a)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m12cvSignal" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih sinyal yang dibangun dari kombinasi H(t−a):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="m12sig-pbtn" onclick="window.m12SetSignal('rect')" data-s="rect" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">Rectangular Pulse: H(t−1) − H(t−4) ✓</button>
-            <button class="m12sig-pbtn" onclick="window.m12SetSignal('ramp')" data-s="ramp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">Ramp: \(t \cdot H(t)\)</button>
-            <button class="m12sig-pbtn" onclick="window.m12SetSignal('stair')" data-s="stair" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">Staircase: ΣH(t−n)</button>
-            <button class="m12sig-pbtn" onclick="window.m12SetSignal('triangle')" data-s="triangle" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">Triangle Pulse</button>
-          </div>
-        </div>
-        <button class="btn-anim" id="m12btnSig" onclick="window.m12ToggleSig()">⏸ PAUSE</button>
-      </div>
-      <div id="m12SigInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Heaviside H(t−a) adalah <em>building block</em> sinyal diskontinu. Dari kombinasi H(t−a₁), H(t−a₂), ..., kita bisa bangun pulse rectangular, ramp, staircase, dan bentuk arbitrary. Canvas tampilkan sinyal final + komponen H(t−aᵢ) individual (faded). Inilah trick utama: di Laplace, semua bentuk ini menjadi e<sup>−aᵢ·s</sup> per komponen, algebra sederhana.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Square Wave & Pulse Train (M12-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 2 — Square Wave &amp; Pulse Train: Slider Periode &amp; Duty Cycle</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m12cvSquare" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Periode <strong>T</strong> — <span class="ctrl-val" id="m12tV">2.0</span></label>
-          <input type="range" id="m12slT" min="0.5" max="4" step="0.1" value="2.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Duty Cycle <strong>D</strong> — <span class="ctrl-val" id="m12dV">0.50</span></label>
-          <input type="range" id="m12slD" min="0.05" max="0.95" step="0.01" value="0.50">
-        </div>
-      </div>
-      <div id="m12SquareInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Square wave / pulse train periode T dan duty cycle D = pulse_width/T. Slider mengontrol kedua. <strong>Konstruksi:</strong> ΣH(t−nT) − H(t−nT−DT) untuk n=0,1,2,... <strong>Average voltage:</strong> \(V_{\text{avg}}\) = \(D \cdot V\)_peak (penting untuk PWM motor control). <strong>Laplace:</strong> per pulse = e<sup>−nTs</sup>·(1−e<sup>−DTs</sup>)/s. Periodic signals memiliki representasi 1/(1−e<sup>−Ts</sup>) di s-domain.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Toggle Second Shift Theorem (M12-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi \(3\;\text{---}\) Second Shift Theorem: \(f(t-c) \cdot u(t-c) \leftrightarrow e^{-cs} \cdot F(s)\) (Toggle)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m12cvSecondShift" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
-            View:
-            <button type="button" onclick="window.m12ToggleSS()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-              <span id="m12_ss_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
-                <span id="m12_ss_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
-              </span>
-              <span id="m12_ss_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">T-DOMAIN: \(f(t)\) vs \(f(t-c) \cdot u(t-c)\)</span>
-            </button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Delay <strong>c</strong> — <span class="ctrl-val" id="m12cV">2.0</span></label>
-          <input type="range" id="m12slC" min="0" max="5" step="0.1" value="2.0">
-        </div>
-      </div>
-      <div id="m12SSInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Second Shift theorem: <strong>\(f(t-c) \cdot u(t-c) \leftrightarrow e^{-cs} \cdot F(s)\)</strong>. Translasi waktu di t-domain menjadi pengalian eksponensial di s-domain. <strong>T-DOMAIN view</strong>: bandingkan f(t) original dengan f(t−c)·u(t−c) shifted. <strong>S-DOMAIN view</strong>: Bode phase plot, abu-abu = ∠F(jω) asli (0°→−180°), amber = ∠F(jω) − c·ω (makin curam saat c besar). Magnitude |F(jω)| tidak berubah; geser slider c untuk melihat efek pada fase.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Step-Input Response Patterns (Radio, M12-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Step-Input Response: 4 Pattern Berbeda (Radio)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m12cvPDStep" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih input pattern (radio):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m12_pat_radio" id="m12_p1" checked onchange="window.m12SetPattern('single')" style="display:none;">
-            <label for="m12_p1" class="m12-pat-lbl" data-c="single" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">📐 Single Step: u(t−1) ✓</label>
-            <input type="radio" name="m12_pat_radio" id="m12_p2" onchange="window.m12SetPattern('pulse')" style="display:none;">
-            <label for="m12_p2" class="m12-pat-lbl" data-c="pulse" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">📦 Rectangular Pulse</label>
-            <input type="radio" name="m12_pat_radio" id="m12_p3" onchange="window.m12SetPattern('staircase')" style="display:none;">
-            <label for="m12_p3" class="m12-pat-lbl" data-c="staircase" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🪜 Staircase 3 levels</label>
-            <input type="radio" name="m12_pat_radio" id="m12_p4" onchange="window.m12SetPattern('square')" style="display:none;">
-            <label for="m12_p4" class="m12-pat-lbl" data-c="square" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🌊 Square Wave</label>
-          </div>
-        </div>
-      </div>
-      <div id="m12PatInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Sistem orde 2 <code>y'' + 0.4y' + 4y = f(t)</code> dengan 4 input pattern berbeda yang dibangun dari Heaviside. Layout split: kiri = input f(t), kanan = output y(t) (RK4 numerical solver). <strong>Insight:</strong> Linearity → response staircase = jumlah response single step delayed. Square wave excite resonansi jika frekuensi pulse mendekati \(\omega _n\).
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 5: Dropdown (Topic-specific) + Signal Trace 1000 samples -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3579,15 +3568,14 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Heaviside, Pulse, Square Wave &amp;amp; PWM</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Switching di Engineering — Heaviside dalam Sistem Nyata</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Komputasi Python untuk<br>Heaviside &amp; Sinyal Switching</h2>
   <p class="section-desc reveal">Python untuk konsep Pertemuan 13: <code>sp.Heaviside</code> untuk konstruksi sinyal piecewise, plotting visualisasi step/pulse/square wave, transformasi Laplace via SymPy, dan solve PD dengan input switching via dsolve. Empat cell menunjukkan workflow lengkap dari konstruksi sinyal hingga solusi y(t) dengan Heaviside.</p>
 
@@ -3939,7 +3927,7 @@ for f in (f53a, f53b, f54):
     Pola yang sama dipakai untuk membangun <em>sequence pulse</em> dan <em>step bertingkat</em> di kasus PWM forum.
   </div>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk Heaviside &amp;amp; Sinyal Switching</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk Heaviside &amp;amp; Sinyal Switching</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 
@@ -4069,7 +4057,7 @@ for f in (f53a, f53b, f54):
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 12:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 12:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.2);border-left:4px solid var(--cyan);border-radius:12px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px">
@@ -4280,7 +4268,7 @@ for f in (f53a, f53b, f54):
     <div class="info-box" style="margin-bottom:28px">
       <strong>📌 Sinyal Referensi:</strong> &nbsp;Pulse rectangular <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">f(t) = 4·[H(t−1) − H(t−5)]</code> (magnitudo 4, aktif 1≤t&lt;5)<br>
       Step bertingkat <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">P(t) = 100·H(t) + 50·H(t−10) − 150·H(t−20)</code> (Bagian 03)<br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Soal-soal komputasi fokus pada konstruksi sinyal Heaviside, transformasi Laplace, dan solving PD dengan input switching. Gunakan SymPy <code>sp.Heaviside</code> dan <code>sp.laplace_transform</code> untuk verifikasi. Untuk plot, gunakan <code>numpy.heaviside(t-a, 1)</code>. Lihat <strong>Bagian 10</strong> untuk contoh kode lengkap.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Soal-soal komputasi fokus pada konstruksi sinyal Heaviside, transformasi Laplace, dan solving PD dengan input switching. Gunakan SymPy <code>sp.Heaviside</code> dan <code>sp.laplace_transform</code> untuk verifikasi. Untuk plot, gunakan <code>numpy.heaviside(t-a, 1)</code>. Lihat <strong>Bagian 09</strong> untuk contoh kode lengkap.</span>
     </div>
 
     <!-- COMP 1 — L{H(t-a)} di s tertentu -->
@@ -4558,7 +4546,7 @@ for f in (f53a, f53b, f54):
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

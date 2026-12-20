@@ -1516,3 +1516,30 @@ export const PENJELASAN_ANIMASI = {
       variabel: [["fitness terbaik", "skor kandidat teratas pada tiap generasi"], ["rata-rata populasi", "skor tengah seluruh kandidat, pengukur keragaman yang tersisa"]] },
   },
 };
+
+// Letak tiap panel di halaman (Desember 2026). Dahulu ketiga animasi dan panel
+// Gambar dikumpulkan di satu bagian "Animasi Respons dan Karakteristik Sistem"
+// sesudah seluruh materi, jauh dari konsep yang diperagakannya. Kini tiap panel
+// tampil tepat sesudah sub-bagian yang membahas konsepnya:
+//   "d0".."d8" = sub-bagian materi mendalam ke-0..8 (MATERI[n].deep, urut tampil),
+//   "konsep"   = akhir bagian Konsep yang Wajib Dikuasai,
+//   "turunan"  = akhir bagian Penurunan Rumus dan Contoh Terselesaikan,
+//   "analogi"  = akhir bagian Analogi dan Penerapan Nyata.
+// `panel[k]` untuk Animasi slot k+1 (kanvas siskenAnim{k+1}Canvas{n}); nomor
+// "Animasi N" yang tampil dan nomor Gambar panel mengikuti urutan tampil, jadi
+// generator yang menomorinya, bukan berkas ini.
+export const LETAK_ANIMASI = {
+  2: { panel: ["d0", "d6", "turunan"], grafik: "d8" },
+  3: { panel: ["d0", "d3", "d7"], grafik: "d4" },
+  4: { panel: ["d3", "d6", "d2"], grafik: "d1" },
+  5: { panel: ["d1", "d2", "d3"], grafik: "d5" },
+  6: { panel: ["d0", "d1", "d4"], grafik: "turunan" },
+  7: { panel: ["d1", "d3", "d2"], grafik: "turunan" },
+  8: { panel: ["d0", "d5", "d7"], grafik: "d4" },
+  9: { panel: ["d0", "d1", "d1"], grafik: "d2" },
+  10: { panel: ["d1", "d6", "d3"], grafik: "d8" },
+  11: { panel: ["d0", "d1", "d5"], grafik: "d3" },
+  12: { panel: ["d0", "d0", "d1"], grafik: "d3" },
+  13: { panel: ["d0", "d2", "d2"], grafik: "d3" },
+  14: { panel: ["d0", "d1", "d4"], grafik: "d3" },
+};

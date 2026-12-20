@@ -215,7 +215,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-andongan">Andongan</a>
   <a href="#m-korona">Korona</a>
   <a href="#m-tegangan">Pemilihan Tegangan</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -366,6 +365,10 @@ def materi():
         ["500 kV", "24–26", "28–32", "3,9 m", "3,8 m", "50–70 m"],
     ])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> jumlah piring tidak sebanding tegangan karena distribusi tak merata dan syarat jarak rambat; itulah sebabnya 500 kV memerlukan lebih dari 3,3 kali piring 150 kV. Soal C5, C6, dan C13 memakai Persamaan (3).")
+    isi += anim_panel(1, "amber", r"Distribusi Tegangan pada Rentengan Isolator \(V_{m+1} = (1+k)V_m + k\sum V_j\)", "cvIsolator",
+                      [("sl_is_n", "v_is_n", "Jumlah piring n", 3, 12, 1, 5, "5"), ("sl_is_k", "v_is_k", "Rasio kapasitansi k", 0.02, 0.3, 0.01, 0.11, "0.11"), ("sl_is_v", "v_is_v", "Tegangan saluran (kV)", 70, 500, 5, 150, "150")],
+                      "btnIsolator", "toggleIsolator", "isolatorInfo",
+                      "<strong>📊 Cara Membaca Animasi 1:</strong> Kiri: rentengan dari lengan menara (atas) ke konduktor (bawah), warna makin merah makin terbebani; kanan: tegangan tiap piring dengan piring 1 terdekat konduktor (merah) dan garis rata-rata hijau.<br>Amati: (1) <strong style=\"color:var(--amber)\">Menaikkan k memperburuk ketidakrataan</strong>: piring bawah menanggung makin banyak. (2) Menambah piring menurunkan efisiensi rentengan bila k tetap. (3) k → 0 (cincin perata) membuat semua batang sama. Soal C5, C6, dan C13.")
     m += bagian(3, "m-isolator", "Menara, Kawat Tanah,<br>dan Isolator",
                 "Menara menahan konduktor di ketinggian yang aman, kawat tanah melindunginya dari petir, dan rentengan isolator memisahkan tegangan ratusan kilovolt dari baja yang ditanahkan. Isolator tampak sederhana tetapi menyimpan persoalan medan listrik yang rapi: tegangannya tidak terbagi rata, seperti dirumuskan Persamaan (3) dan diperlihatkan Gambar 4.",
                 isi, "MENARA DAN ISOLATOR")
@@ -391,6 +394,10 @@ def materi():
         ["Gawang 450 m, 30 °C", ind(W_KOND, 1), ind(T_TARIK / 1000, 0), ind(W_KOND * 450 ** 2 / (8 * T_TARIK), 2), ind(H_MENARA - W_KOND * 450 ** 2 / (8 * T_TARIK), 2)],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> andongan tumbuh kuadratis terhadap gawang: memperpanjang gawang dari 350 ke 450 m menambah andongan 65 %, sehingga menara harus lebih tinggi atau lebih rapat. Keadaan suhu maksimum (baris 2) yang menentukan jarak bebas, bukan keadaan pemasangan. Soal C7 dan C15 memakai Persamaan (4).")
+    isi += anim_panel(2, "green", r"Andongan, Gaya Tarik, Suhu, dan Jarak Bebas \(S = wL^2/8T\)", "cvAndongan",
+                      [("sl_an_l", "v_an_l", "Gawang L (m)", 100, 800, 10, 350, "350"), ("sl_an_w", "v_an_w", "Berat konduktor w (N/m)", 3, 30, 0.5, 9, "9.0"), ("sl_an_t", "v_an_t", "Gaya tarik T pada 30 °C (kN)", 5, 80, 0.5, 25, "25.0"), ("sl_an_h", "v_an_h", "Tinggi titik gantung H (m)", 15, 70, 1, 30, "30"), ("sl_an_suhu", "v_an_suhu", "Suhu konduktor (°C)", 10, 90, 1, 30, "30")],
+                      "btnAndongan", "toggleAndongan", "andonganInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Konduktor kuning menggantung antara dua menara; garis biru andongan S, garis hijau jarak bebas ke tanah (merah bila di bawah 8 m). Suhu di atas 30 °C menurunkan tarikan (pendekatan 0,4 kN/°C) dan menambah andongan.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan gawang melipatempatkan andongan</strong>. (2) Menaikkan suhu ke 75–90 °C (arus penuh) memakan jarak bebas 1–2 m. (3) Menaikkan T memperkecil S tetapi dibatasi kekuatan konduktor dan menara. Soal C7 dan C15.")
     m += bagian(4, "m-andongan", "Andongan, Gaya Tarik,<br>dan Jarak Bebas",
                 "Konduktor yang digantung antara dua menara melengkung di bawah beratnya sendiri; seberapa jauh ia melengkung menentukan tinggi menara, jarak bebas ke tanah, dan gaya yang harus ditahan menara serta klem. Persamaan (4) memberi hubungan andongan–gaya tarik dengan pendekatan parabola, dan Gambar 5 memperlihatkan bagaimana suhu mengubahnya.",
                 isi, "ANDONGAN")
@@ -420,6 +427,10 @@ def materi():
         ["4 × ACSR 400, s = 45 cm (D = 11 m)", ind((4 * 1.43 * 45 ** 3) ** 0.25, 2), ind(21.1 * M_KOR * (4 * 1.43 * 45 ** 3) ** 0.25 * math.log(1100 / (4 * 1.43 * 45 ** 3) ** 0.25), 1), ind(21.1 * M_KOR * (4 * 1.43 * 45 ** 3) ** 0.25 * math.log(1100 / (4 * 1.43 * 45 ** 3) ** 0.25) * SQ3, 0), "500 kV"],
     ])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> menggandakan penampang konduktor tunggal hanya menaikkan V<sub>c</sub> sedikit, sedangkan membaginya menjadi berkas dua menaikkannya hampir dua kali: jari-jari efektif berkas tumbuh dengan akar jarak sub-konduktor, bukan dengan luas. Soal C8 dan C14 memakai Persamaan (5)–(6).")
+    isi += anim_panel(3, "pink", r"Korona: Tegangan Kritis Peek, Konduktor Berkas, dan Rugi", "cvKorona",
+                      [("sl_ko_r", "v_ko_r", "Jari-jari sub-konduktor r (cm)", 0.5, 2.5, 0.05, 1.05, "1.05"), ("sl_ko_d", "v_ko_d", "Jarak antar-fasa D (cm)", 200, 1200, 10, 500, "500"), ("sl_ko_m", "v_ko_m", "Faktor permukaan m", 0.7, 1.0, 0.01, 0.87, "0.87"), ("sl_ko_v", "v_ko_v", "Tegangan saluran (kV)", 70, 500, 5, 150, "150"), ("sl_ko_n", "v_ko_n", "Sub-konduktor per berkas", 1, 4, 1, 1, "1")],
+                      "btnKorona", "toggleKorona", "koronaInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kurva merah muda adalah rugi korona Peek terhadap tegangan fasa; garis kuning tegangan kritis V<sub>c</sub>, garis hijau/merah tegangan fasa operasi (berkedip merah bila berkorona). Ikon kanan memperlihatkan berkas.<br>Amati: (1) <strong style=\"color:var(--pink)\">Naikkan tegangan ke 275 kV dengan satu konduktor</strong>: berkorona; ubah berkas ke 2, V<sub>c</sub> melompat di atasnya. (2) Permukaan kasar (m kecil) dan jarak fasa rapat menurunkan V<sub>c</sub>. (3) Readout memberi gradien permukaan yang dipakai standar modern. Soal C8 dan C14.")
     m += bagian(5, "m-korona", "Korona:<br>Tegangan Kritis dan Rugi",
                 "Di atas tegangan tertentu udara di sekeliling konduktor mulai terionisasi: konduktor berpendar ungu, berdesis, membuang daya, dan mengganggu radio. Persamaan (5) memberi tegangan kritis menurut Peek beserta pengaruh permukaan, ketinggian, dan konduktor berkas, dan Persamaan (6) menaksir rugi dayanya; Gambar 6 memperlihatkan mengapa SUTET selalu memakai berkas.",
                 isi, "KORONA")
@@ -448,33 +459,16 @@ def materi():
         ["500 kV", "1 × berkas 4 × ACSR 400", ind(HASIL[500.0][0] / 4, 0), ind(HASIL[500.0][1] * 0.0282 / 429 / (0.0282 / 240) / 4, 2), ind(HASIL[500.0][1] * 0.0282 / 429 / (0.0282 / 240) / 4 / P_EX * 100, 2), "ya (berlebih)"],
     ])
     isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> insinyur mesin di proyek transmisi merancang dan mengawasi menara (struktur baja, pondasi), penarikan konduktor (tabel andongan, tarikan), perangkat keras, dan pengujian mekanis isolator; angka listrik pada tabel di atas menentukan berapa konduktor per fasa dan berapa berat yang harus dipikul menara. Soal C1, C2, C9–C12 memakai Persamaan (1), (7), dan (8).")
+    isi += anim_panel(4, "cyan", r"Rugi Daya terhadap Tingkat Tegangan \(P_{rugi} = 3I^2R\)", "cvRugiTegangan",
+                     [("sl_rt_p", "v_rt_p", "Daya P (MW)", 20, 1000, 10, 300, "300"), ("sl_rt_l", "v_rt_l", "Panjang saluran (km)", 10, 400, 10, 120, "120"), ("sl_rt_r", "v_rt_r", "Resistansi konduktor (Ω/km)", 0.02, 0.3, 0.005, 0.08, "0.080"), ("sl_rt_pf", "v_rt_pf", "Faktor daya", 0.7, 1.0, 0.01, 0.9, "0.90")],
+                     "btnRugiTegangan", "toggleRugiTegangan", "rugiTeganganInfo",
+                     "<strong>📊 Cara Membaca Animasi 4:</strong> Empat batang adalah rugi daya pada 70, 150, 275, dan 500 kV untuk daya, panjang, dan konduktor yang sama; batang merah bila rugi melampaui 10 % daya. Di bawah tiap batang tertulis arus dan efisiensinya.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Menggandakan tegangan membagi rugi empat</strong>. (2) Menggandakan daya melipatempatkan rugi (I²). (3) Panjang dan resistansi konduktor bekerja linear. Soal C1, C2, C9, dan C11.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 4 atur 300 MW, 120 km, 0,08 Ω/km, pf 0,9 dan cocokkan rugi 150 kV = {ind(HASIL[150.0][1], 1)} MW dengan Gambar 2; pada Animasi 2 atur 350 m, 9 N/m, 25 kN, 30 m dan cocokkan S = {ind(SAG, 2)} m dengan Gambar 5; pada Animasi 3 atur r 1,05 cm, D 500 cm, m 0,87, 150 kV dan cocokkan V<sub>c</sub> = {ind(VC_KOR, 1)} kV.")
     m += bagian(6, "m-tegangan", "Pemilihan Tingkat Tegangan<br>dan Rugi Transmisi",
                 "Semua bagian sebelumnya bertemu pada satu keputusan: pada tegangan berapa saluran dibangun. Persamaan (7) memberi penaksir empiris dari daya dan jarak, dan Persamaan (8) memeriksa tiga batas kemampuan saluran: termal, jatuh tegangan, dan kestabilan. Tabel di bagian ini mengulang contoh PLTU 300 MW untuk empat tingkat tegangan.",
                 isi, "PEMILIHAN TEGANGAN")
 
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Rugi Daya terhadap Tingkat Tegangan \(P_{rugi} = 3I^2R\)", "cvRugiTegangan",
-                     [("sl_rt_p", "v_rt_p", "Daya P (MW)", 20, 1000, 10, 300, "300"), ("sl_rt_l", "v_rt_l", "Panjang saluran (km)", 10, 400, 10, 120, "120"), ("sl_rt_r", "v_rt_r", "Resistansi konduktor (Ω/km)", 0.02, 0.3, 0.005, 0.08, "0.080"), ("sl_rt_pf", "v_rt_pf", "Faktor daya", 0.7, 1.0, 0.01, 0.9, "0.90")],
-                     "btnRugiTegangan", "toggleRugiTegangan", "rugiTeganganInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Empat batang adalah rugi daya pada 70, 150, 275, dan 500 kV untuk daya, panjang, dan konduktor yang sama; batang merah bila rugi melampaui 10 % daya. Di bawah tiap batang tertulis arus dan efisiensinya.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Menggandakan tegangan membagi rugi empat</strong>. (2) Menggandakan daya melipatempatkan rugi (I²). (3) Panjang dan resistansi konduktor bekerja linear. Soal C1, C2, C9, dan C11.")
-    isi += anim_panel(2, "amber", r"Distribusi Tegangan pada Rentengan Isolator \(V_{m+1} = (1+k)V_m + k\sum V_j\)", "cvIsolator",
-                      [("sl_is_n", "v_is_n", "Jumlah piring n", 3, 12, 1, 5, "5"), ("sl_is_k", "v_is_k", "Rasio kapasitansi k", 0.02, 0.3, 0.01, 0.11, "0.11"), ("sl_is_v", "v_is_v", "Tegangan saluran (kV)", 70, 500, 5, 150, "150")],
-                      "btnIsolator", "toggleIsolator", "isolatorInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kiri: rentengan dari lengan menara (atas) ke konduktor (bawah), warna makin merah makin terbebani; kanan: tegangan tiap piring dengan piring 1 terdekat konduktor (merah) dan garis rata-rata hijau.<br>Amati: (1) <strong style=\"color:var(--amber)\">Menaikkan k memperburuk ketidakrataan</strong>: piring bawah menanggung makin banyak. (2) Menambah piring menurunkan efisiensi rentengan bila k tetap. (3) k → 0 (cincin perata) membuat semua batang sama. Soal C5, C6, dan C13.")
-    isi += anim_panel(3, "green", r"Andongan, Gaya Tarik, Suhu, dan Jarak Bebas \(S = wL^2/8T\)", "cvAndongan",
-                      [("sl_an_l", "v_an_l", "Gawang L (m)", 100, 800, 10, 350, "350"), ("sl_an_w", "v_an_w", "Berat konduktor w (N/m)", 3, 30, 0.5, 9, "9.0"), ("sl_an_t", "v_an_t", "Gaya tarik T pada 30 °C (kN)", 5, 80, 0.5, 25, "25.0"), ("sl_an_h", "v_an_h", "Tinggi titik gantung H (m)", 15, 70, 1, 30, "30"), ("sl_an_suhu", "v_an_suhu", "Suhu konduktor (°C)", 10, 90, 1, 30, "30")],
-                      "btnAndongan", "toggleAndongan", "andonganInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Konduktor kuning menggantung antara dua menara; garis biru andongan S, garis hijau jarak bebas ke tanah (merah bila di bawah 8 m). Suhu di atas 30 °C menurunkan tarikan (pendekatan 0,4 kN/°C) dan menambah andongan.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan gawang melipatempatkan andongan</strong>. (2) Menaikkan suhu ke 75–90 °C (arus penuh) memakan jarak bebas 1–2 m. (3) Menaikkan T memperkecil S tetapi dibatasi kekuatan konduktor dan menara. Soal C7 dan C15.")
-    isi += anim_panel(4, "pink", r"Korona: Tegangan Kritis Peek, Konduktor Berkas, dan Rugi", "cvKorona",
-                      [("sl_ko_r", "v_ko_r", "Jari-jari sub-konduktor r (cm)", 0.5, 2.5, 0.05, 1.05, "1.05"), ("sl_ko_d", "v_ko_d", "Jarak antar-fasa D (cm)", 200, 1200, 10, 500, "500"), ("sl_ko_m", "v_ko_m", "Faktor permukaan m", 0.7, 1.0, 0.01, 0.87, "0.87"), ("sl_ko_v", "v_ko_v", "Tegangan saluran (kV)", 70, 500, 5, 150, "150"), ("sl_ko_n", "v_ko_n", "Sub-konduktor per berkas", 1, 4, 1, 1, "1")],
-                      "btnKorona", "toggleKorona", "koronaInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Kurva merah muda adalah rugi korona Peek terhadap tegangan fasa; garis kuning tegangan kritis V<sub>c</sub>, garis hijau/merah tegangan fasa operasi (berkedip merah bila berkorona). Ikon kanan memperlihatkan berkas.<br>Amati: (1) <strong style=\"color:var(--pink)\">Naikkan tegangan ke 275 kV dengan satu konduktor</strong>: berkorona; ubah berkas ke 2, V<sub>c</sub> melompat di atasnya. (2) Permukaan kasar (m kecil) dan jarak fasa rapat menurunkan V<sub>c</sub>. (3) Readout memberi gradien permukaan yang dipakai standar modern. Soal C8 dan C14.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur 300 MW, 120 km, 0,08 Ω/km, pf 0,9 dan cocokkan rugi 150 kV = {ind(HASIL[150.0][1], 1)} MW dengan Gambar 2; pada Animasi 3 atur 350 m, 9 N/m, 25 kN, 30 m dan cocokkan S = {ind(SAG, 2)} m dengan Gambar 5; pada Animasi 4 atur r 1,05 cm, D 500 cm, m 0,87, 150 kV dan cocokkan V<sub>c</sub> = {ind(VC_KOR, 1)} kV.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Saluran Transmisi",
-                "Geser daya, tegangan, jumlah piring, gawang, suhu, dan konfigurasi berkas, lalu amati rugi daya, distribusi tegangan isolator, andongan dan jarak bebas, serta tegangan kritis korona. Empat animasi ini memvisualkan Persamaan (1)–(6).",
-                isi, "ANIMASI")
-
-    # 08 — python
+    # 07 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; perhatikan satuan pada label soal (MW, Ω/km, kV, m, mm², kW) dan jangan membulatkan di tengah perhitungan.")
     isi += kode("Cell 1 — Rugi Daya terhadap Tegangan dan Resistansi Konduktor", f'''import numpy as np
 
@@ -542,7 +536,7 @@ for VL in [150, 275]:
 Vf = 275/np.sqrt(3); re = r_eq(2, r)
 print(f"gradien permukaan 275 kV berkas 2 ≈ {{Vf/(re*np.log(D/re)):.2f}} kV/cm (batas praktis ±16–17)")''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan Bagian 02–05: rugi 150 kV {ind(HASIL[150.0][1], 1)} MW, R₇₅ = {ind(R75, 4)} Ω/km, efisiensi rentengan {ind(EFF_ISO, 1)} %, S = {ind(SAG, 2)} m, dan V<sub>c</sub> = {ind(VC_KOR, 1)} kV. Cell 1–4 memuat pola penyelesaian soal Hard C11–C15; ubah angkanya sesuai soal Anda, jangan hanya menyalin.")
-    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut mengerjakan seluruh contoh modul ini: rugi terhadap tegangan dan resistansi konduktor, distribusi tegangan isolator, andongan dengan pengaruh suhu, dan korona dengan konduktor berkas. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
                 isi, "IMPLEMENTASI PYTHON")
 

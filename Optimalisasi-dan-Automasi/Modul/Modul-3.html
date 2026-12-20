@@ -2500,7 +2500,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["(red dashed)", "(kuning
   <a href="#m-storage">Storage &amp; Streaming</a>
   <a href="#m-viz">Visualisasi</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2562,8 +2561,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["(red dashed)", "(kuning
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2668,6 +2667,54 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["(red dashed)", "(kuning
     💡 <strong>Posisi Pertemuan 3 dalam Alur Mata Kuliah:</strong> P1 (memahami sinyal) → P2 (membersihkan dengan filter) → <strong>P3 (Anda di sini)</strong>: bagaimana sinyal sampai ke Anda &amp; bagaimana memvisualisasikannya secara informatif → P4 (preprocessing untuk ML) → P5–P7 (advanced techniques). Tanpa pemahaman akuisisi, Anda hanya jadi konsumen data, tidak bisa diagnose masalah saat data terlihat aneh.
   </div>
 
+  <!-- Animasi 1: 4-Stage DAQ Pipeline -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 1 — Pipeline Lengkap: Sensor → AAF → ADC → Memory</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m3optPipe" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>AAF Cutoff (Hz) — <span class="ctrl-val" id="m3optPipeFc">15</span></label>
+          <input type="range" id="m3optPipeSlFc" min="5" max="40" step="1" value="15">
+        </div>
+      </div>
+      <div id="m3optPipeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> 4 panel showing signal at each pipeline stage. <strong>Stage 1</strong>: Sensor (raw analog with high-freq noise). <strong>Stage 2</strong>: AAF Anti-Aliasing Filter (low-pass to prevent fold-back). <strong>Stage 3</strong>: ADC sampling at Fs (discrete dots). <strong>Stage 4</strong>: Memory (digital array, plotted as bar chart). <strong>Engineering principle</strong>: AAF cutoff harus &lt; Fs/2 untuk prevent aliasing.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 2: Animasi 2 — Empat Tahap Pipeline Akuisisi Data (Dropdown) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 2 — Empat Tahap Pipeline Akuisisi Data (Dropdown)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih (Dropdown):</label>
+          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="sensor">🔌 Sensor, analog signal capture</option>
+            <option value="adc">🔢 ADC, analog-to-digital conversion</option>
+            <option value="storage">💾 Storage, time-series database</option>
+            <option value="analytics">📊 Analytics, visualization & alarming</option>
+          </select>
+        </div>
+      </div>
+      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Pilih tahap pipeline, visualisasi proses transformasi data dari sensor sampai dashboard.<br>
+        <strong>Insight:</strong> Sensor → ADC (sampling + quantization) → Storage (TSDB seperti InfluxDB) → Analytics (Grafana/Power BI). Setiap tahap memperkenalkan latency + kemungkinan error.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="0"><input type="checkbox" disabled aria-describedby="pm-status-0"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Pipeline Akuisisi Data: Dari Sensor ke Analisis</b>.</span><em class="pm-status" id="pm-status-0"></em></label>
 </div>
 
@@ -2740,6 +2787,70 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["(red dashed)", "(kuning
     <div>
       <h4>Kesalahan Konfigurasi ADC yang Umum</h4>
       <p>(1) <strong>Range terlalu lebar</strong>, input 100 mV pada ADC ±10V hanya pakai 1% range → kehilangan 7 bit efektif. Pakai gain amplifier sebelum ADC. (2) <strong>Range terlalu sempit</strong>, clipping/saturation, sinyal terpotong → distorsi parah di FFT. Pastikan headroom ≥ 50%. (3) <strong>Lupa anti-aliasing filter analog</strong>, frekuensi tinggi yang tidak sengaja ditangkap akan ter-fold ke pita rendah, indistinguishable. (4) <strong>Crosstalk antar channel</strong> di multiplexed ADC → channel-channel saling mempengaruhi, solusi: lower scan rate atau pakai simultaneous-sampling ADC.</p>
+    </div>
+  </div>
+
+  <!-- Animasi 3: Sensor Sampling (continuous → discrete) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 3 — Sensor Sampling: Continuous Signal → Discrete Samples</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m3optSensor" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Sample Rate <strong>Fs</strong> Hz — <span class="ctrl-val" id="m3optSensFs">10</span></label>
+          <input type="range" id="m3optSensSlFs" min="2" max="50" step="1" value="10">
+        </div>
+        <button class="btn-anim" id="m3optSensBtn" onclick="window.m3optToggleSens()">⏸ PAUSE</button>
+      </div>
+      <div id="m3optSensInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Kurva continuous (cyan) = sinyal sensor analog. Dot vertikal = sample point yang diambil ADC pada interval 1/Fs detik. Slider mengubah sampling rate. <strong>Lower Fs</strong>: less samples, less detail. <strong>Higher Fs</strong>: more accurate representation. <strong>Trade-off</strong>: high Fs → high storage + processing cost. Engineering goal: Fs minimum yang masih capture sinyal (Nyquist).
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 4: Aliasing Demo (Nyquist) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi \(4\;\text{---}\) Aliasing Demo: Saat \(Fs\) &lt; 2 · Fsignal (Nyquist Theorem)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m3optAlias" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Sample Rate <strong>Fs</strong> Hz — <span class="ctrl-val" id="m3optAlFs">5.0</span></label>
+          <input type="range" id="m3optAlSlFs" min="0.5" max="10" step="0.1" value="5.0">
+        </div>
+      </div>
+      <div id="m3optAlInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Sinyal asli <code>3 Hz</code> (cyan). Sample dots di interval 1/Fs. Reconstructed signal dari samples (red dashed). <strong>Fs &gt; 6 Hz</strong> (Nyquist criterion 2×Fsignal): reconstructed match original ✓. <strong>Fs &lt; 6 Hz</strong>: ALIASING, reconstructed muncul sebagai sinyal palsu frekuensi rendah! Inilah fondasi anti-aliasing filter requirement.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 5: ADC Quantization -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--violet)"></div>
+      <span class="anim-title">Animasi 5 — ADC Quantization: Slider Bit Depth + Error Visualization</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m3optQuant" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Bit Depth <strong>n</strong> — <span class="ctrl-val" id="m3optQbits">4</span></label>
+          <input type="range" id="m3optQslBits" min="2" max="12" step="1" value="4">
+        </div>
+      </div>
+      <div id="m3optQInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Layout split: kiri = analog signal vs quantized staircase (n-bit ADC = 2ⁿ levels). Kanan = quantization error histogram. <strong>n=2 (4 levels)</strong>: heavy staircase, error besar. <strong>n=12 (4096 levels)</strong>: nearly continuous, error minimal (LSB ≈ FullScale/2ⁿ). <strong>SQNR \(\approx 6.02n + 1.76 \text{ dB}\)</strong>: setiap +1 bit = +6 dB SNR. Engineering implication: n=16 untuk audio HiFi, n=24 untuk vibration analysis.
+      </div>
     </div>
   </div>
 
@@ -2955,133 +3066,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["(red dashed)", "(kuning
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Enam Analogi Akuisisi untuk Memori Visual</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Visualisasi Pipeline<br>Akuisisi Data</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 3 — Akuisisi Data</strong>: (1) <strong>Continuous → Sampled</strong> sensor signal dengan slider sample rate, (2) <strong>Aliasing Demo</strong>, Nyquist criterion (Fs &lt; 2·Fsignal = aliasing), (3) <strong>ADC Quantization</strong> dengan slider bit depth + error histogram, (4) <strong>4-Stage Pipeline</strong> Sensor→AAF→ADC→Memory dengan signal di tiap tahap, (5) <strong>dropdown</strong> 4 stage sub-topik.</p>
-
-  <!-- Animasi 1: Sensor Sampling (continuous → discrete) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Sensor Sampling: Continuous Signal → Discrete Samples</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m3optSensor" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Sample Rate <strong>Fs</strong> Hz — <span class="ctrl-val" id="m3optSensFs">10</span></label>
-          <input type="range" id="m3optSensSlFs" min="2" max="50" step="1" value="10">
-        </div>
-        <button class="btn-anim" id="m3optSensBtn" onclick="window.m3optToggleSens()">⏸ PAUSE</button>
-      </div>
-      <div id="m3optSensInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Kurva continuous (cyan) = sinyal sensor analog. Dot vertikal = sample point yang diambil ADC pada interval 1/Fs detik. Slider mengubah sampling rate. <strong>Lower Fs</strong>: less samples, less detail. <strong>Higher Fs</strong>: more accurate representation. <strong>Trade-off</strong>: high Fs → high storage + processing cost. Engineering goal: Fs minimum yang masih capture sinyal (Nyquist).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Aliasing Demo (Nyquist) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi \(2\;\text{---}\) Aliasing Demo: Saat \(Fs\) &lt; 2 · Fsignal (Nyquist Theorem)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m3optAlias" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Sample Rate <strong>Fs</strong> Hz — <span class="ctrl-val" id="m3optAlFs">5.0</span></label>
-          <input type="range" id="m3optAlSlFs" min="0.5" max="10" step="0.1" value="5.0">
-        </div>
-      </div>
-      <div id="m3optAlInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Sinyal asli <code>3 Hz</code> (cyan). Sample dots di interval 1/Fs. Reconstructed signal dari samples (red dashed). <strong>Fs &gt; 6 Hz</strong> (Nyquist criterion 2×Fsignal): reconstructed match original ✓. <strong>Fs &lt; 6 Hz</strong>: ALIASING, reconstructed muncul sebagai sinyal palsu frekuensi rendah! Inilah fondasi anti-aliasing filter requirement.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: ADC Quantization -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--violet)"></div>
-      <span class="anim-title">Animasi 3 — ADC Quantization: Slider Bit Depth + Error Visualization</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m3optQuant" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Bit Depth <strong>n</strong> — <span class="ctrl-val" id="m3optQbits">4</span></label>
-          <input type="range" id="m3optQslBits" min="2" max="12" step="1" value="4">
-        </div>
-      </div>
-      <div id="m3optQInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Layout split: kiri = analog signal vs quantized staircase (n-bit ADC = 2ⁿ levels). Kanan = quantization error histogram. <strong>n=2 (4 levels)</strong>: heavy staircase, error besar. <strong>n=12 (4096 levels)</strong>: nearly continuous, error minimal (LSB ≈ FullScale/2ⁿ). <strong>SQNR \(\approx 6.02n + 1.76 \text{ dB}\)</strong>: setiap +1 bit = +6 dB SNR. Engineering implication: n=16 untuk audio HiFi, n=24 untuk vibration analysis.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: 4-Stage DAQ Pipeline -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 4 — Pipeline Lengkap: Sensor → AAF → ADC → Memory</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m3optPipe" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>AAF Cutoff (Hz) — <span class="ctrl-val" id="m3optPipeFc">15</span></label>
-          <input type="range" id="m3optPipeSlFc" min="5" max="40" step="1" value="15">
-        </div>
-      </div>
-      <div id="m3optPipeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> 4 panel showing signal at each pipeline stage. <strong>Stage 1</strong>: Sensor (raw analog with high-freq noise). <strong>Stage 2</strong>: AAF Anti-Aliasing Filter (low-pass to prevent fold-back). <strong>Stage 3</strong>: ADC sampling at Fs (discrete dots). <strong>Stage 4</strong>: Memory (digital array, plotted as bar chart). <strong>Engineering principle</strong>: AAF cutoff harus &lt; Fs/2 untuk prevent aliasing.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Animasi 5 — Empat Tahap Pipeline Akuisisi Data (Dropdown) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Empat Tahap Pipeline Akuisisi Data (Dropdown)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih (Dropdown):</label>
-          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="sensor">🔌 Sensor, analog signal capture</option>
-            <option value="adc">🔢 ADC, analog-to-digital conversion</option>
-            <option value="storage">💾 Storage, time-series database</option>
-            <option value="analytics">📊 Analytics, visualization & alarming</option>
-          </select>
-        </div>
-      </div>
-      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Pilih tahap pipeline, visualisasi proses transformasi data dari sensor sampai dashboard.<br>
-        <strong>Insight:</strong> Sensor → ADC (sampling + quantization) → Storage (TSDB seperti InfluxDB) → Analytics (Grafana/Power BI). Setiap tahap memperkenalkan latency + kemungkinan error.
-      </div>
-    </div>
-  </div>
-
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Visualisasi Pipeline Akuisisi Data</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — APLIKASI AKUISISI DI INDUSTRI ═══ -->
+<!-- ═══ BAGIAN 06 — APLIKASI AKUISISI DI INDUSTRI ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Aplikasi Akuisisi<br>di Industri</h2>
   <p class="section-desc reveal">Mari lihat empat sistem akuisisi data nyata dari industri Indonesia. Setiap kasus mengilustrasikan kombinasi sensor + ADC + storage + visualisasi yang berbeda, menunjukkan bahwa <em>tidak ada satu arsitektur yang cocok untuk semua aplikasi</em>. Gambar 5 mengilustrasikan gagasan ini.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3126,13 +3114,13 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["(red dashed)", "(kuning
     </div>
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Akuisisi di Industri</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Akuisisi di Industri</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — IMPLEMENTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — IMPLEMENTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi<br>di Python</h2>
   <p class="section-desc reveal">Empat cell notebook ini bisa Anda jalankan langsung di Jupyter. Setiap cell membangun pemahaman pipeline akuisisi dan visualisasi yang akan Anda butuhkan di Tugas dan di pertemuan berikutnya. Pastikan environment <code>optoauto</code> sudah aktif (tab Setup Python).</p>
 
@@ -3318,7 +3306,7 @@ for fn in ['vibration_4motors.csv', 'vibration_4motors.parquet', 'vibration_4mot
     💡 <strong>Tugas Tambahan untuk Praktek:</strong> (a) Coba <code>plt.savefig('plot.png', dpi=300, bbox_inches='tight')</code> untuk export publication-quality. (b) Eksperimen dengan plotly untuk versi interaktif: <code>import plotly.express as px; px.line(df)</code>. (c) Setup InfluxDB local + Grafana dashboard untuk pengalaman production tooling. (d) Investigasi <code>scipy.signal.welch</code> untuk averaged power spectral density (lebih stable dari FFT tunggal).
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi di Python</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi di Python</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <hr class="divider">
@@ -3441,7 +3429,7 @@ for fn in ['vibration_4motors.csv', 'vibration_4motors.parquet', 'vibration_4mot
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 3</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3642,7 +3630,7 @@ for fn in ['vibration_4motors.csv', 'vibration_4motors.parquet', 'vibration_4mot
 
     <div class="info-box" style="margin-bottom:28px">
       <strong>📌 Dataset Referensi (dipakai di beberapa soal):</strong><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Simulasi 4 motor pabrik dengan vibration RMS per detik selama 1 jam, sama seperti Cell 1 Bagian 08. Buat di Jupyter sekali, lalu reuse untuk C5–C9.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Simulasi 4 motor pabrik dengan vibration RMS per detik selama 1 jam, sama seperti Cell 1 Bagian 07. Buat di Jupyter sekali, lalu reuse untuk C5–C9.</span>
       <pre style="margin-top:10px;background:#020a18;border:1px solid #1a2840;border-radius:8px;padding:12px 14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#cbd5e1;overflow-x:auto">import numpy as np, pandas as pd
 np.random.seed(42)
 N_motors = 4; N = 3600
@@ -3934,7 +3922,7 @@ df = pd.DataFrame(data, index=pd.date_range('2026-01-01 08:00:00', periods=N, fr
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

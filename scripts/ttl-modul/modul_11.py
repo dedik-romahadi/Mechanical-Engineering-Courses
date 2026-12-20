@@ -236,7 +236,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-gardu">Gardu Distribusi</a>
   <a href="#m-jatuh">Jatuh Tegangan &amp; Rugi</a>
   <a href="#m-rancang">Perancangan JTR</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -357,6 +356,11 @@ def materi():
                   [("R1 900 VA", "0,9 kVA", 0.55, 2.8, 0.9 * 0.55 * 0.9 / 2.8, 0.35), ("R1 1300 VA", "1,3 kVA", 0.5, 2.6, 1.3 * 0.5 * 0.9 / 2.6, 0.38), ("R1 2200 VA", "2,2 kVA", 0.5, 2.4, 2.2 * 0.5 * 0.9 / 2.4, 0.4),
                    ("B2 ruko 5500 VA", "5,5 kVA", 0.7, 1.6, 5.5 * 0.7 * 0.85 / 1.6, 0.5), ("I2 industri kecil 53 kVA", "53 kVA", 0.8, 1.3, 53 * 0.8 * 0.85 / 1.3, 0.6)]])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> 80 rumah 1300 VA tidak memerlukan 104 kVA melainkan ± 18 kW saat puncak gardu; tetapi 20 ruko sudah 41 kW. Angka kolom kelima yang dijumlahkan menjadi kebutuhan gardu dan menentukan trafo (Bagian 04). Soal C1–C4 memakai Persamaan (2).")
+    isi += anim_panel(1, "cyan", r"Kurva Beban Harian Gabungan: Faktor Beban, Rugi, Kebutuhan, dan Keragaman", "cvKurvaBeban",
+                     [("sl_kb_rumah", "v_kb_rumah", "Jumlah rumah (1,3 kW puncak)", 0, 400, 10, 120, "120"), ("sl_kb_ruko", "v_kb_ruko", "Jumlah ruko (5 kW puncak)", 0, 60, 1, 10, "10"), ("sl_kb_ind", "v_kb_ind", "Beban industri (kW puncak)", 0, 500, 10, 100, "100")],
+                     "btnKurvaBeban", "toggleKurvaBeban", "kurvaBebanInfo",
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Area bertumpuk adalah beban rumah (cyan), ruko (kuning), dan industri (ungu) jam demi jam; garis merah jumlahnya, garis hijau putus rata-ratanya. Kotak kanan menghitung keempat faktor Persamaan (2).<br>Amati: (1) <strong style=\"color:var(--cyan)\">Hanya rumah</strong>: puncak malam, faktor beban rendah (± 0,55). (2) Tambahkan ruko dan industri: puncak siang dan malam saling mengisi, faktor beban dan keragaman naik, puncak gabungan lebih kecil daripada jumlah puncak. (3) Readout memberi trafo minimum pada pf 0,9. Soal C1–C4 dan C11.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 cari komposisi rumah/ruko/industri yang memberi faktor beban ≥ 0,7, lalu hitung faktor ruginya dengan Persamaan (2). Pada Animasi 4 atur 300 m, 100 A, pf 0,9, sebaran 0, dan bandingkan ΔV tiap penampang dengan tabel Bagian 05. Pada Animasi 3 cari jumlah seksi minimum agar SAIDI < 5 jam pada 6 gangguan/tahun.")
     m += bagian(2, "m-beban", "Karakteristik Beban:<br>Kebutuhan, Keragaman, Beban, dan Rugi",
                 "Sebelum merancang apa pun, insinyur distribusi harus tahu berapa beban yang sebenarnya akan ditarik, bukan berapa yang terpasang. Empat faktor pada Persamaan (2) menjembatani keduanya dan menentukan ukuran trafo, penyulang, dan rugi tahunan; Gambar 2 memperlihatkan asal-usulnya pada kurva beban harian.",
                 isi, "KARAKTERISTIK BEBAN")
@@ -383,6 +387,14 @@ def materi():
         ["Pasokan ganda pelanggan", "2 GI", "otomatis (ATS) < 1 menit", "< 5 %", "2+", "rumah sakit, data center, industri"],
     ])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> keandalan dibeli dengan jalur dan saklar tambahan; rancangan yang benar memilih konfigurasi menurut nilai beban yang tak tersalurkan (ENS × harga kWh + kerugian pelanggan). Untuk pabrik, kerugian satu jam padam bisa jauh melebihi biaya penyulang kedua. Soal C10 dan C14 memakai Persamaan (3).")
+    isi += anim_panel(2, "amber", r"Konfigurasi Radial, Loop, dan Spindle saat Gangguan: Isolasi Seksi dan Pemulihan", "cvKonfigurasi",
+                      [("sl_kf_mode", "v_kf_mode", "Konfigurasi (0 radial, 1 loop, 2 spindle)", 0, 2, 1, 0, "radial"), ("sl_kf_gangguan", "v_kf_gangguan", "Letak gangguan (fraksi panjang)", 0.02, 0.98, 0.02, 0.55, "55 %"), ("sl_kf_seksi", "v_kf_seksi", "Jumlah seksi (LBS)", 1, 8, 1, 4, "4")],
+                      "btnKonfigurasi", "toggleKonfigurasi", "konfigurasiInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Tiga tahap berulang: gangguan (PMT trip, semua padam), isolasi (LBS di kedua sisi seksi gangguan dibuka, hulu pulih), pemulihan (hilir dipasok dari GI B lewat titik NO atau dari GH lewat penyulang ekspres). Hijau dipasok normal, cyan/kuning dipasok dari arah lain, abu-abu padam.<br>Amati: (1) <strong style=\"color:var(--amber)\">Radial</strong>: hilir tetap padam sampai perbaikan. (2) Ganti ke loop/spindle: hanya seksi gangguan yang menunggu. (3) Tambah seksi: bagian yang padam lama mengecil; readout menghitung SAIDI per kejadian. Soal C10 dan C14.")
+    isi += anim_panel(3, "pink", r"Indeks Keandalan: SAIFI, SAIDI, CAIDI, ASAI, dan ENS terhadap Seksi dan Pasokan Alternatif", "cvKeandalan",
+                      [("sl_kd_freq", "v_kd_freq", "Gangguan per tahun", 1, 12, 1, 6, "6"), ("sl_kd_durasi", "v_kd_durasi", "Lama perbaikan (jam)", 0.5, 6, 0.5, 2.5, "2.5"), ("sl_kd_seksi", "v_kd_seksi", "Jumlah seksi", 1, 6, 1, 1, "1"), ("sl_kd_loop", "v_kd_loop", "Pasokan alternatif (0 tidak, 1 ya)", 0, 1, 1, 0, "tidak"), ("sl_kd_pel", "v_kd_pel", "Jumlah pelanggan", 500, 5000, 100, 2000, "2000")],
+                      "btnKeandalan", "toggleKeandalan", "keandalanInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Batang berwarna indeks penyulang Anda, batang abu-abu pembanding radial satu seksi; isolasi seksi diasumsikan 0,5 jam dan beban rata-rata 1,2 MW.<br>Amati: (1) <strong style=\"color:var(--pink)\">Tambah seksi</strong>: SAIDI turun, SAIFI tetap (PMT tetap trip). (2) Nyalakan pasokan alternatif: hilir pulih 0,5 jam, SAIDI turun tajam. (3) Kurangi gangguan per tahun (pemangkasan pohon, arrester): satu-satunya cara menurunkan SAIFI. Soal C10 dan C14.")
     m += bagian(3, "m-konfigurasi", "Konfigurasi Jaringan<br>dan Indeks Keandalan",
                 "Bentuk jaringan menentukan apa yang terjadi saat satu bagian rusak: pada radial seluruh hilir padam sampai perbaikan selesai, pada loop dan spindle sebagian besar pelanggan dipulihkan dari arah lain dalam hitungan menit. Gambar 3 membandingkan ketiganya, dan Persamaan (3) memberi ukuran keandalan yang dipakai PLN dan regulator: SAIFI, SAIDI, CAIDI, dan energi tak tersalurkan.",
                 isi, "KONFIGURASI DAN KEANDALAN")
@@ -451,33 +463,15 @@ def materi():
                    [("Al 35 mm²", 0.868, "KHA terlampaui, ΔV > 5 %"), ("Al 50 mm²", 0.641, "ΔV merata memenuhi"), ("Al 70 mm² (standar)", 0.443, "aman, rugi rendah"), ("Al 95 mm²", 0.320, "rugi terendah, biaya +30 %")]] +
                   [("Bagi dua jurusan 150 m (Al 50)", SQ3 * 50 * 0.15 * (0.641 * 0.9 + 0.08 * math.sqrt(1 - 0.81)) / 380 * 100, 2 * 3 * 50 ** 2 * 0.641 * 0.15 / 1000, "ΔV ¼, rugi ½: seringkali termurah")]])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> membagi jurusan (atau menambah gardu) memangkas jatuh tegangan empat kali lipat dan rugi separuh dengan kabel yang sama; sebelum memperbesar penampang, periksa dulu apakah letak gardu dan pembagian jurusan sudah optimum. Soal C9 dan C15 memakai Persamaan (6).")
+    isi += anim_panel(4, "green", r"Profil Tegangan dan Rugi Jaringan Tegangan Rendah: Panjang, Arus, Penampang, dan Sebaran Beban", "cvProfilJTR",
+                      [("sl_jt_l", "v_jt_l", "Panjang jurusan (m)", 100, 600, 10, 300, "300"), ("sl_jt_i", "v_jt_i", "Arus pangkal (A)", 20, 200, 5, 80, "80"), ("sl_jt_a", "v_jt_a", "Penampang Al (mm²)", 16, 150, 1, 70, "70"), ("sl_jt_pf", "v_jt_pf", "Faktor daya", 0.7, 1.0, 0.01, 0.9, "0.90"), ("sl_jt_sebar", "v_jt_sebar", "Sebaran beban (0 terpusat ujung, 1 merata)", 0, 1, 0.05, 1, "1.00")],
+                      "btnProfilJTR", "toggleProfilJTR", "profilJTRInfo",
+                      "<strong>📊 Cara Membaca Animasi 4:</strong> Hijau profil tegangan sepanjang jurusan JTR (beban rumah berkedip di bawahnya), merah putus pembanding bila seluruh beban terpusat di ujung, garis merah batas −10 % (342 V).<br>Amati: (1) <strong style=\"color:var(--green)\">Sebaran 1 (merata)</strong>: profil parabola, ΔV setengah dan rugi sepertiga dari terpusat. (2) Perpanjang jurusan ke 600 m atau kecilkan penampang ke 35 mm²: batas terlampaui. (3) Turunkan pf: suku x sin φ kecil di JTR, efeknya sedikit dibandingkan Modul 10. Soal C6, C8, C12, C13, dan C15.")
     m += bagian(6, "m-rancang", "Perancangan JTR:<br>Penampang, Panjang, dan Nilai Rugi",
                 "Rancangan JTR adalah kompromi tiga syarat: penghantar harus kuat mengalirkan arus, tegangan di ujung harus tetap dalam batas, dan rugi energinya harus murah dibandingkan harga kabel. Persamaan (6) menghitung penampang minimum dari batas jatuh tegangan dan nilai rugi tahunan; Gambar 6 memperlihatkan kurva ΔV dan rugi terhadap penampang untuk JTR contoh.",
                 isi, "PERANCANGAN JTR")
 
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Kurva Beban Harian Gabungan: Faktor Beban, Rugi, Kebutuhan, dan Keragaman", "cvKurvaBeban",
-                     [("sl_kb_rumah", "v_kb_rumah", "Jumlah rumah (1,3 kW puncak)", 0, 400, 10, 120, "120"), ("sl_kb_ruko", "v_kb_ruko", "Jumlah ruko (5 kW puncak)", 0, 60, 1, 10, "10"), ("sl_kb_ind", "v_kb_ind", "Beban industri (kW puncak)", 0, 500, 10, 100, "100")],
-                     "btnKurvaBeban", "toggleKurvaBeban", "kurvaBebanInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Area bertumpuk adalah beban rumah (cyan), ruko (kuning), dan industri (ungu) jam demi jam; garis merah jumlahnya, garis hijau putus rata-ratanya. Kotak kanan menghitung keempat faktor Persamaan (2).<br>Amati: (1) <strong style=\"color:var(--cyan)\">Hanya rumah</strong>: puncak malam, faktor beban rendah (± 0,55). (2) Tambahkan ruko dan industri: puncak siang dan malam saling mengisi, faktor beban dan keragaman naik, puncak gabungan lebih kecil daripada jumlah puncak. (3) Readout memberi trafo minimum pada pf 0,9. Soal C1–C4 dan C11.")
-    isi += anim_panel(2, "amber", r"Konfigurasi Radial, Loop, dan Spindle saat Gangguan: Isolasi Seksi dan Pemulihan", "cvKonfigurasi",
-                      [("sl_kf_mode", "v_kf_mode", "Konfigurasi (0 radial, 1 loop, 2 spindle)", 0, 2, 1, 0, "radial"), ("sl_kf_gangguan", "v_kf_gangguan", "Letak gangguan (fraksi panjang)", 0.02, 0.98, 0.02, 0.55, "55 %"), ("sl_kf_seksi", "v_kf_seksi", "Jumlah seksi (LBS)", 1, 8, 1, 4, "4")],
-                      "btnKonfigurasi", "toggleKonfigurasi", "konfigurasiInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Tiga tahap berulang: gangguan (PMT trip, semua padam), isolasi (LBS di kedua sisi seksi gangguan dibuka, hulu pulih), pemulihan (hilir dipasok dari GI B lewat titik NO atau dari GH lewat penyulang ekspres). Hijau dipasok normal, cyan/kuning dipasok dari arah lain, abu-abu padam.<br>Amati: (1) <strong style=\"color:var(--amber)\">Radial</strong>: hilir tetap padam sampai perbaikan. (2) Ganti ke loop/spindle: hanya seksi gangguan yang menunggu. (3) Tambah seksi: bagian yang padam lama mengecil; readout menghitung SAIDI per kejadian. Soal C10 dan C14.")
-    isi += anim_panel(3, "green", r"Profil Tegangan dan Rugi Jaringan Tegangan Rendah: Panjang, Arus, Penampang, dan Sebaran Beban", "cvProfilJTR",
-                      [("sl_jt_l", "v_jt_l", "Panjang jurusan (m)", 100, 600, 10, 300, "300"), ("sl_jt_i", "v_jt_i", "Arus pangkal (A)", 20, 200, 5, 80, "80"), ("sl_jt_a", "v_jt_a", "Penampang Al (mm²)", 16, 150, 1, 70, "70"), ("sl_jt_pf", "v_jt_pf", "Faktor daya", 0.7, 1.0, 0.01, 0.9, "0.90"), ("sl_jt_sebar", "v_jt_sebar", "Sebaran beban (0 terpusat ujung, 1 merata)", 0, 1, 0.05, 1, "1.00")],
-                      "btnProfilJTR", "toggleProfilJTR", "profilJTRInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Hijau profil tegangan sepanjang jurusan JTR (beban rumah berkedip di bawahnya), merah putus pembanding bila seluruh beban terpusat di ujung, garis merah batas −10 % (342 V).<br>Amati: (1) <strong style=\"color:var(--green)\">Sebaran 1 (merata)</strong>: profil parabola, ΔV setengah dan rugi sepertiga dari terpusat. (2) Perpanjang jurusan ke 600 m atau kecilkan penampang ke 35 mm²: batas terlampaui. (3) Turunkan pf: suku x sin φ kecil di JTR, efeknya sedikit dibandingkan Modul 10. Soal C6, C8, C12, C13, dan C15.")
-    isi += anim_panel(4, "pink", r"Indeks Keandalan: SAIFI, SAIDI, CAIDI, ASAI, dan ENS terhadap Seksi dan Pasokan Alternatif", "cvKeandalan",
-                      [("sl_kd_freq", "v_kd_freq", "Gangguan per tahun", 1, 12, 1, 6, "6"), ("sl_kd_durasi", "v_kd_durasi", "Lama perbaikan (jam)", 0.5, 6, 0.5, 2.5, "2.5"), ("sl_kd_seksi", "v_kd_seksi", "Jumlah seksi", 1, 6, 1, 1, "1"), ("sl_kd_loop", "v_kd_loop", "Pasokan alternatif (0 tidak, 1 ya)", 0, 1, 1, 0, "tidak"), ("sl_kd_pel", "v_kd_pel", "Jumlah pelanggan", 500, 5000, 100, 2000, "2000")],
-                      "btnKeandalan", "toggleKeandalan", "keandalanInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Batang berwarna indeks penyulang Anda, batang abu-abu pembanding radial satu seksi; isolasi seksi diasumsikan 0,5 jam dan beban rata-rata 1,2 MW.<br>Amati: (1) <strong style=\"color:var(--pink)\">Tambah seksi</strong>: SAIDI turun, SAIFI tetap (PMT tetap trip). (2) Nyalakan pasokan alternatif: hilir pulih 0,5 jam, SAIDI turun tajam. (3) Kurangi gangguan per tahun (pemangkasan pohon, arrester): satu-satunya cara menurunkan SAIFI. Soal C10 dan C14.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 cari komposisi rumah/ruko/industri yang memberi faktor beban ≥ 0,7, lalu hitung faktor ruginya dengan Persamaan (2). Pada Animasi 3 atur 300 m, 100 A, pf 0,9, sebaran 0, dan bandingkan ΔV tiap penampang dengan tabel Bagian 05. Pada Animasi 4 cari jumlah seksi minimum agar SAIDI < 5 jam pada 6 gangguan/tahun.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Dasar Sistem Distribusi",
-                "Susun kurva beban gabungan, jalankan gangguan pada jaringan radial, loop, dan spindle, geser panjang dan penampang JTR, lalu atur seksi dan pasokan alternatif penyulang, sambil mengamati faktor beban, pemulihan pasokan, profil tegangan, dan indeks keandalan. Empat animasi ini memvisualkan Persamaan (2)–(5).",
-                isi, "ANIMASI")
-
-    # 08 — python
+    # 07 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; perhatikan satuan (kW, kVA, %, V, kWh, jam, mm²) dan jumlah desimal yang diminta.")
     isi += kode("Cell 1 — Faktor Kebutuhan, Keragaman, Beban, dan Rugi dari Kurva Beban", f'''import numpy as np
 
@@ -557,7 +551,7 @@ I3, L3, pf3, dv_izin, rho = {py(I_MIN, 0)}, {py(L_MIN, 0)}, {py(PF_MIN, 2)}, {py
 A = np.sqrt(3)*I3*pf3*rho*L3/dv_izin
 print(f"A_min (Cu) = {{A:.4f}} mm2 -> standar 35 mm2; Al ({{0.0283}}): {{A*0.0283/0.0175:.2f}} mm2 -> 50 mm2")''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan Bagian 02–06: P<sub>maks</sub> {ind(P_MAKS, 1)} kW, serempak {ind(P_SEREMPAK, 1)} kW, F<sub>rugi</sub> {ind(LOSSF, 4)}, trafo {ind(S_GARDU, 1)} kVA → 100 kVA, ΔV JTR {ind(DV_JTR_PCT, 2)} %, SAIDI {ind(SAIDI, 2)} jam, A<sub>min</sub> {ind(A_MIN, 1)} mm². Cell 1–4 memuat pola penyelesaian soal Hard C11–C15; ubah angkanya sesuai soal Anda, jangan hanya menyalin.")
-    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut mengerjakan seluruh contoh modul ini: faktor-faktor beban dari kurva harian, pemilihan trafo dan pembebanan gardu, jatuh tegangan JTR terpusat, merata, dan bertahap, serta penyulang beban merata, keandalan, dan penampang minimum. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
                 isi, "IMPLEMENTASI PYTHON")
 

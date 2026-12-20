@@ -194,7 +194,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-penempatan">Penempatan</a>
   <a href="#m-regulator">Regulator</a>
   <a href="#m-praktik">Ekonomi &amp; Praktik</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -329,6 +328,11 @@ def materi():
                  [[nama, ind(x_, 2), ind(QC * 1e3 * x_ / (20e3) ** 2 * 100, 2), ind(QC * 1e3 * x_ / (20e3) ** 2 * 100, 2), red] for nama, x_, red in
                   [("Rel gardu 20 kV", 0.0, "tidak ada di penyulang"), ("4 km (tengah)", X_KM * 4, "separuh (beban di ujung)"), ("8 km (ujung, di beban)", X_L, "penuh"), ("Terminal motor pelanggan", X_L + 0.3, "penuh + kabel pelanggan")]])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> untuk beban terpusat di ujung, kapasitor di beban memberi kenaikan tegangan dan pengurangan rugi terbesar; di rel gardu ia hanya membantu sistem hulu. Beban merata mengubah kesimpulan ini menjadi aturan dua-pertiga (Bagian 04). Soal C4–C6 dan C11 memakai Persamaan (3).")
+    isi += anim_panel(1, "cyan", r"Profil Tegangan dan Rugi Penyulang Beban Merata dengan Satu Kapasitor", "cvPenyulang",
+                     [("sl_py_l", "v_py_l", "Panjang penyulang (km)", 4, 20, 1, 10, "10"), ("sl_py_i", "v_py_i", "Arus pangkal (A)", 50, 400, 10, 200, "200"), ("sl_py_pf", "v_py_pf", "Faktor daya beban", 0.6, 1.0, 0.01, 0.8, "0.80"), ("sl_py_qc", "v_py_qc", "Kapasitor Q<sub>C</sub> (kVAR)", 0, 5000, 100, 1500, "1500"), ("sl_py_pos", "v_py_pos", "Letak kapasitor (fraksi panjang)", 0, 1, 0.01, 0.67, "0.67")],
+                     "btnPenyulang", "togglePenyulang", "penyulangInfo",
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Merah profil tegangan tanpa kapasitor, hijau dengan kapasitor (garis ungu letaknya); garis merah putus-putus batas 19 kV. Readout memberi rugi kedua keadaan dan ukuran optimum aturan 2/3.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Geser kapasitor ke ujung</strong>: tegangan ujung naik paling tinggi, tetapi rugi tidak minimum. (2) Atur Q<sub>C</sub> dan letak sesuai readout 2/3: rugi minimum. (3) Q<sub>C</sub> terlalu besar membuat profil naik di atas 20 kV (tegangan lebih). Soal C4–C8.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur 8 km, 144 A (setara 4 MW pf 0,8 di ujung tidak persis merata, tetapi bandingkan kecenderungannya), lalu cari Q<sub>C</sub> dan letak yang membuat rugi minimum dan bandingkan dengan aturan 2/3 di readout. Pada Animasi 3 atur tetap {ind(QC * 0.36, 0)} dan switched {ind(QC * 0.64, 0)} kVAR dan periksa tidak ada jam mendahului.")
     m += bagian(3, "m-tegangan", "Jatuh Tegangan dan<br>Kenaikan Tegangan oleh Kapasitor",
                 "Keluhan yang paling sering sampai ke utilitas bukan rugi, melainkan tegangan ujung penyulang yang rendah di jam puncak. Persamaan (3) menghubungkan jatuh tegangan dengan komponen reaktif arus dan memperlihatkan bagaimana kapasitor 'mengangkat' tegangan sebanding kVAR dan reaktansi hulu; Gambar 2 memberi angkanya untuk penyulang contoh.",
                 isi, "JATUH DAN NAIK TEGANGAN")
@@ -356,6 +360,14 @@ def materi():
         ["1 unit 100 % di 2/3 ℓ (terlalu besar)", "1", "2/3 ℓ", "100 %", "66,7 %"],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> unit kedua dan ketiga hanya menambah pengurangan rugi 7 % dan 2 %; hampir seluruh manfaat sudah diambil satu kapasitor yang tepat ukuran dan letaknya. Dua baris terakhir memperlihatkan harga salah letak dan salah ukuran: manfaat jatuh ke 2/3. Soal C7, C8, dan C13 memakai Persamaan (4).")
+    isi += anim_panel(2, "amber", r"Aturan Dua-Pertiga: Pengurangan Rugi terhadap Ukuran, Letak, dan Sebaran Beban", "cvDuaPertiga",
+                      [("sl_dp_c", "v_dp_c", "Ukuran kapasitor (fraksi I<sub>Q</sub>)", 0.1, 1.2, 0.01, 0.67, "0.67"), ("sl_dp_lam", "v_dp_lam", "Sebaran beban λ (1 merata, 0 terpusat ujung)", 0, 1, 0.05, 1.0, "1.00")],
+                      "btnDuaPertiga", "toggleDuaPertiga", "duaPertigaInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva pengurangan rugi reaktif terhadap letak kapasitor untuk beberapa ukuran; kurva hijau tebal adalah ukuran yang Anda pilih, titik berkedip optimumnya.<br>Amati: (1) <strong style=\"color:var(--amber)\">Beban merata, ukuran 2/3</strong>: optimum di 67 % dengan 88,9 %. (2) Geser λ ke 0 (beban terpusat di ujung): optimum bergeser ke ujung dengan ukuran 100 %. (3) Ukuran > 1 selalu lebih buruk: arus kapasitif berlebih. Soal C7, C8, dan C13.")
+    isi += anim_panel(3, "green", r"Kurva Beban Harian: Kapasitor Tetap + Switched dan Faktor Daya di Titik Sambung", "cvHarian",
+                      [("sl_hr_qf", "v_hr_qf", "Kapasitor tetap (kVAR)", 0, 2000, 50, 600, "600"), ("sl_hr_qs", "v_hr_qs", "Kapasitor switched (kVAR)", 0, 3000, 50, 1200, "1200"), ("sl_hr_on", "v_hr_on", "Jam masuk", 0, 23, 1, 8, "8"), ("sl_hr_off", "v_hr_off", "Jam lepas", 1, 24, 1, 18, "18")],
+                      "btnHarian", "toggleHarian", "harianInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Merah Q beban penyulang industri sepanjang hari, hijau Q kapasitor (tetap + switched), arsir kuning Q yang masih diambil dari jaringan; titik berjalan menunjukkan jam dan pf saat itu (merah bila pf mendahului).<br>Amati: (1) <strong style=\"color:var(--green)\">Naikkan kapasitor tetap ke 1800 kVAR</strong>: malam hari Q negatif, tegangan naik. (2) Pilih jam switching yang menutup puncak siang tanpa menyisakan Q negatif. (3) Readout memberi jam mendahului per hari. Soal C1 dan C12.")
     m += bagian(4, "m-penempatan", "Penempatan dan Ukuran:<br>Aturan Dua-Pertiga, Tetap dan Switched",
                 "Berapa kVAR dan di kilometer ke berapa? Untuk beban yang tersebar merata jawabannya klasik: dua-pertiga daya reaktif pada dua-pertiga panjang, seperti dirumuskan Persamaan (4) dan diperlihatkan Gambar 3. Kapan kapasitor harus dilepas dijawab kurva beban harian pada Gambar 4: sebagian tetap, sebagian disambung mengikuti jam kerja.",
                 isi, "PENEMPATAN KAPASITOR")
@@ -382,6 +394,10 @@ def materi():
         ["SVC / STATCOM", "±ΔQ dinamis", "kontinu", "ms", "ya", "pelanggan flicker / rel GI"],
     ])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> hanya kapasitor (dan kompensator dinamis) yang sekaligus menurunkan rugi; regulator dan tap hanya memindahkan profil tegangan. Rancangan penyulang yang baik memakai kapasitor untuk Q dan rugi, lalu regulator untuk sisa masalah tegangan. Soal C9, C10, dan C14 memakai Persamaan (5).")
+    isi += anim_panel(4, "pink", r"Regulator Tegangan Bertingkat dengan LDC pada Penyulang 12 km", "cvRegulator",
+                      [("sl_rg_vs", "v_rg_vs", "Tegangan sumber (pu dari 20 kV)", 0.92, 1.05, 0.01, 0.98, "0.98"), ("sl_rg_i", "v_rg_i", "Arus pangkal (A)", 50, 400, 10, 250, "250"), ("sl_rg_set", "v_rg_set", "Setpoint titik regulasi (pu)", 0.95, 1.05, 0.005, 1.0, "1.000"), ("sl_rg_ldc", "v_rg_ldc", "Titik regulasi LDC (fraksi panjang)", 0, 1, 0.05, 0.5, "0.50")],
+                      "btnRegulator", "toggleRegulator", "regulatorInfo",
+                      "<strong>📊 Cara Membaca Animasi 4:</strong> Merah profil tanpa regulator, hijau dengan regulator di pangkal yang memilih tingkat (5/8 %, ±16) agar tegangan di titik LDC (garis ungu) sama dengan setpoint; garis merah putus-putus batas 19 dan 21 kV.<br>Amati: (1) <strong style=\"color:var(--pink)\">Naikkan arus pangkal</strong>: regulator menambah tingkat, seluruh profil terangkat, tetapi pangkal dapat melampaui 21 kV. (2) Geser LDC ke ujung: ujung tepat di setpoint, pangkal terlalu tinggi; ke pangkal: ujung tetap rendah. (3) Tegangan sumber rendah + beban berat dapat melampaui 16 tingkat. Soal C9, C10, dan C14.")
     m += bagian(5, "m-regulator", "Regulator Tegangan<br>Bertingkat dan Tap Trafo",
                 "Kapasitor mengurangi jatuh tegangan tetapi tidak dapat mengaturnya; untuk penyulang panjang dengan beban yang berubah sepanjang hari diperlukan alat yang benar-benar menggeser tegangan: regulator bertingkat dan tap transformator. Persamaan (5) menghitung tingkat yang diperlukan dan memperkenalkan kompensasi jatuh tegangan (LDC); Gambar 5 memperlihatkan kedudukannya di penyulang.",
                 isi, "REGULATOR TEGANGAN")
@@ -410,29 +426,7 @@ def materi():
                 "Kompensasi adalah keputusan investasi: berapa rupiah yang dihemat dari rugi dan kapasitas, dibandingkan harga bank kapasitor, dan risiko apa yang ikut dibeli. Persamaan (6) menghitung nilai tahunannya lewat faktor rugi, dan tabel di bagian ini membandingkan beberapa pilihan pada penyulang contoh, termasuk yang berlebihan.",
                 isi, "EKONOMI DAN PRAKTIK")
 
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Profil Tegangan dan Rugi Penyulang Beban Merata dengan Satu Kapasitor", "cvPenyulang",
-                     [("sl_py_l", "v_py_l", "Panjang penyulang (km)", 4, 20, 1, 10, "10"), ("sl_py_i", "v_py_i", "Arus pangkal (A)", 50, 400, 10, 200, "200"), ("sl_py_pf", "v_py_pf", "Faktor daya beban", 0.6, 1.0, 0.01, 0.8, "0.80"), ("sl_py_qc", "v_py_qc", "Kapasitor Q<sub>C</sub> (kVAR)", 0, 5000, 100, 1500, "1500"), ("sl_py_pos", "v_py_pos", "Letak kapasitor (fraksi panjang)", 0, 1, 0.01, 0.67, "0.67")],
-                     "btnPenyulang", "togglePenyulang", "penyulangInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Merah profil tegangan tanpa kapasitor, hijau dengan kapasitor (garis ungu letaknya); garis merah putus-putus batas 19 kV. Readout memberi rugi kedua keadaan dan ukuran optimum aturan 2/3.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Geser kapasitor ke ujung</strong>: tegangan ujung naik paling tinggi, tetapi rugi tidak minimum. (2) Atur Q<sub>C</sub> dan letak sesuai readout 2/3: rugi minimum. (3) Q<sub>C</sub> terlalu besar membuat profil naik di atas 20 kV (tegangan lebih). Soal C4–C8.")
-    isi += anim_panel(2, "amber", r"Aturan Dua-Pertiga: Pengurangan Rugi terhadap Ukuran, Letak, dan Sebaran Beban", "cvDuaPertiga",
-                      [("sl_dp_c", "v_dp_c", "Ukuran kapasitor (fraksi I<sub>Q</sub>)", 0.1, 1.2, 0.01, 0.67, "0.67"), ("sl_dp_lam", "v_dp_lam", "Sebaran beban λ (1 merata, 0 terpusat ujung)", 0, 1, 0.05, 1.0, "1.00")],
-                      "btnDuaPertiga", "toggleDuaPertiga", "duaPertigaInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva pengurangan rugi reaktif terhadap letak kapasitor untuk beberapa ukuran; kurva hijau tebal adalah ukuran yang Anda pilih, titik berkedip optimumnya.<br>Amati: (1) <strong style=\"color:var(--amber)\">Beban merata, ukuran 2/3</strong>: optimum di 67 % dengan 88,9 %. (2) Geser λ ke 0 (beban terpusat di ujung): optimum bergeser ke ujung dengan ukuran 100 %. (3) Ukuran > 1 selalu lebih buruk: arus kapasitif berlebih. Soal C7, C8, dan C13.")
-    isi += anim_panel(3, "green", r"Kurva Beban Harian: Kapasitor Tetap + Switched dan Faktor Daya di Titik Sambung", "cvHarian",
-                      [("sl_hr_qf", "v_hr_qf", "Kapasitor tetap (kVAR)", 0, 2000, 50, 600, "600"), ("sl_hr_qs", "v_hr_qs", "Kapasitor switched (kVAR)", 0, 3000, 50, 1200, "1200"), ("sl_hr_on", "v_hr_on", "Jam masuk", 0, 23, 1, 8, "8"), ("sl_hr_off", "v_hr_off", "Jam lepas", 1, 24, 1, 18, "18")],
-                      "btnHarian", "toggleHarian", "harianInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Merah Q beban penyulang industri sepanjang hari, hijau Q kapasitor (tetap + switched), arsir kuning Q yang masih diambil dari jaringan; titik berjalan menunjukkan jam dan pf saat itu (merah bila pf mendahului).<br>Amati: (1) <strong style=\"color:var(--green)\">Naikkan kapasitor tetap ke 1800 kVAR</strong>: malam hari Q negatif, tegangan naik. (2) Pilih jam switching yang menutup puncak siang tanpa menyisakan Q negatif. (3) Readout memberi jam mendahului per hari. Soal C1 dan C12.")
-    isi += anim_panel(4, "pink", r"Regulator Tegangan Bertingkat dengan LDC pada Penyulang 12 km", "cvRegulator",
-                      [("sl_rg_vs", "v_rg_vs", "Tegangan sumber (pu dari 20 kV)", 0.92, 1.05, 0.01, 0.98, "0.98"), ("sl_rg_i", "v_rg_i", "Arus pangkal (A)", 50, 400, 10, 250, "250"), ("sl_rg_set", "v_rg_set", "Setpoint titik regulasi (pu)", 0.95, 1.05, 0.005, 1.0, "1.000"), ("sl_rg_ldc", "v_rg_ldc", "Titik regulasi LDC (fraksi panjang)", 0, 1, 0.05, 0.5, "0.50")],
-                      "btnRegulator", "toggleRegulator", "regulatorInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Merah profil tanpa regulator, hijau dengan regulator di pangkal yang memilih tingkat (5/8 %, ±16) agar tegangan di titik LDC (garis ungu) sama dengan setpoint; garis merah putus-putus batas 19 dan 21 kV.<br>Amati: (1) <strong style=\"color:var(--pink)\">Naikkan arus pangkal</strong>: regulator menambah tingkat, seluruh profil terangkat, tetapi pangkal dapat melampaui 21 kV. (2) Geser LDC ke ujung: ujung tepat di setpoint, pangkal terlalu tinggi; ke pangkal: ujung tetap rendah. (3) Tegangan sumber rendah + beban berat dapat melampaui 16 tingkat. Soal C9, C10, dan C14.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur 8 km, 144 A (setara 4 MW pf 0,8 di ujung tidak persis merata, tetapi bandingkan kecenderungannya), lalu cari Q<sub>C</sub> dan letak yang membuat rugi minimum dan bandingkan dengan aturan 2/3 di readout. Pada Animasi 3 atur tetap {ind(QC * 0.36, 0)} dan switched {ind(QC * 0.64, 0)} kVAR dan periksa tidak ada jam mendahului.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Kompensasi Distribusi",
-                "Geser ukuran dan letak kapasitor, sebaran beban, jadwal switching, dan setelan regulator, lalu amati profil tegangan penyulang, rugi, faktor daya sepanjang hari, dan tingkat regulator yang dipilih. Empat animasi ini memvisualkan Persamaan (1)–(5).",
-                isi, "ANIMASI")
-
-    # 08 — python
+    # 07 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; perhatikan satuan (kVAR, A, kW, V, %, kWh, µF) dan jumlah desimal yang diminta.")
     isi += kode("Cell 1 — Kapasitor Shunt: Q<sub>C</sub>, Arus, Rugi, dan Kapasitas Terbebas", f'''import numpy as np
 
@@ -511,7 +505,7 @@ print(f"faktor rugi = {{F_rugi:.3f}}; hemat = {{E/1e3:.1f}} MWh/tahun = Rp {{E*1
 Qc, VL, w = {py(QC, 1)}e3, 20e3, 2*np.pi*50
 print(f"bank {{Qc/1e3:.0f}} kVAR: I = {{Qc/(np.sqrt(3)*VL):.2f}} A; C per fasa (delta) = {{Qc/(3*w*VL**2)*1e6:.3f}} uF; pada 19 kV hanya memberi {{Qc/1e3*(19/20)**2:.0f}} kVAR")''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan Bagian 02–06: Q<sub>C</sub> = {ind(QC, 0)} kVAR, rugi {ind(LOSS1, 0)} → {ind(LOSS2, 0)} kW, ΔV {ind(DV1 / VF * 100, 1)} → {ind(DV2 / VF * 100, 1)} %, kapasitor optimum {ind(QC_23, 0)} kVAR, dan {math.ceil(N_LOG)} tingkat regulator. Cell 1–4 memuat pola penyelesaian soal Hard C11–C15; ubah angkanya sesuai soal Anda, jangan hanya menyalin.")
-    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut mengerjakan seluruh contoh modul ini: ukuran kapasitor dan efeknya pada arus dan rugi, jatuh tegangan dan profil penyulang, aturan dua-pertiga dengan pemeriksaan numerik, serta regulator, ekonomi, dan bank kapasitor. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
                 isi, "IMPLEMENTASI PYTHON")
 

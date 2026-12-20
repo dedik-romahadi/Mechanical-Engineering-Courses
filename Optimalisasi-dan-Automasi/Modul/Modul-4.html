@@ -2474,7 +2474,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-outlier">Outlier</a>
   <a href="#m-noise">Noise</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-resampling">Resampling</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2540,8 +2539,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Contoh Kode</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2658,6 +2657,33 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Aturan Emas:</strong> <em>Jangan pernah membuang data tanpa mencatat alasannya.</em> Setiap baris yang dihapus, setiap NaN yang diisi, setiap outlier yang di-clip, semuanya harus tercatat di kolom flag terpisah atau di log preprocessing. Saat hasil akhir mencurigakan, log inilah yang membantu melacak penyebabnya.
   </div>
 
+  <!-- Animasi 1: Animasi 1 — Empat Strategi Pembersihan Data (Dropdown) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 1 — Empat Strategi Pembersihan Data (Dropdown)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih (Dropdown):</label>
+          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="outlier">🎯 Outlier Detection, Z-score, IQR</option>
+            <option value="missing">❓ Missing Data, interpolasi linear/spline</option>
+            <option value="resample">⏱️ Resampling, upsample/downsample</option>
+            <option value="normalize">📏 Normalization, z-score, min-max</option>
+          </select>
+        </div>
+      </div>
+      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Pilih strategi cleaning, sebelum analitik, data wajib bersih dari outlier, NaN, frekuensi tidak konsisten.<br>
+        <strong>Insight:</strong> Outlier: Z>3 atau IQR×1.5. Missing: linear interp untuk gap kecil. Resample: pandas resample() up/downsampling. Normalize: untuk algoritma sensitif skala (k-means, SVM).
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="0"><input type="checkbox" disabled aria-describedby="pm-status-0"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Pipeline Pembersihan Data Time Series</b>.</span><em class="pm-status" id="pm-status-0"></em></label>
 </div>
 
@@ -2730,6 +2756,37 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <div>
       <h4>Bahaya Mengisi Tanpa Berpikir</h4>
       <p>Mengisi missing value pada saat mesin sebenarnya <em>shutdown</em> dengan mean atau ffill bisa membuat model "melihat" mesin terus berjalan padahal tidak. Ini menghasilkan training data yang menyesatkan dan deteksi anomali yang salah. <strong>Selalu pahami konteks fisik data sebelum memilih teknik imputasi.</strong></p>
+    </div>
+  </div>
+
+  <!-- Animasi 2: Missing Value Imputation -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 2 — Strategi Imputasi Missing Value: Forward-Fill vs Mean vs Interpolasi</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvFull" height="240"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Persen Missing — <span class="ctrl-val" id="v_rf">15</span> %</label>
+          <input type="range" id="sl_rf" min="0" max="50" step="1" value="15">
+        </div>
+        <div class="ctrl-group">
+          <label>Panjang Gap Maksimum — <span class="ctrl-val" id="v_zf">5</span> sampel</label>
+          <input type="range" id="sl_zf" min="1" max="30" step="1" value="5">
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
+        <span style="color:#00e676">── Sinyal asli (truth)</span>
+        <span style="color:rgba(255,64,129,.6)">○ Posisi missing</span>
+        <span style="color:#00e5ff">── Forward-Fill</span>
+        <span style="color:#7c4dff">── Interpolasi linear</span>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Grafik Ini:</strong> Garis hijau = sinyal asli (sebelum data dihilangkan). Lingkaran merah = posisi missing. Garis kuning = hasil ffill, garis violet = hasil interpolasi linear. <br>
+        Amati: (1) Pada gap pendek (1–3 sampel), kedua teknik bekerja baik dan hasilnya hampir tidak berbeda. (2) Pada gap panjang, ffill menghasilkan "tangga" karena hanya menyalin nilai terakhir, terlihat tidak natural pada sinyal yang berubah. (3) Interpolasi mempertahankan kontinuitas tapi bisa "menebak" nilai yang sebenarnya jauh dari truth pada gap sangat panjang. (4) Naikkan persen missing dan panjang gap untuk melihat kapan kedua teknik mulai gagal; itulah saat anda harus mempertimbangkan menandai segmen sebagai missing daripada mengisinya.
+      </div>
     </div>
   </div>
 
@@ -2814,6 +2871,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong>Kasus Nyata, Bearing Pompa Sentrifugal:</strong> Sensor accelerometer mencatat amplitudo getaran rata-rata 2 mm/s. Tiba-tiba muncul spike 25 mm/s selama 0,3 detik. Z-score akan menandai ini sebagai outlier (|z| = 8), namun sebenarnya itu adalah <em>impulse</em> dari bearing yang mulai retak. <strong>Membuangnya = membuang sinyal peringatan dini.</strong> Itulah mengapa pendekatan "flag &amp; investigate" lebih disukai untuk monitoring industri.
   </div>
 
+  <!-- Animasi 3: Outlier Detection -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 3 — Outlier Detection: Z-Score vs IQR pada Sinyal Sensor</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvResp" height="240"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Threshold Z-score — <span class="ctrl-val" id="v_r">3.0</span></label>
+          <input type="range" id="sl_r" min="1.5" max="4.5" step="0.1" value="3.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Persen Outlier — <span class="ctrl-val" id="v_zr">5</span> %</label>
+          <input type="range" id="sl_zr" min="0" max="20" step="1" value="5">
+        </div>
+        <button class="btn-anim" id="btnResp" onclick="toggleResp()">⏸ PAUSE</button>
+      </div>
+      <div id="respInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
+      <div style="margin-top:10px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
+        <span style="color:#00e5ff">── Sinyal sensor</span>
+        <span style="color:#ff4081">● Outlier terdeteksi (Z-score)</span>
+        <span style="color:#ffb300">⚠ Batas IQR atas/bawah</span>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Grafik Ini:</strong> Sinyal kuning = sinyal sensor dengan outlier yang dimasukkan secara acak. Titik merah = nilai yang ditandai outlier oleh metode Z-score dengan threshold yang anda pilih. Garis indigo = batas atas/bawah IQR (Q1−1.5·IQR, Q3+1.5·IQR). <br>
+        Amati: (1) Threshold Z lebih kecil (mis. 2.0) = lebih banyak titik dianggap outlier, bahkan fluktuasi normal ikut terdeteksi (false positive). (2) Threshold besar (mis. 4.0) = hanya outlier ekstrem saja yang terdeteksi (lebih konservatif). (3) Bandingkan dengan batas IQR, IQR lebih robust karena tidak terpengaruh outlier itu sendiri saat menghitung batas. (4) Naikkan persen outlier untuk melihat kapan Z-score "kewalahan" dan IQR tetap stabil.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Outlier Detection &amp;amp; Penanganan</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
 
@@ -2880,6 +2969,48 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
+  <!-- Animasi 4: Smoothing Comparison -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 4 — Perbandingan Tiga Teknik Smoothing pada Sinyal Sensor</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvDMF" height="280"></canvas>
+
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Window Moving Avg — <span class="ctrl-val" id="v_z1">11</span></label>
+          <input type="range" id="sl_z1" min="3" max="61" step="2" value="11">
+        </div>
+        <div class="ctrl-group">
+          <label>Alpha EMA — <span class="ctrl-val" id="v_z2">0.30</span></label>
+          <input type="range" id="sl_z2" min="0.05" max="0.95" step="0.05" value="0.30">
+        </div>
+        <div class="ctrl-group">
+          <label>Window Savgol — <span class="ctrl-val" id="v_z3">21</span></label>
+          <input type="range" id="sl_z3" min="5" max="61" step="2" value="21">
+        </div>
+        <div class="ctrl-group">
+          <label>Level Noise σ — <span class="ctrl-val" id="v_rmark">0.30</span></label>
+          <input type="range" id="sl_rmark" min="0.05" max="0.80" step="0.05" value="0.30">
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
+        <span style="color:#00e5ff">── Moving Avg (cyan)</span>
+        <span style="color:#7c4dff">── EMA (violet)</span>
+        <span style="color:#00e676">── Savitzky-Golay (green)</span>
+        <span style="color:rgba(255,255,255,.3)">── Sinyal mentah dengan noise</span>
+      </div>
+      <div id="dmfInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Grafik Ini:</strong> Sumbu X = waktu (sampel). Sumbu Y = amplitudo sinyal. Garis abu-abu = sinyal mentah dengan noise. Tiga garis berwarna = hasil tiga teknik smoothing berbeda. <br>
+        Amati: \((1)\) Window besar pada Moving Avg \(=\) lebih halus tapi lebih lambat merespons perubahan tren. \((2)\) EMA dengan \(\alpha\) besar \(=\) lebih responsif tapi noise tetap terlihat; \(\alpha\) kecil \(=\) lebih halus tapi lag besar. (3) Savitzky-Golay mempertahankan puncak/lembah lebih baik daripada moving average pada window yang sama. \((4)\) Naikkan slider noise untuk melihat seberapa baik setiap teknik bertahan.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Noise Reduction: Smoothing &amp;amp; Filter</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -2934,182 +3065,11 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 </div>
 
 <!-- ════ INTERIM_BOUNDARY_PHASE_2C ════ -->
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Teknik Preprocessing</h2>
-  <p class="section-desc reveal">Empat simulasi interaktif untuk merasakan langsung trade-off setiap teknik preprocessing pada sinyal sensor. Geser slider dan amati bagaimana parameter mempengaruhi hasil pembersihan data.</p>
 
-  <!-- Animasi 1: Smoothing Comparison -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Perbandingan Tiga Teknik Smoothing pada Sinyal Sensor</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvDMF" height="280"></canvas>
-
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Window Moving Avg — <span class="ctrl-val" id="v_z1">11</span></label>
-          <input type="range" id="sl_z1" min="3" max="61" step="2" value="11">
-        </div>
-        <div class="ctrl-group">
-          <label>Alpha EMA — <span class="ctrl-val" id="v_z2">0.30</span></label>
-          <input type="range" id="sl_z2" min="0.05" max="0.95" step="0.05" value="0.30">
-        </div>
-        <div class="ctrl-group">
-          <label>Window Savgol — <span class="ctrl-val" id="v_z3">21</span></label>
-          <input type="range" id="sl_z3" min="5" max="61" step="2" value="21">
-        </div>
-        <div class="ctrl-group">
-          <label>Level Noise σ — <span class="ctrl-val" id="v_rmark">0.30</span></label>
-          <input type="range" id="sl_rmark" min="0.05" max="0.80" step="0.05" value="0.30">
-        </div>
-      </div>
-      <div style="margin-top:12px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
-        <span style="color:#00e5ff">── Moving Avg (cyan)</span>
-        <span style="color:#7c4dff">── EMA (violet)</span>
-        <span style="color:#00e676">── Savitzky-Golay (green)</span>
-        <span style="color:rgba(255,255,255,.3)">── Sinyal mentah dengan noise</span>
-      </div>
-      <div id="dmfInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Grafik Ini:</strong> Sumbu X = waktu (sampel). Sumbu Y = amplitudo sinyal. Garis abu-abu = sinyal mentah dengan noise. Tiga garis berwarna = hasil tiga teknik smoothing berbeda. <br>
-        Amati: \((1)\) Window besar pada Moving Avg \(=\) lebih halus tapi lebih lambat merespons perubahan tren. \((2)\) EMA dengan \(\alpha\) besar \(=\) lebih responsif tapi noise tetap terlihat; \(\alpha\) kecil \(=\) lebih halus tapi lag besar. (3) Savitzky-Golay mempertahankan puncak/lembah lebih baik daripada moving average pada window yang sama. \((4)\) Naikkan slider noise untuk melihat seberapa baik setiap teknik bertahan.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Outlier Detection -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Outlier Detection: Z-Score vs IQR pada Sinyal Sensor</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvResp" height="240"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Threshold Z-score — <span class="ctrl-val" id="v_r">3.0</span></label>
-          <input type="range" id="sl_r" min="1.5" max="4.5" step="0.1" value="3.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Persen Outlier — <span class="ctrl-val" id="v_zr">5</span> %</label>
-          <input type="range" id="sl_zr" min="0" max="20" step="1" value="5">
-        </div>
-        <button class="btn-anim" id="btnResp" onclick="toggleResp()">⏸ PAUSE</button>
-      </div>
-      <div id="respInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
-      <div style="margin-top:10px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
-        <span style="color:#00e5ff">── Sinyal sensor</span>
-        <span style="color:#ff4081">● Outlier terdeteksi (Z-score)</span>
-        <span style="color:#ffb300">⚠ Batas IQR atas/bawah</span>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Grafik Ini:</strong> Sinyal kuning = sinyal sensor dengan outlier yang dimasukkan secara acak. Titik merah = nilai yang ditandai outlier oleh metode Z-score dengan threshold yang anda pilih. Garis indigo = batas atas/bawah IQR (Q1−1.5·IQR, Q3+1.5·IQR). <br>
-        Amati: (1) Threshold Z lebih kecil (mis. 2.0) = lebih banyak titik dianggap outlier, bahkan fluktuasi normal ikut terdeteksi (false positive). (2) Threshold besar (mis. 4.0) = hanya outlier ekstrem saja yang terdeteksi (lebih konservatif). (3) Bandingkan dengan batas IQR, IQR lebih robust karena tidak terpengaruh outlier itu sendiri saat menghitung batas. (4) Naikkan persen outlier untuk melihat kapan Z-score "kewalahan" dan IQR tetap stabil.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Missing Value Imputation -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — Strategi Imputasi Missing Value: Forward-Fill vs Mean vs Interpolasi</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvFull" height="240"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Persen Missing — <span class="ctrl-val" id="v_rf">15</span> %</label>
-          <input type="range" id="sl_rf" min="0" max="50" step="1" value="15">
-        </div>
-        <div class="ctrl-group">
-          <label>Panjang Gap Maksimum — <span class="ctrl-val" id="v_zf">5</span> sampel</label>
-          <input type="range" id="sl_zf" min="1" max="30" step="1" value="5">
-        </div>
-      </div>
-      <div style="margin-top:10px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
-        <span style="color:#00e676">── Sinyal asli (truth)</span>
-        <span style="color:rgba(255,64,129,.6)">○ Posisi missing</span>
-        <span style="color:#00e5ff">── Forward-Fill</span>
-        <span style="color:#7c4dff">── Interpolasi linear</span>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Grafik Ini:</strong> Garis hijau = sinyal asli (sebelum data dihilangkan). Lingkaran merah = posisi missing. Garis kuning = hasil ffill, garis violet = hasil interpolasi linear. <br>
-        Amati: (1) Pada gap pendek (1–3 sampel), kedua teknik bekerja baik dan hasilnya hampir tidak berbeda. (2) Pada gap panjang, ffill menghasilkan "tangga" karena hanya menyalin nilai terakhir, terlihat tidak natural pada sinyal yang berubah. (3) Interpolasi mempertahankan kontinuitas tapi bisa "menebak" nilai yang sebenarnya jauh dari truth pada gap sangat panjang. (4) Naikkan persen missing dan panjang gap untuk melihat kapan kedua teknik mulai gagal; itulah saat anda harus mempertimbangkan menandai segmen sebagai missing daripada mengisinya.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Resampling -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Resampling: Downsample (Aggregation) vs Upsample (Interpolation)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvTrans" height="260"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Faktor Downsample — <span class="ctrl-val" id="v_zt1">5</span> ×</label>
-          <input type="range" id="sl_zt1" min="2" max="20" step="1" value="5">
-        </div>
-        <div class="ctrl-group">
-          <label>Faktor Upsample — <span class="ctrl-val" id="v_zt2">3</span> ×</label>
-          <input type="range" id="sl_zt2" min="2" max="10" step="1" value="3">
-        </div>
-        <div class="ctrl-group">
-          <label>Frekuensi Sinyal — <span class="ctrl-val" id="v_zt3">2.0</span> Hz</label>
-          <input type="range" id="sl_zt3" min="0.2" max="5.0" step="0.1" value="2.0">
-        </div>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Grafik Ini:</strong> Garis kuning = sinyal asli pada laju sampling penuh. Titik merah = hasil downsampling (rata-rata blok). Titik violet = hasil upsampling (interpolasi). <br>
-        Interpretasi: (1) <strong style="color:var(--cyan)">Downsampling</strong> berguna untuk menghemat memori dan menyamakan ke laju sampling lebih lambat, namun jika faktor terlalu besar, frekuensi tinggi sinyal hilang (aliasing). (2) <strong style="color:var(--violet)">Upsampling</strong> berguna untuk menyamakan ke laju sampling tinggi, namun tidak menambahkan informasi baru, hanya "memperhalus" jarak antar titik. (3) Naikkan frekuensi sinyal hingga aliasing terlihat saat downsample berlebihan; inilah pelajaran <em>Nyquist criterion</em>: sampling rate &gt; 2× frekuensi tertinggi sinyal. (4) Praktik industri: downsample sensor 100 Hz ke 10 Hz untuk dashboard monitoring; upsample data 1 menit ke 10 detik untuk join dengan sensor laju tinggi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Animasi 5 — Empat Strategi Pembersihan Data (Dropdown) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Empat Strategi Pembersihan Data (Dropdown)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih (Dropdown):</label>
-          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="outlier">🎯 Outlier Detection, Z-score, IQR</option>
-            <option value="missing">❓ Missing Data, interpolasi linear/spline</option>
-            <option value="resample">⏱️ Resampling, upsample/downsample</option>
-            <option value="normalize">📏 Normalization, z-score, min-max</option>
-          </select>
-        </div>
-      </div>
-      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Pilih strategi cleaning, sebelum analitik, data wajib bersih dari outlier, NaN, frekuensi tidak konsisten.<br>
-        <strong>Insight:</strong> Outlier: Z>3 atau IQR×1.5. Missing: linear interp untuk gap kecil. Resample: pandas resample() up/downsampling. Normalize: untuk algoritma sensitif skala (k-means, SVM).
-      </div>
-    </div>
-  </div>
-
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Teknik Preprocessing</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — RESAMPLING & NORMALISASI ═══ -->
+<!-- ═══ BAGIAN 06 — RESAMPLING & NORMALISASI ═══ -->
 <hr class="divider">
 <div class="section" id="m-resampling">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Resampling, Normalisasi<br>&amp; Validasi Akhir</h2>
   <p class="section-desc reveal">Tahap finishing: samakan laju sampling antar sensor (resampling), bawa semua fitur ke skala yang sebanding (normalisasi), dan validasi bahwa pipeline preprocessing tidak menghasilkan distorsi yang tidak diinginkan. Gambar 5 mengilustrasikan gagasan ini. Persamaan (7) di bawah memadatkan aturan tersebut.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3184,13 +3144,42 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong>Validasi Akhir Wajib:</strong> Sebelum melanjutkan ke ekstraksi fitur atau modeling, lakukan empat cek minimum: <strong>(1)</strong> bandingkan plot raw vs cleaned untuk segmen acak, apakah ada distorsi mencurigakan? <strong>(2)</strong> Bandingkan statistik dasar (mean/std/min/max) sebelum/sesudah. <strong>(3)</strong> Cek ulang <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan);background:rgba(0,229,255,.08);padding:2px 6px;border-radius:4px">df.isnull().sum()</code> = 0. <strong>(4)</strong> Cek bahwa indeks waktu monoton naik dan tidak ada duplikat.
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Resampling, Normalisasi &amp;amp; Validasi Akhir</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <!-- Animasi 5: Resampling -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 5 — Resampling: Downsample (Aggregation) vs Upsample (Interpolation)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvTrans" height="260"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Faktor Downsample — <span class="ctrl-val" id="v_zt1">5</span> ×</label>
+          <input type="range" id="sl_zt1" min="2" max="20" step="1" value="5">
+        </div>
+        <div class="ctrl-group">
+          <label>Faktor Upsample — <span class="ctrl-val" id="v_zt2">3</span> ×</label>
+          <input type="range" id="sl_zt2" min="2" max="10" step="1" value="3">
+        </div>
+        <div class="ctrl-group">
+          <label>Frekuensi Sinyal — <span class="ctrl-val" id="v_zt3">2.0</span> Hz</label>
+          <input type="range" id="sl_zt3" min="0.2" max="5.0" step="0.1" value="2.0">
+        </div>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Grafik Ini:</strong> Garis kuning = sinyal asli pada laju sampling penuh. Titik merah = hasil downsampling (rata-rata blok). Titik violet = hasil upsampling (interpolasi). <br>
+        Interpretasi: (1) <strong style="color:var(--cyan)">Downsampling</strong> berguna untuk menghemat memori dan menyamakan ke laju sampling lebih lambat, namun jika faktor terlalu besar, frekuensi tinggi sinyal hilang (aliasing). (2) <strong style="color:var(--violet)">Upsampling</strong> berguna untuk menyamakan ke laju sampling tinggi, namun tidak menambahkan informasi baru, hanya "memperhalus" jarak antar titik. (3) Naikkan frekuensi sinyal hingga aliasing terlihat saat downsample berlebihan; inilah pelajaran <em>Nyquist criterion</em>: sampling rate &gt; 2× frekuensi tertinggi sinyal. (4) Praktik industri: downsample sensor 100 Hz ke 10 Hz untuk dashboard monitoring; upsample data 1 menit ke 10 detik untuk join dengan sensor laju tinggi.
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Resampling, Normalisasi &amp;amp; Validasi Akhir</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — IMPLEMENTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — IMPLEMENTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>di Jupyter Notebook</h2>
   <p class="section-desc reveal">Berikut empat cell Python yang dapat langsung dijalankan di Jupyter Notebook (VS Code). Setiap cell mencakup satu tahap preprocessing, kemudian jalankan berurutan dan amati transformasi data setiap langkahnya.</p>
 
@@ -3345,7 +3334,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     5. Pastikan semua grafik tampil, screenshot atau export sebagai HTML untuk pengumpulan
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3475,7 +3464,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 4</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> menggunakan dataset/parameter yang diberikan. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output mengandung nilai yang benar. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> menggunakan dataset/parameter yang diberikan. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output mengandung nilai yang benar. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3677,7 +3666,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="info-box" style="margin-bottom:28px">
       <strong>📌 Dataset Referensi:</strong>
       Tiap soal komputasi punya konteks data sendiri (diberikan langsung di soal). Banyak soal menggunakan dataset kecil deterministik agar jawaban tidak bergantung pada seed random. Untuk soal yang membutuhkan dataset sintetis besar, gunakan <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">np.random.seed(42)</code> sebelum membuat data.
-      <br><span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Lihat <strong>Bagian 08 Modul</strong> untuk template kode pipeline preprocessing lengkap.</span>
+      <br><span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Lihat <strong>Bagian 07 Modul</strong> untuk template kode pipeline preprocessing lengkap.</span>
     </div>
 
     <!-- COMP 1 -->
@@ -4002,7 +3991,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

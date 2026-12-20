@@ -2606,7 +2606,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-wronskian">Variasi Parameter</a>
   <a href="#m-ivp">IVP Lengkap</a>
   <a href="#m-analogi">Aplikasi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2643,8 +2642,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2823,6 +2822,34 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <li><strong>Aturan Ketiga (Superposisi).</strong> Bila \(r(x) = r_1(x) + r_2(x) + \ldots \), pilih \(y_p = y_{\text{p1}} + y_{\text{p2}} + \ldots \), tiap komponen ditebak independen, lalu dijumlahkan.</li>
     </ol>
     <p style="margin:8px 0 0 0;font-size:13px;color:var(--muted)">Format tiga-aturan ini memetakan setiap kasus UC ke alur keputusan deterministik: cek tabel → cek overlap dengan \(y_h\) → cek superposisi.</p>
+  </div>
+
+  <!-- Animasi 1: y = y_h + y_p Decomposition (M8-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi \(1\;\text{---}\) Decomposition: \(y(x) = y_h + y_p\) untuk Berbagai \(f(x)\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m8cvDecomp" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih forcing function <strong>\(f(x)\)</strong>:</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="m8f-pbtn" onclick="window.m8SetForce('const')" data-f="const" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">f=4 (constant) ✓</button>
+            <button class="m8f-pbtn" onclick="window.m8SetForce('poly')" data-f="poly" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">f=\(x^2\)+1 (polinomial)</button>
+            <button class="m8f-pbtn" onclick="window.m8SetForce('exp')" data-f="exp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">f=e<sup>0.5x</sup></button>
+            <button class="m8f-pbtn" onclick="window.m8SetForce('sin')" data-f="sin" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">f=2·sin(1.5x)</button>
+            <button class="m8f-pbtn" onclick="window.m8SetForce('reson')" data-f="reson" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.10);color:#ef4444;">⚠ f=2·sin(2x) RESONANSI</button>
+          </div>
+        </div>
+        <button class="btn-anim" id="m8btnDecomp" onclick="window.m8ToggleDecomp()">⏸ PAUSE</button>
+      </div>
+      <div id="m8DecompInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> PD \(y'' + 0.4y' + 4y = f(x)\), \(\omega_n = \sqrt{4} = 2\). Plot 3 kurva: <strong style="color:#0ea5e9">\(y_h\)</strong> (transient, decay), <strong style="color:#ff6bb3">\(y_p\)</strong> (particular/steady-state), <strong style="color:#fff">\(y = y_h + y_p\)</strong> (solusi total). Untuk forcing dengan ω ≠ \(\omega _n\): \(y_p\) berosilasi tetap; untuk ω = \(\omega _n\) (preset RESONANSI): \(y_p\) <em>tumbuh linear dengan \(x\)</em> (faktor x dari aturan resonansi UC).
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Strategi Solusi — \(y_h + y_p\) &amp;amp; Tabel Ansatz UC</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
@@ -3181,6 +3208,32 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     Insight: superposisi linieritas memecah masalah kompleks (input gabungan) menjadi sub-problem independen, pola yang sama dipakai di rangkaian listrik (multi-source) dan analisis struktur (multi-load).
   </p>
 
+  <!-- Animasi 2: UC Tabel Ansatz Visualizer (M8-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi \(2\;\text{---}\) Tabel Ansatz UC: \(f(x) \to y_p\) Guess Form</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m8cvAnsatz" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Tipe f(x), <span class="ctrl-val" id="m8AnsatzType">polinomial</span></label>
+          <input type="range" id="m8slAnsatz" min="0" max="3" step="1" value="0">
+        </div>
+      </div>
+      <div id="m8AnsatzInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Tabel UC mendefinisikan ansatz \(y_p\) berdasarkan bentuk f(x):
+        <em>polinomial derajat \(n\)</em> → \(y_p\) = polinomial sama derajat;
+        <em>\(e^{\alpha x}\)</em> → \(y_p\) = \(A e^{\alpha x}\);
+        <em>\(\cos(\beta x)\) atau \(\sin(\beta x)\)</em> → \(y_p\) = \(A \cdot \cos\) + \(B \cdot \sin\);
+        <em>Produk \(f_1 \cdot f_2\)</em> → \(y_p\) = produk ansatz masing-masing.
+        Slider memilih kasus, canvas tampilkan \(f(x)\) (kiri) dan ansatz \(y_p\) hasil (kanan) \(+\) koefisien yang di-solve dengan substitusi.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>UC Kasus 2 — f(x) Eksponensial &amp;amp; Trigonometri (sin / cos)</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -3303,6 +3356,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="warn-box reveal">
     ⚠ <strong>Cara mendeteksi resonansi sebelum substitusi:</strong> (1) Hitung akar karakteristik <em>\(r_1, r_2, \ldots\)</em>. (2) Untuk f mengandung \(e^{\alpha x}\), cek apakah α salah satu akar (resonansi simple) atau akar berulang (resonansi ganda). (3) Untuk f trigonometri \(\sin(\beta x)/\cos(\beta x)\), cek apakah \(\pm \beta i\) salah satu akar kompleks. (4) Bila ya, kalikan tebakan UC dengan \(x^k\), k = multiplisitas akar yang tumpang tindih. Lupa cek = sistem aljabar gagal solve.
+  </div>
+
+  <!-- Animasi 3: Toggle Resonansi Normal vs Resonance (M8-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi \(3\;\text{---}\) Resonansi: \(\omega = \omega _n\) Memicu Pertumbuhan Linear (Toggle)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m8cvResonance" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
+            Mode:
+            <button type="button" onclick="window.m8ToggleResonance()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+              <span id="m8_res_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
+                <span id="m8_res_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
+              </span>
+              <span id="m8_res_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">NORMAL: \(\omega =1.5 \ne \omega _n=2\) (steady-state)</span>
+            </button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Frekuensi <strong>\(\omega\)</strong> — <span class="ctrl-val" id="m8_omega_v">1.50</span></label>
+          <input type="range" id="m8_omega" min="0.5" max="4" step="0.05" value="1.5">
+        </div>
+      </div>
+      <div id="m8ResInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> PD \(y'' + 0.0 \cdot y' + 4y = \sin(\omega x)\) (no damping → resonansi paling jelas). Saat \(\omega \ne \omega_n = 2\): \(y_p\) = \(A \cdot \sin(\)ωx + φ) <em>steady-state berosilasi tetap</em>. Saat <strong>\(\omega = \omega _n\)</strong>: tebakan UC standar gagal, harus pakai \(y_p\) = x·(\(A \cdot \sin(\)\(\omega _n\)·x) + \(B \cdot \cos(\)\(\omega _n\)·x)), faktor x menghasilkan <strong>amplitudo tumbuh linear</strong>. Geser slider ω → 2 untuk melihat transisi.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Resonansi — Saat Tebakan UC Standar Gagal</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
@@ -3443,6 +3528,41 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <p class="reveal" style="margin-top:10px;font-size:14px;color:var(--muted)">
     Insight: term \(-(x^2/8) \cdot \cos 2x\) tumbuh seperti <em>\(x^2\)</em>, tanda matematis resonansi. Pada sistem fisik dengan eksitasi pada frekuensi natural, amplitudo respon meledak persis seperti ini.
   </p>
+
+  <!-- Animasi 4: 4 Metode Solusi y_p (Radio, M8-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi \(4\;\text{---}\;4\) Metode Hitung \(y_p\): UC vs VoP vs Operator vs Laplace</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m8cvMethods" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih metode (radio):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m8_method_radio" id="m8_md1" checked onchange="window.m8SetMethod('uc')" style="display:none;">
+            <label for="m8_md1" class="m8-method-lbl" data-c="uc" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">🎯 UC (Undetermined Coefficients) ✓</label>
+            <input type="radio" name="m8_method_radio" id="m8_md2" onchange="window.m8SetMethod('vop')" style="display:none;">
+            <label for="m8_md2" class="m8-method-lbl" data-c="vop" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">🔄 VoP (Variation of Parameters)</label>
+            <input type="radio" name="m8_method_radio" id="m8_md3" onchange="window.m8SetMethod('inverse')" style="display:none;">
+            <label for="m8_md3" class="m8-method-lbl" data-c="inverse" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">⚙️ Inverse Operator</label>
+            <input type="radio" name="m8_method_radio" id="m8_md4" onchange="window.m8SetMethod('laplace')" style="display:none;">
+            <label for="m8_md4" class="m8-method-lbl" data-c="laplace" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🌊 Laplace Transform</label>
+          </div>
+        </div>
+      </div>
+      <div id="m8MethodInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Empat metode berbeda untuk hitung \(y_p\) PD non-homogen.
+        <em>UC</em>: tebakan ansatz dari tabel, cepat untuk f(x) sederhana.
+        <em>VoP</em>: variasi parameter (Wronskian + integral), universal untuk f(x) sembarang.
+        <em>Inverse Operator</em>: \(y_p\) = (1/L)f(x) dengan operator algebra.
+        <em>Laplace</em>: transform domain s, algebra, lalu inverse transform.
+        Canvas tampilkan steps \(+\) final \(y_p\) untuk PD contoh.
+      </div>
+    </div>
+  </div>
 
   <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Variasi Parameter (VoP) — Metode Universal untuk f Sembarang</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
@@ -3592,137 +3712,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Pola universal:</strong> Untuk semua sistem dinamis dengan input eksternal, struktur <em>\(y = y_h + y_p\)</em> punya interpretasi fisik yang sama: <strong>\(y_h =\) transient (perilaku alami sistem yang meluruh)</strong> dan <strong>\(y_p =\) steady-state (respons jangka panjang yang mengikuti input)</strong>. Engineer kendali sangat tertarik pada \(y_p\) karena itulah <em>output yang user/customer rasakan</em> setelah transient hilang. Cek resonansi adalah <em>safety check</em> kritis: bila eksitasi pada frekuensi natural, sistem bisa runtuh (jembatan, gelas, mesin). Inilah mengapa Pertemuan 9 jadi <em>dasar tak tergantikan</em> untuk semua kursus dinamika dan kendali lanjut.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi PD Non-Homogen: Sistem Dinamis dengan Eksitasi</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>PD Non-Homogen: \(y_h + y_p\) &amp; Resonansi</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 9 — PD Non-Homogen</strong>: (1) <strong>Decomposition \(y = y_h + y_p\)</strong> live dengan PD \(y'' + by' + cy = f(x)\), (2) <strong>UC Tabel Ansatz</strong> visualizer untuk f(x) berbeda, (3) <strong>toggle Resonansi</strong> menampilkan amplitudo growth saat ω → \(\omega _n\), (4) <strong>radio 4 metode UC</strong> (poly/exp/trig/VoP), (5) <strong>dropdown aplikasi forced vibration</strong> (mesin, AC, pendulum, gempa).</p>
-
-  <!-- Animasi 1: y = y_h + y_p Decomposition (M8-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi \(1\;\text{---}\) Decomposition: \(y(x) = y_h + y_p\) untuk Berbagai \(f(x)\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m8cvDecomp" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih forcing function <strong>\(f(x)\)</strong>:</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="m8f-pbtn" onclick="window.m8SetForce('const')" data-f="const" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">f=4 (constant) ✓</button>
-            <button class="m8f-pbtn" onclick="window.m8SetForce('poly')" data-f="poly" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">f=\(x^2\)+1 (polinomial)</button>
-            <button class="m8f-pbtn" onclick="window.m8SetForce('exp')" data-f="exp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">f=e<sup>0.5x</sup></button>
-            <button class="m8f-pbtn" onclick="window.m8SetForce('sin')" data-f="sin" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">f=2·sin(1.5x)</button>
-            <button class="m8f-pbtn" onclick="window.m8SetForce('reson')" data-f="reson" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.10);color:#ef4444;">⚠ f=2·sin(2x) RESONANSI</button>
-          </div>
-        </div>
-        <button class="btn-anim" id="m8btnDecomp" onclick="window.m8ToggleDecomp()">⏸ PAUSE</button>
-      </div>
-      <div id="m8DecompInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> PD \(y'' + 0.4y' + 4y = f(x)\), \(\omega_n = \sqrt{4} = 2\). Plot 3 kurva: <strong style="color:#0ea5e9">\(y_h\)</strong> (transient, decay), <strong style="color:#ff6bb3">\(y_p\)</strong> (particular/steady-state), <strong style="color:#fff">\(y = y_h + y_p\)</strong> (solusi total). Untuk forcing dengan ω ≠ \(\omega _n\): \(y_p\) berosilasi tetap; untuk ω = \(\omega _n\) (preset RESONANSI): \(y_p\) <em>tumbuh linear dengan \(x\)</em> (faktor x dari aturan resonansi UC).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: UC Tabel Ansatz Visualizer (M8-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi \(2\;\text{---}\) Tabel Ansatz UC: \(f(x) \to y_p\) Guess Form</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m8cvAnsatz" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Tipe f(x), <span class="ctrl-val" id="m8AnsatzType">polinomial</span></label>
-          <input type="range" id="m8slAnsatz" min="0" max="3" step="1" value="0">
-        </div>
-      </div>
-      <div id="m8AnsatzInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Tabel UC mendefinisikan ansatz \(y_p\) berdasarkan bentuk f(x):
-        <em>polinomial derajat \(n\)</em> → \(y_p\) = polinomial sama derajat;
-        <em>\(e^{\alpha x}\)</em> → \(y_p\) = \(A e^{\alpha x}\);
-        <em>\(\cos(\beta x)\) atau \(\sin(\beta x)\)</em> → \(y_p\) = \(A \cdot \cos\) + \(B \cdot \sin\);
-        <em>Produk \(f_1 \cdot f_2\)</em> → \(y_p\) = produk ansatz masing-masing.
-        Slider memilih kasus, canvas tampilkan \(f(x)\) (kiri) dan ansatz \(y_p\) hasil (kanan) \(+\) koefisien yang di-solve dengan substitusi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Toggle Resonansi Normal vs Resonance (M8-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi \(3\;\text{---}\) Resonansi: \(\omega = \omega _n\) Memicu Pertumbuhan Linear (Toggle)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m8cvResonance" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
-            Mode:
-            <button type="button" onclick="window.m8ToggleResonance()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-              <span id="m8_res_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
-                <span id="m8_res_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
-              </span>
-              <span id="m8_res_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">NORMAL: \(\omega =1.5 \ne \omega _n=2\) (steady-state)</span>
-            </button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Frekuensi <strong>\(\omega\)</strong> — <span class="ctrl-val" id="m8_omega_v">1.50</span></label>
-          <input type="range" id="m8_omega" min="0.5" max="4" step="0.05" value="1.5">
-        </div>
-      </div>
-      <div id="m8ResInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> PD \(y'' + 0.0 \cdot y' + 4y = \sin(\omega x)\) (no damping → resonansi paling jelas). Saat \(\omega \ne \omega_n = 2\): \(y_p\) = \(A \cdot \sin(\)ωx + φ) <em>steady-state berosilasi tetap</em>. Saat <strong>\(\omega = \omega _n\)</strong>: tebakan UC standar gagal, harus pakai \(y_p\) = x·(\(A \cdot \sin(\)\(\omega _n\)·x) + \(B \cdot \cos(\)\(\omega _n\)·x)), faktor x menghasilkan <strong>amplitudo tumbuh linear</strong>. Geser slider ω → 2 untuk melihat transisi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: 4 Metode Solusi y_p (Radio, M8-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi \(4\;\text{---}\;4\) Metode Hitung \(y_p\): UC vs VoP vs Operator vs Laplace</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m8cvMethods" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih metode (radio):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m8_method_radio" id="m8_md1" checked onchange="window.m8SetMethod('uc')" style="display:none;">
-            <label for="m8_md1" class="m8-method-lbl" data-c="uc" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">🎯 UC (Undetermined Coefficients) ✓</label>
-            <input type="radio" name="m8_method_radio" id="m8_md2" onchange="window.m8SetMethod('vop')" style="display:none;">
-            <label for="m8_md2" class="m8-method-lbl" data-c="vop" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">🔄 VoP (Variation of Parameters)</label>
-            <input type="radio" name="m8_method_radio" id="m8_md3" onchange="window.m8SetMethod('inverse')" style="display:none;">
-            <label for="m8_md3" class="m8-method-lbl" data-c="inverse" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">⚙️ Inverse Operator</label>
-            <input type="radio" name="m8_method_radio" id="m8_md4" onchange="window.m8SetMethod('laplace')" style="display:none;">
-            <label for="m8_md4" class="m8-method-lbl" data-c="laplace" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🌊 Laplace Transform</label>
-          </div>
-        </div>
-      </div>
-      <div id="m8MethodInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Empat metode berbeda untuk hitung \(y_p\) PD non-homogen.
-        <em>UC</em>: tebakan ansatz dari tabel, cepat untuk f(x) sederhana.
-        <em>VoP</em>: variasi parameter (Wronskian + integral), universal untuk f(x) sembarang.
-        <em>Inverse Operator</em>: \(y_p\) = (1/L)f(x) dengan operator algebra.
-        <em>Laplace</em>: transform domain s, algebra, lalu inverse transform.
-        Canvas tampilkan steps \(+\) final \(y_p\) untuk PD contoh.
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 5: Aplikasi Forced Vibration (Dropdown, M8-specific) -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3750,15 +3739,14 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif PD Non-Homogen: \(y_h + y_p\) &amp;amp; Resonansi</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi PD Non-Homogen: Sistem Dinamis dengan Eksitasi</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Komputasi Python untuk<br>PD Non-Homogen (UC, VoP, IVP)</h2>
   <p class="section-desc reveal">Python mempercepat workflow PD non-homogen: <code>sympy.dsolve()</code> menyelesaikan PD secara simbolik termasuk IVP, <code>scipy.integrate.solve_ivp</code> memberi solusi numerik, dan <code>matplotlib</code> memvisualisasikan transient + steady-state. Empat cell di bawah menunjukkan workflow UC, VoP, IVP, dan plot solusi total \(y_h + y_p\).</p>
 
@@ -4007,7 +3995,7 @@ y_total = c1*sp.<span class="fn">exp</span>(x) + c2*x*sp.<span class="fn">exp</s
     💡 <strong>Strategi belajar:</strong> Kerjakan Tugas tab dengan urutan ini: (1) MC dulu untuk konsep, (2) Komputasi Easy/Medium untuk latihan rutin, (3) Komputasi Hard di akhir karena membutuhkan pemahaman menyeluruh. Diskusikan kesulitan di tab Forum atau panel chat 💬 (klik FAB di pojok kanan bawah). Selamat mengerjakan!
   </div>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk PD Non-Homogen (UC, VoP, IVP)</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk PD Non-Homogen (UC, VoP, IVP)</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 
@@ -4137,7 +4125,7 @@ y_total = c1*sp.<span class="fn">exp</span>(x) + c2*x*sp.<span class="fn">exp</s
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 8:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 8:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.2);border-left:4px solid var(--cyan);border-radius:12px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px">
@@ -4346,7 +4334,7 @@ y_total = c1*sp.<span class="fn">exp</span>(x) + c2*x*sp.<span class="fn">exp</s
       \(b = -3 |\)
       \(c = 2 |\)
       \(f(x) = 5e^{4x}\)<br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Karakteristik: λ²−3λ+2 = (λ−1)(λ−2) → akar 1, 2 → \(y_h = c_1e^x + c_2e^{2x}\). UC: α=4 bukan akar → \(y_p = (5/6) \cdot e^{4x}\). Solusi total: \(y = c_1e^x + c_2e^{2x} + (5/6)e^{4x}\). IVP: \(c_1\) = 5/3, \(c_2\) = −3/2. Gunakan PD ini sebagai sistem referensi C1–C7. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 10</strong> untuk contoh kode Python.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Karakteristik: λ²−3λ+2 = (λ−1)(λ−2) → akar 1, 2 → \(y_h = c_1e^x + c_2e^{2x}\). UC: α=4 bukan akar → \(y_p = (5/6) \cdot e^{4x}\). Solusi total: \(y = c_1e^x + c_2e^{2x} + (5/6)e^{4x}\). IVP: \(c_1\) = 5/3, \(c_2\) = −3/2. Gunakan PD ini sebagai sistem referensi C1–C7. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 09</strong> untuk contoh kode Python.</span>
     </div>
 
     <!-- COMP 1 — Akar karakteristik PD ref -->
@@ -4624,7 +4612,7 @@ y_total = c1*sp.<span class="fn">exp</span>(x) + c2*x*sp.<span class="fn">exp</s
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

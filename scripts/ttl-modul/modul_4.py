@@ -210,7 +210,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-superposisi">Superposisi</a>
   <a href="#m-thevenin">Thevenin–Norton</a>
   <a href="#m-paralel">Sumber Paralel</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -377,6 +376,11 @@ def materi():
                  [[f"{e2:g}", ind((E1N / R1N + e2 / R2N) / G_N, 3), ind((E1N - (E1N / R1N + e2 / R2N) / G_N) / R1N, 3), ind((e2 - (E1N / R1N + e2 / R2N) / G_N) / R2N, 3), ind((E1N / R1N + e2 / R2N) / G_N / R3N, 3),
                    "diisi (menyerap)" if e2 < (E1N / R1N + e2 / R2N) / G_N else "memasok"] for e2 in [6, 9, 11, 14, 18]])
     isi += kotak("tip-box", f"💡 <strong>Membaca Tabel di Atas:</strong> dengan E₁ tetap {ind(E1N, 0)} V, sumber 2 baru ikut memasok bila ggl-nya melampaui tegangan simpul; pada 6 V dan 9 V ia justru menyerap arus dari sumber 1. Perhatikan bahwa arus beban I₃ naik lambat walau E₂ dinaikkan banyak, karena R₂ = {ind(R2N, 0)} Ω membatasi sumbangannya. Soal C3, C4, dan C9 memakai bentuk Persamaan (4)–(5).")
+    isi += anim_panel(1, "cyan", r"Analisis Nodal Dua Sumber: Tegangan Simpul dan Arus Tiap Cabang", "cvNodal",
+                     [("sl_nd_e1", "v_nd_e1", "Ggl E₁ (V)", 0, 24, 0.5, 14, "14.0"), ("sl_nd_e2", "v_nd_e2", "Ggl E₂ (V)", 0, 24, 0.5, 11, "11.0"), ("sl_nd_r1", "v_nd_r1", "R₁ (Ω)", 0.5, 10, 0.5, 2, "2.0"), ("sl_nd_r2", "v_nd_r2", "R₂ (Ω)", 0.5, 10, 0.5, 4, "4.0"), ("sl_nd_r3", "v_nd_r3", "Beban R₃ (Ω)", 0.5, 20, 0.5, 5, "5.0")],
+                     "btnNodal", "toggleNodal", "nodalInfo",
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Titik-titik bergerak adalah arus tiap cabang; arah balik berarti arus negatif (sumber diisi). Readout memberi tegangan simpul, ketiga arus, pemeriksaan KCL, dan daya tiap sumber.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Turunkan E₂ di bawah tegangan simpul</strong> dan lihat arus E₂ berbalik arah: sumber 2 menjadi beban. (2) Memperkecil R₁ menarik tegangan simpul mendekati E₁ (bobot konduktansi). (3) Memperbesar R₃ menaikkan V tetapi menurunkan I₃. Soal C3, C4, dan C13.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur E₁ = {ind(E1N, 0)}, E₂ = {ind(E2N, 0)}, R = {ind(R1N, 0)}/{ind(R2N, 0)}/{ind(R3N, 0)} Ω: tegangan simpul harus {ind(V_N, 3)} V seperti Bagian 03. Turunkan E₂ sampai arusnya tepat nol dan bandingkan dengan tabel Bagian 03. Lalu pada Animasi 4 buat E₁ = E₂ = 12,8 V dan periksa bahwa I₁ : I₂ = r₂ : r₁.")
     m += bagian(3, "m-nodal", "Analisis Nodal:<br>KCL per Simpul",
                 "Analisis nodal adalah cerminan mesh: variabelnya tegangan simpul, persamaannya KCL. Untuk jaringan sumber-sumber yang bertemu di satu rel, cukup satu persamaan berapa pun jumlah sumbernya, sehingga metode ini menjadi bahasa alami sistem tenaga DC: bank baterai, alternator dengan baterai, dan generator paralel. Persamaan (4) memberi tegangan simpul dan Persamaan (5) arus tiap cabang; Gambar 3 memberi contoh yang dipakai lagi di Bagian 04 dan Animasi 1.",
                 isi, "ANALISIS NODAL")
@@ -403,6 +407,10 @@ def materi():
         ["P pada R₃ (W)", ind(I3_S1 ** 2 * R3N, 4), ind(I3_S2 ** 2 * R3N, 4), f"<span style=\"color:var(--pink)\">{ind(I3_S1 ** 2 * R3N + I3_S2 ** 2 * R3N, 4)} ✗</span>", f"<strong>{ind(I3N ** 2 * R3N, 4)}</strong>"],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> empat baris pertama dijumlahkan dengan tepat; baris daya tidak. Perhatikan juga bahwa saat hanya E₁ aktif, arus I₂ negatif: sumber 2 yang 'mati' (kawat) menjadi jalur balik bagi arus E₁. Inilah alasan hambatan dalam sumber yang dimatikan tetap harus dipertahankan dalam rangkaian.")
+    isi += anim_panel(2, "amber", r"Superposisi: Kontribusi Tiap Sumber terhadap Arus Cabang", "cvSuperposisi",
+                      [("sl_su_e1", "v_su_e1", "Ggl E₁ (V)", 0, 24, 0.5, 14, "14.0"), ("sl_su_e2", "v_su_e2", "Ggl E₂ (V)", 0, 24, 0.5, 11, "11.0"), ("sl_su_r1", "v_su_r1", "R₁ (Ω)", 0.5, 10, 0.5, 2, "2.0"), ("sl_su_r2", "v_su_r2", "R₂ (Ω)", 0.5, 10, 0.5, 4, "4.0")],
+                      "btnSuperposisi", "toggleSuperposisi", "superposisiInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Tiga langkah bergantian: hanya E₁ (batang kuning), hanya E₂ (jingga), lalu keduanya ditumpuk; bingkai adalah jumlahnya, sama dengan arus rangkaian lengkap (R₃ = 5 Ω). Batang ke kiri berarti arus negatif.<br>Amati: (1) <strong style=\"color:var(--amber)\">Saat hanya E₁ aktif, I₂ negatif</strong>: cabang E₂ yang 'mati' menjadi jalur balik. (2) Kontribusi tiap sumber sebanding ggl-nya dan berbanding terbalik resistansi cabangnya. (3) Readout menunjukkan daya R₃ dari arus total, bukan jumlah daya tiap langkah. Soal C13.")
     m += bagian(4, "m-superposisi", "Teorema<br>Superposisi",
                 "Karena seluruh hukum jaringan resistif linear, respons terhadap beberapa sumber sama dengan jumlah respons terhadap masing-masing sumber sendirian. Teorema superposisi pada Persamaan (6) mengubah satu persoalan banyak sumber menjadi beberapa persoalan satu sumber yang sudah dikuasai di Modul 3, dan memberi sesuatu yang tidak diberikan mesh maupun nodal: sumbangan tiap sumber secara terpisah. Gambar 4 memperlihatkan pemecahannya untuk jaringan Gambar 3.",
                 isi, "SUPERPOSISI")
@@ -428,6 +436,10 @@ def materi():
     isi += tabel(["R<sub>L</sub> pada a–b (Ω)", "I (A)", "V<sub>ab</sub> (V)", "P<sub>L</sub> (W)", "Efisiensi V<sub>ab</sub>/V<sub>th</sub>"],
                  [[f"{RL:g}", ind(VTH / (RTH + RL), 3), ind(VTH * RL / (RTH + RL), 3), ind(p_thev(RL), 3), ind(RL / (RTH + RL) * 100, 1) + "%"] for RL in [2, 6, 12, 24, 60]])
     isi += kotak("tip-box", f"💡 <strong>Membaca Tabel di Atas:</strong> daya beban memuncak {ind(PMAKS, 0)} W tepat di R<sub>L</sub> = R<sub>th</sub> = {ind(RTH, 0)} Ω, tetapi efisiensinya 50%; pada 60 Ω efisiensi 91% walau daya tinggal {ind(p_thev(60), 2)} W. Soal C5–C7 meminta V<sub>th</sub>, R<sub>th</sub>, dan I<sub>N</sub>; soal C12 melanjutkannya sampai daya maksimum.")
+    isi += anim_panel(3, "green", r"Ekuivalen Thevenin dan Kurva Daya Beban \(P_L(R_L)\)", "cvThevenin",
+                      [("sl_th_e", "v_th_e", "Sumber E (V)", 6, 60, 1, 24, "24"), ("sl_th_r1", "v_th_r1", "R₁ (Ω)", 1, 30, 0.5, 8, "8.0"), ("sl_th_r2", "v_th_r2", "R₂ (Ω)", 1, 30, 0.5, 8, "8.0"), ("sl_th_r3", "v_th_r3", "R₃ seri terminal (Ω)", 0, 20, 0.5, 2, "2.0")],
+                      "btnThevenin", "toggleThevenin", "theveninInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kiri: ekuivalen Thevenin yang dihitung dari jaringan Gambar 5; kanan: daya beban terhadap R<sub>L</sub>, dengan titik yang menyapu R<sub>L</sub> dari kecil ke besar dan garis merah muda di R<sub>L</sub> = R<sub>th</sub>.<br>Amati: (1) <strong style=\"color:var(--green)\">V<sub>th</sub> hanya bergantung pada pembagi R₁–R₂</strong>, sedangkan R₃ hanya menambah R<sub>th</sub>. (2) Memperbesar R₃ menurunkan puncak daya (∝ 1/R<sub>th</sub>) dan menggesernya ke kanan. (3) Readout memberi I<sub>N</sub> = V<sub>th</sub>/R<sub>th</sub>, arus hubung singkat terminal. Soal C5–C7 dan C12.")
     m += bagian(5, "m-thevenin", "Teorema Thevenin<br>dan Norton",
                 "Dari sudut pandang sebuah beban, jaringan di belakang dua terminalnya, seberapa pun rumitnya, berperilaku seperti satu ggl dengan satu resistansi seri. Itulah teorema Thevenin pada Persamaan (7); bentuk kembarnya dengan sumber arus adalah Norton pada Persamaan (8), yang sekaligus memperluas teorema transfer daya maksimum ke jaringan apa pun. Gambar 5 memperlihatkan ketiga wajah rangkaian yang sama.",
                 isi, "THEVENIN DAN NORTON")
@@ -457,33 +469,15 @@ def materi():
         [f"Generator {ind(EG1, 0)} V/{ind(RG1, 1)} Ω ‖ {ind(EG2, 0)} V/{ind(RG2, 1)} Ω, beban {ind(IG, 0)} A", ind(V_G, 2), ind(IG1, 1), ind(IG2, 1), ind(IG, 0), "G2 (r kecil) memikul lebih banyak"],
     ])
     isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> genset DC cadangan, forklift, kapal, dan bengkel bertenaga surya hampir selalu memakai lebih dari satu sumber DC yang bekerja bersama. Tiga pertanyaan yang harus selalu dijawab dengan Persamaan (9)–(10) sebelum menyambungkan sumber secara paralel: berapa tegangan rel, siapa memikul berapa, dan berapa arus sirkulasi bila beban dilepas. Ketiganya juga menentukan pengaman: sekring tiap sumber harus tahan arus bagiannya, dan kabel antar-sumber harus tahan arus sirkulasi terburuk.")
-    m += bagian(6, "m-paralel", "Sumber Paralel:<br>Pembagian Beban dan Arus Sirkulasi",
-                "Persoalan banyak sumber yang paling sering ditemui insinyur mesin adalah sumber-sumber yang diparalel: baterai baru dengan baterai lama, alternator dengan baterai, dua generator memasok satu rel. Analisis nodal memberi jawabannya dalam satu persamaan, dan Thevenin meringkas seluruh kelompok sumber menjadi satu ggl ekuivalen pada Persamaan (9). Persamaan (10) menghitung arus yang tetap berputar walau beban dilepas, penyebab utama baterai paralel cepat rusak. Gambar 6 memperlihatkan keduanya.",
-                isi, "SUMBER PARALEL")
-
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Analisis Nodal Dua Sumber: Tegangan Simpul dan Arus Tiap Cabang", "cvNodal",
-                     [("sl_nd_e1", "v_nd_e1", "Ggl E₁ (V)", 0, 24, 0.5, 14, "14.0"), ("sl_nd_e2", "v_nd_e2", "Ggl E₂ (V)", 0, 24, 0.5, 11, "11.0"), ("sl_nd_r1", "v_nd_r1", "R₁ (Ω)", 0.5, 10, 0.5, 2, "2.0"), ("sl_nd_r2", "v_nd_r2", "R₂ (Ω)", 0.5, 10, 0.5, 4, "4.0"), ("sl_nd_r3", "v_nd_r3", "Beban R₃ (Ω)", 0.5, 20, 0.5, 5, "5.0")],
-                     "btnNodal", "toggleNodal", "nodalInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Titik-titik bergerak adalah arus tiap cabang; arah balik berarti arus negatif (sumber diisi). Readout memberi tegangan simpul, ketiga arus, pemeriksaan KCL, dan daya tiap sumber.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Turunkan E₂ di bawah tegangan simpul</strong> dan lihat arus E₂ berbalik arah: sumber 2 menjadi beban. (2) Memperkecil R₁ menarik tegangan simpul mendekati E₁ (bobot konduktansi). (3) Memperbesar R₃ menaikkan V tetapi menurunkan I₃. Soal C3, C4, dan C13.")
-    isi += anim_panel(2, "amber", r"Superposisi: Kontribusi Tiap Sumber terhadap Arus Cabang", "cvSuperposisi",
-                      [("sl_su_e1", "v_su_e1", "Ggl E₁ (V)", 0, 24, 0.5, 14, "14.0"), ("sl_su_e2", "v_su_e2", "Ggl E₂ (V)", 0, 24, 0.5, 11, "11.0"), ("sl_su_r1", "v_su_r1", "R₁ (Ω)", 0.5, 10, 0.5, 2, "2.0"), ("sl_su_r2", "v_su_r2", "R₂ (Ω)", 0.5, 10, 0.5, 4, "4.0")],
-                      "btnSuperposisi", "toggleSuperposisi", "superposisiInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Tiga langkah bergantian: hanya E₁ (batang kuning), hanya E₂ (jingga), lalu keduanya ditumpuk; bingkai adalah jumlahnya, sama dengan arus rangkaian lengkap (R₃ = 5 Ω). Batang ke kiri berarti arus negatif.<br>Amati: (1) <strong style=\"color:var(--amber)\">Saat hanya E₁ aktif, I₂ negatif</strong>: cabang E₂ yang 'mati' menjadi jalur balik. (2) Kontribusi tiap sumber sebanding ggl-nya dan berbanding terbalik resistansi cabangnya. (3) Readout menunjukkan daya R₃ dari arus total, bukan jumlah daya tiap langkah. Soal C13.")
-    isi += anim_panel(3, "green", r"Ekuivalen Thevenin dan Kurva Daya Beban \(P_L(R_L)\)", "cvThevenin",
-                      [("sl_th_e", "v_th_e", "Sumber E (V)", 6, 60, 1, 24, "24"), ("sl_th_r1", "v_th_r1", "R₁ (Ω)", 1, 30, 0.5, 8, "8.0"), ("sl_th_r2", "v_th_r2", "R₂ (Ω)", 1, 30, 0.5, 8, "8.0"), ("sl_th_r3", "v_th_r3", "R₃ seri terminal (Ω)", 0, 20, 0.5, 2, "2.0")],
-                      "btnThevenin", "toggleThevenin", "theveninInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kiri: ekuivalen Thevenin yang dihitung dari jaringan Gambar 5; kanan: daya beban terhadap R<sub>L</sub>, dengan titik yang menyapu R<sub>L</sub> dari kecil ke besar dan garis merah muda di R<sub>L</sub> = R<sub>th</sub>.<br>Amati: (1) <strong style=\"color:var(--green)\">V<sub>th</sub> hanya bergantung pada pembagi R₁–R₂</strong>, sedangkan R₃ hanya menambah R<sub>th</sub>. (2) Memperbesar R₃ menurunkan puncak daya (∝ 1/R<sub>th</sub>) dan menggesernya ke kanan. (3) Readout memberi I<sub>N</sub> = V<sub>th</sub>/R<sub>th</sub>, arus hubung singkat terminal. Soal C5–C7 dan C12.")
     isi += anim_panel(4, "pink", r"Dua Sumber Paralel: Tegangan Rel, Pembagian Beban, dan Arus Sirkulasi", "cvParalelSumber",
                       [("sl_ps_e1", "v_ps_e1", "Ggl E₁ (V)", 10, 15, 0.1, 12.8, "12.8"), ("sl_ps_r1", "v_ps_r1", "r₁ (Ω)", 0.01, 0.3, 0.005, 0.05, "0.050"), ("sl_ps_e2", "v_ps_e2", "Ggl E₂ (V)", 10, 15, 0.1, 12.2, "12.2"), ("sl_ps_r2", "v_ps_r2", "r₂ (Ω)", 0.01, 0.3, 0.005, 0.08, "0.080"), ("sl_ps_rl", "v_ps_rl", "Beban R<sub>L</sub> (Ω)", 0.1, 5, 0.05, 0.6, "0.60")],
                       "btnParalelSumber", "toggleParalelSumber", "paralelSumberInfo",
                       "<strong>📊 Cara Membaca Animasi 4:</strong> Dua sumber dengan hambatan dalamnya memasok satu beban; kerapatan titik menggambarkan arus tiap cabang, dan label merah menandai sumber yang justru diisi.<br>Amati: (1) <strong style=\"color:var(--pink)\">Samakan E₁ = E₂</strong>: beban terbagi persis berbanding terbalik r. (2) Turunkan E₂ sedikit di bawah E₁: pada beban ringan (R<sub>L</sub> besar) sumber 2 diisi, pada beban berat ia ikut memasok. (3) Readout memberi arus sirkulasi tanpa beban dan rugi yang ditimbulkannya. Soal C8–C10, C14, dan C15.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur E₁ = {ind(E1N, 0)}, E₂ = {ind(E2N, 0)}, R = {ind(R1N, 0)}/{ind(R2N, 0)}/{ind(R3N, 0)} Ω: tegangan simpul harus {ind(V_N, 3)} V seperti Bagian 03. Turunkan E₂ sampai arusnya tepat nol dan bandingkan dengan tabel Bagian 03. Lalu pada Animasi 4 buat E₁ = E₂ = 12,8 V dan periksa bahwa I₁ : I₂ = r₂ : r₁.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Jaringan Dua Sumber",
-                "Geser ggl dan resistansi, lalu amati bagaimana tegangan simpul, arah arus tiap sumber, sumbangan tiap sumber, ekuivalen Thevenin, dan pembagian beban berubah. Empat animasi ini memvisualkan Persamaan (4)–(10) pada jaringan contoh yang sama dengan Bagian 03–06.",
-                isi, "ANIMASI")
+    m += bagian(6, "m-paralel", "Sumber Paralel:<br>Pembagian Beban dan Arus Sirkulasi",
+                "Persoalan banyak sumber yang paling sering ditemui insinyur mesin adalah sumber-sumber yang diparalel: baterai baru dengan baterai lama, alternator dengan baterai, dua generator memasok satu rel. Analisis nodal memberi jawabannya dalam satu persamaan, dan Thevenin meringkas seluruh kelompok sumber menjadi satu ggl ekuivalen pada Persamaan (9). Persamaan (10) menghitung arus yang tetap berputar walau beban dilepas, penyebab utama baterai paralel cepat rusak. Gambar 6 memperlihatkan keduanya.",
+                isi, "SUMBER PARALEL")
 
-    # 08 — python
+    # 07 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; cetak dengan angka desimal secukupnya, jangan membulatkan di tengah perhitungan, dan pertahankan tanda (arus negatif berarti sumber diisi).")
     isi += kode("Cell 1 — Analisis Nodal Dua Sumber, Arus Cabang, dan Neraca Daya", f'''import numpy as np
 
@@ -571,7 +565,7 @@ print(f"Generator: V rel = {{V:.4f}} V, I_G1 = {{I[0]:.4f}} A, I_G2 = {{I[1]:.4f
 E_eq = (E1/r1 + E2/r2) / (1/r1 + 1/r2);  r_eq = 1 / (1/r1 + 1/r2)
 print(f"E_eq = {{E_eq:.4f}} V, r_eq = {{r_eq:.4f}} ohm")''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan angka di Bagian 02–06: V simpul {ind(V_N, 3)} V, arus R₃ mesh {ind(I3M, 3)} A, V<sub>th</sub> = {ind(VTH, 0)} V dan R<sub>th</sub> = {ind(RTH, 0)} Ω, serta arus sirkulasi {ind(I_SIRK, 2)} A. Cell 2–4 memuat pola penyelesaian soal Hard C11–C15; ubah angkanya sesuai soal Anda, jangan hanya menyalin.")
-    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut menyelesaikan seluruh jaringan contoh modul ini: nodal, mesh dengan matriks, superposisi, Thevenin–Norton, dan sumber paralel. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya. Setiap perhitungan diberi nomor persamaan yang dipakainya.",
                 isi, "IMPLEMENTASI PYTHON")
 

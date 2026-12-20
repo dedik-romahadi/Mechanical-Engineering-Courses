@@ -231,7 +231,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-shunt">Kompensasi Shunt</a>
   <a href="#m-seri">Kompensasi Seri</a>
   <a href="#m-transien">Transien</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -365,6 +364,10 @@ def materi():
                    ind(math.degrees(cmath.phase(A_C * VR + Z_C * cmath.rect(p * 1e6 / (3 * VR * abs(pf)), -math.acos(abs(pf)) if pf > 0 else math.acos(abs(pf))))), 1) + "°",
                    ind(3 * (p * 1e6 / (3 * VR * abs(pf))) ** 2 * R_L / 1e6, 2)] for p, pf in [(30, 0.9), (60, 0.9), (60, 0.8), (60, 1.0), (60, -0.9), (100, 0.9)]])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> pada 60 MW, mengubah pf dari 0,8 ke 1,0 menurunkan tegangan kirim yang diperlukan hampir 8 kV; pf 0,9 mendahului (misalnya dengan kapasitor di ujung terima) bahkan membuat V<sub>S</sub> di bawah V<sub>R</sub>. Rugi hanya bergantung arus, jadi ikut turun bersama perbaikan pf. Soal C2, C6, dan C11 memakai Persamaan (3); soal C9 memakai Persamaan (4).")
+    isi += anim_panel(1, "cyan", r"Diagram Fasor Saluran Pendek \(\mathbf{V}_S = \mathbf{V}_R + \mathbf{I}(R + jX)\) pada 66 kV", "cvFasorSaluran",
+                     [("sl_fl_p", "v_fl_p", "Beban P (MW)", 0, 40, 0.5, 18, "18.0"), ("sl_fl_pf", "v_fl_pf", "Faktor daya beban", 0.6, 1.0, 0.01, 0.8, "0.80"), ("sl_fl_r", "v_fl_r", "R saluran (Ω)", 1, 30, 0.5, 9, "9.0"), ("sl_fl_x", "v_fl_x", "X saluran (Ω)", 5, 60, 0.2, 25.2, "25.2")],
+                     "btnFasorSaluran", "toggleFasorSaluran", "fasorSaluranInfo",
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Biru V<sub>R</sub> (acuan), merah arus beban, kuning jatuh tegangan I·R (sejajar arus), ungu j·I·X (tegak lurus arus), hijau V<sub>S</sub> hasilnya; batang di kanan membandingkan tegangan antar-saluran kedua ujung.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Menurunkan pf memutar arus ke bawah</strong> dan membuat j·I·X hampir sejajar V<sub>R</sub>: jatuh tegangan membesar. (2) Pada pf 1, j·I·X tegak lurus V<sub>R</sub> dan hanya sedikit menambah panjang V<sub>S</sub>. (3) Readout memberi ΔV pendekatan, regulasi, rugi, dan sudut δ. Soal C2, C6, dan C13.")
     m += bagian(2, "m-aliran", "Aliran Daya dan<br>Jatuh Tegangan",
                 "Begitu saluran diberi beban, tegangan di kedua ujungnya tidak lagi sama: besarnya berbeda karena jatuh tegangan pada R dan X, dan sudutnya berbeda karena daya aktif yang mengalir. Persamaan (3) menghitung jatuh tegangan dari arus beban dan faktor dayanya, dan Persamaan (4) memperlihatkan hubungan yang menjadi jantung sistem tenaga: P mengalir mengikuti sudut, Q mengikuti selisih tegangan. Gambar 2 memperlihatkan fasornya untuk saluran contoh.",
                 isi, "ALIRAN DAYA")
@@ -419,6 +422,11 @@ def materi():
         ["100 MW pf 0,9", ind(100 / SIL, 2), ind(132 / (abs(A_C * VR + Z_C * cmath.rect(100e6 / (3 * VR * 0.9), -PHI)) * SQ3 / 1000 / 132), 1), "kapasitor + tap trafo, atau kompensasi seri"],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> tegangan ujung terima 'melorot' seiring beban di atas SIL; kapasitor shunt mengembalikannya ke ±5%. Perhatikan bahwa kapasitor shunt tidak menaikkan P<sub>maks</sub> = V<sub>S</sub>·V<sub>R</sub>/X (Persamaan 4) secara langsung: ia menaikkan V<sub>R</sub>, dan lewat itulah daya yang dapat disalurkan bertambah. Untuk menaikkan batas daya secara langsung, X harus dikecilkan: kompensasi seri (Bagian 05). Soal C7, C8, dan C10 memakai Persamaan (7).")
+    isi += anim_panel(2, "amber", r"Profil Tegangan Sepanjang Saluran 132 kV: Beban Berat, SIL, dan Efek Ferranti", "cvProfil",
+                      [("sl_pr_l", "v_pr_l", "Panjang saluran (km)", 50, 400, 10, 150, "150"), ("sl_pr_p", "v_pr_p", "Beban P (MW)", 0, 120, 5, 60, "60"), ("sl_pr_pf", "v_pr_pf", "Faktor daya beban", 0.7, 1.0, 0.01, 0.9, "0.90"), ("sl_pr_qc", "v_pr_qc", "Kapasitor shunt ujung terima (MVAR)", 0, 60, 2, 0, "0")],
+                      "btnProfil", "toggleProfil", "profilInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva hijau adalah tegangan sepanjang saluran (kirim di kiri, terima di kanan) bila tegangan kirim dijaga 132 kV, dihitung dari 30 segmen π; garis merah putus-putus batas ±5 %.<br>Amati: (1) <strong style=\"color:var(--amber)\">Atur beban 0 MW dan panjang 300–400 km</strong>: tegangan ujung terima naik di atas kirim (efek Ferranti). (2) Beban di sekitar SIL (readout) memberi profil hampir rata. (3) Tambahkan kapasitor shunt pada beban berat dan lihat ujung terima terangkat kembali. Soal C7, C11, dan C12.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 2 atur 150 km, 60 MW, pf 0,90 tanpa kapasitor dan cocokkan V<sub>R</sub> dengan Bagian 03 (V<sub>S</sub> 132 kV → V<sub>R</sub> ≈ {ind(132 / (VS_LL / 132), 1)} kV); tambahkan kapasitor sampai V<sub>R</sub> kembali ±132 kV dan bandingkan MVAR-nya dengan {ind(QC_SH, 0)} MVAR pada Gambar 4. Pada Animasi 4 atur Z₁ = 400, Z₂ = 50 dan cocokkan τ = {ind(TAU, 3)} dengan Gambar 6.")
     m += bagian(4, "m-shunt", "Kompensasi Shunt:<br>Kapasitor, Reaktor, dan SIL",
                 "Karena Q sulit dikirim jauh, cara paling murah menjaga tegangan ujung saluran adalah memasok Q di tempat: kapasitor shunt saat beban berat, reaktor shunt saat saluran hampir kosong. Persamaan (7) merangkum ketiganya bersama dua konsep yang menjelaskan kapan masing-masing diperlukan: efek Ferranti dan surge impedance loading. Gambar 4 memperlihatkan pengaruh kapasitor pada saluran contoh.",
                 isi, "KOMPENSASI SHUNT")
@@ -440,6 +448,10 @@ def materi():
     isi += tabel(["Derajat kompensasi k", "X<sub>eff</sub> (Ω)", "P<sub>maks</sub> (MW)", f"δ pada {ind(P_OP, 0)} MW", "Cadangan"],
                  [[f"{k * 100:.0f}%", ind(X_SER * (1 - k), 0), ind(V_SER ** 2 / (X_SER * (1 - k)), 0), ind(math.degrees(math.asin(P_OP / (V_SER ** 2 / (X_SER * (1 - k))))), 1) + "°", ind((1 - P_OP / (V_SER ** 2 / (X_SER * (1 - k)))) * 100, 0) + "%"] for k in [0, 0.2, 0.4, 0.6, 0.7]])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> dari 40% ke 70% kompensasi, P<sub>maks</sub> naik dua kali lipat lagi, tetapi risiko resonansi subsinkron dan tegangan lebih pada kapasitor ikut naik; rancangan praktis berhenti di 50–70%. Soal C9 dan C14 memakai Persamaan (8).")
+    isi += anim_panel(3, "green", r"Kurva \(P\)–\(\delta\), Kompensasi Seri, dan Cadangan Kestabilan", "cvTransfer",
+                      [("sl_tr_v", "v_tr_v", "Tegangan kedua ujung (kV)", 132, 500, 1, 220, "220"), ("sl_tr_x", "v_tr_x", "Reaktansi saluran X (Ω)", 20, 200, 1, 80, "80"), ("sl_tr_k", "v_tr_k", "Derajat kompensasi seri (%)", 0, 75, 1, 40, "40"), ("sl_tr_p", "v_tr_p", "Daya yang disalurkan (MW)", 50, 1500, 10, 400, "400")],
+                      "btnTransfer", "toggleTransfer", "transferInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kurva abu-abu P = V² sin δ/X tanpa kompensasi, hijau dengan kapasitor seri; garis kuning adalah daya beban, dan titik biru berayun di sekitar sudut operasinya.<br>Amati: (1) <strong style=\"color:var(--green)\">Naikkan k</strong>: puncak kurva naik dan titik operasi bergeser ke kiri (δ lebih kecil, lebih stabil). (2) Naikkan P sampai melampaui puncak: tidak ada titik operasi, sistem lepas sinkron. (3) Menggandakan tegangan melipatempatkan P<sub>maks</sub>: alasan transmisi 500 kV. Soal C9 dan C14.")
     m += bagian(5, "m-seri", "Kompensasi Seri dan<br>Batas Transfer Daya",
                 "Persamaan (4) menetapkan bahwa daya maksimum yang dapat melewati saluran berbanding terbalik dengan reaktansi serinya. Kapasitor yang dipasang seri membatalkan sebagian reaktansi itu: batas daya naik, sudut daya turun, dan saluran yang sama dapat memikul lebih banyak dengan kestabilan yang lebih baik. Persamaan (8) menghitungnya, Gambar 5 memperlihatkan kurva P–δ sebelum dan sesudah.",
                 isi, "KOMPENSASI SERI")
@@ -471,33 +483,15 @@ def materi():
         ["Udara → trafo (≈ 5000 Ω)", ind((5000 - Z1_S) / (5000 + Z1_S), 3), ind(2 * 5000 / (5000 + Z1_S), 3), f"{ind(2 * 5000 / (5000 + Z1_S) * V_SURJA, 0)} kV", "arester wajib di terminal"],
     ])
     isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> motor dan VSD di pabrik melihat surja yang sama: kabel motor panjang dengan inverter PWM (muka gelombang < 1 µs) memantulkan gelombang di terminal motor (Z<sub>motor</sub> ≫ Z<sub>kabel</sub>) sehingga tegangan lilitan mencapai 2 pu, penyebab kerusakan isolasi motor 'baru'. Obatnya sama dengan sistem transmisi: reaktor/filter dv/dt, kabel lebih pendek, atau motor berisolasi inverter-duty. Soal C10 dan C15 memakai Persamaan (9)–(10).")
-    m += bagian(6, "m-transien", "Transien Saluran:<br>Gelombang Berjalan",
-                "Pada frekuensi 50 Hz saluran ratusan kilometer dapat diwakili beberapa elemen terkumpul, tetapi petir dan pensaklaran berubah dalam mikrodetik, ketika sinyal baru merambat ratusan meter. Di sana saluran berperilaku sebagai medium gelombang dengan impedansi surja dan kecepatan rambat pada Persamaan (9), dan setiap perubahan impedansi memantulkan sebagian gelombang menurut Persamaan (10). Gambar 6 memperlihatkan kasus paling umum: dari saluran udara ke kabel.",
-                isi, "TRANSIEN")
-
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Diagram Fasor Saluran Pendek \(\mathbf{V}_S = \mathbf{V}_R + \mathbf{I}(R + jX)\) pada 66 kV", "cvFasorSaluran",
-                     [("sl_fl_p", "v_fl_p", "Beban P (MW)", 0, 40, 0.5, 18, "18.0"), ("sl_fl_pf", "v_fl_pf", "Faktor daya beban", 0.6, 1.0, 0.01, 0.8, "0.80"), ("sl_fl_r", "v_fl_r", "R saluran (Ω)", 1, 30, 0.5, 9, "9.0"), ("sl_fl_x", "v_fl_x", "X saluran (Ω)", 5, 60, 0.2, 25.2, "25.2")],
-                     "btnFasorSaluran", "toggleFasorSaluran", "fasorSaluranInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Biru V<sub>R</sub> (acuan), merah arus beban, kuning jatuh tegangan I·R (sejajar arus), ungu j·I·X (tegak lurus arus), hijau V<sub>S</sub> hasilnya; batang di kanan membandingkan tegangan antar-saluran kedua ujung.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Menurunkan pf memutar arus ke bawah</strong> dan membuat j·I·X hampir sejajar V<sub>R</sub>: jatuh tegangan membesar. (2) Pada pf 1, j·I·X tegak lurus V<sub>R</sub> dan hanya sedikit menambah panjang V<sub>S</sub>. (3) Readout memberi ΔV pendekatan, regulasi, rugi, dan sudut δ. Soal C2, C6, dan C13.")
-    isi += anim_panel(2, "amber", r"Profil Tegangan Sepanjang Saluran 132 kV: Beban Berat, SIL, dan Efek Ferranti", "cvProfil",
-                      [("sl_pr_l", "v_pr_l", "Panjang saluran (km)", 50, 400, 10, 150, "150"), ("sl_pr_p", "v_pr_p", "Beban P (MW)", 0, 120, 5, 60, "60"), ("sl_pr_pf", "v_pr_pf", "Faktor daya beban", 0.7, 1.0, 0.01, 0.9, "0.90"), ("sl_pr_qc", "v_pr_qc", "Kapasitor shunt ujung terima (MVAR)", 0, 60, 2, 0, "0")],
-                      "btnProfil", "toggleProfil", "profilInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva hijau adalah tegangan sepanjang saluran (kirim di kiri, terima di kanan) bila tegangan kirim dijaga 132 kV, dihitung dari 30 segmen π; garis merah putus-putus batas ±5 %.<br>Amati: (1) <strong style=\"color:var(--amber)\">Atur beban 0 MW dan panjang 300–400 km</strong>: tegangan ujung terima naik di atas kirim (efek Ferranti). (2) Beban di sekitar SIL (readout) memberi profil hampir rata. (3) Tambahkan kapasitor shunt pada beban berat dan lihat ujung terima terangkat kembali. Soal C7, C11, dan C12.")
-    isi += anim_panel(3, "green", r"Kurva \(P\)–\(\delta\), Kompensasi Seri, dan Cadangan Kestabilan", "cvTransfer",
-                      [("sl_tr_v", "v_tr_v", "Tegangan kedua ujung (kV)", 132, 500, 1, 220, "220"), ("sl_tr_x", "v_tr_x", "Reaktansi saluran X (Ω)", 20, 200, 1, 80, "80"), ("sl_tr_k", "v_tr_k", "Derajat kompensasi seri (%)", 0, 75, 1, 40, "40"), ("sl_tr_p", "v_tr_p", "Daya yang disalurkan (MW)", 50, 1500, 10, 400, "400")],
-                      "btnTransfer", "toggleTransfer", "transferInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kurva abu-abu P = V² sin δ/X tanpa kompensasi, hijau dengan kapasitor seri; garis kuning adalah daya beban, dan titik biru berayun di sekitar sudut operasinya.<br>Amati: (1) <strong style=\"color:var(--green)\">Naikkan k</strong>: puncak kurva naik dan titik operasi bergeser ke kiri (δ lebih kecil, lebih stabil). (2) Naikkan P sampai melampaui puncak: tidak ada titik operasi, sistem lepas sinkron. (3) Menggandakan tegangan melipatempatkan P<sub>maks</sub>: alasan transmisi 500 kV. Soal C9 dan C14.")
     isi += anim_panel(4, "pink", r"Gelombang Berjalan: Pantulan dan Transmisi di Sambungan \(Z_1 \to Z_2\)", "cvGelombang",
                       [("sl_gw_v", "v_gw_v", "Tegangan surja datang (kV)", 20, 500, 5, 150, "150"), ("sl_gw_z1", "v_gw_z1", "Z₁ saluran udara (Ω)", 100, 600, 5, 380, "380"), ("sl_gw_z2", "v_gw_z2", "Z₂ sesudah sambungan (Ω)", 5, 5000, 5, 45, "45")],
                       "btnGelombang", "toggleGelombang", "gelombangInfo",
                       "<strong>📊 Cara Membaca Animasi 4:</strong> Pulsa biru merambat ke kanan dan tiba di sambungan (garis kuning); pulsa merah adalah pantulan yang kembali, hijau yang diteruskan (lebih lambat bila Z₂ kabel).<br>Amati: (1) <strong style=\"color:var(--pink)\">Z₂ = 45 Ω (kabel)</strong>: pantulan negatif besar, transmisi kecil. (2) Naikkan Z₂ ke 5000 Ω (trafo): transmisi mendekati dua kali tegangan datang. (3) Z₂ = Z₁: tidak ada pantulan. Soal C10 dan C15.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 2 atur 150 km, 60 MW, pf 0,90 tanpa kapasitor dan cocokkan V<sub>R</sub> dengan Bagian 03 (V<sub>S</sub> 132 kV → V<sub>R</sub> ≈ {ind(132 / (VS_LL / 132), 1)} kV); tambahkan kapasitor sampai V<sub>R</sub> kembali ±132 kV dan bandingkan MVAR-nya dengan {ind(QC_SH, 0)} MVAR pada Gambar 4. Pada Animasi 4 atur Z₁ = 400, Z₂ = 50 dan cocokkan τ = {ind(TAU, 3)} dengan Gambar 6.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Saluran Transmisi",
-                "Geser beban, faktor daya, panjang saluran, kompensasi, dan impedansi surja, lalu amati fasor tegangan kirim, profil tegangan sepanjang saluran, kurva P–δ, dan gelombang yang dipantulkan di sambungan. Empat animasi ini memvisualkan Persamaan (1)–(10).",
-                isi, "ANIMASI")
+    m += bagian(6, "m-transien", "Transien Saluran:<br>Gelombang Berjalan",
+                "Pada frekuensi 50 Hz saluran ratusan kilometer dapat diwakili beberapa elemen terkumpul, tetapi petir dan pensaklaran berubah dalam mikrodetik, ketika sinyal baru merambat ratusan meter. Di sana saluran berperilaku sebagai medium gelombang dengan impedansi surja dan kecepatan rambat pada Persamaan (9), dan setiap perubahan impedansi memantulkan sebagian gelombang menurut Persamaan (10). Gambar 6 memperlihatkan kasus paling umum: dari saluran udara ke kabel.",
+                isi, "TRANSIEN")
 
-    # 08 — python
+    # 07 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>; bilangan kompleks Python (<code>1j</code>) dipakai sebagai fasor. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; perhatikan satuan pada label soal (V per fasa vs kV antar-saluran, W vs MW, µF) dan jangan membulatkan di tengah perhitungan.")
     isi += kode("Cell 1 — Saluran Pendek: Fasor V<sub>S</sub>, Jatuh Tegangan, Regulasi, dan Efisiensi", f'''import numpy as np, cmath
 
@@ -581,7 +575,7 @@ for n in range(6):
     gel = gel*rho_t*rho_b            # pulang-pergi sekali
 print(f"Menuju nilai tunak 2*{{tau_a:.3f}}*V/(1 - rho_t*rho_b) ... = {{tau_a*V*(1+rho_t)/(1 - rho_t*rho_b):.2f}} kV")''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan Bagian 02–06: V<sub>S</sub> model π {ind(VS_LL, 1)} kV, regulasi {ind(REG_PI, 1)}%, Q<sub>C</sub> {ind(QC_SH, 1)} MVAR, P<sub>maks</sub> {ind(PM1, 0)} MW pada k = 0,4, dan τ = {ind(TAU, 3)}. Cell 1–4 memuat pola penyelesaian soal Hard C11–C15; ubah angkanya sesuai soal Anda, jangan hanya menyalin.")
-    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut menyelesaikan seluruh saluran contoh modul ini: saluran pendek dan nominal-π dengan fasor, kompensasi shunt dan seri, serta gelombang berjalan dengan diagram kisi sederhana. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
                 isi, "IMPLEMENTASI PYTHON")
 

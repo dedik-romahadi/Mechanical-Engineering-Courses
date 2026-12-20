@@ -34,8 +34,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-1-Materi.html",
     judul: "Konsep Dasar Sistem Tenaga Listrik",
     durasi: "28:27",
-    bagianAkhir: "09",
-    ringkas: "Penjelasan seluruh materi Modul 1 dari Bagian 01 sampai 09: rantai sistem tenaga listrik, tingkat tegangan, tegangan, arus, daya, dan faktor daya, alasan transmisi bertegangan tinggi, pembangkit dan frekuensi, kurva beban, tren sistem Indonesia, lalu animasi dan cell Python.",
+    bagianAkhir: "08",
+    ringkas: "Penjelasan seluruh materi Modul 1 dari Bagian 01 sampai 08: rantai sistem tenaga listrik, tingkat tegangan, tegangan, arus, daya, dan faktor daya, alasan transmisi bertegangan tinggi, pembangkit dan frekuensi, kurva beban, tren sistem Indonesia, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Apa itu sistem tenaga listrik", 46.4],
@@ -44,8 +44,8 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Mengapa transmisi bertegangan tinggi", 514.3],
       ["Bagian 05 · Pembangkit, generator, frekuensi", 654.6],
       ["Bagian 06 · Kurva beban dan faktor kapasitas", 815.4],
-      ["Bagian 08 · Sistem Indonesia dan perkembangannya", 953.2],
-      ["Bagian 07 & 09 · Animasi dan Python", 1054.3],
+      ["Bagian 07 · Sistem Indonesia dan perkembangannya", 953.2],
+      ["Animasi & Bagian 08 · Python", 1054.3],
     ],
   },
   {
@@ -58,8 +58,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-2-Materi.html",
     judul: "Komponen Sistem Tenaga Listrik",
     durasi: "27:03",
-    bagianAkhir: "09",
-    ringkas: "Penjelasan seluruh materi Modul 2 dari Bagian 01 sampai 09: peta komponen, generator sinkron, transformator daya (rasio, rugi, efisiensi, regulasi), saluran, gardu induk dan arus hubung singkat, komponen distribusi dan trafo paralel, membaca papan nama, lalu animasi dan cell Python.",
+    bagianAkhir: "08",
+    ringkas: "Penjelasan seluruh materi Modul 2 dari Bagian 01 sampai 08: peta komponen, generator sinkron, transformator daya (rasio, rugi, efisiensi, regulasi), saluran, gardu induk dan arus hubung singkat, komponen distribusi dan trafo paralel, membaca papan nama, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Peta komponen", 42.6],
@@ -69,7 +69,7 @@ export const VIDEO_MATERI = [
       ["Bagian 05 · Gardu induk dan arus hubung singkat", 678.8],
       ["Bagian 06 · Distribusi dan trafo paralel", 831.1],
       ["Bagian 07 · Membaca papan nama", 977.1],
-      ["Bagian 08–09 · Animasi dan Python", 1087.2],
+      ["Animasi & Bagian 08 · Python", 1087.2],
     ],
   },
   {
@@ -82,8 +82,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-3-Materi.html",
     judul: "Daya pada Jaringan DC Satu Sumber",
     durasi: "23:01",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 3 dari Bagian 01 sampai 08: hukum Ohm dan daya, hubungan seri dan paralel, hukum Kirchhoff, rugi dan efisiensi penyaluran, sumber nyata dan transfer daya maksimum, pemilihan kabel DC, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 3 dari Bagian 01 sampai 07: hukum Ohm dan daya, hubungan seri dan paralel, hukum Kirchhoff, rugi dan efisiensi penyaluran, sumber nyata dan transfer daya maksimum, pemilihan kabel DC, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Hukum Ohm, daya, dan energi", 44.2],
@@ -92,7 +92,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Rugi dan efisiensi penyaluran", 481.2],
       ["Bagian 05 · Sumber nyata dan transfer daya", 608.3],
       ["Bagian 06 · Kabel DC dan penampang", 751.9],
-      ["Bagian 07–08 · Animasi dan Python", 906.1],
+      ["Animasi & Bagian 07 · Python", 906.1],
     ],
   },
   {
@@ -105,8 +105,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-4-Materi.html",
     judul: "Daya pada Jaringan DC Dua Sumber atau Lebih",
     durasi: "25:13",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 4 dari Bagian 01 sampai 08: beberapa ggl dalam satu loop, analisis mesh, analisis nodal, teorema superposisi, ekuivalen Thevenin dan Norton, sumber paralel dan arus sirkulasi, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 4 dari Bagian 01 sampai 07: beberapa ggl dalam satu loop, analisis mesh, analisis nodal, teorema superposisi, ekuivalen Thevenin dan Norton, sumber paralel dan arus sirkulasi, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Dua ggl dalam satu loop", 44.9],
@@ -115,7 +115,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Teorema superposisi", 545.5],
       ["Bagian 05 · Teorema Thevenin dan Norton", 680.5],
       ["Bagian 06 · Sumber paralel dan arus sirkulasi", 830.1],
-      ["Bagian 07–08 · Animasi dan Python", 1018],
+      ["Animasi & Bagian 07 · Python", 1018],
     ],
   },
   {
@@ -128,8 +128,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-5-Materi.html",
     judul: "Daya pada Jaringan Listrik AC",
     durasi: "25:50",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 5 dari Bagian 01 sampai 08: sinusoid, nilai rms, dan fasor, impedansi R–L–C, daya aktif, reaktif, dan semu, daya kompleks dan perbaikan faktor daya, sistem tiga fasa bintang dan segitiga, daya tiga fasa, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 5 dari Bagian 01 sampai 07: sinusoid, nilai rms, dan fasor, impedansi R–L–C, daya aktif, reaktif, dan semu, daya kompleks dan perbaikan faktor daya, sistem tiga fasa bintang dan segitiga, daya tiga fasa, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Sinusoid, rms, dan fasor", 43.6],
@@ -138,7 +138,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Daya kompleks dan perbaikan pf", 562.5],
       ["Bagian 05 · Tiga fasa bintang dan segitiga", 741.7],
       ["Bagian 06 · Daya tiga fasa", 880.3],
-      ["Bagian 07–08 · Animasi dan Python", 1015],
+      ["Animasi & Bagian 07 · Python", 1015],
     ],
   },
   {
@@ -150,8 +150,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-6-Materi.html",
     judul: "Aliran Daya dan Transien Saluran Transmisi",
     durasi: "26:38",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 6 dari Bagian 01 sampai 08: model saluran, aliran daya dan jatuh tegangan, regulasi dan efisiensi, kompensasi shunt dan seri, gelombang berjalan, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 6 dari Bagian 01 sampai 07: model saluran, aliran daya dan jatuh tegangan, regulasi dan efisiensi, kompensasi shunt dan seri, gelombang berjalan, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Model saluran", 40.4],
@@ -160,7 +160,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Kompensasi shunt dan SIL", 555.1],
       ["Bagian 05 · Kompensasi seri", 732.4],
       ["Bagian 06 · Gelombang berjalan", 871.8],
-      ["Bagian 07–08 · Animasi dan Python", 1048.1],
+      ["Animasi & Bagian 07 · Python", 1048.1],
     ],
   },
   {
@@ -172,8 +172,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-7-Materi.html",
     judul: "Reaktansi dan Impedansi Sistem Tenaga",
     durasi: "28:32",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 7 dari Bagian 01 sampai 08: reaktansi generator, impedansi transformator, sistem per unit, transformasi bintang–segitiga, reduksi jaringan, MVA hubung singkat, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 7 dari Bagian 01 sampai 07: reaktansi generator, impedansi transformator, sistem per unit, transformasi bintang–segitiga, reduksi jaringan, MVA hubung singkat, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Reaktansi generator", 45.8],
@@ -182,7 +182,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Transformasi bintang–segitiga", 614],
       ["Bagian 05 · Diagram impedansi dan reduksi", 768.4],
       ["Bagian 06 · MVA hubung singkat dan pemutus", 932],
-      ["Bagian 07–08 · Animasi dan Python", 1143.4],
+      ["Animasi & Bagian 07 · Python", 1143.4],
     ],
   },
   {
@@ -194,8 +194,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-8-Materi.html",
     judul: "Saluran Transmisi Tenaga Listrik",
     durasi: "26:23",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 8 dari Bagian 01 sampai 08: klasifikasi saluran, konduktor ACSR dan ampacity, menara dan isolator, andongan, korona, pemilihan tingkat tegangan, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 8 dari Bagian 01 sampai 07: klasifikasi saluran, konduktor ACSR dan ampacity, menara dan isolator, andongan, korona, pemilihan tingkat tegangan, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Klasifikasi saluran", 45.2],
@@ -204,7 +204,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Andongan dan jarak bebas", 553.3],
       ["Bagian 05 · Korona", 714.3],
       ["Bagian 06 · Pemilihan tingkat tegangan", 902.7],
-      ["Bagian 07–08 · Animasi dan Python", 1069.1],
+      ["Animasi & Bagian 07 · Python", 1069.1],
     ],
   },
   {
@@ -216,8 +216,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-9-Materi.html",
     judul: "Pemodelan Saluran Transmisi",
     durasi: "26:43",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 9 dari Bagian 01 sampai 08: induktansi dan kapasitansi dari geometri, konduktor berkas, model nominal-π, konstanta ABCD, saluran panjang, SIL dan profil tegangan, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 9 dari Bagian 01 sampai 07: induktansi dan kapasitansi dari geometri, konduktor berkas, model nominal-π, konstanta ABCD, saluran panjang, SIL dan profil tegangan, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Resistansi dan induktansi", 45.1],
@@ -226,7 +226,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Konstanta ABCD dan kaskade", 593.3],
       ["Bagian 05 · Saluran panjang", 753.2],
       ["Bagian 06 · SIL dan profil tegangan", 943.4],
-      ["Bagian 07–08 · Animasi dan Python", 1094.4],
+      ["Animasi & Bagian 07 · Python", 1094.4],
     ],
   },
   {
@@ -238,8 +238,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-10-Materi.html",
     judul: "Kompensasi dalam Sistem Distribusi",
     durasi: "24:45",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 10 dari Bagian 01 sampai 08: beban reaktif penyulang, ukuran kapasitor shunt, jatuh dan kenaikan tegangan, aturan dua-pertiga, regulator tegangan, nilai ekonomi, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 10 dari Bagian 01 sampai 07: beban reaktif penyulang, ukuran kapasitor shunt, jatuh dan kenaikan tegangan, aturan dua-pertiga, regulator tegangan, nilai ekonomi, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Beban reaktif penyulang", 46.9],
@@ -248,7 +248,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Penempatan dan ukuran kapasitor", 532.7],
       ["Bagian 05 · Regulator tegangan dan tap trafo", 706.4],
       ["Bagian 06 · Nilai ekonomi dan jebakan praktik", 862.8],
-      ["Bagian 07–08 · Animasi dan Python", 1011.8],
+      ["Animasi & Bagian 07 · Python", 1011.8],
     ],
   },
   {
@@ -260,8 +260,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-11-Materi.html",
     judul: "Konsep dan Teori Dasar Sistem Distribusi Tenaga Listrik",
     durasi: "25:13",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 11 dari Bagian 01 sampai 08: struktur JTM dan JTR, faktor kebutuhan, keragaman, beban, dan rugi, konfigurasi jaringan dan indeks keandalan, gardu distribusi, jatuh tegangan dan rugi JTR, perancangan penampang, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 11 dari Bagian 01 sampai 07: struktur JTM dan JTR, faktor kebutuhan, keragaman, beban, dan rugi, konfigurasi jaringan dan indeks keandalan, gardu distribusi, jatuh tegangan dan rugi JTR, perancangan penampang, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Struktur sistem distribusi", 43.7],
@@ -270,7 +270,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Gardu distribusi dan pemilihan trafo", 537.4],
       ["Bagian 05 · Jatuh tegangan dan rugi JTR", 727.8],
       ["Bagian 06 · Perancangan JTR", 880.2],
-      ["Bagian 07–08 · Animasi dan Python", 1021.8],
+      ["Animasi & Bagian 07 · Python", 1021.8],
     ],
   },
   {
@@ -282,8 +282,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-12-Materi.html",
     judul: "Aliran Daya, Peralatan, dan Pengembangan Sistem Distribusi",
     durasi: "25:54",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 12 dari Bagian 01 sampai 08: aliran daya penyulang radial, arus hubung singkat, peralatan proteksi, koordinasi kurva waktu–arus, peramalan beban dan tahun jenuh, pengembangan jaringan, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 12 dari Bagian 01 sampai 07: aliran daya penyulang radial, arus hubung singkat, peralatan proteksi, koordinasi kurva waktu–arus, peramalan beban dan tahun jenuh, pengembangan jaringan, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Aliran daya penyulang radial", 45.5],
@@ -292,7 +292,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Koordinasi proteksi", 544.2],
       ["Bagian 05 · Peramalan beban dan tahun jenuh", 700.6],
       ["Bagian 06 · Pengembangan jaringan", 870.2],
-      ["Bagian 07–08 · Animasi dan Python", 1031],
+      ["Animasi & Bagian 07 · Python", 1031],
     ],
   },
   {
@@ -304,8 +304,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-13-Materi.html",
     judul: "Metode Single Line Diagram",
     durasi: "26:10",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 13 dari Bagian 01 sampai 08: single line diagram, besaran dasar per unit, konversi ke dasar bersama, diagram impedansi dan reaktansi, reduksi Thevenin untuk arus dan daya hubung singkat, fasor dalam per unit, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 13 dari Bagian 01 sampai 07: single line diagram, besaran dasar per unit, konversi ke dasar bersama, diagram impedansi dan reaktansi, reduksi Thevenin untuk arus dan daya hubung singkat, fasor dalam per unit, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Single line diagram", 46.6],
@@ -314,7 +314,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Diagram impedansi dan reaktansi", 536.4],
       ["Bagian 05 · Reduksi Thevenin dan hubung singkat", 693.9],
       ["Bagian 06 · Tegangan, arus, dan daya dalam pu", 895.4],
-      ["Bagian 07–08 · Animasi dan Python", 1047.8],
+      ["Animasi & Bagian 07 · Python", 1047.8],
     ],
   },
   {
@@ -327,8 +327,8 @@ export const VIDEO_MATERI = [
     halaman: "Modul-14-Materi.html",
     judul: "Metode Analisis Aliran Daya (Load Flow)",
     durasi: "25:12",
-    bagianAkhir: "08",
-    ringkas: "Penjelasan seluruh materi Modul 14 dari Bagian 01 sampai 08: masalah aliran daya dan jenis bus, matriks admitansi bus, persamaan aliran daya, Gauss–Seidel, Newton–Raphson, fast decoupled, aliran daya DC, pembacaan hasil, lalu animasi dan cell Python.",
+    bagianAkhir: "07",
+    ringkas: "Penjelasan seluruh materi Modul 14 dari Bagian 01 sampai 07: masalah aliran daya dan jenis bus, matriks admitansi bus, persamaan aliran daya, Gauss–Seidel, Newton–Raphson, fast decoupled, aliran daya DC, pembacaan hasil, lalu animasi dan cell Python.",
     bab: [
       ["Pendahuluan", 4],
       ["Bagian 01 · Masalah aliran daya dan jenis bus", 48.2],
@@ -337,7 +337,7 @@ export const VIDEO_MATERI = [
       ["Bagian 04 · Metode Gauss–Seidel", 528.3],
       ["Bagian 05 · Newton–Raphson, fast decoupled, DC", 693.6],
       ["Bagian 06 · Membaca hasil aliran daya", 861.8],
-      ["Bagian 07–08 · Animasi dan Python", 1034.9],
+      ["Animasi & Bagian 07 · Python", 1034.9],
     ],
   },
 ];

@@ -11,7 +11,7 @@ import { PENJELASAN_RUMUS, NOTASI_KAMUS } from "./sisken-rumus-jelas.mjs";
 import { normalizeSiskenExportHtml } from "./sisken-export-html.mjs";
 import { normalizeSiskenForumRuntime } from "./sisken-forum-runtime.mjs";
 import { bungkus as bungkusOpsi } from "./notasi-halaman.mjs";
-import { ANIMASI_MODUL, PENJELASAN_ANIMASI } from "./sisken-animasi.mjs";
+import { ANIMASI_MODUL, PENJELASAN_ANIMASI, LETAK_ANIMASI } from "./sisken-animasi.mjs";
 
 const rumusLatex = (teks) => _rumusLatex(teks, esc);
 
@@ -684,10 +684,17 @@ function legendaNotasi(daftarRumus) {
 // dinomori — blok prosa panduan bukan persamaan.
 let nomorPersamaan = 0;
 
-// Nomor gambar berjalan per halaman: ilustrasi badan mengambil nomor sesuai
-// urutan tampil, dan panel kanvas statis mengambil nomor berikutnya setelah
-// seluruh ilustrasi badan (bagian materi tampil lebih dahulu di halaman).
+// Nomor gambar berjalan per halaman: ilustrasi badan dan panel kanvas statis
+// mengambil nomor sesuai urutan tampil. Panel kanvas kini berada di sub-bagian
+// topiknya (LETAK_ANIMASI), jadi nomornya bisa di tengah deret ilustrasi badan.
 let nomorGambar = 0;
+
+// Panel animasi dan panel Gambar disisipkan di sub-bagian topiknya, bukan lagi
+// dikumpulkan di satu bagian "Animasi" sesudah materi. richModule memasang
+// fungsi ini per modul; kuncinya "d0".."d8", "konsep", "turunan", "analogi"
+// (lihat LETAK_ANIMASI di sisken-animasi.mjs). Dipanggil menurut urutan tampil,
+// sehingga nomor Animasi dan Gambar ikut urutan itu.
+let sisipanAnimasi = () => "";
 
 // Badan sub-bagian merujuk gambarnya dengan menyebut nomor — frasa dirotasi
 // supaya tidak monoton di halaman yang sama.
@@ -964,7 +971,7 @@ function bagianMateri(n, mulai) {
         if (adaPersamaanInti(s.formula)) badan = rujukPersamaan(badan, nomorPersamaan + 1);
         rumusHtml = `\n${blokRumus("", s.formula)}`;
       }
-      return subBagian(s.head, badan + rumusHtml);
+      return subBagian(s.head, badan + rumusHtml) + sisipanAnimasi(`d${awal + idx}`);
     }).join("\n");
     return isi ? bagian(nomor++, judul, isi) : "";
   }).filter(Boolean);
@@ -986,7 +993,7 @@ function bagianMateri(n, mulai) {
         + kartu(langkah) + legendaNotasi(d.worked.steps.map((x) => x[1]))
         + `\n  <div class="tip-box reveal">✅ <strong>Jawaban.</strong> ${d.worked.answer}</div>`);
     }
-    potongan.push(bagian(nomor++, "Penurunan Rumus dan Contoh Terselesaikan", isi));
+    potongan.push(bagian(nomor++, "Penurunan Rumus dan Contoh Terselesaikan", isi + sisipanAnimasi("turunan")));
   }
 
   // Salah kaprah dan daftar periksa digabung: keduanya alat memeriksa diri
@@ -1048,6 +1055,78 @@ function richModule(m, index) {
 </div>`;
   };
 
+  // Animasi PER MODUL dari sisken-animasi.mjs. Dahulu ketiga belas modul
+  // memakai tiga animasi yang sama apa pun topiknya — respons step tampil
+  // sampai di modul Logika Fuzzy. Setiap modul kini wajib punya entri sendiri;
+  // absennya entri adalah kesalahan fatal, bukan alasan memakai animasi generik.
+  const spekAnimasi = ANIMASI_MODUL[n];
+  if (!spekAnimasi) throw new Error(`Modul ${n}: tidak ada entri di sisken-animasi.mjs`);
+  // Penjelasan wajib ada untuk TIAP panel — mengikuti pola "📊 Cara Membaca"
+  // Modul 1. Panel tanpa penjelasan menghentikan generator, bukan tayang bisu.
+  const penjelasan = PENJELASAN_ANIMASI[n];
+  if (!penjelasan || penjelasan.panel.length !== spekAnimasi.panel.length || !penjelasan.grafik) {
+    throw new Error(`Modul ${n}: PENJELASAN_ANIMASI tidak lengkap (butuh ${spekAnimasi.panel.length} panel + grafik)`);
+  }
+  const kotakJelas = (j, labelPanel) => {
+    if (!j.apa || !j.variabel?.length) throw new Error(`Modul ${n}: penjelasan panel kosong`);
+    const daftar = j.variabel.map(([notasi, arti], iw) =>
+      `<span class="anim-var nw${iw % 5}"><code>${notasiTeks(notasi)}</code><span>${kapitalAwal(arti)}</span></span>`).join("");
+    return `  <div class="tip-box reveal anim-jelas">
+    <strong>📊 Cara Membaca ${labelPanel || "Animasi Ini"}:</strong> ${kapitalAwal(j.apa)}
+    <div class="anim-var-list" aria-label="Arti tiap notasi">${daftar}</div>
+  </div>`;
+  };
+  const letak = LETAK_ANIMASI[n];
+  const KUNCI_LETAK = new Set(["konsep", "turunan", "analogi", ...Array.from({ length: 9 }, (_, i) => `d${i}`)]);
+  if (!letak || letak.panel?.length !== spekAnimasi.panel.length
+    || ![...letak.panel, letak.grafik].every((k) => KUNCI_LETAK.has(k))) {
+    throw new Error(`Modul ${n}: LETAK_ANIMASI tidak lengkap atau kuncinya tidak dikenal`);
+  }
+  // Kalimat pengantar yang tidak menyebut "animasi berikut" tetap dipakai sebagai
+  // pembuka panel pertama; kalimat yang merangkum ketiga animasi sekaligus dibuang
+  // karena panelnya kini tersebar di sub-bagian masing-masing.
+  const pengantar = (spekAnimasi.intro.match(/[^.!?]+[.!?]+/g) || [])
+    .filter((k) => !/animasi/i.test(k)).join(" ").trim();
+  let nomorAnimasi = 0;
+  const terpasang = new Set();
+  const buatPanel = (p, i) => {
+    const slot = i + 1;
+    nomorAnimasi += 1;
+    const judulTampil = p.judul.replace(/^Animasi \d+ — /, `Animasi ${nomorAnimasi} — `);
+    const kendali = `<div class="ctrl-group">
+          <label>${p.label} — <span class="ctrl-val" id="siskenAnim${slot}Nilai${n}">${p.nilai.toFixed(p.des)}</span></label>
+          <input id="siskenAnim${slot}Geser${n}" type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.nilai}" oninput="drawSiskenAnim${slot}(${n})">
+        </div>`
+      + (slot === 1 ? `
+        <button class="btn-anim" onclick="toggleSiskenAnimation(${n})">▶ Jalankan Animasi</button>` : "");
+    return (nomorAnimasi === 1 && pengantar ? paragraf([pengantar]) + "\n" : "")
+      + panelAnimasi(`siskenAnim${slot}Canvas${n}`, judulTampil, kendali)
+      + "\n" + kotakJelas(penjelasan.panel[i], `Animasi ${nomorAnimasi}`);
+  };
+  const buatGrafik = () => {
+    // Panel kanvas statis ikut deret nomor gambar halaman pada titik tampilnya,
+    // dan paragraf pengantarnya menyebut nomor itu.
+    nomorGambar += 1;
+    const nomorPanel = nomorGambar;
+    const judulPanel = spekAnimasi.grafik.judul.replace(/^Gambar \d+/, `Gambar ${nomorPanel}`);
+    return paragraf([`${spekAnimasi.grafikIntro} Sajian statisnya diperlihatkan pada Gambar ${nomorPanel} di bawah.`])
+      + "\n" + panelAnimasi(`siskenGrafikCanvas${n}`, judulPanel, "", 300)
+      + "\n" + kotakJelas(penjelasan.grafik, `Gambar ${nomorPanel}`);
+  };
+  sisipanAnimasi = (kunci) => {
+    const isi = [];
+    spekAnimasi.panel.forEach((p, i) => {
+      if (letak.panel[i] !== kunci) return;
+      isi.push(buatPanel(p, i));
+      terpasang.add(i);
+    });
+    if (letak.grafik === kunci) {
+      isi.push(buatGrafik());
+      terpasang.add("grafik");
+    }
+    return isi.length ? "\n" + isi.join("\n") : "";
+  };
+
   let nomor = 1;
   // Peta kemajuan dipasang paling depan supaya mahasiswa tahu posisinya dan
   // berapa modul lagi yang tersisa sebelum mulai membaca.
@@ -1070,60 +1149,21 @@ function richModule(m, index) {
     + tabel("Tabel 1 — Ringkasan konsep inti beserta bentuk matematisnya",
       ["Konsep", "Bentuk / Rumus", "Yang perlu diingat"],
       m.concepts.map(([h, p, f]) => [h, f ? rumusLatex(f) : "—", p]))
-    + legendaNotasi(m.concepts.map((c) => c[2])));
+    + legendaNotasi(m.concepts.map((c) => c[2])) + sisipanAnimasi("konsep"));
 
   const mendalam = bagianMateri(n, nomor);
   nomor = mendalam.berikut;
 
   const analogi = bagian(nomor++, "Analogi dan Penerapan Nyata",
     subBagian("Analogi untuk Membangun Intuisi", kartu(m.analogies))
-    + "\n" + subBagian("Penerapan pada Sistem Industri", kartu(m.industries)));
+    + "\n" + subBagian("Penerapan pada Sistem Industri", kartu(m.industries))
+    + sisipanAnimasi("analogi"));
   const industri = "";
-
-  // Animasi PER MODUL dari sisken-animasi.mjs. Dahulu ketiga belas modul
-  // memakai tiga animasi yang sama apa pun topiknya — respons step tampil
-  // sampai di modul Logika Fuzzy. Setiap modul kini wajib punya entri sendiri;
-  // absennya entri adalah kesalahan fatal, bukan alasan memakai animasi generik.
-  const spekAnimasi = ANIMASI_MODUL[n];
-  if (!spekAnimasi) throw new Error(`Modul ${n}: tidak ada entri di sisken-animasi.mjs`);
-  // Penjelasan wajib ada untuk TIAP panel — mengikuti pola "📊 Cara Membaca"
-  // Modul 1. Panel tanpa penjelasan menghentikan generator, bukan tayang bisu.
-  const penjelasan = PENJELASAN_ANIMASI[n];
-  if (!penjelasan || penjelasan.panel.length !== spekAnimasi.panel.length || !penjelasan.grafik) {
-    throw new Error(`Modul ${n}: PENJELASAN_ANIMASI tidak lengkap (butuh ${spekAnimasi.panel.length} panel + grafik)`);
+  sisipanAnimasi = () => "";
+  if (terpasang.size !== spekAnimasi.panel.length + 1) {
+    throw new Error(`Modul ${n}: hanya ${terpasang.size} dari ${spekAnimasi.panel.length + 1} panel animasi/gambar terpasang (cek LETAK_ANIMASI)`);
   }
-  const kotakJelas = (j, labelPanel) => {
-    if (!j.apa || !j.variabel?.length) throw new Error(`Modul ${n}: penjelasan panel kosong`);
-    const daftar = j.variabel.map(([notasi, arti], iw) =>
-      `<span class="anim-var nw${iw % 5}"><code>${notasiTeks(notasi)}</code><span>${kapitalAwal(arti)}</span></span>`).join("");
-    return `  <div class="tip-box reveal anim-jelas">
-    <strong>📊 Cara Membaca ${labelPanel || "Animasi Ini"}:</strong> ${kapitalAwal(j.apa)}
-    <div class="anim-var-list" aria-label="Arti tiap notasi">${daftar}</div>
-  </div>`;
-  };
-  const panelSpek = spekAnimasi.panel.map((p, i) => {
-    const slot = i + 1;
-    const kendali = `<div class="ctrl-group">
-          <label>${p.label} — <span class="ctrl-val" id="siskenAnim${slot}Nilai${n}">${p.nilai.toFixed(p.des)}</span></label>
-          <input id="siskenAnim${slot}Geser${n}" type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${p.nilai}" oninput="drawSiskenAnim${slot}(${n})">
-        </div>`
-      + (slot === 1 ? `
-        <button class="btn-anim" onclick="toggleSiskenAnimation(${n})">▶ Jalankan Animasi</button>` : "");
-    return panelAnimasi(`siskenAnim${slot}Canvas${n}`, p.judul, kendali)
-      + "\n" + kotakJelas(penjelasan.panel[i], `Animasi ${slot}`);
-  }).join("\n");
-  // Panel kanvas statis ikut deret nomor gambar halaman: seluruh ilustrasi
-  // badan tampil lebih dahulu, jadi panel mengambil nomor berikutnya, dan
-  // paragraf pengantarnya menyebut nomor itu.
-  nomorGambar += 1;
-  const nomorPanel = nomorGambar;
-  const judulPanel = spekAnimasi.grafik.judul.replace(/^Gambar \d+/, `Gambar ${nomorPanel}`);
-  const animasi = bagian(nomor++, "Animasi Respons dan Karakteristik Sistem",
-    paragraf([spekAnimasi.intro])
-    + "\n" + panelSpek
-    + "\n" + paragraf([`${spekAnimasi.grafikIntro} Sajian statisnya diperlihatkan pada Gambar ${nomorPanel} di bawah.`])
-    + "\n" + panelAnimasi(`siskenGrafikCanvas${n}`, judulPanel, "", 300)
-    + "\n" + kotakJelas(penjelasan.grafik, `Gambar ${nomorPanel}`));
+
 
   const python = bagian(nomor++, "Implementasi Python Siap Salin",
     paragraf(["Salin satu cell lengkap ke Jupyter Notebook atau VS Code. Jalankan tanpa perubahan terlebih dahulu, kemudian ubah parameter untuk eksperimen."])
@@ -1137,7 +1177,7 @@ function richModule(m, index) {
   <p>© 2026 · <a href="#">Dedik Romahadi</a> · Modul ${n} — ${m.title} · Sistem Kendali Cerdas · S1 Teknik Mesin · Universitas Mercu Buana</p>
 </footer>`;
 
-  const isiBagian = [peta, konsep, mendalam.html, analogi, industri, animasi, python, referensi]
+  const isiBagian = [peta, konsep, mendalam.html, analogi, industri, python, referensi]
     .filter(Boolean).join("\n");
   const hero = buatHero(daftarBagian.length, isiBagian);
 
@@ -1429,6 +1469,14 @@ for (const [index, m] of modules.entries()) {
   html = html.replace(/^[ \t]*<span class="nav-brand">[^\r\n]*$/m, `  <span class="nav-brand"><span class="pulse"></span><span>SISKENCERDAS // M${index + 1}</span></span>`);
   html = html.replace(/id="visitorTableBody" style="max-height:[^;\"]+;overflow-y:auto;"/g, 'id="visitorTableBody" style="max-height:min(72vh,820px);overflow-y:auto;"');
   html = html.replace(/<div class="page active" id="page-modul">[\s\S]*?<\/div>\s*<!-- end page-modul -->/, `<div class="page active" id="page-modul">${rapikanNotasiHtml(richModule(m, index))}\n</div><!-- end page-modul -->`);
+
+  // Petunjuk tugas (di luar page-modul, tidak dibangkitkan di sini) merujuk nomor
+  // bagian Python modul. Nomor itu dibaca dari bagian yang benar-benar terbit
+  // supaya tidak basi saat jumlah bagian berubah (pernah tertulis "Bagian 08"
+  // padahal Python berada di Bagian 10).
+  const noPython = html.match(/<div class="section-label reveal">Bagian (\d+)<\/div>\s*<h2 class="section-title reveal">Implementasi Python/)?.[1];
+  if (!noPython) throw new Error(`Modul ${nomor}: bagian Implementasi Python tidak ditemukan`);
+  html = html.replace(/dijelaskan di Modul \(Bagian \d+\)/g, `dijelaskan di Modul (Bagian ${noPython})`);
 
   // Bilah tautan di bawah nav dibangun ulang dari bagian yang benar-benar ada.
   // Sebelumnya isinya masih menunjuk ke anchor halaman lama sehingga seluruh

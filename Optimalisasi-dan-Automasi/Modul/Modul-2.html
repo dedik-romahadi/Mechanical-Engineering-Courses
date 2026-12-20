@@ -2500,7 +2500,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-ema">EMA</a>
   <a href="#m-savgol">Savitzky-Golay</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2562,8 +2561,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2744,6 +2743,32 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Trik Insinyur:</strong> Untuk vibration monitoring, gunakan trailing MA dengan window <strong>k = 10–20</strong> sebagai baseline halus. Bandingkan setiap nilai mentah terhadap baseline ini, jika deviasi melebihi <em>\(3 \cdot \sigma\)</em> dari baseline, trigger investigasi. Kombinasi ini disebut <em>residual-based anomaly detection</em> dan adalah method industri yang sangat efektif.
   </div>
 
+  <!-- Animasi 1: Moving Average Live (M2-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 1 — Moving Average Filter: Slider Window Size</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m2optMA" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Window Size <strong>k</strong> — <span class="ctrl-val" id="m2optMAk">10</span></label>
+          <input type="range" id="m2optMAslK" min="2" max="50" step="1" value="10">
+        </div>
+        <div class="ctrl-group">
+          <label>Noise Level <strong>σ</strong> — <span class="ctrl-val" id="m2optMASig">0.30</span></label>
+          <input type="range" id="m2optMAslSig" min="0.05" max="1" step="0.05" value="0.30">
+        </div>
+        <button class="btn-anim" id="m2optMAbtn" onclick="window.m2optToggleMA()">⏸ PAUSE</button>
+      </div>
+      <div id="m2optMAInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Plot input noisy (faded) vs MA output (cyan). MA formula: <code>y[n] = (1/k)·Σ x[n-i] for i=0..k-1</code>. <strong>Trade-off:</strong> window kecil → responsif tapi noisy; window besar → smooth tapi lag = (k-1)/2 samples. <strong>Coba:</strong> k=2 (sedikit smooth) → k=50 (heavy smooth, lag ~25 samples). Geser σ untuk lihat efek noise level pada hasil filter.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Moving Average: Filter Smoothing Paling Sederhana</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2824,6 +2849,27 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
+  <!-- Animasi 2: EMA (Exponential Moving Average) (M2-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi \(2\;\text{---}\) EMA: Slider \(\alpha\) untuk Responsivitas vs Smoothing</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m2optEMA" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Smoothing factor <strong>\(\alpha\)</strong> — <span class="ctrl-val" id="m2optEMAa">0.30</span></label>
+          <input type="range" id="m2optEMAslA" min="0.05" max="1" step="0.05" value="0.30">
+        </div>
+      </div>
+      <div id="m2optEMAInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> EMA formula: <code>y[n] = α·x[n] + (1−α)·y[n−1]</code>. Recursive, hanya butuh 1 prev sample. <strong>\(\alpha\) tinggi</strong> (0.9): hampir tidak smooth (output ≈ input). <strong>\(\alpha\) rendah</strong> (0.1): heavy smooth tapi delay. <strong>Effective window</strong> ≈ 2/α − 1. Tidak seperti MA, EMA tidak punya hard lag, semua sample berkontribusi dengan exponentially decaying weight.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Exponential Moving Average: Adaptive Smoothing untuk Real-Time</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
 
@@ -2899,6 +2945,56 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Trik untuk Vibration Analysis:</strong> Sebelum FFT, jangan pakai MA, ia akan mendistorsi spektrum. Pakai <strong>Savitzky-Golay (w=11, p=3)</strong> untuk smoothing ringan yang menjaga peak. Atau lebih baik: tidak smoothing time domain sama sekali, dan terapkan <strong>windowing function (Hann, Hamming)</strong> sebelum FFT untuk reduce spectral leakage. Smoothing setelah FFT (di domain frekuensi) sering lebih efektif.
   </div>
 
+  <!-- Animasi 3: Butterworth Low-Pass (M2-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--violet)"></div>
+      <span class="anim-title">Animasi 3 — Butterworth Low-Pass: Slider Cutoff Frequency</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m2optButter" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Cutoff <strong>fc</strong> — <span class="ctrl-val" id="m2optBfc">0.10</span></label>
+          <input type="range" id="m2optBslFc" min="0.02" max="0.45" step="0.01" value="0.10">
+        </div>
+        <div class="ctrl-group">
+          <label>Order <strong>n</strong> — <span class="ctrl-val" id="m2optBn">2</span></label>
+          <input type="range" id="m2optBslN" min="1" max="6" step="1" value="2">
+        </div>
+      </div>
+      <div id="m2optBInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Layout split: kiri = signal (input + filtered), kanan = magnitude response |H(f)| dB. Butterworth = maximally flat passband. <strong>Cutoff fc</strong>: −3 dB point (pass / stop boundary). <strong>Order n</strong>: roll-off −20·n dB/decade beyond fc. n=1 (gentle), n=6 (sharp). Semua frequency &gt; fc di-attenuate dengan smooth roll-off.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 4: 4-Way Filter Comparison (M2-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 4 — 4-Way Comparison: MA vs EMA vs Median vs Kalman</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m2optCompare" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Spike Probability — <span class="ctrl-val" id="m2optCmpP">0.05</span></label>
+          <input type="range" id="m2optCmpslP" min="0" max="0.2" step="0.01" value="0.05">
+        </div>
+        <div class="ctrl-group">
+          <label>Noise Level — <span class="ctrl-val" id="m2optCmpSig">0.20</span></label>
+          <input type="range" id="m2optCmpslSig" min="0.05" max="0.5" step="0.05" value="0.20">
+        </div>
+      </div>
+      <div id="m2optCmpInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> 4 filter ter-apply ke signal yang SAMA dengan noise + occasional spikes. Color: cyan=MA, amber=EMA, violet=Median, green=Kalman. <strong>Behavior:</strong> MA & EMA dipengaruhi spikes (smear). Median TAHAN spikes (robust to outliers). Kalman optimal jika model state diketahui (predict + update). <strong>Coba:</strong> set spike prob = 0.15 → median menang.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Savitzky-Golay &amp;amp; Median Filter</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -2956,145 +3052,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Enam Analogi Filter untuk Memori Visual</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Visualisasi Filter Time Series</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 2 — Filter</strong>: (1) <strong>Moving Average Live</strong> dengan slider window, (2) <strong>EMA</strong> dengan slider α (responsivitas vs smoothing), (3) <strong>Butterworth Low-Pass</strong> dengan slider cutoff frequency, (4) <strong>4-Way Comparison</strong> (MA vs EMA vs Median vs Kalman) pada sinyal noisy yang sama, (5) <strong>dropdown 4 jenis filter</strong> dengan dropdown.</p>
-
-  <!-- Animasi 1: Moving Average Live (M2-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Moving Average Filter: Slider Window Size</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m2optMA" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Window Size <strong>k</strong> — <span class="ctrl-val" id="m2optMAk">10</span></label>
-          <input type="range" id="m2optMAslK" min="2" max="50" step="1" value="10">
-        </div>
-        <div class="ctrl-group">
-          <label>Noise Level <strong>σ</strong> — <span class="ctrl-val" id="m2optMASig">0.30</span></label>
-          <input type="range" id="m2optMAslSig" min="0.05" max="1" step="0.05" value="0.30">
-        </div>
-        <button class="btn-anim" id="m2optMAbtn" onclick="window.m2optToggleMA()">⏸ PAUSE</button>
-      </div>
-      <div id="m2optMAInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Plot input noisy (faded) vs MA output (cyan). MA formula: <code>y[n] = (1/k)·Σ x[n-i] for i=0..k-1</code>. <strong>Trade-off:</strong> window kecil → responsif tapi noisy; window besar → smooth tapi lag = (k-1)/2 samples. <strong>Coba:</strong> k=2 (sedikit smooth) → k=50 (heavy smooth, lag ~25 samples). Geser σ untuk lihat efek noise level pada hasil filter.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: EMA (Exponential Moving Average) (M2-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi \(2\;\text{---}\) EMA: Slider \(\alpha\) untuk Responsivitas vs Smoothing</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m2optEMA" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Smoothing factor <strong>\(\alpha\)</strong> — <span class="ctrl-val" id="m2optEMAa">0.30</span></label>
-          <input type="range" id="m2optEMAslA" min="0.05" max="1" step="0.05" value="0.30">
-        </div>
-      </div>
-      <div id="m2optEMAInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> EMA formula: <code>y[n] = α·x[n] + (1−α)·y[n−1]</code>. Recursive, hanya butuh 1 prev sample. <strong>\(\alpha\) tinggi</strong> (0.9): hampir tidak smooth (output ≈ input). <strong>\(\alpha\) rendah</strong> (0.1): heavy smooth tapi delay. <strong>Effective window</strong> ≈ 2/α − 1. Tidak seperti MA, EMA tidak punya hard lag, semua sample berkontribusi dengan exponentially decaying weight.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Butterworth Low-Pass (M2-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--violet)"></div>
-      <span class="anim-title">Animasi 3 — Butterworth Low-Pass: Slider Cutoff Frequency</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m2optButter" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Cutoff <strong>fc</strong> — <span class="ctrl-val" id="m2optBfc">0.10</span></label>
-          <input type="range" id="m2optBslFc" min="0.02" max="0.45" step="0.01" value="0.10">
-        </div>
-        <div class="ctrl-group">
-          <label>Order <strong>n</strong> — <span class="ctrl-val" id="m2optBn">2</span></label>
-          <input type="range" id="m2optBslN" min="1" max="6" step="1" value="2">
-        </div>
-      </div>
-      <div id="m2optBInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Layout split: kiri = signal (input + filtered), kanan = magnitude response |H(f)| dB. Butterworth = maximally flat passband. <strong>Cutoff fc</strong>: −3 dB point (pass / stop boundary). <strong>Order n</strong>: roll-off −20·n dB/decade beyond fc. n=1 (gentle), n=6 (sharp). Semua frequency &gt; fc di-attenuate dengan smooth roll-off.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: 4-Way Filter Comparison (M2-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 4 — 4-Way Comparison: MA vs EMA vs Median vs Kalman</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m2optCompare" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Spike Probability — <span class="ctrl-val" id="m2optCmpP">0.05</span></label>
-          <input type="range" id="m2optCmpslP" min="0" max="0.2" step="0.01" value="0.05">
-        </div>
-        <div class="ctrl-group">
-          <label>Noise Level — <span class="ctrl-val" id="m2optCmpSig">0.20</span></label>
-          <input type="range" id="m2optCmpslSig" min="0.05" max="0.5" step="0.05" value="0.20">
-        </div>
-      </div>
-      <div id="m2optCmpInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> 4 filter ter-apply ke signal yang SAMA dengan noise + occasional spikes. Color: cyan=MA, amber=EMA, violet=Median, green=Kalman. <strong>Behavior:</strong> MA & EMA dipengaruhi spikes (smear). Median TAHAN spikes (robust to outliers). Kalman optimal jika model state diketahui (predict + update). <strong>Coba:</strong> set spike prob = 0.15 → median menang.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Animasi 5 — Empat Jenis Filter Time Series (Dropdown) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Empat Jenis Filter Time Series (Dropdown)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih (Dropdown):</label>
-          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="movavg">📊 Moving Average, sliding window mean</option>
-            <option value="expsmooth">📈 Exponential Smoothing — α-weighted past</option>
-            <option value="butter">🌊 Butterworth Low-Pass, frekuensi cutoff</option>
-            <option value="savgol">✨ Savitzky-Golay, polynomial fit local</option>
-          </select>
-        </div>
-      </div>
-      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Pilih jenis filter, lalu lihat efek terhadap sinyal noisy. Setiap filter punya trade-off latency vs smoothness.<br>
-        <strong>Insight:</strong> MovAvg: simple, lag = window/2. ExpSmooth: low-lag, recursive. Butter: sharp cutoff. SavGol: preserve features (peak, derivative).
-      </div>
-    </div>
-  </div>
-
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Visualisasi Filter Time Series</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — APLIKASI FILTER DI INDUSTRI ═══ -->
+<!-- ═══ BAGIAN 06 — APLIKASI FILTER DI INDUSTRI ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Aplikasi Filter<br>di Mesin Industri</h2>
   <p class="section-desc reveal">Mari lihat empat aplikasi nyata di mana pemilihan filter menentukan keberhasilan monitoring. Setiap kasus mengilustrasikan filter berbeda untuk kondisi yang berbeda, dan menunjukkan mengapa <em>tidak ada satu filter yang cocok untuk semua</em>. Gambar 5 mengilustrasikan gagasan ini.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3139,13 +3100,40 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Filter di Mesin Industri</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <!-- Animasi 5: Animasi 5 — Empat Jenis Filter Time Series (Dropdown) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 5 — Empat Jenis Filter Time Series (Dropdown)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih (Dropdown):</label>
+          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="movavg">📊 Moving Average, sliding window mean</option>
+            <option value="expsmooth">📈 Exponential Smoothing — α-weighted past</option>
+            <option value="butter">🌊 Butterworth Low-Pass, frekuensi cutoff</option>
+            <option value="savgol">✨ Savitzky-Golay, polynomial fit local</option>
+          </select>
+        </div>
+      </div>
+      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Pilih jenis filter, lalu lihat efek terhadap sinyal noisy. Setiap filter punya trade-off latency vs smoothness.<br>
+        <strong>Insight:</strong> MovAvg: simple, lag = window/2. ExpSmooth: low-lag, recursive. Butter: sharp cutoff. SavGol: preserve features (peak, derivative).
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Filter di Mesin Industri</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — IMPLEMENTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — IMPLEMENTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi<br>di Python</h2>
   <p class="section-desc reveal">Empat cell notebook ini bisa Anda jalankan langsung di Jupyter. Setiap cell membangun pemahaman yang akan Anda butuhkan di Tugas dan di pertemuan berikutnya. Simpan output sebagai bukti praktik. Pastikan environment <code>optoauto</code> sudah aktif (tab Setup Python).</p>
 
@@ -3310,13 +3298,13 @@ plt.xlabel('Waktu (s)'); plt.tight_layout(); plt.show()</code></pre>
     💡 <strong>Tugas Tambahan untuk Praktek:</strong> Lanjutkan eksplorasi dengan: (a) plot frequency response dari MA dengan beberapa k menggunakan FFT, silakan lihat sidelobes; (b) bandingkan EMA dengan IIR Butterworth filter dari scipy, observe phase distortion; (c) terapkan filter chain (median → SG → EMA) pada data vibration nyata jika punya akses; (d) implementasikan EMA dengan reset on event, pattern populer untuk monitoring per-shift.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi di Python</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi di Python</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <hr class="divider">
 <div class="section" id="m-pustaka">
   <div class="section-label reveal">Referensi</div>
-  <h2 class="section-title reveal">Visualisasi Filter<br>Bekerja</h2>
+  <h2 class="section-title reveal">Daftar Pustaka</h2>
   <p class="section-desc reveal">Lima referensi kunci untuk pendalaman, mulai dari textbook statistik time series klasik hingga panduan implementasi Python modern dan praktik industri.</p>
 
   <div class="reveal" style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
@@ -3358,8 +3346,6 @@ plt.xlabel('Waktu (s)'); plt.tight_layout(); plt.show()</code></pre>
       </div>
     </div>
   </div>
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Visualisasi Filter Bekerja</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 </div><!-- end page-modul -->
@@ -3435,7 +3421,7 @@ plt.xlabel('Waktu (s)'); plt.tight_layout(); plt.show()</code></pre>
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 2</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3922,7 +3908,7 @@ y = clean + noise + spikes                        # ← deret yang akan difilter
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

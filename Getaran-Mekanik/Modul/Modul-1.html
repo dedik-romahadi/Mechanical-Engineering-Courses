@@ -2506,7 +2506,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["puncak cyan", "puncak p
   <a href="#m-jenis">Jenis Getaran</a>
   <a href="#m-persamaan">Persamaan Gerak</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Aplikasi Industri</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2594,8 +2593,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["puncak cyan", "puncak p
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2712,6 +2711,37 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["puncak cyan", "puncak p
     💡 <strong>Mengapa Pelajari Getaran?</strong> Setiap mesin yang berputar atau bergerak akan bergetar. Getaran berlebihan menyebabkan <strong>kerusakan bearing, fatigue retak, kebisingan, dan ketidaknyamanan operator</strong>. Sebaliknya, analisis getaran adalah salah satu metode <em>predictive maintenance</em> paling powerful, sinyal getaran membawa "tanda tangan" kondisi mesin yang bisa dideteksi sebelum kerusakan terjadi.
   </div>
 
+  <!-- Animasi 1: Simple Harmonic Motion (SHM) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi \(1\;\text{---}\) Simple Harmonic Motion: Mass-Spring Oscillation \(x(t) = A \cdot \cos(\omega _nt)\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSHM" height="280"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Massa m (kg) — <span class="ctrl-val" id="v_shm_m">5.0</span></label>
+          <input type="range" id="sl_shm_m" min="1" max="20" step="0.5" value="5">
+        </div>
+        <div class="ctrl-group">
+          <label>Kekakuan k (N/m) — <span class="ctrl-val" id="v_shm_k">2000</span></label>
+          <input type="range" id="sl_shm_k" min="200" max="5000" step="100" value="2000">
+        </div>
+        <div class="ctrl-group">
+          <label>Amplitudo A (m) — <span class="ctrl-val" id="v_shm_A">0.10</span></label>
+          <input type="range" id="sl_shm_A" min="0.02" max="0.30" step="0.01" value="0.10">
+        </div>
+        <button class="btn-anim" id="btnSHM" onclick="toggleSHM()">⏸ PAUSE</button>
+      </div>
+      <div id="shmInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Sisi kiri menampilkan sistem mass-spring yang berosilasi, massa bergerak bolak-balik di sekitar posisi kesetimbangan. Sisi kanan menampilkan grafik <em>x(t)</em> sebagai fungsi waktu (sinusoidal murni).<br>
+        Amati: (1) <strong style="color:var(--cyan)">Frekuensi natural</strong> <code>ωₙ = √(k/m)</code>, semakin besar k atau semakin kecil m, semakin cepat osilasi. (2) <strong style="color:var(--amber)">Periode</strong> <code>T = 2π/ωₙ</code>, waktu untuk satu siklus penuh. (3) Amplitudo A tidak memengaruhi periode (sifat unik SHM linier). (4) Posisi maksimum di puncak/lembah grafik = saat kecepatan = 0; posisi 0 di garis tengah = saat kecepatan maksimum.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="0"><input type="checkbox" disabled aria-describedby="pm-status-0"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Apa Itu Getaran Mesin?</b>.</span><em class="pm-status" id="pm-status-0"></em></label>
 </div>
 
@@ -2771,6 +2801,43 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["puncak cyan", "puncak p
     Pilih parameter yang menghasilkan <strong>magnitude paling konstan</strong> di rentang frekuensi yang ingin diamati. Frekuensi rendah → <em>displacement</em> dominan, frekuensi menengah → <em>velocity</em>, frekuensi tinggi → <em>acceleration</em>. Menggunakan parameter yang salah bisa menyembunyikan signal penting di noise floor.
   </div>
 
+  <!-- Animasi 2: Phase Relationship Disp/Vel/Acc -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 2 — Hubungan Fase: Perpindahan x(t), Kecepatan v(t), Percepatan a(t)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvPhase" height="240"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Frekuensi ω (rad/s) — preset push buttons — <span class="ctrl-val" id="v_ph_w">3.0</span></label>
+          <input type="hidden" id="sl_ph_w" value="3">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="ph-pbtn" onclick="setPhaseW(2)" data-w="2" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">Very Slow (2)</button>
+            <button class="ph-pbtn" onclick="setPhaseW(3)" data-w="3" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid #0ea5e9;background:#0ea5e9;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(14,165,233,.6);transform:scale(1.05);transition:all .15s;">Slow (3)</button>
+            <button class="ph-pbtn" onclick="setPhaseW(5)" data-w="5" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">Medium (5)</button>
+            <button class="ph-pbtn" onclick="setPhaseW(8)" data-w="8" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">Fast (8)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Amplitudo A (m) — <span class="ctrl-val" id="v_ph_A">0.10</span></label>
+          <input type="range" id="sl_ph_A" min="0.02" max="0.30" step="0.01" value="0.10">
+        </div>
+        <button class="btn-anim" id="btnPhase" onclick="togglePhase()">⏸ PAUSE</button>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
+        <span style="color:#0ea5e9">── \(x(t) = A \cdot \cos(\omega t)\) [perpindahan, m]</span>
+        <span style="color:#f97316">── \(v(t) = -A \cdot \omega \cdot \sin(\omega t)\) [kecepatan, m/s]</span>
+        <span style="color:#ef4444">── \(a(t) = -A \cdot \omega ^2 \cdot \cos(\omega t)\) [percepatan, m/s²]</span>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Grafik Ini:</strong> Tiga kurva sinusoidal yang menunjukkan parameter getaran sebagai fungsi waktu, dinormalisasi agar terlihat dalam satu skala.<br>
+        Amati: (1) <strong>Pergeseran fase 90° antar kurva</strong>, saat x maksimum (puncak cyan), v = 0 (lewat nol amber). Saat v maksimum (puncak amber), a = 0 (lewat nol pink). (2) <strong>a(t) berlawanan fase dengan x(t)</strong>, pergeseran 180°, karena <code>a = −ω²·x</code> (ciri sistem SHM linier). (3) <strong>Magnitudo</strong>: |\(v_{\text{max}}\)| = A·ω, |\(a_{\text{max}}\)| = A·ω². Frekuensi tinggi membuat percepatan jauh lebih besar dari perpindahan, alasan accelerometer adalah sensor pilihan untuk vibrasi frekuensi tinggi.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Parameter Getaran yang Diukur</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2828,6 +2895,42 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["puncak cyan", "puncak p
   <div class="info-box reveal">
     <strong>🎯 Catatan untuk Desainer Mesin:</strong><br>
     Mayoritas mesin nyata adalah sistem <strong>underdamped</strong> (\(\zeta\) sekitar 0.01–0.1), amplitudo getaran bebas berkurang lambat sehingga osilasi tetap terlihat selama beberapa siklus. Pemilihan redaman optimal adalah trade-off antara: cukup tinggi untuk meredam resonansi, tapi tidak terlalu tinggi sehingga membuat sistem kaku dan mengurangi efisiensi mekanik.
+  </div>
+
+  <!-- Animasi 3: Klasifikasi Jenis Getaran -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 3 — Klasifikasi Jenis Getaran: Bebas/Paksa, Teredam/Tak Teredam, Deterministik/Acak</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvVibTypes" height="320"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Preset Rasio Redaman ζ, radio group — <span class="ctrl-val" id="v_vt_z">0.10</span></label>
+          <input type="hidden" id="sl_vt_z" value="0.10">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="vt_z_radio" id="vt_z_r1" onchange="setVTZeta(0.05)" style="display:none;">
+            <label for="vt_z_r1" class="vt-rlbl" data-z="0.05" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(220,38,38,.4);background:rgba(220,38,38,.10);color:#dc2626;">Sangat Ringan (ζ=0.05)</label>
+            <input type="radio" name="vt_z_radio" id="vt_z_r2" checked onchange="setVTZeta(0.10)" style="display:none;">
+            <label for="vt_z_r2" class="vt-rlbl" data-z="0.10" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--amber);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,179,0,.4);transform:scale(1.05);transition:all .15s;">Ringan (ζ=0.10) ✓</label>
+            <input type="radio" name="vt_z_radio" id="vt_z_r3" onchange="setVTZeta(0.25)" style="display:none;">
+            <label for="vt_z_r3" class="vt-rlbl" data-z="0.25" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">Sedang (ζ=0.25)</label>
+            <input type="radio" name="vt_z_radio" id="vt_z_r4" onchange="setVTZeta(0.50)" style="display:none;">
+            <label for="vt_z_r4" class="vt-rlbl" data-z="0.50" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">Berat (ζ=0.50)</label>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Frekuensi ω (rad/s) — <span class="ctrl-val" id="v_vt_w">4.0</span></label>
+          <input type="range" id="sl_vt_w" min="1" max="10" step="0.2" value="4">
+        </div>
+        <button class="btn-anim" id="btnVT" onclick="toggleVT()">⏸ PAUSE</button>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca 4 Subplot:</strong> Empat panel menampilkan empat jenis getaran fundamental, masing-masing dengan signature yang khas di domain waktu.<br>
+        (1) <strong style="color:var(--cyan)">Bebas Tak Teredam</strong> (kiri-atas): <code>x = A·cos(ωₙt)</code>, sinusoidal murni, amplitudo konstan selamanya. Idealisasi (real systems selalu punya redaman). (2) <strong style="color:var(--amber)">Bebas Teredam</strong> (kanan-atas): \(x = A \cdot e^{-\zeta \omega _nt} \cdot \cos(\omega _d \cdot t)\), amplitudo meluruh eksponensial menuju 0. (3) <strong style="color:var(--green)">Paksa Steady-State</strong> (kiri-bawah): <code>x = X·cos(ω·t − φ)</code>, osilasi pada frekuensi gaya, amplitudo konstan. (4) <strong style="color:var(--pink)">Acak/Random</strong> (kanan-bawah): sinyal stokastik tanpa pola periodik tetap, contoh: getaran dari turbulensi angin, jalan tidak rata, gempa bumi. Klasifikasi ini fundamental untuk memilih metode analisis yang tepat di pertemuan berikutnya.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Klasifikasi Jenis Getaran</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
@@ -2899,6 +3002,40 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["puncak cyan", "puncak p
     💡 <strong>Logaritmik Decrement δ, Cara Mengukur ζ dari Eksperimen:</strong> Jika kita amati getaran bebas dan ukur amplitudo dua puncak berurutan \(x_1\) dan \(x_2\), maka \(\delta = \ln(x_1/x_2) = 2\pi\zeta/\sqrt{1-\zeta^2}\). Ini cara praktis menentukan rasio redaman sistem nyata tanpa perlu tahu nilai \(c\) langsung.
   </div>
 
+  <!-- Animasi 4: Frekuensi Natural ωₙ = √(k/m) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi \(4\;\text{---}\) Frekuensi Natural \(\omega _n = \sqrt{k/m}:\) Pengaruh Massa &amp; Kekakuan</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvNatFreq" height="260"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Sistem A: \(m_A\) (kg) — <span class="ctrl-val" id="v_nf_mA">5.0</span></label>
+          <input type="range" id="sl_nf_mA" min="1" max="20" step="0.5" value="5">
+        </div>
+        <div class="ctrl-group">
+          <label>Sistem A: \(k_A\) (N/m) — <span class="ctrl-val" id="v_nf_kA">2000</span></label>
+          <input type="range" id="sl_nf_kA" min="200" max="5000" step="100" value="2000">
+        </div>
+        <div class="ctrl-group">
+          <label>Sistem B: \(m_B\) (kg) — <span class="ctrl-val" id="v_nf_mB">10.0</span></label>
+          <input type="range" id="sl_nf_mB" min="1" max="20" step="0.5" value="10">
+        </div>
+        <div class="ctrl-group">
+          <label>Sistem B: \(k_B\) (N/m) — <span class="ctrl-val" id="v_nf_kB">2000</span></label>
+          <input type="range" id="sl_nf_kB" min="200" max="5000" step="100" value="2000">
+        </div>
+      </div>
+      <div id="nfInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Dua sistem mass-spring berosilasi simultan, atas (Sistem A) dan bawah (Sistem B). Tiap sistem berosilasi pada frekuensi naturalnya sendiri <code>ωₙ = √(k/m)</code>.<br>
+        Eksperimen: (1) <strong>Tambahkan massa</strong> (geser m naik) → osilasi <em>melambat</em> (T besar). (2) <strong>Tambahkan kekakuan k</strong> → osilasi <em>cepat</em> (T kecil). (3) <strong>Buat \(m_A = m_B\) dan \(k_A = k_B\)</strong> → kedua sistem identik, osilasi sefase. (4) <strong>\(m_A\) &lt; \(m_B\) dengan \(k\) sama</strong> → Sistem A lebih cepat. Implikasi engineering: untuk menghindari resonansi, atur m atau k agar ωₙ jauh dari frekuensi eksitasi.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Persamaan Gerak Getaran Bebas SDOF</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -2955,186 +3092,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["puncak cyan", "puncak p
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Getaran dalam Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Konsep Dasar Getaran</h2>
-  <p class="section-desc reveal">Eksplorasi konsep-konsep fundamental getaran yang sudah dipelajari di Bagian 01–05 secara visual dan real-time. Geser slider untuk mengubah parameter dan amati perubahan instan pada animasi mass-spring, hubungan tiga parameter (perpindahan, kecepatan, percepatan), pengaruh massa &amp; kekakuan terhadap frekuensi natural, dan perbandingan empat jenis getaran. Konsep-konsep ini akan terus digunakan di pertemuan-pertemuan berikutnya.</p>
-
-  <!-- Animasi 1: Simple Harmonic Motion (SHM) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi \(1\;\text{---}\) Simple Harmonic Motion: Mass-Spring Oscillation \(x(t) = A \cdot \cos(\omega _nt)\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSHM" height="280"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Massa m (kg) — <span class="ctrl-val" id="v_shm_m">5.0</span></label>
-          <input type="range" id="sl_shm_m" min="1" max="20" step="0.5" value="5">
-        </div>
-        <div class="ctrl-group">
-          <label>Kekakuan k (N/m) — <span class="ctrl-val" id="v_shm_k">2000</span></label>
-          <input type="range" id="sl_shm_k" min="200" max="5000" step="100" value="2000">
-        </div>
-        <div class="ctrl-group">
-          <label>Amplitudo A (m) — <span class="ctrl-val" id="v_shm_A">0.10</span></label>
-          <input type="range" id="sl_shm_A" min="0.02" max="0.30" step="0.01" value="0.10">
-        </div>
-        <button class="btn-anim" id="btnSHM" onclick="toggleSHM()">⏸ PAUSE</button>
-      </div>
-      <div id="shmInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Sisi kiri menampilkan sistem mass-spring yang berosilasi, massa bergerak bolak-balik di sekitar posisi kesetimbangan. Sisi kanan menampilkan grafik <em>x(t)</em> sebagai fungsi waktu (sinusoidal murni).<br>
-        Amati: (1) <strong style="color:var(--cyan)">Frekuensi natural</strong> <code>ωₙ = √(k/m)</code>, semakin besar k atau semakin kecil m, semakin cepat osilasi. (2) <strong style="color:var(--amber)">Periode</strong> <code>T = 2π/ωₙ</code>, waktu untuk satu siklus penuh. (3) Amplitudo A tidak memengaruhi periode (sifat unik SHM linier). (4) Posisi maksimum di puncak/lembah grafik = saat kecepatan = 0; posisi 0 di garis tengah = saat kecepatan maksimum.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Phase Relationship Disp/Vel/Acc -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Hubungan Fase: Perpindahan x(t), Kecepatan v(t), Percepatan a(t)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvPhase" height="240"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Frekuensi ω (rad/s) — preset push buttons — <span class="ctrl-val" id="v_ph_w">3.0</span></label>
-          <input type="hidden" id="sl_ph_w" value="3">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="ph-pbtn" onclick="setPhaseW(2)" data-w="2" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">Very Slow (2)</button>
-            <button class="ph-pbtn" onclick="setPhaseW(3)" data-w="3" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid #0ea5e9;background:#0ea5e9;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(14,165,233,.6);transform:scale(1.05);transition:all .15s;">Slow (3)</button>
-            <button class="ph-pbtn" onclick="setPhaseW(5)" data-w="5" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">Medium (5)</button>
-            <button class="ph-pbtn" onclick="setPhaseW(8)" data-w="8" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">Fast (8)</button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Amplitudo A (m) — <span class="ctrl-val" id="v_ph_A">0.10</span></label>
-          <input type="range" id="sl_ph_A" min="0.02" max="0.30" step="0.01" value="0.10">
-        </div>
-        <button class="btn-anim" id="btnPhase" onclick="togglePhase()">⏸ PAUSE</button>
-      </div>
-      <div style="margin-top:10px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
-        <span style="color:#0ea5e9">── \(x(t) = A \cdot \cos(\omega t)\) [perpindahan, m]</span>
-        <span style="color:#f97316">── \(v(t) = -A \cdot \omega \cdot \sin(\omega t)\) [kecepatan, m/s]</span>
-        <span style="color:#ef4444">── \(a(t) = -A \cdot \omega ^2 \cdot \cos(\omega t)\) [percepatan, m/s²]</span>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Grafik Ini:</strong> Tiga kurva sinusoidal yang menunjukkan parameter getaran sebagai fungsi waktu, dinormalisasi agar terlihat dalam satu skala.<br>
-        Amati: (1) <strong>Pergeseran fase 90° antar kurva</strong>, saat x maksimum (puncak cyan), v = 0 (lewat nol amber). Saat v maksimum (puncak amber), a = 0 (lewat nol pink). (2) <strong>a(t) berlawanan fase dengan x(t)</strong>, pergeseran 180°, karena <code>a = −ω²·x</code> (ciri sistem SHM linier). (3) <strong>Magnitudo</strong>: |\(v_{\text{max}}\)| = A·ω, |\(a_{\text{max}}\)| = A·ω². Frekuensi tinggi membuat percepatan jauh lebih besar dari perpindahan, alasan accelerometer adalah sensor pilihan untuk vibrasi frekuensi tinggi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Frekuensi Natural ωₙ = √(k/m) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi \(3\;\text{---}\) Frekuensi Natural \(\omega _n = \sqrt{k/m}:\) Pengaruh Massa &amp; Kekakuan</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvNatFreq" height="260"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Sistem A: \(m_A\) (kg) — <span class="ctrl-val" id="v_nf_mA">5.0</span></label>
-          <input type="range" id="sl_nf_mA" min="1" max="20" step="0.5" value="5">
-        </div>
-        <div class="ctrl-group">
-          <label>Sistem A: \(k_A\) (N/m) — <span class="ctrl-val" id="v_nf_kA">2000</span></label>
-          <input type="range" id="sl_nf_kA" min="200" max="5000" step="100" value="2000">
-        </div>
-        <div class="ctrl-group">
-          <label>Sistem B: \(m_B\) (kg) — <span class="ctrl-val" id="v_nf_mB">10.0</span></label>
-          <input type="range" id="sl_nf_mB" min="1" max="20" step="0.5" value="10">
-        </div>
-        <div class="ctrl-group">
-          <label>Sistem B: \(k_B\) (N/m) — <span class="ctrl-val" id="v_nf_kB">2000</span></label>
-          <input type="range" id="sl_nf_kB" min="200" max="5000" step="100" value="2000">
-        </div>
-      </div>
-      <div id="nfInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Dua sistem mass-spring berosilasi simultan, atas (Sistem A) dan bawah (Sistem B). Tiap sistem berosilasi pada frekuensi naturalnya sendiri <code>ωₙ = √(k/m)</code>.<br>
-        Eksperimen: (1) <strong>Tambahkan massa</strong> (geser m naik) → osilasi <em>melambat</em> (T besar). (2) <strong>Tambahkan kekakuan k</strong> → osilasi <em>cepat</em> (T kecil). (3) <strong>Buat \(m_A = m_B\) dan \(k_A = k_B\)</strong> → kedua sistem identik, osilasi sefase. (4) <strong>\(m_A\) &lt; \(m_B\) dengan \(k\) sama</strong> → Sistem A lebih cepat. Implikasi engineering: untuk menghindari resonansi, atur m atau k agar ωₙ jauh dari frekuensi eksitasi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Klasifikasi Jenis Getaran -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Klasifikasi Jenis Getaran: Bebas/Paksa, Teredam/Tak Teredam, Deterministik/Acak</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvVibTypes" height="320"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Preset Rasio Redaman ζ, radio group — <span class="ctrl-val" id="v_vt_z">0.10</span></label>
-          <input type="hidden" id="sl_vt_z" value="0.10">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="vt_z_radio" id="vt_z_r1" onchange="setVTZeta(0.05)" style="display:none;">
-            <label for="vt_z_r1" class="vt-rlbl" data-z="0.05" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(220,38,38,.4);background:rgba(220,38,38,.10);color:#dc2626;">Sangat Ringan (ζ=0.05)</label>
-            <input type="radio" name="vt_z_radio" id="vt_z_r2" checked onchange="setVTZeta(0.10)" style="display:none;">
-            <label for="vt_z_r2" class="vt-rlbl" data-z="0.10" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--amber);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,179,0,.4);transform:scale(1.05);transition:all .15s;">Ringan (ζ=0.10) ✓</label>
-            <input type="radio" name="vt_z_radio" id="vt_z_r3" onchange="setVTZeta(0.25)" style="display:none;">
-            <label for="vt_z_r3" class="vt-rlbl" data-z="0.25" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">Sedang (ζ=0.25)</label>
-            <input type="radio" name="vt_z_radio" id="vt_z_r4" onchange="setVTZeta(0.50)" style="display:none;">
-            <label for="vt_z_r4" class="vt-rlbl" data-z="0.50" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">Berat (ζ=0.50)</label>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Frekuensi ω (rad/s) — <span class="ctrl-val" id="v_vt_w">4.0</span></label>
-          <input type="range" id="sl_vt_w" min="1" max="10" step="0.2" value="4">
-        </div>
-        <button class="btn-anim" id="btnVT" onclick="toggleVT()">⏸ PAUSE</button>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca 4 Subplot:</strong> Empat panel menampilkan empat jenis getaran fundamental, masing-masing dengan signature yang khas di domain waktu.<br>
-        (1) <strong style="color:var(--cyan)">Bebas Tak Teredam</strong> (kiri-atas): <code>x = A·cos(ωₙt)</code>, sinusoidal murni, amplitudo konstan selamanya. Idealisasi (real systems selalu punya redaman). (2) <strong style="color:var(--amber)">Bebas Teredam</strong> (kanan-atas): \(x = A \cdot e^{-\zeta \omega _nt} \cdot \cos(\omega _d \cdot t)\), amplitudo meluruh eksponensial menuju 0. (3) <strong style="color:var(--green)">Paksa Steady-State</strong> (kiri-bawah): <code>x = X·cos(ω·t − φ)</code>, osilasi pada frekuensi gaya, amplitudo konstan. (4) <strong style="color:var(--pink)">Acak/Random</strong> (kanan-bawah): sinyal stokastik tanpa pola periodik tetap, contoh: getaran dari turbulensi angin, jalan tidak rata, gempa bumi. Klasifikasi ini fundamental untuk memilih metode analisis yang tepat di pertemuan berikutnya.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: System Examples (Dropdown) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Pemodelan Sistem 1-DoF Real-World: Pendulum, Cantilever, Rotor, dst.</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSysReal" height="280" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih Sistem Real (Dropdown):</label>
-          <select id="sl_sys_real" onchange="setSysReal(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:380px;margin-top:6px;">
-            <option value="pendulum">🪀 Pendulum sederhana — ωₙ = √(g/L)</option>
-            <option value="msd">🔧 Mass-Spring-Damper — ωₙ = √(k/m)</option>
-            <option value="cantilever">🪛 Cantilever Beam, bending mode 1</option>
-            <option value="rotor">⚙️ Rotor + Bearing, radial vibration</option>
-            <option value="suspension">🚗 Mobil suspensi, bounce mode</option>
-          </select>
-        </div>
-      </div>
-      <div id="sysRealInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Pilih jenis sistem real-world dari dropdown di atas. Animasi menampilkan model fisik sistem tersebut sebagai 1-DoF equivalent dengan formula frekuensi natural \(\omega _n\) masing-masing.<br>
-        Insight engineering: setiap sistem dapat di-<strong>simplifikasi</strong> menjadi mass-spring-damper 1-DoF untuk analisis preliminary. Pendulum menggunakan g/L sebagai stiffness analog, cantilever menggunakan EI/(ρAL⁴), rotor menggunakan kekakuan bearing journal. Semua menghasilkan persamaan gerak yang sama bentuknya: <code>m·ẍ + c·ẋ + k·x = F(t)</code>.
-      </div>
-    </div>
-  </div>
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Konsep Dasar Getaran</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — APLIKASI INDUSTRI ═══ -->
+<!-- ═══ BAGIAN 06 — APLIKASI INDUSTRI ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Aplikasi Getaran<br>di Industri</h2>
   <p class="section-desc reveal">Analisis getaran bukan sekadar latihan teori; ini salah satu tools paling powerful di dunia industri untuk menjaga mesin tetap sehat, menghemat biaya downtime, dan mencegah kecelakaan. Di bawah ini beberapa aplikasi nyata yang wajib diketahui insinyur mesin. Gambar 5 mengilustrasikan gagasan ini.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3202,13 +3163,41 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["puncak cyan", "puncak p
     Setiap kerusakan mesin menghasilkan pola getaran yang spesifik. Vibration analyst yang berpengalaman bisa mendiagnosa masalah hanya dari waveform dan spektrum frekuensi, seperti dokter yang bisa diagnosa dari suara jantung. Di pertemuan-pertemuan berikutnya, Anda akan belajar Fourier analysis, spektrum FFT, dan teknik diagnostik yang digunakan di lapangan.
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Getaran di Industri</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <!-- Animasi 5: System Examples (Dropdown) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 5 — Pemodelan Sistem 1-DoF Real-World: Pendulum, Cantilever, Rotor, dst.</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSysReal" height="280" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih Sistem Real (Dropdown):</label>
+          <select id="sl_sys_real" onchange="setSysReal(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:380px;margin-top:6px;">
+            <option value="pendulum">🪀 Pendulum sederhana — ωₙ = √(g/L)</option>
+            <option value="msd">🔧 Mass-Spring-Damper — ωₙ = √(k/m)</option>
+            <option value="cantilever">🪛 Cantilever Beam, bending mode 1</option>
+            <option value="rotor">⚙️ Rotor + Bearing, radial vibration</option>
+            <option value="suspension">🚗 Mobil suspensi, bounce mode</option>
+          </select>
+        </div>
+      </div>
+      <div id="sysRealInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Pilih jenis sistem real-world dari dropdown di atas. Animasi menampilkan model fisik sistem tersebut sebagai 1-DoF equivalent dengan formula frekuensi natural \(\omega _n\) masing-masing.<br>
+        Insight engineering: setiap sistem dapat di-<strong>simplifikasi</strong> menjadi mass-spring-damper 1-DoF untuk analisis preliminary. Pendulum menggunakan g/L sebagai stiffness analog, cantilever menggunakan EI/(ρAL⁴), rotor menggunakan kekakuan bearing journal. Semua menghasilkan persamaan gerak yang sama bentuknya: <code>m·ẍ + c·ẋ + k·x = F(t)</code>.
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Getaran di Industri</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Python untuk<br>Simulasi Getaran</h2>
   <p class="section-desc reveal">Berikut contoh kode Python yang dapat langsung dijalankan di Jupyter Notebook (VS Code). Setiap Cell dirancang untuk satu konsep spesifik, frekuensi natural, solusi analitik underdamped, simulasi numerik RK4, dan logarithmic decrement. Salin ke notebook Anda dan eksplorasi!</p>
 
@@ -3394,7 +3383,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
 <span class="fn">print</span>(<span class="st">f"Error:             {abs(zeta_est-zeta_true)/zeta_true*100:.2f}%"</span>)</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Python untuk Simulasi Getaran</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Python untuk Simulasi Getaran</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3516,7 +3505,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 1</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3721,7 +3710,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       Kekakuan <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">k = 2000 N/m</code> &nbsp;|&nbsp;
       Koefisien redaman <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">c = 40 Ns/m</code> &nbsp;|&nbsp;
       Kondisi awal <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">x(0) = 0.1 m</code>, <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">ẋ(0) = 0</code><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini kecuali dinyatakan lain di soal. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 08</strong> untuk contoh kode Python.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini kecuali dinyatakan lain di soal. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 07</strong> untuk contoh kode Python.</span>
     </div>
 
     <!-- COMP 1 -->
@@ -3999,7 +3988,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input
@@ -4084,7 +4073,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     </div>
     <div class="fq-body">
       <div class="fq-inner">
-        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Konversi 1500 RPM ke Hz, lalu bandingkan dengan frekuensi dominan terukur (25 Hz). Berdasarkan tabel diagnostik di Bagian 07, jelaskan kemungkinan penyebab utama. Diskusikan juga apa beda antara <em>unbalance</em>, <em>misalignment</em>, dan <em>resonansi</em>, ketiganya bisa memberi gejala mirip tetapi penyebab fisik berbeda.</p>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Konversi 1500 RPM ke Hz, lalu bandingkan dengan frekuensi dominan terukur (25 Hz). Berdasarkan tabel diagnostik di Bagian 06, jelaskan kemungkinan penyebab utama. Diskusikan juga apa beda antara <em>unbalance</em>, <em>misalignment</em>, dan <em>resonansi</em>, ketiganya bisa memberi gejala mirip tetapi penyebab fisik berbeda.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.18);color:var(--cyan);padding:6px 12px;border-radius:8px;">f = RPM/60</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.18);color:var(--cyan);padding:6px 12px;border-radius:8px;">1× RPM → unbalance</span>
@@ -4100,10 +4089,10 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
             <div class="p-opt" onclick="voteForum(1,this,3)"><div class="p-circle"></div>Sub-sinkron (&lt; 1× RPM), oil whirl di journal bearing</div>
           </div>
           <div class="p-fb r" id="fp1r">✅ Tepat! 1500 RPM ÷ 60 = 25 Hz, dan frekuensi dominan terukur tepat 25 Hz = 1× RPM. Ini gejala klasik <strong>unbalance rotor</strong>, distribusi massa rotor tidak simetris terhadap sumbu putar. Solusi: dynamic balancing sesuai standar ISO 1940.</div>
-          <div class="p-fb w" id="fp1w">❌ Konversi dulu: 1500 RPM = 1500/60 = 25 Hz. Frekuensi dominan terukur (25 Hz) sama persis dengan 1× RPM. Lihat tabel diagnostik di Bagian 07 untuk identifikasi fault.</div>
+          <div class="p-fb w" id="fp1w">❌ Konversi dulu: 1500 RPM = 1500/60 = 25 Hz. Frekuensi dominan terukur (25 Hz) sama persis dengan 1× RPM. Lihat tabel diagnostik di Bagian 06 untuk identifikasi fault.</div>
         </div>
 
-        <textarea class="fq-textarea" id="ans-fq1" placeholder="Tulis jawaban diskusi Anda di sini (minimal 30 kata)...&#10;&#10;Petunjuk: (1) Konversi 1500 RPM ke Hz. (2) Bandingkan dengan frekuensi dominan terukur. (3) Identifikasi tipe fault berdasarkan tabel di Bagian 07. (4) Jelaskan secara fisik apa yang terjadi di dalam mesin saat fault tersebut terjadi." oninput="checkForumReady()"></textarea>
+        <textarea class="fq-textarea" id="ans-fq1" placeholder="Tulis jawaban diskusi Anda di sini (minimal 30 kata)...&#10;&#10;Petunjuk: (1) Konversi 1500 RPM ke Hz. (2) Bandingkan dengan frekuensi dominan terukur. (3) Identifikasi tipe fault berdasarkan tabel di Bagian 06. (4) Jelaskan secara fisik apa yang terjadi di dalam mesin saat fault tersebut terjadi." oninput="checkForumReady()"></textarea>
         <div id="wc-fq1" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:6px;text-align:right;">0 / min 30 kata</div>
       </div>
     </div>
@@ -6848,7 +6837,7 @@ function buildForumHtml() {
   <table cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #e2e8f0;margin-top:8px;">
     <tr><td style="padding:20px 28px;">
       <h3 style="margin:0 0 10px 0;font-size:15px;color:#1e293b;line-height:1.55;font-weight:700;"><span style="display:inline-block;background:#a855f7;color:#fff;padding:3px 12px;border-radius:6px;font-weight:700;font-size:13px;margin-right:8px;">1</span>Apa diagnosa awal yang paling mungkin untuk pompa ini?</h3>
-      <div style="font-size:.82rem;color:#64748b;margin-bottom:14px;padding-left:40px;font-style:italic;">Konversi 1500 RPM ke Hz, lalu bandingkan dengan frekuensi dominan 25 Hz. Identifikasi tipe fault berdasarkan tabel diagnostik di Bagian 07 (1&times;RPM = unbalance, 2&times;RPM = misalignment, dll). Jelaskan apa yang terjadi secara fisik di dalam mesin.</div>
+      <div style="font-size:.82rem;color:#64748b;margin-bottom:14px;padding-left:40px;font-style:italic;">Konversi 1500 RPM ke Hz, lalu bandingkan dengan frekuensi dominan 25 Hz. Identifikasi tipe fault berdasarkan tabel diagnostik di Bagian 06 (1&times;RPM = unbalance, 2&times;RPM = misalignment, dll). Jelaskan apa yang terjadi secara fisik di dalam mesin.</div>
       <div style="margin-left:40px;margin-top:10px;">
         <div style="font-size:.7rem;font-weight:700;color:#a855f7;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">&#9998; JAWABAN</div>
         <div style="background:#f8f5ff;border:1px solid #c4b5fd;border-radius:8px;padding:14px 16px;font-size:.88rem;color:#1e293b;line-height:1.75;min-height:48px;">${ans1}</div>

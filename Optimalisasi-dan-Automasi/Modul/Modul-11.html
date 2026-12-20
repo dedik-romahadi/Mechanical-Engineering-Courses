@@ -2500,7 +2500,6 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
   <a href="#m-dmf">ISO 10816 Zones</a>
   <a href="#m-resonashi">Threshold &amp; Hysteresis</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-isolasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2563,8 +2562,8 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2762,6 +2761,33 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
     Untuk multi-feature alert: <code>pandas.DataFrame</code> dengan kolom rms, peak, kurt, lalu <code>df['alert'] = (df.rms &gt; 2.8) | (df.peak &gt; 8) | (df.kurt &gt; 4)</code>. Library lengkap: <strong>vibration-toolbox</strong>, <strong>tslearn</strong> (time series), <strong>OpenIndustrial</strong> (industrial monitoring framework).
   </div>
 
+  <!-- Animasi 1: ISO 10816 Zone Classification Real-Time -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 1 — ISO 10816 Zone Classification: A | B | C | D</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSweep" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Vibration RMS (mm/s) — <span class="ctrl-val" id="v_rs">2.5</span></label>
+          <input type="range" id="sl_rs" min="0" max="15" step="0.1" value="2.5">
+        </div>
+        <div class="ctrl-group">
+          <label>Machine Class (1=small … 4=large) — <span class="ctrl-val" id="v_zs">2</span></label>
+          <input type="range" id="sl_zs" min="1" max="4" step="1" value="2">
+        </div>
+        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
+      </div>
+      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Y-axis = RMS velocity (mm/s) dengan zone bands warna (A hijau, B cyan, C amber, D pink). Trace = simulasi RMS yang berkembang sepanjang waktu. Indicator ke kanan = current zone. Counter di top = jumlah hari di tiap zone.<br>
+        <strong>Coba:</strong> (1) RMS = 1.0 → Zone A (Good), no alert. (2) RMS = 2.5 → Zone B (Acceptable), warning email. (3) RMS = 4.0 → Zone C (Unsatisfactory), schedule maintenance. (4) RMS = 6.0 → Zone D (Danger), shutdown. (5) Slope tinggi → cepat naik zone, simulasi degradasi cepat. Pelajaran: <strong>monitoring trend</strong> selain absolute value.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Threshold &amp;amp; ISO 10816 Zone Classification: Standar Industri untuk Vibrasi Mesin</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2858,6 +2884,33 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
     Untuk tier alarm, extend ke 3 instance (warn/alert/crit) atau 1 class dengan list threshold. Frameworks production: <strong>OpenSCADA</strong>, <strong>Ignition</strong>, <strong>WinCC</strong>.
   </div>
 
+  <!-- Animasi 2: Threshold vs Hysteresis (Chattering Demo) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 2 — Threshold vs Hysteresis: Chattering Comparison</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvPhysics" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Noise Level σ (mm/s) — <span class="ctrl-val" id="v_rp">0.40</span></label>
+          <input type="range" id="sl_rp" min="0" max="2" step="0.05" value="0.40">
+        </div>
+        <div class="ctrl-group">
+          <label>Hysteresis Band Δ — <span class="ctrl-val" id="v_zp">0.50</span></label>
+          <input type="range" id="sl_zp" min="0" max="1" step="0.02" value="0.50">
+        </div>
+        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
+      </div>
+      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Kurva atas = sinyal noisy mendekati threshold. Kurva bawah dual-state: top track simple threshold (chattering), bottom track hysteresis (stable). Vertical bars merah/hijau = transitions ON/OFF.<br>
+        <strong>Coba:</strong> (1) Hysteresis margin = 0.01 → margin terlalu kecil, hysteresis ikut chattering. (2) Margin = 0.10 → balance bagus, no chattering selama noise &lt; margin. (3) Margin = 0.5 → over-conservative, response lambat ke perubahan genuine. (4) Noise amplitude tinggi → margin harus lebih besar. Pelajaran: <strong>margin = 2–3× noise std</strong> untuk margin aman.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Hysteresis (Anti-Chattering): Schmitt Trigger untuk Threshold yang Stable</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
 
@@ -2948,120 +3001,6 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
     💡 <strong>Best Practice Setup DAQ:</strong> (1) <em>Mount sensor rigid</em>, adhesive lemah, magnetic OK, stud mount best (untuk high-freq). (2) <em>Cable shielding</em>, kemudian pakai twisted pair shielded untuk reduce EMI dari motor 3-phase. (3) <em>Ground loop avoidance</em>, single ground reference, hindari multiple ground paths. (4) <em>Sampling clock stable</em>, lalu pakai hardware timer (PWM/ISR), JANGAN delay() di loop main (jitter tinggi). (5) <em>Buffer + batch transmit</em>, kumpulkan 100–1000 sample lalu kirim sekaligus, lebih efisien dari per-sample. (6) <em>Timestamp sample</em>, penting untuk align multi-sensor (accel + temp + current). (7) <em>Save raw + metadata</em>, sampling rate, sensor type, sensor location, kondisi mesin (RPM, load). (8) <em>Test sebelum production</em>, known input (mis. shake table 100 Hz reference) → cek output sensor di-decode benar. Tahap-tahap ini sering diabaikan mahasiswa, lalu garbage data muncul di laporan akhir.
   </div>
 
-  <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Sensor Selection &amp;amp; Akuisisi Data: Hardware Foundation Monitoring System</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 05 — ANALOGI RULE-BASED MONITORING ═══ -->
-<hr class="divider">
-<div class="section" id="m-analogi">
-  <div class="section-label reveal">Bagian 05</div>
-  <h2 class="section-title reveal">Analogi<br>Rule-Based Monitoring di Sehari-hari</h2>
-  <p class="section-desc reveal">Threshold + hysteresis + state machine bukan konsep eksotik, kita berinteraksi dengan rule-based system setiap hari. Termostat AC, indikator bensin mobil, alarm asap, smartwatch alarm detak jantung, semua adalah <em>rule-based monitoring</em> dengan threshold dan kadang hysteresis. Enam analogi berikut menunjukkan bagaimana <strong>rule-based logic</strong> muncul di skenario sehari-hari, dari yang paling sederhana sampai industrial-grade.</p>
-
-  <!-- Analogi 1 -->
-  <div class="analogy-box reveal">
-    <span class="analogy-label">🌡️ Analogi 1 — Termostat AC (Hysteresis Klasik)</span>
-    AC di rumah Anda set ke 24°C. Kalau threshold tunggal: AC nyala saat suhu = 24.01°C, mati saat 23.99°C → flicker on/off setiap detik (chattering, kompressor cepat rusak). Solusi: <strong>hysteresis 1°C</strong>, AC nyala saat suhu &gt; 25°C, mati saat suhu &lt; 23°C. Margin 2°C jauh &gt; noise sensor. Hasil: AC siklus tiap 5–10 menit, awet, suhu rata-rata stabil di 24°C. Termostat = <em>Schmitt trigger fisik</em> sejak 1885 (Albert Butz, Honeywell pendiri). Engineering wisdom yang sama persis dipakai di industrial monitoring.
-  </div>
-
-  <!-- Analogi 2 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--amber);background:linear-gradient(135deg,rgba(255,64,129,.07),rgba(14,165,233,.03))">
-    <span class="analogy-label" style="color:var(--amber)">⛽ Analogi 2 — Indikator Bensin Mobil (Tier Alarm)</span>
-    Dashboard mobil punya 3 level alarm: <em>jarum di 1/4 tangki</em> (warning ringan, sudah waktunya cari SPBU), <em>jarum di garis E</em> + <em>icon pump kuning</em> (alert serius, ~10 km lagi), <em>buzzer + lampu merah</em> (critical, mungkin sudah cuma 5 km). Persis tier alarm: warning → alert → critical, eskalasi gradual sesuai tingkat keparahan. Plus debouncing: kalau jalan goyang membuat sensor flicker, dashboard tidak panik. Plus heartbeat: kalau sensor mati total, "---" muncul. Mobil modern (Tesla, BMW iDrive) implement FSM lengkap untuk tank monitoring.
-  </div>
-
-  <!-- Analogi 3 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--green);background:linear-gradient(135deg,rgba(0,224,158,.07),rgba(14,165,233,.03))">
-    <span class="analogy-label" style="color:var(--green)">🚨 Analogi 3 — Alarm Asap di Rumah (Debouncing)</span>
-    Smoke detector standar UL 217 / EN 14604 didesain untuk <em>tidak alarm</em> dari uap mandi atau asap rokok sesaat. Bagaimana? <strong>Debouncing</strong>: alarm hanya trigger jika konsentrasi smoke particle &gt; threshold selama <em>≥ 30 detik kontinyu</em> (N consecutive samples). Single peak (mis. orang lewat dengan kompor portabel sebentar) tidak trigger. Tetapi kalau persist (kebakaran genuine), buzzer 85 dB nyala. Plus low-battery beep tiap 30 detik (heartbeat / sensor health). Ini rule-based system yang menyelamatkan ribuan nyawa per tahun.
-  </div>
-
-  <!-- Analogi 4 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--cyan);background:linear-gradient(135deg,rgba(14,165,233,.07),rgba(168,85,247,.03))">
-    <span class="analogy-label" style="color:var(--cyan)">🔋 Analogi 4 — Smartwatch Heart Rate Alarm (Multi-Threshold)</span>
-    Apple Watch dan Fitbit memantau detak jantung 24/7. Alarm rule: <em>HR &gt; 120 bpm saat tidak olahraga selama 10 menit</em> (high), <em>HR &lt; 40 bpm selama 10 menit</em> (low). Tier: notification (warning) → call emergency contact (alert) → 911 (critical). Persis FSM medis: NORMAL → ABNORMAL → AFib detected → emergency. Multi-feature: HR + ECG + activity context. FDA approval (Apple Watch ECG 2018) wajib FSM yang validated dengan low false-positive rate (Apple claim &lt; 0.5%). Saved-life stories sering muncul di media setiap tahun.
-  </div>
-
-  <!-- Analogi 5 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--pink);background:linear-gradient(135deg,rgba(239,68,68,.07),rgba(168,85,247,.03))">
-    <span class="analogy-label" style="color:var(--pink)">🚦 Analogi 5 — Lampu Lalu Lintas (FSM Klasik)</span>
-    Lampu lalu lintas adalah <strong>finite state machine</strong> sempurna: 3 state (Hijau, Kuning, Merah) dengan transisi deterministik (Hijau → Kuning setelah 30s; Kuning → Merah setelah 5s; Merah → Hijau setelah 30s). Pintar: cross-direction interlock (Hijau utara-selatan IMPLIES Merah timur-barat). Adaptif modern: FSM + sensor (induksi loop deteksi mobil) + timer adaptif (lebih banyak mobil → fase Hijau lebih panjang). FSM yang sama logic di-embedded ke Arduino sederhana. Pelajari FSM dengan benar, Anda bisa bangun apa saja dari traffic light sampai mesin industri.
-  </div>
-
-  <!-- Analogi 6 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--violet);background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(255,64,129,.03))">
-    <span class="analogy-label">📊 Analogi 6 — DevOps Server Monitoring (Production-Grade)</span>
-    Tim DevOps Netflix, Google, AWS memantau jutaan server real-time. Rule-based system: <em>CPU &gt; 80% selama 5 menit</em> → warning (PagerDuty Slack); <em>CPU &gt; 95% selama 2 menit</em> → alert (page on-call engineer); <em>response time &gt; \(5s\)</em> → critical (auto-failover). Hysteresis 5–10% untuk hindari flapping alert. Tools: <strong>Prometheus + Alertmanager</strong>, <strong>Grafana</strong>, <strong>Datadog</strong>, <strong>New Relic</strong>. Sama persis dengan industrial monitoring di pabrik, hanya beda domain (CPU/latency vs vibrasi/temperatur). Lulusan Teknik Mesin yang paham rule-based monitoring sangat valuable di SRE/DevOps roles juga.
-  </div>
-
-  <div class="tip-box reveal">
-    💡 <strong>Pola yang Sama di Semua Analogi:</strong> Rule-based monitoring bekerja karena <em>kombinasi 3 elemen</em>: (1) <strong>threshold dengan referensi jelas</strong> (suhu setpoint, fuel level, smoke ppm, HR bpm, CPU%, RMS vibrasi); (2) <strong>noise filtering</strong> (hysteresis untuk thermostats, debouncing untuk smoke alarm, minimum duration untuk medical alarm); (3) <strong>graceful escalation</strong> (multi-tier dari informasi → urgent → critical). Insight bagi engineer: <em>setiap monitoring system yang sukses pasti punya 3 elemen ini</em>. Kalau Anda merancang monitoring tanpa hysteresis, tanpa debouncing, tanpa tier, siap-siap operator complaint dengan alarm flood. Tetapi <strong>rule-based punya batas</strong>: jika ada 50 fitur dan 100 mode kegagalan, manual rule tidak scalable. Saatnya pindah ke ML (Pertemuan 14) — tetapi <em>baseline rule-based</em> selalu layak dipertahankan sebagai safety net.
-  </div>
-
-  <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Rule-Based Monitoring di Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Visualisasi Sensor, Sampling, ISO 10816 &amp; Hysteresis</h2>
-  <p class="section-desc reveal">Lima animasi yang memvisualisasikan <strong>fondasi monitoring</strong>: (1) <em>Threshold + Hysteresis Schmitt Trigger</em>, chattering vs stable dengan dual-threshold \(T_{\text{on}}\)/T<sub>off</sub>. (2) <em>ISO 10816 Zone Classification</em>, RMS velocity berkembang sepanjang lifetime mesin lewat zona A/B/C/D. (3) <em>Sensor Sampling &amp; Nyquist</em>, efek sampling rate ke kualitas signal recovery (under-sampling = aliasing, over-sampling = waste storage). (4) <em>Multi-Sensor Trace + DAQ Pipeline</em>, vibrasi + temperatur + arus motor di-akuisisi simultan, ditampilkan paralel sebagai input ke threshold detector. Tier alarm escalation dan FSM dibahas di animasi modul Pertemuan 13. Tujuan: membangun intuisi sebelum coding hardware setup &amp; threshold detector di Bagian 08.</p>
-
-  <!-- Animasi 1: Threshold vs Hysteresis (Chattering Demo) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Threshold vs Hysteresis: Chattering Comparison</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvPhysics" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Noise Level σ (mm/s) — <span class="ctrl-val" id="v_rp">0.40</span></label>
-          <input type="range" id="sl_rp" min="0" max="2" step="0.05" value="0.40">
-        </div>
-        <div class="ctrl-group">
-          <label>Hysteresis Band Δ — <span class="ctrl-val" id="v_zp">0.50</span></label>
-          <input type="range" id="sl_zp" min="0" max="1" step="0.02" value="0.50">
-        </div>
-        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
-      </div>
-      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Kurva atas = sinyal noisy mendekati threshold. Kurva bawah dual-state: top track simple threshold (chattering), bottom track hysteresis (stable). Vertical bars merah/hijau = transitions ON/OFF.<br>
-        <strong>Coba:</strong> (1) Hysteresis margin = 0.01 → margin terlalu kecil, hysteresis ikut chattering. (2) Margin = 0.10 → balance bagus, no chattering selama noise &lt; margin. (3) Margin = 0.5 → over-conservative, response lambat ke perubahan genuine. (4) Noise amplitude tinggi → margin harus lebih besar. Pelajaran: <strong>margin = 2–3× noise std</strong> untuk margin aman.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: ISO 10816 Zone Classification Real-Time -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — ISO 10816 Zone Classification: A | B | C | D</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSweep" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Vibration RMS (mm/s) — <span class="ctrl-val" id="v_rs">2.5</span></label>
-          <input type="range" id="sl_rs" min="0" max="15" step="0.1" value="2.5">
-        </div>
-        <div class="ctrl-group">
-          <label>Machine Class (1=small … 4=large) — <span class="ctrl-val" id="v_zs">2</span></label>
-          <input type="range" id="sl_zs" min="1" max="4" step="1" value="2">
-        </div>
-        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
-      </div>
-      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Y-axis = RMS velocity (mm/s) dengan zone bands warna (A hijau, B cyan, C amber, D pink). Trace = simulasi RMS yang berkembang sepanjang waktu. Indicator ke kanan = current zone. Counter di top = jumlah hari di tiap zone.<br>
-        <strong>Coba:</strong> (1) RMS = 1.0 → Zone A (Good), no alert. (2) RMS = 2.5 → Zone B (Acceptable), warning email. (3) RMS = 4.0 → Zone C (Unsatisfactory), schedule maintenance. (4) RMS = 6.0 → Zone D (Danger), shutdown. (5) Slope tinggi → cepat naik zone, simulasi degradasi cepat. Pelajaran: <strong>monitoring trend</strong> selain absolute value.
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 3: Tier Alarm Escalation with Timer -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3139,14 +3078,63 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Visualisasi Sensor, Sampling, ISO 10816 &amp;amp; Hysteresis</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
+  <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Sensor Selection &amp;amp; Akuisisi Data: Hardware Foundation Monitoring System</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 07 — APLIKASI MONITORING DI INDUSTRI ═══ -->
+<!-- ═══ BAGIAN 05 — ANALOGI RULE-BASED MONITORING ═══ -->
+<hr class="divider">
+<div class="section" id="m-analogi">
+  <div class="section-label reveal">Bagian 05</div>
+  <h2 class="section-title reveal">Analogi<br>Rule-Based Monitoring di Sehari-hari</h2>
+  <p class="section-desc reveal">Threshold + hysteresis + state machine bukan konsep eksotik, kita berinteraksi dengan rule-based system setiap hari. Termostat AC, indikator bensin mobil, alarm asap, smartwatch alarm detak jantung, semua adalah <em>rule-based monitoring</em> dengan threshold dan kadang hysteresis. Enam analogi berikut menunjukkan bagaimana <strong>rule-based logic</strong> muncul di skenario sehari-hari, dari yang paling sederhana sampai industrial-grade.</p>
+
+  <!-- Analogi 1 -->
+  <div class="analogy-box reveal">
+    <span class="analogy-label">🌡️ Analogi 1 — Termostat AC (Hysteresis Klasik)</span>
+    AC di rumah Anda set ke 24°C. Kalau threshold tunggal: AC nyala saat suhu = 24.01°C, mati saat 23.99°C → flicker on/off setiap detik (chattering, kompressor cepat rusak). Solusi: <strong>hysteresis 1°C</strong>, AC nyala saat suhu &gt; 25°C, mati saat suhu &lt; 23°C. Margin 2°C jauh &gt; noise sensor. Hasil: AC siklus tiap 5–10 menit, awet, suhu rata-rata stabil di 24°C. Termostat = <em>Schmitt trigger fisik</em> sejak 1885 (Albert Butz, Honeywell pendiri). Engineering wisdom yang sama persis dipakai di industrial monitoring.
+  </div>
+
+  <!-- Analogi 2 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--amber);background:linear-gradient(135deg,rgba(255,64,129,.07),rgba(14,165,233,.03))">
+    <span class="analogy-label" style="color:var(--amber)">⛽ Analogi 2 — Indikator Bensin Mobil (Tier Alarm)</span>
+    Dashboard mobil punya 3 level alarm: <em>jarum di 1/4 tangki</em> (warning ringan, sudah waktunya cari SPBU), <em>jarum di garis E</em> + <em>icon pump kuning</em> (alert serius, ~10 km lagi), <em>buzzer + lampu merah</em> (critical, mungkin sudah cuma 5 km). Persis tier alarm: warning → alert → critical, eskalasi gradual sesuai tingkat keparahan. Plus debouncing: kalau jalan goyang membuat sensor flicker, dashboard tidak panik. Plus heartbeat: kalau sensor mati total, "---" muncul. Mobil modern (Tesla, BMW iDrive) implement FSM lengkap untuk tank monitoring.
+  </div>
+
+  <!-- Analogi 3 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--green);background:linear-gradient(135deg,rgba(0,224,158,.07),rgba(14,165,233,.03))">
+    <span class="analogy-label" style="color:var(--green)">🚨 Analogi 3 — Alarm Asap di Rumah (Debouncing)</span>
+    Smoke detector standar UL 217 / EN 14604 didesain untuk <em>tidak alarm</em> dari uap mandi atau asap rokok sesaat. Bagaimana? <strong>Debouncing</strong>: alarm hanya trigger jika konsentrasi smoke particle &gt; threshold selama <em>≥ 30 detik kontinyu</em> (N consecutive samples). Single peak (mis. orang lewat dengan kompor portabel sebentar) tidak trigger. Tetapi kalau persist (kebakaran genuine), buzzer 85 dB nyala. Plus low-battery beep tiap 30 detik (heartbeat / sensor health). Ini rule-based system yang menyelamatkan ribuan nyawa per tahun.
+  </div>
+
+  <!-- Analogi 4 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--cyan);background:linear-gradient(135deg,rgba(14,165,233,.07),rgba(168,85,247,.03))">
+    <span class="analogy-label" style="color:var(--cyan)">🔋 Analogi 4 — Smartwatch Heart Rate Alarm (Multi-Threshold)</span>
+    Apple Watch dan Fitbit memantau detak jantung 24/7. Alarm rule: <em>HR &gt; 120 bpm saat tidak olahraga selama 10 menit</em> (high), <em>HR &lt; 40 bpm selama 10 menit</em> (low). Tier: notification (warning) → call emergency contact (alert) → 911 (critical). Persis FSM medis: NORMAL → ABNORMAL → AFib detected → emergency. Multi-feature: HR + ECG + activity context. FDA approval (Apple Watch ECG 2018) wajib FSM yang validated dengan low false-positive rate (Apple claim &lt; 0.5%). Saved-life stories sering muncul di media setiap tahun.
+  </div>
+
+  <!-- Analogi 5 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--pink);background:linear-gradient(135deg,rgba(239,68,68,.07),rgba(168,85,247,.03))">
+    <span class="analogy-label" style="color:var(--pink)">🚦 Analogi 5 — Lampu Lalu Lintas (FSM Klasik)</span>
+    Lampu lalu lintas adalah <strong>finite state machine</strong> sempurna: 3 state (Hijau, Kuning, Merah) dengan transisi deterministik (Hijau → Kuning setelah 30s; Kuning → Merah setelah 5s; Merah → Hijau setelah 30s). Pintar: cross-direction interlock (Hijau utara-selatan IMPLIES Merah timur-barat). Adaptif modern: FSM + sensor (induksi loop deteksi mobil) + timer adaptif (lebih banyak mobil → fase Hijau lebih panjang). FSM yang sama logic di-embedded ke Arduino sederhana. Pelajari FSM dengan benar, Anda bisa bangun apa saja dari traffic light sampai mesin industri.
+  </div>
+
+  <!-- Analogi 6 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--violet);background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(255,64,129,.03))">
+    <span class="analogy-label">📊 Analogi 6 — DevOps Server Monitoring (Production-Grade)</span>
+    Tim DevOps Netflix, Google, AWS memantau jutaan server real-time. Rule-based system: <em>CPU &gt; 80% selama 5 menit</em> → warning (PagerDuty Slack); <em>CPU &gt; 95% selama 2 menit</em> → alert (page on-call engineer); <em>response time &gt; \(5s\)</em> → critical (auto-failover). Hysteresis 5–10% untuk hindari flapping alert. Tools: <strong>Prometheus + Alertmanager</strong>, <strong>Grafana</strong>, <strong>Datadog</strong>, <strong>New Relic</strong>. Sama persis dengan industrial monitoring di pabrik, hanya beda domain (CPU/latency vs vibrasi/temperatur). Lulusan Teknik Mesin yang paham rule-based monitoring sangat valuable di SRE/DevOps roles juga.
+  </div>
+
+  <div class="tip-box reveal">
+    💡 <strong>Pola yang Sama di Semua Analogi:</strong> Rule-based monitoring bekerja karena <em>kombinasi 3 elemen</em>: (1) <strong>threshold dengan referensi jelas</strong> (suhu setpoint, fuel level, smoke ppm, HR bpm, CPU%, RMS vibrasi); (2) <strong>noise filtering</strong> (hysteresis untuk thermostats, debouncing untuk smoke alarm, minimum duration untuk medical alarm); (3) <strong>graceful escalation</strong> (multi-tier dari informasi → urgent → critical). Insight bagi engineer: <em>setiap monitoring system yang sukses pasti punya 3 elemen ini</em>. Kalau Anda merancang monitoring tanpa hysteresis, tanpa debouncing, tanpa tier, siap-siap operator complaint dengan alarm flood. Tetapi <strong>rule-based punya batas</strong>: jika ada 50 fitur dan 100 mode kegagalan, manual rule tidak scalable. Saatnya pindah ke ML (Pertemuan 14) — tetapi <em>baseline rule-based</em> selalu layak dipertahankan sebagai safety net.
+  </div>
+
+  <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Rule-Based Monitoring di Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
+</div>
+
+<!-- ═══ BAGIAN 06 — APLIKASI MONITORING DI INDUSTRI ═══ -->
 <hr class="divider">
 <div class="section" id="m-isolasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Aplikasi Rule-Based Monitoring di<br>Industri 4.0 &amp; IoT Manufaktur</h2>
   <p class="section-desc reveal">Empat studi kasus engineering yang langsung mengaplikasikan rule-based monitoring + state machine. Bukan demo teori; ini sistem yang berjalan sekarang juga di pembangkit listrik (PLN, EDF), pabrik otomotif (Toyota, BMW), kilang minyak (Shell, ExxonMobil), dan smart building (Honeywell, Siemens). Rule-based dipakai sebagai <em>baseline operasional</em>; ML/AI ditambahkan sebagai <em>layer adaptive</em> di atasnya, bukan pengganti. Gambar 5 mengilustrasikan gagasan ini.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3196,13 +3184,13 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
     </div>
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Rule-Based Monitoring di Industri 4.0 &amp;amp; IoT Manufaktur</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Rule-Based Monitoring di Industri 4.0 &amp;amp; IoT Manufaktur</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — PYTHON RULE-BASED MONITORING ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON RULE-BASED MONITORING ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>Rule-Based Monitoring di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat cell berikut membangun sistem rule-based monitoring lengkap: Cell 1 implementasi <strong>ISO 10816 zone classification</strong> + threshold check pada streaming sinyal RMS sintetis. Cell 2 implementasi <strong>HysteresisAlarm class</strong> dengan dual threshold (\(T_{\text{on}}\)/T<sub>off</sub>) dan demonstrasi anti-chattering. Cell 3 implementasi <strong>finite state machine (FSM)</strong> lengkap dengan debouncing N consecutive samples, tier alarm (warning/alert/critical), audit log CSV. Cell 4 mendefinisikan <strong>fungsi <code>run_monitoring_pipeline()</code></strong> reusable end-to-end: input sinyal time series, output state history + alert events + dashboard visualization (matplotlib).</p>
 
@@ -3702,7 +3690,7 @@ result = <span class="fn">run_monitoring_pipeline</span>(rms_demo, timestamps=ts
 <span class="fn">print</span>(<span class="st">f"   Production: tambahkan MQTT client, database TimescaleDB, dashboard Streamlit/Grafana."</span>)</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python Rule-Based Monitoring di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python Rule-Based Monitoring di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3835,7 +3823,7 @@ result = <span class="fn">run_monitoring_pipeline</span>(rms_demo, timestamps=ts
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 11</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -4324,7 +4312,7 @@ import pandas as pd
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

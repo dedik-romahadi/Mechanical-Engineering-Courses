@@ -264,6 +264,9 @@ def kotak(kelas, isi, style=""):
 
 
 def bagian(no, sid, judul, desc, isi, komentar):
+    # Sama dengan pustaka.bagian: ekor isi yang berbaris kosong (panel animasi di
+    # akhir bagian) dibuang supaya penutup bagian tetap rapat.
+    isi = isi.rstrip("\n") + "\n"
     return f'''<!-- ═══ BAGIAN {no:02d} — {komentar} ═══ -->
 <hr class="divider"{' style="margin-top:64px"' if no == 1 else ''}>
 <div class="section" id="{sid}">
@@ -372,7 +375,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-rugi">Rugi Saluran</a>
   <a href="#m-pembangkit">Pembangkit</a>
   <a href="#m-beban">Kurva Beban</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-tren">Tren</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -501,6 +503,10 @@ def materi():
     ])
     isi += kotak("info-box", "<strong>⚠️ Kesalahan Umum:</strong> menyamakan <em>gardu induk</em> dengan <em>gardu distribusi</em>. Gardu induk bekerja di sisi transmisi (misalnya 150/20 kV) dan melayani puluhan penyulang; gardu distribusi bekerja di sisi 20 kV/400 V dan melayani satu lingkungan. Salah membedakan keduanya membuat perhitungan arus meleset puluhan hingga ratusan kali lipat, sebab tegangannya berbeda jauh.")
     isi += kotak("tip-box", "💡 <strong>Satuan yang Sering Tertukar:</strong> kV (kilovolt, tegangan), kVA (kilovolt-ampere, daya semu yang menjadi batas langganan dan rating trafo), kW (daya aktif), dan kWh (energi). Rumah dengan langganan 1300 VA pada faktor daya 0,9 hanya dapat memakai daya aktif sekitar 1170 W sekaligus.")
+    isi += anim_panel(1, "cyan", r"Aliran Energi dari Bahan Bakar ke Konsumen \(\eta_{total} = \eta_p\,\eta_{trf}\,\eta_t\,\eta_d\)", "cvRantai",
+                     [("sl_ra_p", "v_ra_p", "Efisiensi pembangkit (%)", 25, 60, 0.5, 38, "38.0"), ("sl_ra_t", "v_ra_t", "Efisiensi transmisi (%)", 90, 99.5, 0.1, 96.5, "96.5"), ("sl_ra_d", "v_ra_d", "Efisiensi distribusi (%)", 85, 99, 0.1, 93, "93.0")],
+                     "btnRantai", "toggleRantai", "rantaiInfo",
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Lebar pita menyatakan energi yang tersisa pada tiap tahap, dimulai dari 100 satuan energi bahan bakar; pita merah yang turun adalah rugi di tahap itu. Transformator dianggap 98,5%.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Pita menyempit paling tajam di pembangkit</strong>, karena sebagian besar energi bahan bakar terbuang sebagai panas di kondensor dan cerobong. (2) Menaikkan efisiensi pembangkit dari 38% ke 45% menambah energi sampai konsumen jauh lebih banyak daripada menaikkan efisiensi distribusi dengan besar yang sama. (3) Bandingkan angka pada readout dengan hasil soal C6 dan C12.")
     m += bagian(2, "m-bagian", "Bagian-Bagian Sistem<br>dan Tingkat Tegangan",
                 "Energi listrik menempuh perjalanan panjang dan berganti tingkat tegangan beberapa kali sebelum sampai ke stopkontak. Setiap pergantian dilakukan transformator, dan setiap tahap menyumbang rugi. Mengenali tahap-tahap ini beserta tegangan kerjanya adalah dasar membaca diagram sistem tenaga pada pertemuan-pertemuan berikutnya. Karena rugi di setiap tahap saling mengali, efisiensi totalnya dituliskan pada Persamaan (2). Gambar 2 membandingkan tingkat tegangannya.",
                 isi, "BAGIAN SISTEM DAN TINGKAT TEGANGAN")
@@ -530,6 +536,10 @@ def materi():
         rows.append([alat, f"{v} V {'3φ' if fasa == 3 else '1φ'}", f"{ind(i, 1)} A", ind(pf, 2), f"{ind(p / 1000, 2)} kW"])
     isi += tabel(["Peralatan", "Tegangan", "Arus", r"\(\cos\varphi\)", "Daya aktif"], rows)
     isi += kotak("info-box", "<strong>📌 Yang Sering Disalahpahami:</strong> rating trafo dan genset dinyatakan dalam kVA, bukan kW, karena pemanasannya ditentukan arus, dan arus ditentukan daya semu. Genset 100 kVA yang melayani beban berfaktor daya 0,8 hanya boleh memikul 80 kW daya aktif, walaupun mesin dieselnya sanggup lebih.")
+    isi += anim_panel(2, "violet", r"Tegangan Tiga Fasa Seimbang dan Fasornya \(v_R + v_S + v_T = 0\)", "cvFasa",
+                      [("sl_fa_f", "v_fa_f", "Frekuensi f (Hz)", 45, 55, 0.5, 50, "50.0"), ("sl_fa_v", "v_fa_v", "Tegangan fasa V<sub>f</sub> (V rms)", 100, 300, 5, 230, "230")],
+                      "btnFasa", "toggleFasa", "fasaInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Di kiri, tiga fasor berputar dengan jarak 120°; proyeksi vertikal ujung setiap fasor adalah nilai sesaat tegangannya, yang tergambar sebagai gelombang di kanan. Putarannya diperlambat agar dapat diikuti mata.<br>Amati: (1) Pada setiap saat, jumlah ketiga tegangan <strong style=\"color:var(--violet)\">tepat nol</strong> (garis putih mendatar), sebab itulah beban tiga fasa seimbang tidak memerlukan arus netral. (2) Nilai puncak adalah \\(\\sqrt{2}\\) kali nilai rms. (3) Menaikkan frekuensi memperpendek periode \\(T = 1/f\\).")
     m += bagian(3, "m-besaran", "Tegangan, Arus,<br>Daya, dan Faktor Daya",
                 "Tiga besaran menentukan hampir semua perhitungan di mata kuliah ini: tegangan \\(V\\), arus \\(I\\), dan faktor daya \\(\\cos\\varphi\\). Pada arus bolak-balik, tegangan dan arus dapat bergeser fasa, sehingga tidak seluruh hasil kali \\(V \\cdot I\\) menjadi kerja nyata. Daya satu fasa dituliskan pada Persamaan (3) dan daya tiga fasa pada Persamaan (4). Bentuk gelombang tiga fasa diperlihatkan Gambar 3.",
                 isi, "TEGANGAN, ARUS, DAYA")
@@ -558,6 +568,11 @@ def materi():
         ("🛣️", "Ruang Bebas Saluran", "Saluran bertegangan tinggi memerlukan jalur bebas bangunan di bawahnya. Pembebasan lahan sering menjadi kendala terbesar pembangunan SUTET.", None),
     ])
     isi += kotak("tip-box", "💡 <strong>Aturan Praktis:</strong> tingkat tegangan dipilih sebagai kompromi antara rugi, yang turun sebanding \\(1/V^2\\), dan biaya peralatan, yang naik bersama tegangan. Makin besar daya dan makin jauh jaraknya, makin tinggi tegangan yang ekonomis. Soal C11 meminta Anda menghitung tegangan minimum dari batas rugi, sedangkan C15 menghitung penghematan energi rugi per tahun bila tegangan dinaikkan.")
+    isi += anim_panel(3, "amber", r"Rugi Saluran terhadap Tegangan \(P_{rugi} = P^2R/(V_L^2\cos^2\varphi)\)", "cvRugi",
+                      [("sl_ru_p", "v_ru_p", "Daya disalurkan P (MW)", 10, 300, 5, 100, "100"), ("sl_ru_r", "v_ru_r", "Resistansi R (Ω/fasa)", 1, 20, 0.5, 5, "5.0"), ("sl_ru_v", "v_ru_v", "Tegangan V<sub>L</sub> (kV)", 20, 500, 5, 150, "150")],
+                      "btnRugi", "toggleRugi", "rugiInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kurva menyatakan rugi saluran sebagai persen daya kirim untuk setiap tegangan (faktor daya 0,9); garis tegak adalah tingkat tegangan standar dan garis merah adalah batas rugi 3%. Titik berdenyut menandai tegangan pilihan Anda.<br>Amati: (1) <strong style=\"color:var(--amber)\">Menggandakan tegangan memangkas rugi menjadi seperempat</strong>. (2) Menggandakan daya pada tegangan yang sama menggandakan persentase rugi, karena rugi sebanding \\(P^2\\). (3) Cari tegangan terendah yang masih di bawah garis 3%; itulah yang dihitung soal C11.")
+    isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> atur Animasi 3 pada 100 MW dan 5 Ω/fasa, lalu catat rugi pada 70, 150, 275, dan 500 kV. Bandingkan hasilnya dengan tabel di Bagian 04; keduanya harus sama. Setelah itu gandakan resistansi dan jelaskan dengan Persamaan (6) mengapa persentase rugi ikut berlipat dua.")
     m += bagian(4, "m-rugi", "Mengapa Transmisi<br>Memakai Tegangan Tinggi?",
                 "Menyalurkan daya berarti mengalirkan arus melalui penghantar yang memiliki resistansi, dan setiap ampere menimbulkan panas \\(I^2R\\). Untuk daya yang sama, menaikkan tegangan mengecilkan arus, sehingga rugi turun sebanding kuadratnya. Arus saluran dihitung dengan Persamaan (5) dan rugi dayanya dengan Persamaan (6). Gambar 4 memperlihatkan betapa curamnya penurunan rugi itu.",
                 isi, "RUGI SALURAN DAN TEGANGAN TINGGI")
@@ -588,6 +603,10 @@ def materi():
         ["PLTB", "Turbin angin", "bervariasi", "— (melalui konverter)", "Energi terbarukan intermiten"],
     ])
     isi += kotak("info-box", "<strong>📌 Mengapa Frekuensi Menjadi Penanda Keseimbangan:</strong> seluruh generator dalam satu sistem berputar serempak (sinkron). Energi kinetik rotor-rotor inilah penyangga pertama ketika beban berubah. Beban naik → rotor melambat → frekuensi turun → pengatur (governor) turbin menambah uap, gas, atau air. Karena itu operator sistem memantau frekuensi detik demi detik: frekuensi yang jatuh jauh di bawah 50 Hz menandakan pembangkitan kurang dan dapat memicu pelepasan beban otomatis.")
+    isi += anim_panel(4, "pink", r"Generator Sinkron: Jumlah Kutub, Putaran, dan Frekuensi \(f = p\,n/120\)", "cvGen",
+                      [("sl_ge_p", "v_ge_p", "Jumlah kutub p", 2, 48, 2, 4, "4"), ("sl_ge_n", "v_ge_n", "Putaran n (rpm)", 100, 3600, 10, 1500, "1500")],
+                      "btnGen", "toggleGen", "genInfo",
+                      "<strong>📊 Cara Membaca Animasi 4:</strong> Di kiri, rotor dengan kutub utara (merah) dan selatan (biru) berputar di dalam stator; di kanan, gelombang tegangan yang terinduksi pada satu kumparan stator. Warna readout hijau berarti frekuensi berada dalam ±0,5 Hz dari 50 Hz.<br>Amati: (1) Setiap <strong style=\"color:var(--pink)\">pasang kutub</strong> yang lewat menghasilkan satu siklus penuh. (2) Dengan 2 kutub, 50 Hz baru tercapai pada 3000 rpm; dengan 40 kutub cukup 150 rpm. (3) Genset 4 kutub yang melambat ke 1450 rpm menghasilkan sekitar 48,3 Hz; itulah yang dihitung soal C7.")
     m += bagian(5, "m-pembangkit", "Pembangkit, Generator Sinkron,<br>dan Frekuensi",
                 "Hampir seluruh listrik dunia dibangkitkan generator sinkron yang diputar turbin atau mesin. Kecepatan putar dan jumlah kutub generator menentukan frekuensi, dan frekuensi seluruh sistem yang saling terhubung bernilai sama. Hubungan kutub, putaran, dan frekuensi dituliskan pada Persamaan (7), sedangkan hubungan daya poros dengan torsi turbin pada Persamaan (8). Gambar 5 membandingkan putaran sinkron untuk berbagai jumlah kutub.",
                 isi, "PEMBANGKIT DAN FREKUENSI")
@@ -616,37 +635,15 @@ def materi():
     isi += tabel(["Periode", "Durasi", "Beban", "Energi"], rows)
     isi += kotak("tip-box", f"💡 <strong>Membaca Tabel di Atas:</strong> beban rata-rata = {ind(E_BLOK, 0)} MWh / 24 jam ≈ {ind(E_BLOK / 24, 2)} MW, sehingga faktor beban ≈ {ind(E_BLOK / 24, 2)} / 70 ≈ {ind(E_BLOK / 24 / 70 * 100, 2)}%. Pola kurva bertingkat ini dipakai soal C13; bedanya, angka setiap periode di soal Anda diturunkan dari NIM.")
     isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> industri membayar tagihan berdasarkan energi (kWh) dan, untuk golongan tertentu, tarif waktu beban puncak (WBP) yang lebih mahal daripada luar waktu beban puncak (LWBP). Menggeser proses berat seperti pengisian tangki, pengecoran, atau pengisian baterai forklift ke luar jam puncak menaikkan faktor beban pabrik dan menurunkan biaya tanpa mengurangi produksi.")
+    isi += anim_panel(5, "green", r"Kurva Beban Harian, Faktor Beban, dan Cadangan \(\mathrm{LF} = P_{rata}/P_{puncak}\)", "cvBeban",
+                      [("sl_be_puncak", "v_be_puncak", "Beban puncak malam (MW)", 40, 120, 1, 80, "80"), ("sl_be_dasar", "v_be_dasar", "Beban dasar dini hari (MW)", 10, 60, 1, 30, "30"), ("sl_be_kap", "v_be_kap", "Kapasitas terpasang (MW)", 60, 200, 5, 120, "120")],
+                      "btnBeban", "toggleBeban", "bebanInfo",
+                      "<strong>📊 Cara Membaca Animasi 5:</strong> Kurva biru adalah beban setiap jam, garis hijau beban rata-rata, garis merah beban puncak, dan garis jingga kapasitas pembangkit terpasang. Kursor tegak menyapu 24 jam.<br>Amati: (1) <strong style=\"color:var(--green)\">Menaikkan beban dasar tanpa mengubah puncak menaikkan faktor beban</strong>, karena kurva menjadi lebih datar. (2) Faktor kapasitas selalu lebih kecil daripada faktor beban bila kapasitas terpasang melebihi beban puncak. (3) Jika garis merah menyentuh garis jingga, cadangan habis dan sistem rawan padam saat satu pembangkit gangguan.")
     m += bagian(6, "m-beban", "Kurva Beban, Faktor Beban,<br>dan Faktor Kapasitas",
                 "Beban listrik tidak pernah konstan. Ia rendah dini hari, naik saat industri dan kantor bekerja, dan memuncak menjelang malam ketika penerangan dan peralatan rumah tangga menyala bersamaan. Bentuk kurva ini menentukan berapa kapasitas pembangkit yang harus tersedia dan seberapa efisien kapasitas itu terpakai. Dua ukurannya dituliskan pada Persamaan (9) dan (10). Gambar 6 memperlihatkan contoh kurva beban harian.",
                 isi, "KURVA BEBAN")
 
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Aliran Energi dari Bahan Bakar ke Konsumen \(\eta_{total} = \eta_p\,\eta_{trf}\,\eta_t\,\eta_d\)", "cvRantai",
-                     [("sl_ra_p", "v_ra_p", "Efisiensi pembangkit (%)", 25, 60, 0.5, 38, "38.0"), ("sl_ra_t", "v_ra_t", "Efisiensi transmisi (%)", 90, 99.5, 0.1, 96.5, "96.5"), ("sl_ra_d", "v_ra_d", "Efisiensi distribusi (%)", 85, 99, 0.1, 93, "93.0")],
-                     "btnRantai", "toggleRantai", "rantaiInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Lebar pita menyatakan energi yang tersisa pada tiap tahap, dimulai dari 100 satuan energi bahan bakar; pita merah yang turun adalah rugi di tahap itu. Transformator dianggap 98,5%.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Pita menyempit paling tajam di pembangkit</strong>, karena sebagian besar energi bahan bakar terbuang sebagai panas di kondensor dan cerobong. (2) Menaikkan efisiensi pembangkit dari 38% ke 45% menambah energi sampai konsumen jauh lebih banyak daripada menaikkan efisiensi distribusi dengan besar yang sama. (3) Bandingkan angka pada readout dengan hasil soal C6 dan C12.")
-    isi += anim_panel(2, "amber", r"Rugi Saluran terhadap Tegangan \(P_{rugi} = P^2R/(V_L^2\cos^2\varphi)\)", "cvRugi",
-                      [("sl_ru_p", "v_ru_p", "Daya disalurkan P (MW)", 10, 300, 5, 100, "100"), ("sl_ru_r", "v_ru_r", "Resistansi R (Ω/fasa)", 1, 20, 0.5, 5, "5.0"), ("sl_ru_v", "v_ru_v", "Tegangan V<sub>L</sub> (kV)", 20, 500, 5, 150, "150")],
-                      "btnRugi", "toggleRugi", "rugiInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva menyatakan rugi saluran sebagai persen daya kirim untuk setiap tegangan (faktor daya 0,9); garis tegak adalah tingkat tegangan standar dan garis merah adalah batas rugi 3%. Titik berdenyut menandai tegangan pilihan Anda.<br>Amati: (1) <strong style=\"color:var(--amber)\">Menggandakan tegangan memangkas rugi menjadi seperempat</strong>. (2) Menggandakan daya pada tegangan yang sama menggandakan persentase rugi, karena rugi sebanding \\(P^2\\). (3) Cari tegangan terendah yang masih di bawah garis 3%; itulah yang dihitung soal C11.")
-    isi += anim_panel(3, "violet", r"Tegangan Tiga Fasa Seimbang dan Fasornya \(v_R + v_S + v_T = 0\)", "cvFasa",
-                      [("sl_fa_f", "v_fa_f", "Frekuensi f (Hz)", 45, 55, 0.5, 50, "50.0"), ("sl_fa_v", "v_fa_v", "Tegangan fasa V<sub>f</sub> (V rms)", 100, 300, 5, 230, "230")],
-                      "btnFasa", "toggleFasa", "fasaInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Di kiri, tiga fasor berputar dengan jarak 120°; proyeksi vertikal ujung setiap fasor adalah nilai sesaat tegangannya, yang tergambar sebagai gelombang di kanan. Putarannya diperlambat agar dapat diikuti mata.<br>Amati: (1) Pada setiap saat, jumlah ketiga tegangan <strong style=\"color:var(--violet)\">tepat nol</strong> (garis putih mendatar), sebab itulah beban tiga fasa seimbang tidak memerlukan arus netral. (2) Nilai puncak adalah \\(\\sqrt{2}\\) kali nilai rms. (3) Menaikkan frekuensi memperpendek periode \\(T = 1/f\\).")
-    isi += anim_panel(4, "green", r"Kurva Beban Harian, Faktor Beban, dan Cadangan \(\mathrm{LF} = P_{rata}/P_{puncak}\)", "cvBeban",
-                      [("sl_be_puncak", "v_be_puncak", "Beban puncak malam (MW)", 40, 120, 1, 80, "80"), ("sl_be_dasar", "v_be_dasar", "Beban dasar dini hari (MW)", 10, 60, 1, 30, "30"), ("sl_be_kap", "v_be_kap", "Kapasitas terpasang (MW)", 60, 200, 5, 120, "120")],
-                      "btnBeban", "toggleBeban", "bebanInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Kurva biru adalah beban setiap jam, garis hijau beban rata-rata, garis merah beban puncak, dan garis jingga kapasitas pembangkit terpasang. Kursor tegak menyapu 24 jam.<br>Amati: (1) <strong style=\"color:var(--green)\">Menaikkan beban dasar tanpa mengubah puncak menaikkan faktor beban</strong>, karena kurva menjadi lebih datar. (2) Faktor kapasitas selalu lebih kecil daripada faktor beban bila kapasitas terpasang melebihi beban puncak. (3) Jika garis merah menyentuh garis jingga, cadangan habis dan sistem rawan padam saat satu pembangkit gangguan.")
-    isi += anim_panel(5, "pink", r"Generator Sinkron: Jumlah Kutub, Putaran, dan Frekuensi \(f = p\,n/120\)", "cvGen",
-                      [("sl_ge_p", "v_ge_p", "Jumlah kutub p", 2, 48, 2, 4, "4"), ("sl_ge_n", "v_ge_n", "Putaran n (rpm)", 100, 3600, 10, 1500, "1500")],
-                      "btnGen", "toggleGen", "genInfo",
-                      "<strong>📊 Cara Membaca Animasi 5:</strong> Di kiri, rotor dengan kutub utara (merah) dan selatan (biru) berputar di dalam stator; di kanan, gelombang tegangan yang terinduksi pada satu kumparan stator. Warna readout hijau berarti frekuensi berada dalam ±0,5 Hz dari 50 Hz.<br>Amati: (1) Setiap <strong style=\"color:var(--pink)\">pasang kutub</strong> yang lewat menghasilkan satu siklus penuh. (2) Dengan 2 kutub, 50 Hz baru tercapai pada 3000 rpm; dengan 40 kutub cukup 150 rpm. (3) Genset 4 kutub yang melambat ke 1450 rpm menghasilkan sekitar 48,3 Hz; itulah yang dihitung soal C7.")
-    isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> atur Animasi 2 pada 100 MW dan 5 Ω/fasa, lalu catat rugi pada 70, 150, 275, dan 500 kV. Bandingkan hasilnya dengan tabel di Bagian 04; keduanya harus sama. Setelah itu gandakan resistansi dan jelaskan dengan Persamaan (6) mengapa persentase rugi ikut berlipat dua.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Sistem Tenaga Listrik",
-                "Geser parameter dan amati langsung bagaimana efisiensi setiap tahap, tegangan saluran, frekuensi, bentuk kurva beban, dan jumlah kutub generator mengubah perilaku sistem. Lima animasi ini adalah jembatan antara Persamaan (1)–(10) dan intuisi teknik yang Anda perlukan saat mengerjakan tugas.",
-                isi, "ANIMASI")
-
-    # 08 — tren
+    # 07 — tren
     isi = cards([
         ("🔗", "Sistem Interkoneksi Jawa–Madura–Bali", "Pembangkit dan beban terbesar di Indonesia saling terhubung melalui jaringan 500 kV. Gangguan di satu titik dapat merambat luas, sehingga koordinasi operasi dan proteksi sangat penting.", None),
         ("🏝️", "Sistem Terisolasi", "Banyak pulau dilayani sistem kecil berbasis PLTD dengan biaya per kWh jauh lebih tinggi daripada di Jawa. Menggantinya dengan PLTS dan baterai menjadi salah satu upaya utama mengurangi pemakaian solar.", None),
@@ -663,11 +660,11 @@ def materi():
     ])
     isi += kotak("info-box", "<strong>🔧 Peran Lulusan Teknik Mesin:</strong> sebagian besar mesin di sistem tenaga adalah mesin fluida dan termal: boiler, turbin uap, turbin gas, turbin air, mesin diesel, pompa, kompresor, dan sistem pendingin. Di sisi pemakaian, motor listrik menyerap hampir separuh listrik dunia. Memahami sisi listriknya membuat insinyur mesin mampu merancang, mengoperasikan, dan mengefisienkan sistem secara utuh, bukan hanya salah satu sisinya.")
     isi += kotak("tip-box", "💡 <strong>Menghubungkan ke Pertemuan Berikutnya:</strong> Pertemuan 2 membedah komponen-komponen yang disebut di modul ini, lengkap dengan spesifikasi dan fungsinya. Pertemuan 3–5 memberi alat hitung jaringan DC dan AC yang diperlukan untuk menganalisis setiap bagian itu secara kuantitatif. Modul 1 adalah peta jalannya.")
-    m += bagian(8, "m-tren", "Sistem Tenaga Listrik Indonesia<br>dan Arah Perkembangannya",
+    m += bagian(7, "m-tren", "Sistem Tenaga Listrik Indonesia<br>dan Arah Perkembangannya",
                 "Indonesia adalah negara kepulauan, sehingga sistem tenaga listriknya terdiri atas satu sistem besar yang saling terhubung di Jawa–Madura–Bali dan banyak sistem yang lebih kecil di pulau-pulau lain. Di atas kerangka itu berlangsung tiga perubahan besar: bauran energi terbarukan, jaringan cerdas, dan elektrifikasi transportasi serta industri. Memahami arah ini membantu menempatkan setiap perhitungan di mata kuliah ini dalam konteks nyata.",
                 isi, "TREN SISTEM TENAGA LISTRIK")
 
-    # 09 — Python
+    # 08 — Python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>. Instal sekali saja dengan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">pip install numpy matplotlib</code>. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>, jadi pastikan hasil akhirnya benar-benar dicetak dengan angka desimal secukupnya, bukan hanya digambar sebagai grafik.")
     isi += kode("Cell 1 — Besaran Dasar: Daya, Energi, Biaya, dan Arus Saluran", '''import numpy as np
 
@@ -756,7 +753,7 @@ omega = 2 * np.pi * n / 60                  # rad/s
 T = P_listrik / eta_g / omega               # N·m
 print(f"n = {n:.0f} rpm, omega = {omega:.4f} rad/s, T = {T/1e3:.4f} kN·m")''')
     isi += kotak("tip-box", "💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell di atas dan pastikan angkanya sesuai dengan yang dibahas di Bagian 02–06, misalnya daya motor tiga fasa ≈ " + ind(P3_CONTOH, 2) + " kW dan arus penyulang ≈ " + ind(I5_CONTOH, 1) + " A. Kalau sudah cocok, sebagian besar soal komputasi tinggal mengganti parameter atau menyusun ulang rumus yang sama. Cell 2–4 sudah memuat pola penyelesaian soal Hard C11–C15, maka pahami langkah-langkahnya, jangan hanya menyalin angkanya.")
-    m += bagian(9, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut adalah fondasi kode yang dipakai untuk mengerjakan tugas. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya untuk bereksperimen. Kode ditulis eksplisit dan bertahap, bukan diringkas, supaya setiap langkah perhitungannya dapat Anda telusuri kembali ke persamaan di modul.",
                 isi, "IMPLEMENTASI PYTHON")
 

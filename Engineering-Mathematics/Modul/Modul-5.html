@@ -2606,7 +2606,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-wronskian">Wronskian</a>
   <a href="#m-ivp">IVP</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2643,8 +2642,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2804,6 +2803,32 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="warn-box reveal">
     ⚠ <strong>Hati-hati membagi koefisien.</strong> Bila dosen memberi PD <code>2·y'' − 4·y' − 6·y = 0</code>, persamaan karakteristiknya adalah <code>2·r² − 4·r − 6 = 0</code> — boleh disederhanakan menjadi <code>r² − 2·r − 3 = 0</code>, tetapi <em>jangan</em> sederhanakan sebelum menyalin ke kertas jawaban. Kesalahan paling sering: lupa salah satu suku saat membagi.
+  </div>
+
+  <!-- Animasi 1: Roots in complex plane -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 1 — Akar di Bidang Kompleks: Lihat r₁, r₂ Bergerak Saat Parameter Berubah</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvRoots" height="320"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Koefisien <strong>b</strong> — <span class="ctrl-val" id="v_b2">3.00</span></label>
+          <input type="range" id="sl_b2" min="0" max="10" step="0.05" value="3.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Koefisien <strong>c</strong> — <span class="ctrl-val" id="v_c2">5.00</span></label>
+          <input type="range" id="sl_c2" min="0.5" max="25" step="0.1" value="5.0">
+        </div>
+      </div>
+      <div id="rootsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Bidang kompleks: sumbu horizontal = real, vertikal = imaginer. Dua titik (akar r₁ dan r₂) ditandai. Garis vertikal di Re(r) = 0 = batas stabilitas, akar di kiri = solusi decay, di kanan = solusi tumbuh.<br>
+        <strong>Coba:</strong> (1) Geser b dari 0 ke 10 dengan c tetap, saksikan akar kompleks (vertikal) <em>melompat ke real axis</em> saat D = 0, lalu menyebar di sumbu real. (2) Saat b=0, akar selalu murni imajiner (osilasi tak teredam). (3) Saat akar di sebelah kanan (b negatif simulasi), sistem unstable. (4) Magnitudo bagian real |α| menentukan seberapa cepat decay; bagian imag |β| menentukan frekuensi osilasi.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Persamaan Karakteristik: Mengubah PD Menjadi Aljabar</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
@@ -3304,6 +3329,33 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     selalu <code>α = −b/(2a)</code>, <code>β = √|D|/(2a)</code>.
   </p>
 
+  <!-- Animasi 2: 3-case comparison -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi \(2\;\text{---}\) Tiga Kasus Akar: Geser Koefisien, Lihat Perilaku Solusi \(y(t)\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvCases" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Koefisien <strong>b</strong> (redaman) — <span class="ctrl-val" id="v_b">2.00</span></label>
+          <input type="range" id="sl_b" min="0" max="10" step="0.05" value="2.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Koefisien <strong>c</strong> (kekakuan) — <span class="ctrl-val" id="v_c">5.00</span></label>
+          <input type="range" id="sl_c" min="0.5" max="25" step="0.1" value="5.0">
+        </div>
+        <button class="btn-anim" id="btnCases" onclick="toggleCases()">⏸ PAUSE</button>
+      </div>
+      <div id="casesInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Kurva di canvas adalah <em>solusi \(y(t)\)</em> dari PD <code>y'' + b·y' + c·y = 0</code> dengan IVP <code>y(0)=1, y'(0)=0</code>. Color: <strong style="color:var(--amber)">amber = overdamped</strong> (D &gt; 0), <strong style="color:var(--violet)">violet = critically damped</strong> (D = 0), <strong style="color:var(--cyan)">cyan = underdamped</strong> (D &lt; 0).<br>
+        <strong>Coba:</strong> (1) Mulai dengan b=2, c=5 (D = 4 − 20 = −16 → underdamped, lihat osilasi). (2) Naikkan b ke ~4.47 dengan c=5 (D ≈ 0 → critical, no overshoot, kembali ke 0 tercepat). (3) Naikkan b ke 8 (D = 64 − 20 = 44 &gt; 0 → overdamped, kurva melambat). (4) Set b=0 (no redaman), solusi osilasi murni tak teredam!
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Kasus 3 — Akar Kompleks Konjugat (D &amp;lt; 0)</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
@@ -3369,6 +3421,34 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="info-box reveal">
     <strong>Penerapan praktis:</strong> Saat diberi PD dengan dua solusi yang dicalonkan oleh teman/buku referensi berbeda, Wronskian membuktikan apakah keduanya membentuk basis. Bila W = 0, solusi umum belum lengkap, perlu cari solusi kedua yang independen (lihat reduksi orde di Pertemuan 4).
+  </div>
+
+  <!-- Animasi 3: Bentuk Solusi Fundamental (Radio, M5-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 3 — Bentuk Solusi Fundamental: y₁(t) &amp; y₂(t) Untuk Tiga Kasus Akar</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m5cvFund" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih kasus akar persamaan karakteristik (radio):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m5_fund_radio" id="m5_f1" checked onchange="window.m5SetFund('distinct')" style="display:none;">
+            <label for="m5_f1" class="m5-fund-lbl" data-c="distinct" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">🔵 D &gt; 0: e<sup>λ₁t</sup>, e<sup>λ₂t</sup> ✓</label>
+            <input type="radio" name="m5_fund_radio" id="m5_f2" onchange="window.m5SetFund('repeated')" style="display:none;">
+            <label for="m5_f2" class="m5-fund-lbl" data-c="repeated" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🟣 D = 0: \(e^{\lambda t}\), \(t e^{\lambda t}\)</label>
+            <input type="radio" name="m5_fund_radio" id="m5_f3" onchange="window.m5SetFund('complex')" style="display:none;">
+            <label for="m5_f3" class="m5-fund-lbl" data-c="complex" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🔶 D &lt; 0: \(e^{\alpha t}\)cos(βt), \(e^{\alpha t}\)sin(βt)</label>
+          </div>
+        </div>
+      </div>
+      <div id="m5FundInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Setiap kasus akar memiliki <em>basis solusi fundamental</em> yang berbeda. Canvas plot dua kurva y₁(t) dan y₂(t) (basis), serta solusi umum y(t) = C₁y₁ + C₂y₂ dengan C₁ = C₂ = 1. <strong>D &gt; 0</strong>: dua eksponensial berbeda. <strong>D = 0</strong>: e<sup>λt</sup> + multiplied dengan t (ada term polynomial). <strong>D &lt; 0</strong>: dua osilator berbeda fase 90° (cos vs sin). Wronskian W(y₁, y₂) ≠ 0 ⇒ basis valid.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Independensi Linier &amp;amp; Wronskian: Kapan Solusi Membentuk Basis?</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
@@ -3508,74 +3588,11 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Pola Universal:</strong> PD <code>a·y'' + b·y' + c·y = 0</code> mendeskripsikan ribuan sistem fisik. Satu-satunya hal yang menentukan perilaku adalah <strong>diskriminan</strong> <code>D = b² − 4ac</code>. Kalau <strong>D &gt; 0</strong> → overdamped (kembali tanpa berosilasi, lambat). <strong>D = 0</strong> → critically damped (tercepat tanpa overshoot, sweet spot). <strong>D &lt; 0</strong> → underdamped (berosilasi, amplitudo meluruh). Itulah keindahan matematika: koefisien menentukan karakter, karakter menentukan perilaku.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Tiga Kasus Akar Live</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 5 — PD Orde 2 Homogen Koefisien Konstan</strong>: (1) Solusi y(t) tiga kasus akar dengan slider <code>b</code>, <code>c</code>, (2) <strong>akar persamaan karakteristik</strong> live di plane kompleks, (3) <strong>toggle Homogen ↔ Non-Homogen</strong> dengan forcing dan resonansi, (4) <strong>radio Bentuk Solusi Fundamental</strong> (real distinct / real repeated / complex), (5) <strong>dropdown aplikasi mekanik</strong> dengan signal trace 1000 samples.</p>
-
-  <!-- Animasi 1: 3-case comparison -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi \(1\;\text{---}\) Tiga Kasus Akar: Geser Koefisien, Lihat Perilaku Solusi \(y(t)\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvCases" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Koefisien <strong>b</strong> (redaman) — <span class="ctrl-val" id="v_b">2.00</span></label>
-          <input type="range" id="sl_b" min="0" max="10" step="0.05" value="2.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Koefisien <strong>c</strong> (kekakuan) — <span class="ctrl-val" id="v_c">5.00</span></label>
-          <input type="range" id="sl_c" min="0.5" max="25" step="0.1" value="5.0">
-        </div>
-        <button class="btn-anim" id="btnCases" onclick="toggleCases()">⏸ PAUSE</button>
-      </div>
-      <div id="casesInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Kurva di canvas adalah <em>solusi \(y(t)\)</em> dari PD <code>y'' + b·y' + c·y = 0</code> dengan IVP <code>y(0)=1, y'(0)=0</code>. Color: <strong style="color:var(--amber)">amber = overdamped</strong> (D &gt; 0), <strong style="color:var(--violet)">violet = critically damped</strong> (D = 0), <strong style="color:var(--cyan)">cyan = underdamped</strong> (D &lt; 0).<br>
-        <strong>Coba:</strong> (1) Mulai dengan b=2, c=5 (D = 4 − 20 = −16 → underdamped, lihat osilasi). (2) Naikkan b ke ~4.47 dengan c=5 (D ≈ 0 → critical, no overshoot, kembali ke 0 tercepat). (3) Naikkan b ke 8 (D = 64 − 20 = 44 &gt; 0 → overdamped, kurva melambat). (4) Set b=0 (no redaman), solusi osilasi murni tak teredam!
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Roots in complex plane -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 2 — Akar di Bidang Kompleks: Lihat r₁, r₂ Bergerak Saat Parameter Berubah</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvRoots" height="320"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Koefisien <strong>b</strong> — <span class="ctrl-val" id="v_b2">3.00</span></label>
-          <input type="range" id="sl_b2" min="0" max="10" step="0.05" value="3.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Koefisien <strong>c</strong> — <span class="ctrl-val" id="v_c2">5.00</span></label>
-          <input type="range" id="sl_c2" min="0.5" max="25" step="0.1" value="5.0">
-        </div>
-      </div>
-      <div id="rootsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Bidang kompleks: sumbu horizontal = real, vertikal = imaginer. Dua titik (akar r₁ dan r₂) ditandai. Garis vertikal di Re(r) = 0 = batas stabilitas, akar di kiri = solusi decay, di kanan = solusi tumbuh.<br>
-        <strong>Coba:</strong> (1) Geser b dari 0 ke 10 dengan c tetap, saksikan akar kompleks (vertikal) <em>melompat ke real axis</em> saat D = 0, lalu menyebar di sumbu real. (2) Saat b=0, akar selalu murni imajiner (osilasi tak teredam). (3) Saat akar di sebelah kanan (b negatif simulasi), sistem unstable. (4) Magnitudo bagian real |α| menentukan seberapa cepat decay; bagian imag |β| menentukan frekuensi osilasi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Toggle Homogen ↔ Non-Homogen + Resonansi (M5-specific) -->
+  <!-- Animasi 4: Toggle Homogen ↔ Non-Homogen + Resonansi (M5-specific) -->
   <div class="anim-panel reveal">
     <div class="anim-header">
       <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — Homogen ↔ Non-Homogen (Toggle) + Resonansi</span>
+      <span class="anim-title">Animasi 4 — Homogen ↔ Non-Homogen (Toggle) + Resonansi</span>
     </div>
     <div class="anim-body">
       <canvas id="m5cvForce" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
@@ -3599,34 +3616,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div id="m5ForceInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
       <div class="tip-box" style="margin-top:16px">
         <strong>📊 Cara Membaca:</strong> <strong>HOMOGEN</strong>: y'' + by' + cy = 0, solusi \(y_h\) = transient yang meluruh ke 0. <strong>NON-HOMOGEN</strong>: y'' + by' + cy = sin(ωt), solusi y = \(y_h\) + \(y_p\) (steady-state oscillation di frekuensi ω). Geser slider <code>ω</code> untuk explore <strong>resonansi</strong>, saat ω ≈ ω<sub>natural</sub> = √c (≈ 2 di sini), amplitudo \(y_p\) melonjak dramatis. Inilah peristiwa fisik di balik runtuhnya jembatan Tacoma Narrows!
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Bentuk Solusi Fundamental (Radio, M5-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Bentuk Solusi Fundamental: y₁(t) &amp; y₂(t) Untuk Tiga Kasus Akar</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m5cvFund" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih kasus akar persamaan karakteristik (radio):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m5_fund_radio" id="m5_f1" checked onchange="window.m5SetFund('distinct')" style="display:none;">
-            <label for="m5_f1" class="m5-fund-lbl" data-c="distinct" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">🔵 D &gt; 0: e<sup>λ₁t</sup>, e<sup>λ₂t</sup> ✓</label>
-            <input type="radio" name="m5_fund_radio" id="m5_f2" onchange="window.m5SetFund('repeated')" style="display:none;">
-            <label for="m5_f2" class="m5-fund-lbl" data-c="repeated" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🟣 D = 0: \(e^{\lambda t}\), \(t e^{\lambda t}\)</label>
-            <input type="radio" name="m5_fund_radio" id="m5_f3" onchange="window.m5SetFund('complex')" style="display:none;">
-            <label for="m5_f3" class="m5-fund-lbl" data-c="complex" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🔶 D &lt; 0: \(e^{\alpha t}\)cos(βt), \(e^{\alpha t}\)sin(βt)</label>
-          </div>
-        </div>
-      </div>
-      <div id="m5FundInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Setiap kasus akar memiliki <em>basis solusi fundamental</em> yang berbeda. Canvas plot dua kurva y₁(t) dan y₂(t) (basis), serta solusi umum y(t) = C₁y₁ + C₂y₂ dengan C₁ = C₂ = 1. <strong>D &gt; 0</strong>: dua eksponensial berbeda. <strong>D = 0</strong>: e<sup>λt</sup> + multiplied dengan t (ada term polynomial). <strong>D &lt; 0</strong>: dua osilator berbeda fase 90° (cos vs sin). Wronskian W(y₁, y₂) ≠ 0 ⇒ basis valid.
       </div>
     </div>
   </div>
@@ -3658,15 +3647,14 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Tiga Kasus Akar Live</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Aplikasi Mekanik &amp; Komputasi Python</h2>
   <p class="section-desc reveal">Sebelum mengerjakan tugas, pelajari bagaimana PD orde 2 muncul di dua sistem fisik klasik (pegas-massa-redaman, rangkaian RLC seri), lalu praktekkan menyelesaikannya secara <em>simbolik</em> dengan SymPy dan secara <em>numerik</em> dengan SciPy.</p>
 
@@ -3774,7 +3762,7 @@ plt.<span class="fn">show</span>()</pre>
     gunakan <code style="font-family:'JetBrains Mono',monospace">dsolve(ode, y(x), ics={y(0):4, y(x).diff(x).subs(x,0):3})</code>; hasilnya \((4 - 5x) \cdot e^{2x},\) identik dengan penyelesaian manual.
   </div>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Mekanik &amp;amp; Komputasi Python</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Mekanik &amp;amp; Komputasi Python</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 
@@ -3889,7 +3877,7 @@ plt.<span class="fn">show</span>()</pre>
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 5:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 5:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.2);border-left:4px solid var(--cyan);border-radius:12px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px">
@@ -4382,7 +4370,7 @@ plt.<span class="fn">show</span>()</pre>
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input
@@ -13690,8 +13678,8 @@ function _createForumParticleBurst(event) {
 </script>
 
 <!-- ════════════════════════════════════════════════════════════════
-     M5 TOPIC-SPECIFIC ANIMATIONS (Animasi 3, 4, 5) — PD Orde 2
-     Animasi 1 (cvCases) + Animasi 2 (cvRoots) sudah perfect fit untuk
+     M5 TOPIC-SPECIFIC ANIMATIONS (Animasi 4, 4, 5) — PD Orde 2
+     Animasi 2 (cvCases) + Animasi 1 (cvRoots) sudah perfect fit untuk
      topik PD Orde 2 koefisien konstan, tetap dipakai infrastructure lama.
      Canvas baru: m5cvForce, m5cvFund, m5cvApps.
      ════════════════════════════════════════════════════════════════ -->

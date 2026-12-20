@@ -2505,7 +2505,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-statistik">Statistik Dasar</a>
   <a href="#m-sampling">Sampling &amp; Frekuensi</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2567,8 +2566,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2748,6 +2747,77 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Visual Diagnostic Cepat:</strong> Plot deret waktu Anda terhadap waktu, kemudian perhatikan: (1) <em>kemiringan jangka panjang</em> = tren; (2) <em>pola yang berulang dengan periode jelas</em> = musiman; (3) <em>fluktuasi besar tanpa periode</em> = siklik atau anomali; (4) <em>jitter halus konstan</em> = noise. Ini "pemeriksaan mata" pertama yang harus jadi kebiasaan setiap kali Anda menerima dataset baru.
   </div>
 
+  <!-- Animasi 1 -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 1 — Deret Mentah: Tren + Musiman + Noise Interaktif</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvPhysics" height="300"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Kekuatan Tren — <span class="ctrl-val" id="v_rp">1.00</span></label>
+          <input type="range" id="sl_rp" min="0" max="2" step="0.05" value="1.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Amplitudo Musiman — <span class="ctrl-val" id="v_zp">1.00</span></label>
+          <input type="range" id="sl_zp" min="0" max="2" step="0.05" value="1.0">
+        </div>
+        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
+      </div>
+      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi:</strong> Ungu = deret asli, kombinasi dari tren (biru) + musiman (oranye) + noise acak. Tren dan musiman bisa Anda atur slidernya.<br>
+        <strong>Coba:</strong> (1) Set Tren = 0 dan Musiman = 1 → hanya komponen periodik murni yang terlihat. (2) Set Tren = 2 dan Musiman = 0 → tren linear murni. (3) Set keduanya tinggi → deret kompleks khas data industri, sulit dibaca mentah, butuh dekomposisi.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 2 -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--violet)"></div>
+      <span class="anim-title">Animasi 2 — Differencing: Dari Deret Bertren ke Stasioner</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvIso" height="300"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Orde Differencing d — <span class="ctrl-val" id="v_ri">1</span></label>
+          <input type="range" id="sl_ri" min="0" max="2" step="1" value="1">
+        </div>
+        <button class="btn-anim" id="btnIso" onclick="toggleIso()">⏸ PAUSE</button>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Atas = deret asli dengan tren linear naik. Bawah = setelah differencing \(∇^{d}x_{t}\). Orde d = 0 → tidak ada perubahan. d = 1 → tren linear hilang. d = 2 → tren kuadratik hilang.<br>
+        <strong>Coba:</strong> d = 0 → deret naik-naik-naik (non-stasioner). d = 1 → fluktuasi di sekitar nol (stasioner!). Perhatikan: tiap orde differencing mengurangi 1 observasi, overdifferencing memperbesar noise, jadi jangan lebihi d yang diperlukan.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 3 -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 3 — Dekomposisi Aditif: Memecah Deret ke T + S + R</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvHPB" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Window MA (panjang musiman) — <span class="ctrl-val" id="v_rh">12</span></label>
+          <input type="range" id="sl_rh" min="4" max="30" step="2" value="12">
+        </div>
+        <button class="btn-anim" id="btnHPB" onclick="toggleHPB()">⏸ PAUSE</button>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Empat panel dari atas ke bawah: <strong>Observasi</strong> (ungu) = data asli; <strong>Trend</strong> (cyan) = hasil moving average; <strong>Seasonal</strong> (amber) = pola periodik sisa; <strong>Residual</strong> (hijau) = noise acak yang tersisa.<br>
+        <strong>Coba:</strong> Window 4 → tren terlalu bergejolak (under-smoothing). Window 12 → tren halus, musiman dan residual terpisah bersih. Window 30 → over-smoothing, pola musiman bocor ke residual. <em>Memilih window = memilih periode musiman yang Anda percaya.</em>
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komponen Sinyal Time Series: Tren, Musiman, Siklik &amp;amp; Residual</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2822,6 +2892,28 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Window Sliding untuk Real-time Monitoring:</strong> Hitung RMS, σ, dan CF tidak pada keseluruhan data, tapi pada <em>window bergerak</em> (misal 1 detik = 1024 sampel pada 1 kHz). Plot deret RMS bergulir vs waktu, Anda bisa melihat kapan kondisi mesin mulai memburuk. Window terlalu kecil = noisy; terlalu besar = lambat respons. Sweet spot tergantung aplikasi: 1 detik untuk vibration high-speed, 10 menit untuk suhu trending.
+  </div>
+
+  <!-- Animasi 4 -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 4 — Log Transform: Menstabilkan Varians yang Tumbuh</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSweep" height="300"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Faktor Pertumbuhan Varians — <span class="ctrl-val" id="v_rs">1.50</span></label>
+          <input type="range" id="sl_rs" min="0.5" max="3" step="0.1" value="1.5">
+        </div>
+        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Kiri = deret asli dengan varians yang <em>tumbuh</em> (heteroskedastik), osilasi kecil di awal, besar di akhir. Kanan = hasil <code>log(y)</code>: osilasi menjadi hampir seragam amplitudonya.<br>
+        <strong>Coba:</strong> Geser faktor pertumbuhan ke 3.0, deret asli jadi "corong" ekstrem. Log transform memampatkannya jadi strip horizontal. Inilah mengapa data energi, produksi, dan finansial hampir selalu di-log-kan sebelum dimodelkan.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Statistik Dasar Time Series: Mean, RMS, Std, Peak &amp;amp; Crest Factor</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
@@ -2953,142 +3045,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Visualisasi Time Series</h2>
-  <p class="section-desc reveal">Lima animasi visual untuk memahami konsep dasar <strong>time series</strong> secara intuitif: (1) deret mentah dengan tren + musiman + noise, bagaimana ketiganya bercampur, (2) efek skala log pada visibilitas data, (3) differencing untuk melihat "gerakan murni" deret, dan (4) dekomposisi aditif memecah ke tiga komponen yang bisa dianalisis terpisah. Geser slider, lihat efeknya real-time.</p>
-
-  <!-- Animasi 1 -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Deret Mentah: Tren + Musiman + Noise Interaktif</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvPhysics" height="300"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Kekuatan Tren — <span class="ctrl-val" id="v_rp">1.00</span></label>
-          <input type="range" id="sl_rp" min="0" max="2" step="0.05" value="1.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Amplitudo Musiman — <span class="ctrl-val" id="v_zp">1.00</span></label>
-          <input type="range" id="sl_zp" min="0" max="2" step="0.05" value="1.0">
-        </div>
-        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
-      </div>
-      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi:</strong> Ungu = deret asli, kombinasi dari tren (biru) + musiman (oranye) + noise acak. Tren dan musiman bisa Anda atur slidernya.<br>
-        <strong>Coba:</strong> (1) Set Tren = 0 dan Musiman = 1 → hanya komponen periodik murni yang terlihat. (2) Set Tren = 2 dan Musiman = 0 → tren linear murni. (3) Set keduanya tinggi → deret kompleks khas data industri, sulit dibaca mentah, butuh dekomposisi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2 -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Log Transform: Menstabilkan Varians yang Tumbuh</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSweep" height="300"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Faktor Pertumbuhan Varians — <span class="ctrl-val" id="v_rs">1.50</span></label>
-          <input type="range" id="sl_rs" min="0.5" max="3" step="0.1" value="1.5">
-        </div>
-        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Kiri = deret asli dengan varians yang <em>tumbuh</em> (heteroskedastik), osilasi kecil di awal, besar di akhir. Kanan = hasil <code>log(y)</code>: osilasi menjadi hampir seragam amplitudonya.<br>
-        <strong>Coba:</strong> Geser faktor pertumbuhan ke 3.0, deret asli jadi "corong" ekstrem. Log transform memampatkannya jadi strip horizontal. Inilah mengapa data energi, produksi, dan finansial hampir selalu di-log-kan sebelum dimodelkan.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3 -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--violet)"></div>
-      <span class="anim-title">Animasi 3 — Differencing: Dari Deret Bertren ke Stasioner</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvIso" height="300"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Orde Differencing d — <span class="ctrl-val" id="v_ri">1</span></label>
-          <input type="range" id="sl_ri" min="0" max="2" step="1" value="1">
-        </div>
-        <button class="btn-anim" id="btnIso" onclick="toggleIso()">⏸ PAUSE</button>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Atas = deret asli dengan tren linear naik. Bawah = setelah differencing \(∇^{d}x_{t}\). Orde d = 0 → tidak ada perubahan. d = 1 → tren linear hilang. d = 2 → tren kuadratik hilang.<br>
-        <strong>Coba:</strong> d = 0 → deret naik-naik-naik (non-stasioner). d = 1 → fluktuasi di sekitar nol (stasioner!). Perhatikan: tiap orde differencing mengurangi 1 observasi, overdifferencing memperbesar noise, jadi jangan lebihi d yang diperlukan.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4 -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 4 — Dekomposisi Aditif: Memecah Deret ke T + S + R</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvHPB" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Window MA (panjang musiman) — <span class="ctrl-val" id="v_rh">12</span></label>
-          <input type="range" id="sl_rh" min="4" max="30" step="2" value="12">
-        </div>
-        <button class="btn-anim" id="btnHPB" onclick="toggleHPB()">⏸ PAUSE</button>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Empat panel dari atas ke bawah: <strong>Observasi</strong> (ungu) = data asli; <strong>Trend</strong> (cyan) = hasil moving average; <strong>Seasonal</strong> (amber) = pola periodik sisa; <strong>Residual</strong> (hijau) = noise acak yang tersisa.<br>
-        <strong>Coba:</strong> Window 4 → tren terlalu bergejolak (under-smoothing). Window 12 → tren halus, musiman dan residual terpisah bersih. Window 30 → over-smoothing, pola musiman bocor ke residual. <em>Memilih window = memilih periode musiman yang Anda percaya.</em>
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Animasi 5 — Lima Sumber Time Series Industri (Dropdown) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Lima Sumber Time Series Industri (Dropdown)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih (Dropdown):</label>
-          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="vibration">📈 Vibration sensor, accelerometer machine monitoring</option>
-            <option value="temperature">🌡️ Temperature sensor, RTD/thermocouple proses</option>
-            <option value="pressure">⚙️ Pressure sensor, kompresor/hidraulik</option>
-            <option value="flow">💧 Flow rate sensor, pipa/pompa</option>
-            <option value="current">⚡ Motor current, sinyal listrik 1-phase</option>
-          </select>
-        </div>
-      </div>
-      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Pilih sumber time series industri, animasi menampilkan sinyal khas masing-masing dengan karakteristik unik.<br>
-        <strong>Insight:</strong> Vibration: sinusoidal + harmonics. Temperature: slow trend + step change. Pressure: pulsation. Flow: laminar/turbulent. Current: 50 Hz fundamental + harmonic distortion.
-      </div>
-    </div>
-  </div>
-
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Visualisasi Time Series</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — APLIKASI TEKNIK MESIN ═══ -->
+<!-- ═══ BAGIAN 06 — APLIKASI TEKNIK MESIN ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Aplikasi di<br>Teknik Mesin &amp; Industri 4.0</h2>
   <p class="section-desc reveal">Empat aplikasi konkret di mana pemahaman dasar time series langsung bermanfaat di lantai pabrik. Dari motor induksi sampai cetakan injection molding, semuanya menghasilkan time series, dan kemampuan membaca jejak waktu inilah yang membedakan teknisi biasa dari engineer Industri 4.0. Gambar 5 mengilustrasikan gagasan ini.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3138,13 +3098,41 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi di Teknik Mesin &amp;amp; Industri 4.0</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <!-- Animasi 5: Animasi 5 — Lima Sumber Time Series Industri (Dropdown) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 5 — Lima Sumber Time Series Industri (Dropdown)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih (Dropdown):</label>
+          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="vibration">📈 Vibration sensor, accelerometer machine monitoring</option>
+            <option value="temperature">🌡️ Temperature sensor, RTD/thermocouple proses</option>
+            <option value="pressure">⚙️ Pressure sensor, kompresor/hidraulik</option>
+            <option value="flow">💧 Flow rate sensor, pipa/pompa</option>
+            <option value="current">⚡ Motor current, sinyal listrik 1-phase</option>
+          </select>
+        </div>
+      </div>
+      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Pilih sumber time series industri, animasi menampilkan sinyal khas masing-masing dengan karakteristik unik.<br>
+        <strong>Insight:</strong> Vibration: sinusoidal + harmonics. Temperature: slow trend + step change. Pressure: pulsation. Flow: laminar/turbulent. Current: 50 Hz fundamental + harmonic distortion.
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi di Teknik Mesin &amp;amp; Industri 4.0</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat cell berikut menerapkan konsep dasar time series pada data sintetis yang meniru sensor industri: Cell 1 men-generate &amp; visualisasi deret waktu, Cell 2 mendemonstrasikan efek sampling rate &amp; aliasing, Cell 3 menghitung 5 statistik dasar (mean, RMS, std, peak, CF), dan Cell 4 melakukan dekomposisi visual untuk mengenali komponen (tren, musiman, noise). Sambungkan keempatnya untuk pipeline diagnostik sederhana.</p>
 
@@ -3335,7 +3323,7 @@ var_noise    = np.<span class="fn">var</span>(noise)
 <span class="fn">print</span>(<span class="st">f"   (yang akan dibahas detail di Pertemuan 1) untuk mengisolasi residual sebagai sinyal anomali."</span>)</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3459,7 +3447,7 @@ var_noise    = np.<span class="fn">var</span>(noise)
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 1</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3948,7 +3936,7 @@ x = signal + noise                              # ← Ini deret time series Anda
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

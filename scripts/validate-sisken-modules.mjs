@@ -278,15 +278,23 @@ for (let n = 1; n <= 14; n += 1) {
     if (n >= 2) {
       checks.push([animasiSaja.length === 3, `jumlah panel Animasi ${animasiSaja.length}, seharusnya 3`]);
       checks.push([judul.filter((j) => /^Gambar \d+ /.test(j)).length === 1, "panel Gambar hilang"]);
-      // Ilustrasi badan penjelasan: satu per sub-bagian materi (9), bernomor
-      // urut 1..9, panel kanvas melanjutkan deret (Gambar 10), dan badan
+      // Ilustrasi badan penjelasan: satu per sub-bagian materi (9), dan badan
       // merujuk nomornya. Sub-bagian tanpa gambar pernah tayang bisu — kini
-      // fatal di generator DAN tertangkap di sini.
+      // fatal di generator DAN tertangkap di sini. Sejak Desember 2026 panel
+      // kanvas statis berada di sub-bagian topiknya (LETAK_ANIMASI), jadi
+      // nomornya boleh di tengah deret: ke-9 ilustrasi badan dan panel itu,
+      // dibaca menurut urutan tampil, wajib bernomor urut 1..10.
       const markGbr = tanpaGaya(html);
-      const nomorFig = [...markGbr.matchAll(/<figure class="ilustrasi[^>]*>[\s\S]*?<strong>Gambar (\d+)<\/strong>/g)].map((m2) => Number(m2[1]));
-      checks.push([nomorFig.length === 9, `ilustrasi badan ${nomorFig.length}, seharusnya 9`]);
-      checks.push([nomorFig.every((v, i) => v === i + 1), `nomor ilustrasi tidak urut 1..9: ${nomorFig.join(",")}`]);
-      checks.push([judul.some((j) => j.startsWith("Gambar 10 ")), "panel kanvas tidak bernomor Gambar 10"]);
+      const posFig = [...markGbr.matchAll(/<figure class="ilustrasi[^>]*>[\s\S]*?<strong>Gambar (\d+)<\/strong>/g)].map((m2) => [m2.index, Number(m2[1])]);
+      checks.push([posFig.length === 9, `ilustrasi badan ${posFig.length}, seharusnya 9`]);
+      const posPanel = [...markGbr.matchAll(/class="anim-title">Gambar (\d+) — /g)].map((m2) => [m2.index, Number(m2[1])]);
+      const deretGbr = [...posFig, ...posPanel].sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+      checks.push([deretGbr.length === 10 && deretGbr.every((v, i) => v === i + 1), `nomor gambar menurut urutan tampil tidak 1..10: ${deretGbr.join(",")}`]);
+      // Nomor Animasi juga mengikuti urutan tampil (generator menomorinya saat
+      // panel disisipkan di sub-bagian topiknya).
+      checks.push([animasiSaja.every((j, i) => j.startsWith(`Animasi ${i + 1} `)), `nomor Animasi tidak urut tampil: ${animasiSaja.map((j) => j.split(" —")[0]).join(", ")}`]);
+      // Bagian kumpulan "Animasi Respons dan Karakteristik Sistem" sudah dibubarkan.
+      checks.push([!/class="section-title reveal">Animasi Respons dan Karakteristik Sistem</.test(markGbr), "bagian kumpulan Animasi masih ada (panel harus di sub-bagian topiknya)"]);
       const rujukGbr = (markGbr.match(/Gambar \d+ mengilustrasikan|diperlihatkan pada Gambar \d+|ilustrasinya pada Gambar \d+|Gambar \d+ merangkum/g) || []).length;
       checks.push([rujukGbr >= 10, `rujukan nomor gambar ${rujukGbr}, seharusnya >= 10`]);
       const runtimeIni = html.match(/<script id="sisken-rich-runtime">([\s\S]*?)<\/script>/)?.[1] || "";

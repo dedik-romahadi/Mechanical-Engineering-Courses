@@ -2606,7 +2606,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-wronskian">PD Orde Tinggi</a>
   <a href="#m-ivp">Sistem PD Coupled</a>
   <a href="#m-analogi">Aplikasi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2643,8 +2642,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2822,6 +2821,32 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     ⚠ <strong>Pitfall Heaviside:</strong> <strong>(1)</strong> Bedakan <code>f(t)·H(t−a)</code> (bentuk f tetap, tapi aktif setelah delay) dari <code>f(t−a)·H(t−a)</code> (bentuk f juga digeser). <em>Hanya yang kedua</em> match dengan second shift theorem. <strong>(2)</strong> Bila ada <code>f(t)·H(t−a)</code>, tulis ulang sebagai <code>f((t−a)+a)·H(t−a)</code>, lalu ekspansi. Mis. <code>t·H(t−2) = ((t−2)+2)·H(t−2) = (t−2)·H(t−2) + 2·H(t−2)</code>. <strong>(3)</strong> SymPy <code>sp.Heaviside(t-a)</code> handle ini otomatis.
   </div>
 
+  <!-- Animasi 1: Heaviside Step H(t−a) (M11-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 1 — Heaviside Step H(t−a): Time Domain ↔ Laplace Domain</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m11cvHeaviside" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Delay <strong>a</strong> (saat saklar nyala) — <span class="ctrl-val" id="m11aV">2.0</span></label>
+          <input type="range" id="m11slA" min="0" max="6" step="0.1" value="2.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Amplitudo <strong>K</strong> — <span class="ctrl-val" id="m11kV">1.0</span></label>
+          <input type="range" id="m11slK" min="0.5" max="3" step="0.1" value="1.0">
+        </div>
+        <button class="btn-anim" id="m11btnHv" onclick="window.m11ToggleHv()">⏸ PAUSE</button>
+      </div>
+      <div id="m11HvInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Layout split: kiri = <em>\(K \cdot H(t-a)\)</em> di domain waktu (step naik dari 0 ke K saat t = a), kanan = response sistem orde 2 <code>y'' + 0.4y' + 4y = K·H(t−a)</code>. <strong>Laplace:</strong> \(H(t-a) \leftrightarrow e^{-as}/s\). <strong>Insight:</strong> step input adalah <em>integral dari impulse</em> — perubahan mendadak yang umum di engineering (saklar listrik, beban tiba-tiba, perintah kontrol).
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Heaviside Step H(t−a) — Input Mendadak di Domain Laplace</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2906,6 +2931,31 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     ⚠ <strong>Tips Dirac delta:</strong> <strong>(1)</strong> δ(t) bukan fungsi biasa, jangan coba evaluasi di titik tertentu (nilainya "infinity" di t=a, "0" elsewhere). Yang punya makna adalah <em>integral</em>-nya. <strong>(2)</strong> SymPy <code>sp.DiracDelta(t-a)</code> handle ini secara simbolik. <strong>(3)</strong> Untuk numerik, aproksimasi δ dengan narrow rectangular pulse atau gaussian dengan σ → 0. <strong>(4)</strong> Impulse response unik untuk tiap sistem, dua sistem dengan h(t) sama adalah ekuivalen secara dinamis.
   </div>
 
+  <!-- Animasi 2: Dirac Delta δ(t−a) Hammer Test (M11-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 2 — Dirac Delta δ(t−a): Hammer Test &amp; Impulse Response</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m11cvDirac" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Waktu impulse <strong>a</strong> — <span class="ctrl-val" id="m11aV2">1.5</span></label>
+          <input type="range" id="m11slA2" min="0.5" max="5" step="0.1" value="1.5">
+        </div>
+        <div class="ctrl-group">
+          <label>Damping <strong>ζ</strong> — <span class="ctrl-val" id="m11zV">0.15</span></label>
+          <input type="range" id="m11slZ" min="0" max="0.6" step="0.01" value="0.15">
+        </div>
+      </div>
+      <div id="m11DiracInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Hammer test (impulse hammer) memberikan input δ(t−a), pulse durasi infinitesimal. Layout split: kiri = visualisasi hammer hitting + spike marker, kanan = <em>impulse response h(t)</em> = ringing osilasi setelah hit. <strong>Laplace:</strong> \(\delta(t-a) \leftrightarrow e^{-as}\), output \(Y(s) = H(s)\cdot e^{-as}\). Ini fondasi <strong>modal analysis</strong> di vibrasi mesin: ukur ringing → dapat eigenfrequency.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Dirac Delta δ(t−a) — Impulse &amp;amp; Hammer Test</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
 
@@ -2978,6 +3028,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="warn-box reveal">
     ⚠ <strong>Tips transfer function:</strong> <strong>(1)</strong> H(s) hanya valid bila IVP = 0. Bila IVP ≠ 0, ada term tambahan dari syarat awal, tidak murni transfer function lagi. <strong>(2)</strong> Untuk PD orde tinggi, faktorkan numerator dan denominator untuk identifikasi pole/zero. <strong>(3)</strong> Stabilitas: cek bahwa <em>semua</em> pole punya Re &lt; 0. Ada satu pole di Re ≥ 0 → sistem unstable. <strong>(4)</strong> SymPy: <code>H = sp.Function('H')(s)</code> + <code>sp.simplify(H_expr)</code> untuk manipulasi simbolik.
+  </div>
+
+  <!-- Animasi 3: Toggle Transfer Function Bode ↔ Pole-Zero (M11-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 3 — Transfer Function H(s): Bode Plot ↔ Pole-Zero Plot (Toggle)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m11cvTransferFn" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
+            View:
+            <button type="button" onclick="window.m11ToggleTF()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+              <span id="m11_tf_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
+                <span id="m11_tf_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
+              </span>
+              <span id="m11_tf_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">BODE PLOT: \(|H(j\omega )|\) dB vs frekuensi</span>
+            </button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Damping <strong>ζ</strong> — <span class="ctrl-val" id="m11tfZv">0.30</span></label>
+          <input type="range" id="m11tfZ" min="0.05" max="1.5" step="0.01" value="0.30">
+        </div>
+      </div>
+      <div id="m11TFInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Transfer function \(H(s) = \omega_n^2/(s^2 + 2\zeta\omega_n s + \omega_n^2)\) untuk sistem orde 2. <strong>BODE PLOT</strong>: magnitude |H(jω)| dB vs ω log scale, peak = resonansi, kemiringan = roll-off. <strong>POLE-ZERO PLOT</strong>: lokasi pole di s-plane (X markers), angle dari sumbu negatif menentukan damping ratio. Slider ζ memindahkan pole dan mengubah peak Bode.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Transfer Function H(s) — Representasi Sistem di Domain Frekuensi</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
@@ -3056,6 +3138,36 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="warn-box reveal">
     ⚠ <strong>Tips konvolusi:</strong> <strong>(1)</strong> Batas integrasi 0 sampai t (bukan −∞ sampai ∞) untuk causal systems. <strong>(2)</strong> Pakai konvolusi saat pecahan parsial sulit atau saat butuh insight tentang efek input historis ke output. <strong>(3)</strong> Konvolusi dengan delta function = shift: <code>f(t)*δ(t−a) = f(t−a)</code>. <strong>(4)</strong> SymPy: tidak ada built-in konvolusi simbolik; pakai <code>sp.integrate</code> manual. <strong>(5)</strong> NumPy/SciPy untuk numerik; perhatikan dt scaling.
+  </div>
+
+  <!-- Animasi 4: Convolution Visualizer (Radio, M11-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi \(4\;\text{---}\) Konvolusi \(y(t) = h(t) ⊛ f(t): 4\) Kasus Input (Radio)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m11cvConv" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih input f(t) (h(t) = e⁻ᵗ impulse response tetap):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m11_conv_radio" id="m11_c1" checked onchange="window.m11SetConv('impulse')" style="display:none;">
+            <label for="m11_c1" class="m11-conv-lbl" data-c="impulse" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">⚡ Impulse δ(t) → y = h(t) ✓</label>
+            <input type="radio" name="m11_conv_radio" id="m11_c2" onchange="window.m11SetConv('step')" style="display:none;">
+            <label for="m11_c2" class="m11-conv-lbl" data-c="step" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">📐 Step u(t) → y = 1 − e⁻ᵗ</label>
+            <input type="radio" name="m11_conv_radio" id="m11_c3" onchange="window.m11SetConv('ramp')" style="display:none;">
+            <label for="m11_c3" class="m11-conv-lbl" data-c="ramp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">📈 Ramp \(t \cdot u(t)\)</label>
+            <input type="radio" name="m11_conv_radio" id="m11_c4" onchange="window.m11SetConv('sin')" style="display:none;">
+            <label for="m11_c4" class="m11-conv-lbl" data-c="sin" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🌊 sin(2t)</label>
+          </div>
+        </div>
+      </div>
+      <div id="m11ConvInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Konvolusi <code>y(t) = ∫₀ᵗ h(τ)·f(t−τ) dτ</code> menghitung output untuk input arbitrary. Layout split: kiri = h(t) dan f(t) overlay, kanan = y(t) hasil. <strong>Trick:</strong> di Laplace domain, konvolusi = perkalian: Y(s) = H(s)·F(s). Inilah alasan transfer function sangat powerful, convolution rumit di t-domain menjadi multiplication sederhana di s-domain.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Konvolusi (Convolution) — Output untuk Input Arbitrary</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
@@ -3322,129 +3434,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Sintesis Pertemuan 12:</strong> Tools <strong>Heaviside, Dirac, transfer function, konvolusi, dan sistem coupled</strong> mengubah Laplace dari metode matematis menjadi <em>language of engineering</em>. (1) Heaviside &amp; Dirac handle input nyata yang diskontinu (saklar, hammer, beban tiba-tiba). (2) Transfer function H(s) merepresentasikan <em>sistem</em> sebagai blok yang dapat diuji stabilitas, dirancang feedback-nya, dan dianalisis frekuensi. (3) Konvolusi memungkinkan response untuk input arbitrary dari karakterisasi h(t) saja. (4) Sistem coupled handle multi-state yang muncul di robotika, kendali multi-loop, kimia bertingkat. (5) PD orde tinggi diselesaikan sistematik. Penguasaan kelima konsep ini = passport ke <em>teori kendali, DSP, control engineering, dan analisis dinamika sistem</em> di tingkat profesional. Pertemuan 13+ akan beralih ke topik baru: deret &amp; persamaan diferensial parsial.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Penerapan Laplace dengan Heaviside, Dirac, &amp;amp; Konvolusi</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Heaviside, Dirac, Transfer Function &amp; Konvolusi</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 12 — Penerapan Laplace Lanjut</strong>: (1) <strong>Heaviside Step H(t−a)</strong> di t-domain ↔ \(e^{-as}/s\) di s-domain, (2) <strong>Dirac Delta δ(t−a)</strong> impulse hammer test → ringing response, (3) <strong>Transfer Function H(s)</strong> dengan Bode plot ↔ s-plane Pole-Zero (toggle), (4) <strong>radio Konvolusi</strong> visualizer 4 kasus (impulse, step, ramp, sinusoidal), (5) <strong>dropdown aplikasi engineering</strong> (modal analysis, motor step, earthquake, coupled tank, RC integrator).</p>
-
-  <!-- Animasi 1: Heaviside Step H(t−a) (M11-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Heaviside Step H(t−a): Time Domain ↔ Laplace Domain</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m11cvHeaviside" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Delay <strong>a</strong> (saat saklar nyala) — <span class="ctrl-val" id="m11aV">2.0</span></label>
-          <input type="range" id="m11slA" min="0" max="6" step="0.1" value="2.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Amplitudo <strong>K</strong> — <span class="ctrl-val" id="m11kV">1.0</span></label>
-          <input type="range" id="m11slK" min="0.5" max="3" step="0.1" value="1.0">
-        </div>
-        <button class="btn-anim" id="m11btnHv" onclick="window.m11ToggleHv()">⏸ PAUSE</button>
-      </div>
-      <div id="m11HvInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Layout split: kiri = <em>\(K \cdot H(t-a)\)</em> di domain waktu (step naik dari 0 ke K saat t = a), kanan = response sistem orde 2 <code>y'' + 0.4y' + 4y = K·H(t−a)</code>. <strong>Laplace:</strong> \(H(t-a) \leftrightarrow e^{-as}/s\). <strong>Insight:</strong> step input adalah <em>integral dari impulse</em> — perubahan mendadak yang umum di engineering (saklar listrik, beban tiba-tiba, perintah kontrol).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Dirac Delta δ(t−a) Hammer Test (M11-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 2 — Dirac Delta δ(t−a): Hammer Test &amp; Impulse Response</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m11cvDirac" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Waktu impulse <strong>a</strong> — <span class="ctrl-val" id="m11aV2">1.5</span></label>
-          <input type="range" id="m11slA2" min="0.5" max="5" step="0.1" value="1.5">
-        </div>
-        <div class="ctrl-group">
-          <label>Damping <strong>ζ</strong> — <span class="ctrl-val" id="m11zV">0.15</span></label>
-          <input type="range" id="m11slZ" min="0" max="0.6" step="0.01" value="0.15">
-        </div>
-      </div>
-      <div id="m11DiracInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Hammer test (impulse hammer) memberikan input δ(t−a), pulse durasi infinitesimal. Layout split: kiri = visualisasi hammer hitting + spike marker, kanan = <em>impulse response h(t)</em> = ringing osilasi setelah hit. <strong>Laplace:</strong> \(\delta(t-a) \leftrightarrow e^{-as}\), output \(Y(s) = H(s)\cdot e^{-as}\). Ini fondasi <strong>modal analysis</strong> di vibrasi mesin: ukur ringing → dapat eigenfrequency.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Toggle Transfer Function Bode ↔ Pole-Zero (M11-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — Transfer Function H(s): Bode Plot ↔ Pole-Zero Plot (Toggle)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m11cvTransferFn" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
-            View:
-            <button type="button" onclick="window.m11ToggleTF()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-              <span id="m11_tf_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
-                <span id="m11_tf_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
-              </span>
-              <span id="m11_tf_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">BODE PLOT: \(|H(j\omega )|\) dB vs frekuensi</span>
-            </button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Damping <strong>ζ</strong> — <span class="ctrl-val" id="m11tfZv">0.30</span></label>
-          <input type="range" id="m11tfZ" min="0.05" max="1.5" step="0.01" value="0.30">
-        </div>
-      </div>
-      <div id="m11TFInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Transfer function \(H(s) = \omega_n^2/(s^2 + 2\zeta\omega_n s + \omega_n^2)\) untuk sistem orde 2. <strong>BODE PLOT</strong>: magnitude |H(jω)| dB vs ω log scale, peak = resonansi, kemiringan = roll-off. <strong>POLE-ZERO PLOT</strong>: lokasi pole di s-plane (X markers), angle dari sumbu negatif menentukan damping ratio. Slider ζ memindahkan pole dan mengubah peak Bode.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Convolution Visualizer (Radio, M11-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi \(4\;\text{---}\) Konvolusi \(y(t) = h(t) ⊛ f(t): 4\) Kasus Input (Radio)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m11cvConv" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih input f(t) (h(t) = e⁻ᵗ impulse response tetap):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m11_conv_radio" id="m11_c1" checked onchange="window.m11SetConv('impulse')" style="display:none;">
-            <label for="m11_c1" class="m11-conv-lbl" data-c="impulse" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">⚡ Impulse δ(t) → y = h(t) ✓</label>
-            <input type="radio" name="m11_conv_radio" id="m11_c2" onchange="window.m11SetConv('step')" style="display:none;">
-            <label for="m11_c2" class="m11-conv-lbl" data-c="step" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">📐 Step u(t) → y = 1 − e⁻ᵗ</label>
-            <input type="radio" name="m11_conv_radio" id="m11_c3" onchange="window.m11SetConv('ramp')" style="display:none;">
-            <label for="m11_c3" class="m11-conv-lbl" data-c="ramp" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">📈 Ramp \(t \cdot u(t)\)</label>
-            <input type="radio" name="m11_conv_radio" id="m11_c4" onchange="window.m11SetConv('sin')" style="display:none;">
-            <label for="m11_c4" class="m11-conv-lbl" data-c="sin" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🌊 sin(2t)</label>
-          </div>
-        </div>
-      </div>
-      <div id="m11ConvInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Konvolusi <code>y(t) = ∫₀ᵗ h(τ)·f(t−τ) dτ</code> menghitung output untuk input arbitrary. Layout split: kiri = h(t) dan f(t) overlay, kanan = y(t) hasil. <strong>Trick:</strong> di Laplace domain, konvolusi = perkalian: Y(s) = H(s)·F(s). Inilah alasan transfer function sangat powerful, convolution rumit di t-domain menjadi multiplication sederhana di s-domain.
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 5: Aplikasi Penerapan Laplace (Dropdown, M11-specific) -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3472,15 +3461,14 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Heaviside, Dirac, Transfer Function &amp;amp; Konvolusi</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Penerapan Laplace dengan Heaviside, Dirac, &amp;amp; Konvolusi</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Komputasi Python untuk<br>Penerapan Laplace Lanjut</h2>
   <p class="section-desc reveal">Python untuk konsep Pertemuan 12: <code>sp.Heaviside</code> dan <code>sp.DiracDelta</code> untuk fungsi diskontinu, <code>scipy.signal.convolve</code> untuk konvolusi numerik, plotting transfer function step/impulse/Bode, dan solve sistem PD coupled via matriks. Empat cell di bawah menunjukkan workflow lengkap.</p>
 
@@ -3785,7 +3773,7 @@ print(sp.apart(Ys, s))   # 3/(s - 1) + 1/(s - 2)</pre>
     Untuk PD dengan <strong>akar karakteristik berulang</strong> seperti <code>y″ − 4y′ + 4y = 0</code>, denominator <code>Y(s)</code> berbentuk <code>(s − 2)²</code> dan menghasilkan solusi yang memuat suku \(t \cdot e^{at}\), sebagai contoh \(y(t) = 2 \cdot e^{2t} - 3t \cdot e^{2t}\). Munculnya faktor <code>t</code> ini adalah ciri khas akar berulang, paralel dengan fenomena resonansi yang dibahas pada modul-modul sebelumnya. Output SymPy dan langkah manual selalu memberi hasil yang identik bila syarat awal diterjemahkan dengan benar.
   </p>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk Penerapan Laplace Lanjut</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk Penerapan Laplace Lanjut</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 
@@ -3915,7 +3903,7 @@ print(sp.apart(Ys, s))   # 3/(s - 1) + 1/(s - 2)</pre>
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 11:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 11:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.2);border-left:4px solid var(--cyan);border-radius:12px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px">
@@ -4130,7 +4118,7 @@ print(sp.apart(Ys, s))   # 3/(s - 1) + 1/(s - 2)</pre>
     <div class="info-box" style="margin-bottom:28px">
       <strong>📌 PD Referensi:</strong> &nbsp;<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">y'' + 4y' + 13y = 0</code> &nbsp;dengan IVP&nbsp; <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">y(0) = 1, y'(0) = 0</code><br>
       Polinomial karakteristik <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">P(s) = s² + 4s + 13</code> (lengkapi kuadrat → <code>(s+2)² + 9</code>), pole kompleks <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">s = −2 ± 3j</code><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">PD ref untuk Pertemuan 12 adalah sistem orde 2 underdamped, ideal untuk demo Laplace lengkap: (1) transformasi PD ke aljabar dengan IVP, (2) lengkapi kuadrat di denominator, (3) invers Laplace via first shift theorem. Solusi: <code>Y(s) = (s + 4)/[(s+2)² + 9]</code>; lalu \(y(t) = e^{-2t} \cdot [\cos(3t) + (2/3) \cdot \sin(3t)]\). Gunakan PD ini untuk C1–C7. Lihat <strong>Bagian 10</strong> untuk contoh kode SymPy Laplace.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">PD ref untuk Pertemuan 12 adalah sistem orde 2 underdamped, ideal untuk demo Laplace lengkap: (1) transformasi PD ke aljabar dengan IVP, (2) lengkapi kuadrat di denominator, (3) invers Laplace via first shift theorem. Solusi: <code>Y(s) = (s + 4)/[(s+2)² + 9]</code>; lalu \(y(t) = e^{-2t} \cdot [\cos(3t) + (2/3) \cdot \sin(3t)]\). Gunakan PD ini untuk C1–C7. Lihat <strong>Bagian 09</strong> untuk contoh kode SymPy Laplace.</span>
     </div>
 
     <!-- COMP 1 — L{H(t-a)} di s tertentu -->
@@ -4408,7 +4396,7 @@ print(sp.apart(Ys, s))   # 3/(s - 1) + 1/(s - 2)</pre>
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input
