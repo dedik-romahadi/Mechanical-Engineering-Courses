@@ -2606,7 +2606,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-wronskian">f = sin/cos</a>
   <a href="#m-ivp">f = polinomial</a>
   <a href="#m-analogi">Aplikasi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2643,8 +2642,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2822,6 +2821,32 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     ⚠ <strong>Pitfall reduksi orde:</strong> (1) <em>Lupa standar form</em>: rumus butuh PD dalam bentuk <code>y'' + p·y' + q·y = 0</code> (koefisien y'' = 1). Bila PD asal <code>a·y'' + b·y' + c·y = 0</code> dengan a ≠ 1, bagi semua dengan a dulu! (2) <em>p adalah fungsi x</em> untuk PD koefisien variabel, jangan disubstitusi nilai numerik. (3) <em>Konstanta integrasi</em>: Saat menghitung u, abaikan konstanta; itu akan diserap konstanta c₁ di \(y_h\). (4) <em>Cek independensi</em>: pastikan u(x) bukan konstanta, bila iya, y₂ tergantung linier pada y₁ (tidak valid).
   </div>
 
+  <!-- Animasi 1: Reduction of Order Visualizer (M9-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 1 — Reduction of Order: Cari y₂ dari y₁ yang Diketahui</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m9cvReduksi" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih PD homogen + y₁ yang diketahui:</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="m9red-pbtn" onclick="window.m9SetReduksi('rep')" data-r="rep" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">y'' − 4y' + 4y = 0, y₁=\(e^{2x}\) ✓</button>
+            <button class="m9red-pbtn" onclick="window.m9SetReduksi('cauchy')" data-r="cauchy" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">x²y'' − 3xy' + 4y = 0, y₁=\(x^2\)</button>
+            <button class="m9red-pbtn" onclick="window.m9SetReduksi('hermite')" data-r="hermite" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">y'' − 2xy' + 2y = 0, y₁=x</button>
+          </div>
+        </div>
+        <button class="btn-anim" id="m9btnReduksi" onclick="window.m9ToggleReduksi()">⏸ PAUSE</button>
+      </div>
+      <div id="m9ReduksiInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Formula d'Alembert: <strong>\(y_2 = y_1 \cdot \int (e^{-\int P dx}/y_1^2) dx\)</strong>. Diberikan y₁(x) (cyan), reduction menghitung y₂(x) (pink). Kedua basis solusi independen linier, Wronskian W(y₁, y₂) ≠ 0. Kasus 1: PD koefisien konstan dengan akar berulang → y₁ = \(e^{rx}\), y₂ = \(x e^{rx}\). Kasus 2: Cauchy-Euler akar berulang → y₁ = x<sup>m</sup>, y₂ = x<sup>m</sup>·ln(x).
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Reduksi Orde — Mendapatkan y₂ dari y₁ yang Diketahui</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2916,6 +2941,31 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   </div>
 
   <p style="font-size:14px;line-height:1.7;color:var(--muted);margin-top:8px">Polinomial karakteristik \(L_{n}(\lambda ) = 0\) memuat akar \(\lambda _1, \lambda _2, \ldots , \lambda _{n}\) yang menjadi basis solusi homogen.</p>
+
+  <!-- Animasi 2: D-Operator Action (M9-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi \(2\;\text{---}\) D-Operator Action: Efek \(D, D^2, (D - r)\) pada Fungsi</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m9cvDOper" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Operator, <span class="ctrl-val" id="m9OpVal">D</span></label>
+          <input type="range" id="m9slOp" min="0" max="3" step="1" value="0">
+        </div>
+        <div class="ctrl-group">
+          <label>Konstanta <strong>r</strong> (untuk D−r) — <span class="ctrl-val" id="m9rVal">2.00</span></label>
+          <input type="range" id="m9slR" min="-3" max="3" step="0.05" value="2.0">
+        </div>
+      </div>
+      <div id="m9DOperInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> D-operator notation: D[y] = y', \(D^2\)[y] = y''. Slider memilih operator (D, \(D^2\), (D−r), (D−r)²). Canvas plot kurva input <em>\(f(x) = e^{2x} \cdot \sin(x)\)</em> dan kurva output operator. Insight kunci: <strong>\((D - r) \cdot e^{rx} = 0\)</strong> (annihilator), <strong>\((D - r)^2 \cdot x \cdot e^{rx} = 0\)</strong>. Inilah dasar invers operator: 1/(D − r) "membatalkan" (D − r).
+      </div>
+    </div>
+  </div>
 
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>D-Operator — Notasi Operator untuk PD Linier</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
@@ -3139,6 +3189,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong style="color:var(--cyan)">✓ Hasil:   \(y_{p} = \tfrac{1}{2} \cdot e^{3x}\) (sama dengan rumus invers, terverifikasi)</strong>
   </div>
 
+  <!-- Animasi 3: Toggle Invers Operator e^(αx) (M9-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi \(3\;\text{---}\) Invers Operator \(e^{\alpha x}:\) Aturan Normal vs Resonansi (Toggle)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m9cvInvExp" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
+            Mode:
+            <button type="button" onclick="window.m9ToggleInvExp()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+              <span id="m9_invexp_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
+                <span id="m9_invexp_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
+              </span>
+              <span id="m9_invexp_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">NORMAL: \(y_p = e^{\alpha x}/L(\alpha ), L(\alpha ) \ne 0\)</span>
+            </button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Eksponen <strong>\(\alpha\)</strong> — <span class="ctrl-val" id="m9_alpha_v">1.50</span></label>
+          <input type="range" id="m9_alpha" min="-3" max="4" step="0.05" value="1.5">
+        </div>
+      </div>
+      <div id="m9InvExpInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> PD <code>y'' − 5y' + 6y = e<sup>αx</sup></code> (akar karakteristik m=2, m=3). <strong>Aturan Normal</strong> (α ≠ 2, α ≠ 3): \(y_p\) = \(e^{\alpha x}\)/L(α) = \(e^{\alpha x}\)/(α² − 5α + 6). <strong>Aturan Resonansi</strong> (α = 2 atau α = 3): L(α) = 0, divide-by-zero! Pakai aturan modifikasi: \(y_p\) = \(x e^{\alpha x}\)/L'(α). Geser slider α → 2 atau 3 untuk lihat transisi divergence → bounded resonance.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Invers Operator untuk \(f = e^{\alpha x}\) (Aturan dan Kasus Resonansi)</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
@@ -3355,6 +3437,37 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     ⚠ <strong>Tips polinomial:</strong> <strong>(1) Selalu faktor keluar konstanta dominan</strong> agar ekspansi <code>1/(1 + g)</code> bekerja. <strong>(2) Hanya hitung suku ≤ pangkat polinomial f</strong>, sisanya pasti nol. <strong>(3) Bila L tanpa suku konstanta</strong>, faktor keluar D dan pakai <code>1/D = ∫</code>. <strong>(4) Ekspansi McLaurin geometrik</strong>: <code>1/(1 + u) = 1 − u + u² − u³ + …</code> untuk |u| &lt; 1, tetapi di sini "konvergensi" otomatis karena pemotongan polinomial. <strong>(5) Verifikasi via substitusi</strong>: hitung L(D)·\(y_p\), harus sama dengan f.
   </div>
 
+  <!-- Animasi 4: 4 Aturan Invers Operator (Radio, M9-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 4 — 4 Aturan Invers Operator: Eksp / Trig / Polinomial / Mixed</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m9cvInvType" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih aturan invers operator (radio):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m9_inv_radio" id="m9_iv1" checked onchange="window.m9SetInvType('exp')" style="display:none;">
+            <label for="m9_iv1" class="m9-inv-lbl" data-c="exp" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">📈 Eksponensial: 1/L(D)·\(e^{\alpha x}\) ✓</label>
+            <input type="radio" name="m9_inv_radio" id="m9_iv2" onchange="window.m9SetInvType('trig')" style="display:none;">
+            <label for="m9_iv2" class="m9-inv-lbl" data-c="trig" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">🌊 Trigonometri: 1/L(\(D^2\))·sin(βx)</label>
+            <input type="radio" name="m9_inv_radio" id="m9_iv3" onchange="window.m9SetInvType('poly')" style="display:none;">
+            <label for="m9_iv3" class="m9-inv-lbl" data-c="poly" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">📐 Polinomial: McLaurin 1/L(D)</label>
+            <input type="radio" name="m9_inv_radio" id="m9_iv4" onchange="window.m9SetInvType('mixed')" style="display:none;">
+            <label for="m9_iv4" class="m9-inv-lbl" data-c="mixed" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🎯 Mixed: \(e^{\alpha x}\)·sin(βx) shift</label>
+          </div>
+        </div>
+      </div>
+      <div id="m9InvTypeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Empat aturan invers operator:
+        (1) <strong>Eksponensial</strong>: ganti D → α. (2) <strong>Trigonometri</strong>: ganti \(D^2\) → −β². (3) <strong>Polinomial</strong>: ekspansi McLaurin 1/L(D) sebagai deret pangkat D. (4) <strong>Mixed</strong>: faktor \(e^{\alpha x}\) keluar via shift theorem. Canvas tampilkan f(x) (kiri) dan \(y_p\) hasil (kanan) per aturan.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Invers Operator untuk f Polinomial (Ekspansi Deret McLaurin 1/L(D))</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
@@ -3399,130 +3512,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Sintesis Pertemuan 10:</strong> <strong>Reduksi orde</strong> melengkapi UC/VoP saat (a) hanya satu solusi homogen yang diketahui, (b) PD koefisien variabel, (c) akar karakteristik berulang (memberi pembuktian rumus <code>x·e<sup>rx</sup></code>). <strong>Invers operator</strong> menggantikan UC dengan kalkulasi 1-baris untuk f baku. Kedua teknik <em>tidak menggantikan</em> UC/VoP, mereka <em>melengkapi</em> kotak alat. Engineer praktis pakai semua: UC untuk f sederhana di tugas, invers operator untuk verifikasi cepat di lapangan, reduksi orde untuk PD koefisien variabel di riset, VoP untuk f arbitrary, Laplace untuk f diskontinu/syarat awal kompleks. Penguasaan kelima teknik = penguasaan PD linier orde 2.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi: Reduksi Orde &amp;amp; Invers Operator di Engineering Praktis</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Reduksi Orde &amp; D-Operator (Invers Operator)</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 10 — Reduksi Orde &amp; Invers Operator</strong>: (1) <strong>Reduction of Order Visualizer</strong> menemukan y₂ dari y₁ yang diketahui, (2) <strong>D-Operator Action</strong> menampilkan efek operator D, \(D^2\), L(D) pada fungsi, (3) <strong>toggle Invers Operator \(e^{\alpha x}\)</strong> dengan kasus resonansi 1/L(α), (4) <strong>radio 4 Aturan Invers</strong> (eksponensial, sin/cos, polinomial McLaurin, mixed), (5) <strong>dropdown aplikasi engineering</strong> dengan analisis D-operator.</p>
-
-  <!-- Animasi 1: Reduction of Order Visualizer (M9-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Reduction of Order: Cari y₂ dari y₁ yang Diketahui</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m9cvReduksi" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih PD homogen + y₁ yang diketahui:</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="m9red-pbtn" onclick="window.m9SetReduksi('rep')" data-r="rep" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">y'' − 4y' + 4y = 0, y₁=\(e^{2x}\) ✓</button>
-            <button class="m9red-pbtn" onclick="window.m9SetReduksi('cauchy')" data-r="cauchy" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">x²y'' − 3xy' + 4y = 0, y₁=\(x^2\)</button>
-            <button class="m9red-pbtn" onclick="window.m9SetReduksi('hermite')" data-r="hermite" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">y'' − 2xy' + 2y = 0, y₁=x</button>
-          </div>
-        </div>
-        <button class="btn-anim" id="m9btnReduksi" onclick="window.m9ToggleReduksi()">⏸ PAUSE</button>
-      </div>
-      <div id="m9ReduksiInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Formula d'Alembert: <strong>\(y_2 = y_1 \cdot \int (e^{-\int P dx}/y_1^2) dx\)</strong>. Diberikan y₁(x) (cyan), reduction menghitung y₂(x) (pink). Kedua basis solusi independen linier, Wronskian W(y₁, y₂) ≠ 0. Kasus 1: PD koefisien konstan dengan akar berulang → y₁ = \(e^{rx}\), y₂ = \(x e^{rx}\). Kasus 2: Cauchy-Euler akar berulang → y₁ = x<sup>m</sup>, y₂ = x<sup>m</sup>·ln(x).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: D-Operator Action (M9-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi \(2\;\text{---}\) D-Operator Action: Efek \(D, D^2, (D - r)\) pada Fungsi</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m9cvDOper" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Operator, <span class="ctrl-val" id="m9OpVal">D</span></label>
-          <input type="range" id="m9slOp" min="0" max="3" step="1" value="0">
-        </div>
-        <div class="ctrl-group">
-          <label>Konstanta <strong>r</strong> (untuk D−r) — <span class="ctrl-val" id="m9rVal">2.00</span></label>
-          <input type="range" id="m9slR" min="-3" max="3" step="0.05" value="2.0">
-        </div>
-      </div>
-      <div id="m9DOperInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> D-operator notation: D[y] = y', \(D^2\)[y] = y''. Slider memilih operator (D, \(D^2\), (D−r), (D−r)²). Canvas plot kurva input <em>\(f(x) = e^{2x} \cdot \sin(x)\)</em> dan kurva output operator. Insight kunci: <strong>\((D - r) \cdot e^{rx} = 0\)</strong> (annihilator), <strong>\((D - r)^2 \cdot x \cdot e^{rx} = 0\)</strong>. Inilah dasar invers operator: 1/(D − r) "membatalkan" (D − r).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Toggle Invers Operator e^(αx) (M9-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi \(3\;\text{---}\) Invers Operator \(e^{\alpha x}:\) Aturan Normal vs Resonansi (Toggle)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m9cvInvExp" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
-            Mode:
-            <button type="button" onclick="window.m9ToggleInvExp()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-              <span id="m9_invexp_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
-                <span id="m9_invexp_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
-              </span>
-              <span id="m9_invexp_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">NORMAL: \(y_p = e^{\alpha x}/L(\alpha ), L(\alpha ) \ne 0\)</span>
-            </button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Eksponen <strong>\(\alpha\)</strong> — <span class="ctrl-val" id="m9_alpha_v">1.50</span></label>
-          <input type="range" id="m9_alpha" min="-3" max="4" step="0.05" value="1.5">
-        </div>
-      </div>
-      <div id="m9InvExpInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> PD <code>y'' − 5y' + 6y = e<sup>αx</sup></code> (akar karakteristik m=2, m=3). <strong>Aturan Normal</strong> (α ≠ 2, α ≠ 3): \(y_p\) = \(e^{\alpha x}\)/L(α) = \(e^{\alpha x}\)/(α² − 5α + 6). <strong>Aturan Resonansi</strong> (α = 2 atau α = 3): L(α) = 0, divide-by-zero! Pakai aturan modifikasi: \(y_p\) = \(x e^{\alpha x}\)/L'(α). Geser slider α → 2 atau 3 untuk lihat transisi divergence → bounded resonance.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: 4 Aturan Invers Operator (Radio, M9-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — 4 Aturan Invers Operator: Eksp / Trig / Polinomial / Mixed</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m9cvInvType" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih aturan invers operator (radio):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m9_inv_radio" id="m9_iv1" checked onchange="window.m9SetInvType('exp')" style="display:none;">
-            <label for="m9_iv1" class="m9-inv-lbl" data-c="exp" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">📈 Eksponensial: 1/L(D)·\(e^{\alpha x}\) ✓</label>
-            <input type="radio" name="m9_inv_radio" id="m9_iv2" onchange="window.m9SetInvType('trig')" style="display:none;">
-            <label for="m9_iv2" class="m9-inv-lbl" data-c="trig" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">🌊 Trigonometri: 1/L(\(D^2\))·sin(βx)</label>
-            <input type="radio" name="m9_inv_radio" id="m9_iv3" onchange="window.m9SetInvType('poly')" style="display:none;">
-            <label for="m9_iv3" class="m9-inv-lbl" data-c="poly" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">📐 Polinomial: McLaurin 1/L(D)</label>
-            <input type="radio" name="m9_inv_radio" id="m9_iv4" onchange="window.m9SetInvType('mixed')" style="display:none;">
-            <label for="m9_iv4" class="m9-inv-lbl" data-c="mixed" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🎯 Mixed: \(e^{\alpha x}\)·sin(βx) shift</label>
-          </div>
-        </div>
-      </div>
-      <div id="m9InvTypeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Empat aturan invers operator:
-        (1) <strong>Eksponensial</strong>: ganti D → α. (2) <strong>Trigonometri</strong>: ganti \(D^2\) → −β². (3) <strong>Polinomial</strong>: ekspansi McLaurin 1/L(D) sebagai deret pangkat D. (4) <strong>Mixed</strong>: faktor \(e^{\alpha x}\) keluar via shift theorem. Canvas tampilkan f(x) (kiri) dan \(y_p\) hasil (kanan) per aturan.
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 5: Aplikasi Engineering D-Operator (Dropdown, M9-specific) -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3550,15 +3539,14 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Reduksi Orde &amp;amp; D-Operator (Invers Operator)</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi: Reduksi Orde &amp;amp; Invers Operator di Engineering Praktis</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Komputasi Python untuk<br>Reduksi Orde &amp; Invers Operator</h2>
   <p class="section-desc reveal">Python mempercepat workflow Reduksi Orde &amp; Invers Operator: <code>sympy.dsolve()</code> menyelesaikan PD secara simbolik, integrasi formula d'Alembert untuk reduksi orde, dan implementasi manual aturan invers operator untuk verifikasi. Empat cell di bawah menunjukkan workflow reduksi orde, invers operator \(e^{\alpha x}\), invers operator sin/cos, dan plot solusi.</p>
 
@@ -3781,7 +3769,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
 
   <p style="font-size:14px;line-height:1.7;color:var(--muted);margin-top:8px">Semua hasil dapat divalidasi dengan <code>sp.dsolve()</code> di Cell 1, atau dihitung manual dengan helper <code>invL_exp</code> di Cell 2.</p>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk Reduksi Orde &amp;amp; Invers Operator</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk Reduksi Orde &amp;amp; Invers Operator</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 
@@ -3911,7 +3899,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 9:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 9:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.2);border-left:4px solid var(--cyan);border-radius:12px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px">
@@ -4120,7 +4108,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="info-box" style="margin-bottom:28px">
       <strong>📌 PD Referensi:</strong> &nbsp;\(y'' - 4y' + 4y = 6e^{2x}\)<br>
       L(D) <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">= D² − 4D + 4 = (D − 2)²</code>, &nbsp; akar berulang &nbsp; <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">m = 2 (mult. 2)</code><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">PD ref dipilih spesial untuk Pertemuan 10: <strong>(a) Reduksi Orde</strong>, bila y₁ = \(e^{2x}\) diketahui, hitung y₂ = \(x e^{2x}\) via formula d'Alembert. <strong>(b) Invers Operator dengan resonansi berulang</strong> — α=2 adalah akar mult. 2, jadi <code>y<sub>p</sub> = 6·x²·e<sup>2x</sup>/L''(2) = 3x²·e<sup>2x</sup></code>. Solusi total: <code>y = (c₁ + c₂x)·e<sup>2x</sup> + 3x²·e<sup>2x</sup></code>. Gunakan PD ini sebagai sistem referensi C1–C7. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 10</strong> untuk contoh kode Python.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">PD ref dipilih spesial untuk Pertemuan 10: <strong>(a) Reduksi Orde</strong>, bila y₁ = \(e^{2x}\) diketahui, hitung y₂ = \(x e^{2x}\) via formula d'Alembert. <strong>(b) Invers Operator dengan resonansi berulang</strong> — α=2 adalah akar mult. 2, jadi <code>y<sub>p</sub> = 6·x²·e<sup>2x</sup>/L''(2) = 3x²·e<sup>2x</sup></code>. Solusi total: <code>y = (c₁ + c₂x)·e<sup>2x</sup> + 3x²·e<sup>2x</sup></code>. Gunakan PD ini sebagai sistem referensi C1–C7. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 09</strong> untuk contoh kode Python.</span>
     </div>
 
     <!-- COMP 1 — Akar L(D) PD ref -->
@@ -4398,7 +4386,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

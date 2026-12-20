@@ -252,7 +252,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-koordinasi">Koordinasi</a>
   <a href="#m-peramalan">Peramalan Beban</a>
   <a href="#m-pengembangan">Pengembangan</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -343,6 +342,11 @@ def materi():
                   [(1, 3.331, 2.15, 51.1, 19.792, ), (2, 2.489, 1.61, 28.5, 19.640), (3, 1.653, 1.07, 12.5, 19.539), (4, 0.822, 0.53, 3.1, 19.487)]])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> ruas pangkal membawa daya semua bus sehingga ruginya terbesar (51 kW) walau impedansinya sama; jatuh tegangan menumpuk sampai ujung. Kapasitor 1 MVAR di bus 3 akan mengurangi Q semua ruas hulu dan rugi ± 30 %: itulah cara aliran daya menilai kompensasi Modul 10. Soal C8, C9, dan C15 memakai Persamaan (1).")
     isi += kotak("tip-box", "💡 <strong>Cara Membaca Modul Ini:</strong> Bagian 01 menghitung keadaan normal (aliran daya). Bagian 02 menghitung keadaan gangguan (arus hubung singkat), Bagian 03 memperkenalkan alat yang memutusnya, dan Bagian 04 mengatur agar alat yang tepat memutus lebih dulu (koordinasi). Bagian 05–06 melihat ke depan: berapa beban tahun depan dan kapan jaringan harus diperbesar. Animasi dan Python memakai penyulang contoh 20 kV yang sama.")
+    isi += anim_panel(1, "cyan", r"Aliran Daya Penyulang Radial: Backward/Forward Sweep, Profil Tegangan, dan Rugi", "cvAliranDaya",
+                     [("sl_ad_bus", "v_ad_bus", "Jumlah bus beban", 2, 8, 1, 5, "5"), ("sl_ad_p", "v_ad_p", "Beban tiap bus (MW)", 0.2, 2.0, 0.05, 0.8, "0.80"), ("sl_ad_pf", "v_ad_pf", "Faktor daya beban", 0.7, 1.0, 0.01, 0.85, "0.85"), ("sl_ad_l", "v_ad_l", "Panjang tiap ruas (km)", 0.5, 5, 0.5, 2, "2.0"), ("sl_ad_iter", "v_ad_iter", "Jumlah iterasi sweep", 1, 6, 1, 3, "3")],
+                     "btnAliranDaya", "toggleAliranDaya", "aliranDayaInfo",
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Titik hijau tegangan tiap bus setelah sweep; panah kuning menandai backward sweep (dari ujung ke GI), panah cyan forward sweep; di bawah tiap ruas tertulis daya masuk dan ruginya; garis merah batas 19 kV.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Iterasi 1 vs 3</strong>: rugi dihitung ulang dengan tegangan sebenarnya, hasilnya sedikit berubah lalu konvergen. (2) Naikkan beban atau panjang ruas: tegangan ujung jatuh di bawah 19 kV. (3) Naikkan pf ke 1: Q ruas hilang, rugi dan ΔV turun. Soal C8, C9, dan C15.")
+    isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur 4 bus × 0,8 MW pf 0,85 ruas 2 km dan cocokkan dengan Gambar 1. Pada Animasi 2 atur S<sub>sc</sub> 240 MVA, 8 km, NGR 40 Ω dan cocokkan arus ujung dengan Bagian 02. Pada Animasi 3 atur B (300 A, TMS 0,1), A (500 A), arus uji 2000 A, lalu cari TMS A minimum yang memberi selang 0,4 s dan bandingkan dengan Bagian 04.")
     m += bagian(1, "m-aliran", "Aliran Daya<br>Penyulang Radial",
                 "Sebelum memasang apa pun, operator harus tahu berapa daya yang lewat tiap ruas dan berapa tegangan tiap bus pada beban puncak. Untuk jaringan radial, jawabannya diperoleh dengan metode sweep dua arah yang dirumuskan Persamaan (1) dan diperlihatkan Gambar 1: sederhana, cepat, dan menjadi dasar semua perangkat lunak distribusi.",
                 isi, "ALIRAN DAYA")
@@ -364,6 +368,10 @@ def materi():
     isi += tabel(["Titik gangguan (S<sub>sc</sub> 240 MVA, 0,4 + j0,35 Ω/km)", "R (Ω)", "X (Ω)", "|Z| (Ω)", "I<sub>3φ</sub> (A)", "I<sub>1φ</sub>–tanah, NGR 40 Ω (A)"],
                  [[f"{d} km", ind(R_KM * d, 2), ind(XS + X_KM * d, 3), ind(math.hypot(R_KM * d, XS + X_KM * d), 3), ind(VF / math.hypot(R_KM * d, XS + X_KM * d), 0), ind(3 * VF / math.hypot(5 * R_KM * d + 3 * NGR, 3 * XS + 5 * X_KM * d), 0)] for d in [0, 2, 5, 8, 12, 15]])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> arus tiga fasa turun tiga kali lipat dari GI ke 15 km, sedangkan arus tanah hanya turun ± 10 % karena 3R<sub>n</sub> = 120 Ω mendominasi. Relai fasa dengan pickup 600 A tidak melihat gangguan tanah mana pun; itulah mengapa setiap penyulang mempunyai relai tanah (GFR) berpickup 20–40 % dari relai fasa. Soal C1, C2, C10, dan C11 memakai Persamaan (2).")
+    isi += anim_panel(2, "amber", r"Arus Hubung Singkat Sepanjang Penyulang dan Jangkauan Relai Arus Lebih", "cvHubungSingkat",
+                      [("sl_hs_ssc", "v_hs_ssc", "Daya hubung singkat sumber (MVA)", 100, 600, 10, 300, "300"), ("sl_hs_l", "v_hs_l", "Panjang penyulang (km)", 5, 30, 1, 15, "15"), ("sl_hs_rn", "v_hs_rn", "NGR (Ω)", 0, 500, 4, 40, "40"), ("sl_hs_pick", "v_hs_pick", "Pickup relai fasa (A)", 200, 2000, 20, 600, "600")],
+                      "btnHubungSingkat", "toggleHubungSingkat", "hubungSingkatInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Merah arus gangguan tiga fasa, cyan satu fasa–tanah, kuning putus pickup relai fasa; kilat putih berjalan menandai titik gangguan dan arusnya. Readout memberi jangkauan relai (titik terjauh yang arusnya masih ≥ pickup).<br>Amati: (1) <strong style=\"color:var(--amber)\">S<sub>sc</sub> 100 vs 600 MVA</strong>: arus di GI berubah enam kali, di ujung hanya sedikit (impedansi saluran mendominasi). (2) NGR 0 → 500 Ω: arus tanah dari ribuan ampere ke puluhan ampere. (3) Pickup terlalu tinggi: ujung penyulang tak terjangkau. Soal C1, C2, C10, dan C11.")
     m += bagian(2, "m-gangguan", "Arus Hubung Singkat<br>pada Penyulang",
                 "Alat proteksi hanya dapat disetel bila arus gangguan di tiap titik diketahui: paling besar di gardu induk, paling kecil di ujung penyulang, dan untuk gangguan tanah dibatasi resistor pentanahan. Persamaan (2) menghitung ketiganya dari daya hubung singkat sumber dan impedansi saluran; Gambar 2 memperlihatkan kurvanya sepanjang penyulang contoh.",
                 isi, "ARUS GANGGUAN")
@@ -416,6 +424,10 @@ def materi():
         ["GFR GI", "100 A", "SI, TMS 0,2", f"{ind(0.2 * 0.14 / ((300 / 100) ** 0.02 - 1), 2)} s (300 A)", "—", "gangguan tanah (NGR membatasi 300 A)"],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> urutan waktu pada 2000 A adalah fuse → recloser cepat → recloser lambat → OCR GI, masing-masing terpisah cukup; pada 800 A (gangguan jauh) selang tetap terjaga karena semua kurva bertipe sama (standard inverse). Elemen instan GI dan GFR berkoordinasi sendiri-sendiri. Soal C4 dan C12 memakai Persamaan (4).")
+    isi += anim_panel(3, "green", r"Koordinasi Kurva Waktu–Arus: Fuse, Relai Hilir, dan Relai Gardu Induk", "cvKoordinasi",
+                      [("sl_ko_isa", "v_ko_isa", "Relai hulu A: I<sub>s</sub> (A)", 300, 1200, 20, 600, "600"), ("sl_ko_tmsa", "v_ko_tmsa", "Relai hulu A: TMS", 0.05, 1.0, 0.01, 0.3, "0.30"), ("sl_ko_isb", "v_ko_isb", "Relai hilir B: I<sub>s</sub> (A)", 100, 800, 20, 300, "300"), ("sl_ko_tmsb", "v_ko_tmsb", "Relai hilir B: TMS", 0.05, 0.5, 0.01, 0.1, "0.10"), ("sl_ko_if", "v_ko_if", "Arus gangguan uji (A)", 400, 8000, 100, 2500, "2500")],
+                      "btnKoordinasi", "toggleKoordinasi", "koordinasiInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kurva log–log waktu terhadap arus: merah relai hulu, hijau relai hilir, kuning fuse cabang 100 A; garis vertikal arus gangguan uji dengan titik waktu kerja masing-masing; readout memeriksa selang ≥ 0,3 s.<br>Amati: (1) <strong style=\"color:var(--green)\">Turunkan TMS A</strong> sampai selang < 0,3 s: koordinasi gagal, relai GI bisa mendahului. (2) Geser arus uji ke 800 A (gangguan jauh): selang berubah karena kurva melengkung. (3) I<sub>s</sub> B di bawah 200 A: relai hilir tidak lagi 'di atas' fuse pada arus kecil. Soal C4 dan C12.")
     m += bagian(4, "m-koordinasi", "Koordinasi Proteksi:<br>Kurva Waktu–Arus dan Selang",
                 "Beberapa alat proteksi yang dipasang berderet harus 'antre' dengan tertib: yang terdekat gangguan memutus lebih dulu, yang di hulu menunggu sebagai cadangan. Persamaan (4) memberi kurva relai IDMT dan selang waktu yang diperlukan, dan Gambar 4 memperlihatkan koordinasi fuse, recloser, dan relai gardu induk pada satu grafik waktu–arus.",
                 isi, "KOORDINASI PROTEKSI")
@@ -437,6 +449,10 @@ def materi():
     isi += tabel(["Laju pertumbuhan g", "Beban th 5 (dari 5 MVA)", "Beban th 10", "Beban th 20", "T<sub>ganda</sub> (tahun)", "Tahun jenuh 8 MVA @ 80 %"],
                  [[f"{gg * 100:.0f} %", ind(5 * (1 + gg) ** 5, 2), ind(5 * (1 + gg) ** 10, 2), ind(5 * (1 + gg) ** 20, 2), ind(math.log(2) / math.log(1 + gg), 1), ind(math.log(6.4 / 5) / math.log(1 + gg), 1)] for gg in [0.03, 0.05, 0.07, 0.10]])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> perbedaan 3 % dan 7 % terlihat kecil setahun tetapi menjadi dua kali lipat dalam 20 tahun; salah menaksir laju pertumbuhan adalah kesalahan perencanaan yang paling mahal. Soal C6, C7, dan C14 memakai Persamaan (5).")
+    isi += anim_panel(4, "pink", r"Peramalan Beban Majemuk dan Penambahan Kapasitas Bertahap", "cvPeramalan",
+                      [("sl_pr_s0", "v_pr_s0", "Beban awal (MVA)", 1, 8, 0.5, 4, "4.0"), ("sl_pr_g", "v_pr_g", "Pertumbuhan (%/tahun)", 1, 12, 1, 6, "6"), ("sl_pr_cap", "v_pr_cap", "Kapasitas awal (MVA)", 4, 12, 1, 8, "8"), ("sl_pr_tahap", "v_pr_tahap", "Penambahan tiap tahap (MVA)", 1, 10, 1, 4, "4"), ("sl_pr_batas", "v_pr_batas", "Batas pembebanan (%)", 60, 100, 5, 80, "80")],
+                      "btnPeramalan", "togglePeramalan", "peramalanInfo",
+                      "<strong>📊 Cara Membaca Animasi 4:</strong> Merah beban yang tumbuh majemuk (digambar tahun demi tahun), cyan kapasitas bertangga dan batas pembebanannya (putus); titik kuning saat pengembangan dilakukan.<br>Amati: (1) <strong style=\"color:var(--pink)\">g 3 % vs 10 %</strong>: jumlah pengembangan dalam 20 tahun berubah drastis. (2) Tahap kecil (1 MVA) → sering membangun; tahap besar (10 MVA) → jarang tetapi modal menganggur. (3) Batas 100 %: proyek tertunda tetapi tanpa cadangan manuver. Soal C6, C7, dan C14.")
     m += bagian(5, "m-peramalan", "Peramalan Beban<br>dan Tahun Jenuh",
                 "Jaringan yang cukup hari ini akan jenuh beberapa tahun lagi, dan pembangunannya memakan waktu 2–5 tahun; karena itu perencana harus meramal. Persamaan (5) memberi model pertumbuhan majemuk dan cara menghitung kapan kapasitas habis; Gambar 5 memperlihatkan perlombaan beban melawan kapasitas yang ditambah bertahap.",
                 isi, "PERAMALAN BEBAN")
@@ -463,29 +479,7 @@ def materi():
                 "Ketika peramalan menunjukkan kapasitas akan habis, tersedia beberapa jalan keluar dengan biaya, waktu, dan manfaat berbeda. Persamaan (6) memberi cara membandingkannya secara tahunan lewat capital recovery factor, dan Gambar 6 merangkum lima pilihan yang lazim di distribusi 20 kV.",
                 isi, "PENGEMBANGAN JARINGAN")
 
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Aliran Daya Penyulang Radial: Backward/Forward Sweep, Profil Tegangan, dan Rugi", "cvAliranDaya",
-                     [("sl_ad_bus", "v_ad_bus", "Jumlah bus beban", 2, 8, 1, 5, "5"), ("sl_ad_p", "v_ad_p", "Beban tiap bus (MW)", 0.2, 2.0, 0.05, 0.8, "0.80"), ("sl_ad_pf", "v_ad_pf", "Faktor daya beban", 0.7, 1.0, 0.01, 0.85, "0.85"), ("sl_ad_l", "v_ad_l", "Panjang tiap ruas (km)", 0.5, 5, 0.5, 2, "2.0"), ("sl_ad_iter", "v_ad_iter", "Jumlah iterasi sweep", 1, 6, 1, 3, "3")],
-                     "btnAliranDaya", "toggleAliranDaya", "aliranDayaInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Titik hijau tegangan tiap bus setelah sweep; panah kuning menandai backward sweep (dari ujung ke GI), panah cyan forward sweep; di bawah tiap ruas tertulis daya masuk dan ruginya; garis merah batas 19 kV.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Iterasi 1 vs 3</strong>: rugi dihitung ulang dengan tegangan sebenarnya, hasilnya sedikit berubah lalu konvergen. (2) Naikkan beban atau panjang ruas: tegangan ujung jatuh di bawah 19 kV. (3) Naikkan pf ke 1: Q ruas hilang, rugi dan ΔV turun. Soal C8, C9, dan C15.")
-    isi += anim_panel(2, "amber", r"Arus Hubung Singkat Sepanjang Penyulang dan Jangkauan Relai Arus Lebih", "cvHubungSingkat",
-                      [("sl_hs_ssc", "v_hs_ssc", "Daya hubung singkat sumber (MVA)", 100, 600, 10, 300, "300"), ("sl_hs_l", "v_hs_l", "Panjang penyulang (km)", 5, 30, 1, 15, "15"), ("sl_hs_rn", "v_hs_rn", "NGR (Ω)", 0, 500, 4, 40, "40"), ("sl_hs_pick", "v_hs_pick", "Pickup relai fasa (A)", 200, 2000, 20, 600, "600")],
-                      "btnHubungSingkat", "toggleHubungSingkat", "hubungSingkatInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Merah arus gangguan tiga fasa, cyan satu fasa–tanah, kuning putus pickup relai fasa; kilat putih berjalan menandai titik gangguan dan arusnya. Readout memberi jangkauan relai (titik terjauh yang arusnya masih ≥ pickup).<br>Amati: (1) <strong style=\"color:var(--amber)\">S<sub>sc</sub> 100 vs 600 MVA</strong>: arus di GI berubah enam kali, di ujung hanya sedikit (impedansi saluran mendominasi). (2) NGR 0 → 500 Ω: arus tanah dari ribuan ampere ke puluhan ampere. (3) Pickup terlalu tinggi: ujung penyulang tak terjangkau. Soal C1, C2, C10, dan C11.")
-    isi += anim_panel(3, "green", r"Koordinasi Kurva Waktu–Arus: Fuse, Relai Hilir, dan Relai Gardu Induk", "cvKoordinasi",
-                      [("sl_ko_isa", "v_ko_isa", "Relai hulu A: I<sub>s</sub> (A)", 300, 1200, 20, 600, "600"), ("sl_ko_tmsa", "v_ko_tmsa", "Relai hulu A: TMS", 0.05, 1.0, 0.01, 0.3, "0.30"), ("sl_ko_isb", "v_ko_isb", "Relai hilir B: I<sub>s</sub> (A)", 100, 800, 20, 300, "300"), ("sl_ko_tmsb", "v_ko_tmsb", "Relai hilir B: TMS", 0.05, 0.5, 0.01, 0.1, "0.10"), ("sl_ko_if", "v_ko_if", "Arus gangguan uji (A)", 400, 8000, 100, 2500, "2500")],
-                      "btnKoordinasi", "toggleKoordinasi", "koordinasiInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kurva log–log waktu terhadap arus: merah relai hulu, hijau relai hilir, kuning fuse cabang 100 A; garis vertikal arus gangguan uji dengan titik waktu kerja masing-masing; readout memeriksa selang ≥ 0,3 s.<br>Amati: (1) <strong style=\"color:var(--green)\">Turunkan TMS A</strong> sampai selang < 0,3 s: koordinasi gagal, relai GI bisa mendahului. (2) Geser arus uji ke 800 A (gangguan jauh): selang berubah karena kurva melengkung. (3) I<sub>s</sub> B di bawah 200 A: relai hilir tidak lagi 'di atas' fuse pada arus kecil. Soal C4 dan C12.")
-    isi += anim_panel(4, "pink", r"Peramalan Beban Majemuk dan Penambahan Kapasitas Bertahap", "cvPeramalan",
-                      [("sl_pr_s0", "v_pr_s0", "Beban awal (MVA)", 1, 8, 0.5, 4, "4.0"), ("sl_pr_g", "v_pr_g", "Pertumbuhan (%/tahun)", 1, 12, 1, 6, "6"), ("sl_pr_cap", "v_pr_cap", "Kapasitas awal (MVA)", 4, 12, 1, 8, "8"), ("sl_pr_tahap", "v_pr_tahap", "Penambahan tiap tahap (MVA)", 1, 10, 1, 4, "4"), ("sl_pr_batas", "v_pr_batas", "Batas pembebanan (%)", 60, 100, 5, 80, "80")],
-                      "btnPeramalan", "togglePeramalan", "peramalanInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Merah beban yang tumbuh majemuk (digambar tahun demi tahun), cyan kapasitas bertangga dan batas pembebanannya (putus); titik kuning saat pengembangan dilakukan.<br>Amati: (1) <strong style=\"color:var(--pink)\">g 3 % vs 10 %</strong>: jumlah pengembangan dalam 20 tahun berubah drastis. (2) Tahap kecil (1 MVA) → sering membangun; tahap besar (10 MVA) → jarang tetapi modal menganggur. (3) Batas 100 %: proyek tertunda tetapi tanpa cadangan manuver. Soal C6, C7, dan C14.")
-    isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur 4 bus × 0,8 MW pf 0,85 ruas 2 km dan cocokkan dengan Gambar 1. Pada Animasi 2 atur S<sub>sc</sub> 240 MVA, 8 km, NGR 40 Ω dan cocokkan arus ujung dengan Bagian 02. Pada Animasi 3 atur B (300 A, TMS 0,1), A (500 A), arus uji 2000 A, lalu cari TMS A minimum yang memberi selang 0,4 s dan bandingkan dengan Bagian 04.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Operasi dan Perencanaan Distribusi",
-                "Jalankan sweep aliran daya, geser daya hubung singkat dan NGR, atur setelan relai sampai terkoordinasi, lalu percepat pertumbuhan beban melawan kapasitas yang ditambah bertahap. Empat animasi ini memvisualkan Persamaan (1), (2), (4), dan (5).",
-                isi, "ANIMASI")
-
-    # 08 — python
+    # 07 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; perhatikan satuan (A, Ω, kW, kV, s, ms, MW, MVA, tahun, A²s) dan jumlah desimal yang diminta.")
     isi += kode("Cell 1 — Aliran Daya Penyulang Radial: Backward/Forward Sweep", f'''import numpy as np
 
@@ -561,7 +555,7 @@ CRF = i*(1+i)**umur/((1+i)**umur - 1); print(f"CRF = {{CRF:.4f}}")
 for nama, modal, mva in [("uprating", 4, 3), ("penyulang baru", 10, 6), ("kapasitor", 0.8, 0.8), ("GI baru per penyulang", 20, 5)]:
     print(f"{{nama:22s}}: A = {{modal*CRF*1e3:7.0f}} juta/th -> {{modal*CRF*1e3/mva:6.0f}} juta/th per MVA")''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan Bagian 01–06: V₂ {ind(V2_AD, 3)} kV, I<sub>sc</sub> ujung {ind(I_SC_UJUNG, 0)} A, I<sub>1φ</sub> {ind(I_1F, 0)} A, TMS hulu {ind(TMS_HULU, 4)}, P₁₀ {ind(P_N_F, 2)} MW, tahun jenuh {ind(N_JENUH, 2)}, CRF {ind(CRF, 4)}. Cell 1–4 memuat pola penyelesaian soal Hard C11–C15; ubah angkanya sesuai soal Anda, jangan hanya menyalin.")
-    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut mengerjakan seluruh contoh modul ini: sweep aliran daya, arus hubung singkat tiga fasa dan tanah, fuse dan koordinasi relai IDMT, serta peramalan, tahun jenuh, dan biaya tahunan ekuivalen. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
                 isi, "IMPLEMENTASI PYTHON")
 

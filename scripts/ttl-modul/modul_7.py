@@ -214,7 +214,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-ydelta">Y–Δ</a>
   <a href="#m-reduksi">Reduksi Jaringan</a>
   <a href="#m-mvasc">MVA Hubung Singkat</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -316,6 +315,10 @@ def materi():
     ])
     isi += kotak("info-box", "<strong>📜 Sedikit Sejarah:</strong> teori reaktansi transien dan subtransien lahir dari analisis Park (1929) yang mengubah persamaan mesin sinkron ke sumbu d–q; sebelum itu arus hubung singkat generator hanya diketahui dari uji dan sering di bawah taksiran. Sistem per unit dipopulerkan insinyur AIEE pada 1920–1930-an ketika jaringan bertegangan bertingkat (2,4 → 13,8 → 138 kV) membuat perhitungan dalam ohm penuh kesalahan rasio. Papan analisis jaringan (network analyzer) 1930-an dan komputer digital 1950-an mengotomatiskan reduksi jaringan yang di sini dikerjakan tangan.")
     isi += kotak("tip-box", "💡 <strong>Cara Membaca Modul Ini:</strong> Bagian 01–02 memberi angka mentah tiap alat: reaktansi generator dan trafo. Bagian 03 memberi bahasa yang menyatukannya, per unit. Bagian 04–05 adalah alat aljabar jaringan: transformasi Y–Δ dan reduksi ke Thevenin. Bagian 06 adalah tujuannya: MVA hubung singkat, kapasitas pemutus, dan kekakuan rel. Animasi memvisualkan tiap langkah dan Python mengerjakannya dalam beberapa baris.")
+    isi += anim_panel(1, "pink", r"Arus Hubung Singkat Generator: \(X''\), \(X'\), \(X_s\) dan Konstanta Waktunya", "cvHubungSingkat",
+                      [("sl_hs_x2", "v_hs_x2", "X″ (pu)", 0.08, 0.4, 0.01, 0.18, "0.18"), ("sl_hs_x1", "v_hs_x1", "X′ (pu)", 0.1, 0.6, 0.01, 0.28, "0.28"), ("sl_hs_xd", "v_hs_xd", "X<sub>s</sub> (pu)", 0.6, 2.5, 0.05, 1.4, "1.40"), ("sl_hs_t2", "v_hs_t2", "T″ (s)", 0.01, 0.1, 0.005, 0.03, "0.030"), ("sl_hs_t1", "v_hs_t1", "T′ (s)", 0.2, 3, 0.1, 1.0, "1.00")],
+                      "btnHubungSingkat", "toggleHubungSingkat", "hubungSingkatInfo",
+                      "<strong>📊 Cara Membaca Animasi 1:</strong> Arus hubung singkat 50 Hz (biru) digambar bertahap di dalam selubungnya (merah muda putus-putus) yang meluruh dari I″ ke I′ lalu ke nilai tunak.<br>Amati: (1) <strong style=\"color:var(--pink)\">X″ kecil membuat lonjakan awal besar</strong> tetapi hanya beberapa siklus (T″). (2) Nilai tunak 1/X<sub>s</sub> sering di bawah 1 pu: relai yang menunggu terlalu lama bisa tidak 'melihat' gangguan. (3) Readout memberi arus pada 3–5 siklus, saat PMT biasanya membuka. Soal C4 dan C15.")
     m += bagian(1, "m-generator", "Reaktansi Generator:<br>Subtransien, Transien, Sinkron",
                 "Hampir semua yang dibahas modul ini dimulai dari generator, sumber arus hubung singkat. Generator sinkron tidak diwakili satu reaktansi, melainkan tiga yang berlaku pada rentang waktu berbeda, dan yang terkecil di antaranya menentukan arus terbesar yang harus ditahan peralatan. Persamaan (1) memperkenalkan ketiganya dan Persamaan (2) menghubungkan angka pelat nama (pu) dengan ohm dan ampere; Gambar 1 memperlihatkan peluruhan arusnya.",
                 isi, "REAKTANSI GENERATOR")
@@ -374,6 +377,11 @@ def materi():
         ["Generator kedua", f"60 MVA, 13,8 kV, X″ 0,15 pu", "13,8 kV", ind(0.15 * 100 / 60, 4), ind(0.15 * 100 / 60 * ZB_G, 4)],
     ])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> generator kedua yang lebih kecil (60 MVA, X″ 0,15) tampak 'lebih lemah' dari yang pertama dalam pu basis 100 (0,25 vs 0,18) walau X″ ratingnya lebih kecil: pu pada basis sistem mengukur kontribusi terhadap sistem, bukan mutu alat. Soal C1–C6 dan C11 memakai Persamaan (5)–(6).")
+    isi += anim_panel(2, "cyan", r"Sistem Per Unit: Basis, \(Z_{base}\), \(I_{base}\), dan Konversi Ohm ↔ pu", "cvPerUnit",
+                     [("sl_pu_s", "v_pu_s", "S<sub>base</sub> (MVA)", 10, 500, 10, 100, "100"), ("sl_pu_kv", "v_pu_kv", "V<sub>base</sub> (kV)", 10, 500, 1, 150, "150"), ("sl_pu_x", "v_pu_x", "Reaktansi saluran (Ω)", 1, 200, 0.5, 35, "35.0"), ("sl_pu_xpu", "v_pu_xpu", "X trafo pada ratingnya (pu)", 0.04, 0.2, 0.01, 0.12, "0.12"), ("sl_pu_s0", "v_pu_s0", "Rating trafo (MVA)", 10, 500, 10, 80, "80")],
+                     "btnPerUnit", "togglePerUnit", "perUnitInfo",
+                     "<strong>📊 Cara Membaca Animasi 2:</strong> Kartu kiri menurunkan Z<sub>base</sub> dan I<sub>base</sub> dari basis yang dipilih; batang atas membandingkan reaktansi saluran (ohm) dengan Z<sub>base</sub> (= 1 pu), batang bawah mengonversi X trafo dari basis ratingnya ke basis sistem.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Menggandakan S<sub>base</sub> menggandakan semua nilai pu</strong> (Z<sub>base</sub> setengahnya) tetapi tidak mengubah ohm. (2) Menaikkan V<sub>base</sub> menurunkan pu saluran kuadratis. (3) Trafo kecil pada basis besar tampak 'besar' dalam pu. Soal C1–C6.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 2 atur 100 MVA, 150 kV, saluran 35 Ω: X<sub>pu</sub> harus {ind(XL_PU, 4)} seperti Bagian 03. Pada Animasi 4 pakai nilai bawaan dan cocokkan X<sub>th</sub> rel B = {ind(X_PAR_T, 4)} pu dan S<sub>sc</sub> = {ind(SSC_PAR, 0)} MVA dengan Gambar 5; lalu lepaskan G2 (X″ = 1,0) dan lihat rel A melemah.")
     m += bagian(3, "m-perunit", "Sistem Per Unit:<br>Basis dan Konversinya",
                 "Sebuah sistem tenaga memuat zona 13,8 kV, 150 kV, dan 20 kV yang dipisahkan transformator; menghitungnya dalam ohm berarti memantulkan setiap impedansi melintasi setiap trafo. Sistem per unit menyatakan semua besaran sebagai pecahan dari nilai basis yang dipilih sehingga rasio trafo lenyap dan angka semua alat menjadi sebanding. Persamaan (5) mendefinisikan basis dan Persamaan (6) mengonversi data pelat nama ke basis sistem; Gambar 3 merangkum prosedurnya.",
                 isi, "SISTEM PER UNIT")
@@ -399,6 +407,10 @@ def materi():
         ["Δ → Y", "Δ 12, 18, 15 Ω", f"Y {ind(12 * 15 / 45, 2)}, {ind(12 * 18 / 45, 2)}, {ind(18 * 15 / 45, 2)} Ω", f"{ind(12 * 15 / 45 + 12 * 18 / 45, 2)} Ω"],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> kolom terakhir adalah pemeriksaan wajib: resistansi antar dua terminal tidak boleh berubah oleh transformasi. Soal C7, C8, dan C13 memakai Persamaan (7); soal Hard C13 menambahkan pemeriksaan itu sebagai langkah terakhir.")
+    isi += anim_panel(3, "amber", r"Transformasi Bintang ↔ Segitiga dengan Pemeriksaan Terminal", "cvYDelta",
+                      [("sl_yd_a", "v_yd_a", "Z<sub>a</sub> (Ω)", 0.5, 20, 0.5, 3, "3.0"), ("sl_yd_b", "v_yd_b", "Z<sub>b</sub> (Ω)", 0.5, 20, 0.5, 6, "6.0"), ("sl_yd_c", "v_yd_c", "Z<sub>c</sub> (Ω)", 0.5, 20, 0.5, 9, "9.0")],
+                      "btnYDelta", "toggleYDelta", "yDeltaInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kiri bintang dengan tiga cabang yang Anda atur, kanan segitiga setaranya; readout memuat pemeriksaan resistansi antar-terminal dengan terminal ketiga terbuka.<br>Amati: (1) <strong style=\"color:var(--amber)\">Memperkecil Z<sub>c</sub> memperbesar Z<sub>ab</sub></strong>: cabang segitiga yang berseberangan dengan cabang bintang yang kecil menjadi besar. (2) Samakan ketiganya: Z<sub>Δ</sub> = 3Z<sub>Y</sub>. (3) Nilai pemeriksaan pada Y dan Δ selalu sama. Soal C7, C8, dan C13.")
     m += bagian(4, "m-ydelta", "Impedansi Ekuivalen:<br>Transformasi Bintang–Segitiga",
                 "Seri dan paralel (Modul 3) menyelesaikan sebagian besar jaringan, tetapi tiga rel yang saling terhubung membentuk segitiga yang tidak seri maupun paralel. Transformasi bintang–segitiga pada Persamaan (7) menggantikan tiga impedansi dengan tiga impedansi lain yang setara dilihat dari terminalnya, sehingga reduksi dapat dilanjutkan. Gambar 4 memperlihatkan kedua bentuknya.",
                 isi, "TRANSFORMASI Y–Δ")
@@ -453,33 +465,15 @@ def materi():
         ["Rel 400 V via trafo 630 kVA 4 %", ind(S_B / (S_B / SSC_20 + 0.04 * S_B / 0.63), 1), "0,4 kV", ind(S_B / (S_B / SSC_20 + 0.04 * S_B / 0.63) / (SQ3 * 0.4), 1), "25 kA", f"S<sub>start</sub> ≈ {ind(S_B / (S_B / SSC_20 + 0.04 * S_B / 0.63) * 0.1, 2)} MVA (≈ {ind(S_B / (S_B / SSC_20 + 0.04 * S_B / 0.63) * 0.1 / 6 * 0.85 * 1000, 0)} kW)"],
     ])
     isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> sebelum membeli panel atau motor besar, dua angka harus diminta dari utilitas atau dihitung dari trafo: I<sub>sc</sub> rel (untuk kapasitas pemutus) dan S<sub>sc</sub> (untuk start motor). Tabel di atas memperlihatkan bahwa trafo 630 kVA pabrik kecil hanya 'kuat' sekitar 20 MVA di rel 400 V: motor 200 kW yang distart langsung sudah menjatuhkan tegangan 10 %. Soal C9, C10, C14, dan C15 memakai Persamaan (9)–(10).")
+    isi += anim_panel(4, "green", r"Reduksi Jaringan: Generator Paralel, Trafo, Saluran → \(X_{th}\) dan MVA Hubung Singkat Tiap Rel", "cvReduksi",
+                      [("sl_rd_g1", "v_rd_g1", "X″ G1 (pu, 100 MVA)", 0.05, 0.6, 0.01, 0.18, "0.18"), ("sl_rd_g2", "v_rd_g2", "X″ G2 (pu, 100 MVA)", 0.05, 1.0, 0.01, 0.25, "0.25"), ("sl_rd_t", "v_rd_t", "X trafo (pu, 100 MVA)", 0.02, 0.5, 0.01, 0.15, "0.15"), ("sl_rd_l", "v_rd_l", "X saluran (pu, 100 MVA)", 0, 0.6, 0.005, 0.1556, "0.156")],
+                      "btnReduksi", "toggleReduksi", "reduksiInfo",
+                      "<strong>📊 Cara Membaca Animasi 4:</strong> Diagram reaktansi dua generator paralel, trafo, dan saluran; di bawah tiap rel tertulis X<sub>th</sub> dan MVA hubung singkatnya, dan titik merah berpindah menandai rel yang sedang 'diganggu'.<br>Amati: (1) <strong style=\"color:var(--green)\">Naikkan X″ G2 sampai 1,0</strong> (generator dilepas): S<sub>sc</sub> rel A turun mendekati nilai satu generator. (2) Setiap unsur seri di kanan menurunkan S<sub>sc</sub> rel berikutnya. (3) Readout mengembalikan MVA ke kA pada tegangan tiap rel. Soal C6, C9, C12, dan C14.")
     m += bagian(6, "m-mvasc", "MVA Hubung Singkat<br>dan Kapasitas Pemutus",
                 "Semua reaktansi yang dikumpulkan sepanjang modul ini bermuara pada satu angka per rel: MVA hubung singkat, kebalikan reaktansi Thevenin-nya. Angka itu menentukan arus yang harus diputus pemutus, gaya yang harus ditahan rel, dan jatuh tegangan saat motor besar distart. Persamaan (9) menghitungnya dari X<sub>th</sub> dan Persamaan (10) meneruskannya ke hilir transformator; Gambar 6 menghubungkannya dengan kelas pemutus.",
                 isi, "MVA HUBUNG SINGKAT")
 
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Sistem Per Unit: Basis, \(Z_{base}\), \(I_{base}\), dan Konversi Ohm ↔ pu", "cvPerUnit",
-                     [("sl_pu_s", "v_pu_s", "S<sub>base</sub> (MVA)", 10, 500, 10, 100, "100"), ("sl_pu_kv", "v_pu_kv", "V<sub>base</sub> (kV)", 10, 500, 1, 150, "150"), ("sl_pu_x", "v_pu_x", "Reaktansi saluran (Ω)", 1, 200, 0.5, 35, "35.0"), ("sl_pu_xpu", "v_pu_xpu", "X trafo pada ratingnya (pu)", 0.04, 0.2, 0.01, 0.12, "0.12"), ("sl_pu_s0", "v_pu_s0", "Rating trafo (MVA)", 10, 500, 10, 80, "80")],
-                     "btnPerUnit", "togglePerUnit", "perUnitInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Kartu kiri menurunkan Z<sub>base</sub> dan I<sub>base</sub> dari basis yang dipilih; batang atas membandingkan reaktansi saluran (ohm) dengan Z<sub>base</sub> (= 1 pu), batang bawah mengonversi X trafo dari basis ratingnya ke basis sistem.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Menggandakan S<sub>base</sub> menggandakan semua nilai pu</strong> (Z<sub>base</sub> setengahnya) tetapi tidak mengubah ohm. (2) Menaikkan V<sub>base</sub> menurunkan pu saluran kuadratis. (3) Trafo kecil pada basis besar tampak 'besar' dalam pu. Soal C1–C6.")
-    isi += anim_panel(2, "amber", r"Transformasi Bintang ↔ Segitiga dengan Pemeriksaan Terminal", "cvYDelta",
-                      [("sl_yd_a", "v_yd_a", "Z<sub>a</sub> (Ω)", 0.5, 20, 0.5, 3, "3.0"), ("sl_yd_b", "v_yd_b", "Z<sub>b</sub> (Ω)", 0.5, 20, 0.5, 6, "6.0"), ("sl_yd_c", "v_yd_c", "Z<sub>c</sub> (Ω)", 0.5, 20, 0.5, 9, "9.0")],
-                      "btnYDelta", "toggleYDelta", "yDeltaInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kiri bintang dengan tiga cabang yang Anda atur, kanan segitiga setaranya; readout memuat pemeriksaan resistansi antar-terminal dengan terminal ketiga terbuka.<br>Amati: (1) <strong style=\"color:var(--amber)\">Memperkecil Z<sub>c</sub> memperbesar Z<sub>ab</sub></strong>: cabang segitiga yang berseberangan dengan cabang bintang yang kecil menjadi besar. (2) Samakan ketiganya: Z<sub>Δ</sub> = 3Z<sub>Y</sub>. (3) Nilai pemeriksaan pada Y dan Δ selalu sama. Soal C7, C8, dan C13.")
-    isi += anim_panel(3, "green", r"Reduksi Jaringan: Generator Paralel, Trafo, Saluran → \(X_{th}\) dan MVA Hubung Singkat Tiap Rel", "cvReduksi",
-                      [("sl_rd_g1", "v_rd_g1", "X″ G1 (pu, 100 MVA)", 0.05, 0.6, 0.01, 0.18, "0.18"), ("sl_rd_g2", "v_rd_g2", "X″ G2 (pu, 100 MVA)", 0.05, 1.0, 0.01, 0.25, "0.25"), ("sl_rd_t", "v_rd_t", "X trafo (pu, 100 MVA)", 0.02, 0.5, 0.01, 0.15, "0.15"), ("sl_rd_l", "v_rd_l", "X saluran (pu, 100 MVA)", 0, 0.6, 0.005, 0.1556, "0.156")],
-                      "btnReduksi", "toggleReduksi", "reduksiInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Diagram reaktansi dua generator paralel, trafo, dan saluran; di bawah tiap rel tertulis X<sub>th</sub> dan MVA hubung singkatnya, dan titik merah berpindah menandai rel yang sedang 'diganggu'.<br>Amati: (1) <strong style=\"color:var(--green)\">Naikkan X″ G2 sampai 1,0</strong> (generator dilepas): S<sub>sc</sub> rel A turun mendekati nilai satu generator. (2) Setiap unsur seri di kanan menurunkan S<sub>sc</sub> rel berikutnya. (3) Readout mengembalikan MVA ke kA pada tegangan tiap rel. Soal C6, C9, C12, dan C14.")
-    isi += anim_panel(4, "pink", r"Arus Hubung Singkat Generator: \(X''\), \(X'\), \(X_s\) dan Konstanta Waktunya", "cvHubungSingkat",
-                      [("sl_hs_x2", "v_hs_x2", "X″ (pu)", 0.08, 0.4, 0.01, 0.18, "0.18"), ("sl_hs_x1", "v_hs_x1", "X′ (pu)", 0.1, 0.6, 0.01, 0.28, "0.28"), ("sl_hs_xd", "v_hs_xd", "X<sub>s</sub> (pu)", 0.6, 2.5, 0.05, 1.4, "1.40"), ("sl_hs_t2", "v_hs_t2", "T″ (s)", 0.01, 0.1, 0.005, 0.03, "0.030"), ("sl_hs_t1", "v_hs_t1", "T′ (s)", 0.2, 3, 0.1, 1.0, "1.00")],
-                      "btnHubungSingkat", "toggleHubungSingkat", "hubungSingkatInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Arus hubung singkat 50 Hz (biru) digambar bertahap di dalam selubungnya (merah muda putus-putus) yang meluruh dari I″ ke I′ lalu ke nilai tunak.<br>Amati: (1) <strong style=\"color:var(--pink)\">X″ kecil membuat lonjakan awal besar</strong> tetapi hanya beberapa siklus (T″). (2) Nilai tunak 1/X<sub>s</sub> sering di bawah 1 pu: relai yang menunggu terlalu lama bisa tidak 'melihat' gangguan. (3) Readout memberi arus pada 3–5 siklus, saat PMT biasanya membuka. Soal C4 dan C15.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur 100 MVA, 150 kV, saluran 35 Ω: X<sub>pu</sub> harus {ind(XL_PU, 4)} seperti Bagian 03. Pada Animasi 3 pakai nilai bawaan dan cocokkan X<sub>th</sub> rel B = {ind(X_PAR_T, 4)} pu dan S<sub>sc</sub> = {ind(SSC_PAR, 0)} MVA dengan Gambar 5; lalu lepaskan G2 (X″ = 1,0) dan lihat rel A melemah.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Reaktansi dan Impedansi",
-                "Geser basis, reaktansi tiap alat, dan konstanta waktu generator, lalu amati bagaimana angka pu berubah, bagaimana bintang menjadi segitiga, bagaimana MVA hubung singkat menyusut dari pembangkit ke ujung saluran, dan bagaimana arus hubung singkat generator meluruh. Empat animasi ini memvisualkan Persamaan (1)–(10).",
-                isi, "ANIMASI")
-
-    # 08 — python
+    # 07 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; perhatikan satuan pada label soal (pu, Ω, A, kA, MVA) dan jangan membulatkan di tengah perhitungan.")
     isi += kode("Cell 1 — Basis Per Unit, Konversi Basis, dan Reaktansi dalam Ohm", f'''import numpy as np
 
@@ -557,7 +551,7 @@ plt.plot(t, env(t)*np.sin(2*np.pi*50*t), lw=0.6, label='i(t) simetris')
 plt.plot(t, env(t), 'r--', label='selubung'); plt.plot(t, -env(t), 'r--')
 plt.xlabel('t (s)'); plt.ylabel('I (pu)'); plt.legend(); plt.grid(True); plt.title('Arus hubung singkat generator'); plt.show()''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan Bagian 03–06: X saluran {ind(XL_PU, 4)} pu, Δ ({ind(ZAB, 0)}, {ind(ZBC, 0)}, {ind(ZCA, 1)}) Ω, S<sub>sc</sub> rel B {ind(SSC_PAR, 0)} MVA, rel 20 kV {ind(SSC_20, 0)} MVA, dan I″ generator {ind(ISC_G / 1000, 2)} kA. Cell 1–4 memuat pola penyelesaian soal Hard C11–C15; ubah angkanya sesuai soal Anda, jangan hanya menyalin.")
-    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut mengerjakan seluruh contoh modul ini: basis dan konversi per unit, transformasi Y–Δ dengan pemeriksaannya, reduksi jaringan sampai MVA hubung singkat tiap rel, dan selubung arus hubung singkat generator. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
                 isi, "IMPLEMENTASI PYTHON")
 

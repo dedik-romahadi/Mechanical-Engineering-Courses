@@ -187,7 +187,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-gardu">Gardu Induk</a>
   <a href="#m-distribusi">Distribusi</a>
   <a href="#m-nameplate">Nameplate</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -355,6 +354,18 @@ def materi():
     isi += tabel(["Beban x", "Rugi inti (kW)", "Rugi tembaga (kW)", "P keluar (kW)", "η (%)"],
                  [[f"{int(x * 100)}%", ind(P_FE, 2), ind(x * x * P_CU, 2), ind(x * S_TRAFO * 0.85, 1), ind(eta_x(x), 2)] for x in [0.25, 0.408, 0.5, 0.75, 1.0, 1.25]])
     isi += kotak("info-box", f"<strong>📊 Cara Membaca Tabel di Atas:</strong> trafo {ind(S_TRAFO, 0)} kVA contoh paling efisien di sekitar 41% beban (baris kedua). Pada 125% beban efisiensi sudah turun dan, lebih penting, suhu belitan melampaui rancangan. Perhatikan bahwa selisih efisiensi tampak kecil (kurang dari 1%), tetapi untuk trafo yang bekerja 8760 jam setahun, 0,5% dari ratusan kW adalah puluhan MWh energi.")
+    isi += anim_panel(1, "cyan", r"Rasio Belitan Transformator \(a = N_1/N_2 = V_1/V_2 = I_2/I_1\)", "cvRasio",
+                     [("sl_rs_n1", "v_rs_n1", "Lilitan primer N₁", 400, 2400, 20, 1000, "1000"), ("sl_rs_n2", "v_rs_n2", "Lilitan sekunder N₂", 10, 400, 2, 50, "50"), ("sl_rs_s", "v_rs_s", "Beban S (kVA)", 10, 400, 5, 100, "100")],
+                     "btnRasio", "toggleRasio", "rasioInfo",
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Primer 20 kV di kiri, sekunder di kanan; jumlah lingkaran lilitan sebanding N₁ dan N₂, partikel menggambarkan arus (makin cepat dan besar, makin besar arusnya).<br>Amati: (1) <strong style=\"color:var(--cyan)\">Memperbesar N₂ menaikkan V₂</strong> dan menurunkan I₂ untuk beban yang sama. (2) Hasil kali V·I di kedua sisi selalu sama dengan S beban: trafo menukar tegangan dengan arus, bukan mengubah daya. (3) Bandingkan hasil di readout dengan soal C1 dan C2.")
+    isi += anim_panel(2, "amber", r"Kurva Efisiensi Transformator \(\eta(x)\) dan Titik \(x_{opt}\)", "cvEfisiensi",
+                      [("sl_ef_fe", "v_ef_fe", "Rugi inti P<sub>Fe</sub> (kW)", 0.3, 3, 0.05, 1.0, "1.00"), ("sl_ef_cu", "v_ef_cu", "Rugi tembaga beban penuh P<sub>Cu</sub> (kW)", 1, 12, 0.1, 6.0, "6.00"), ("sl_ef_pf", "v_ef_pf", "Faktor daya beban", 0.5, 1, 0.01, 0.85, "0.85")],
+                      "btnEfisiensi", "toggleEfisiensi", "efisiensiInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva hijau adalah efisiensi trafo 630 kVA terhadap fraksi beban; titik merah muda menandai beban efisiensi maksimum, titik biru menyapu beban dari kecil ke lebih beban.<br>Amati: (1) <strong style=\"color:var(--amber)\">Memperbesar rugi inti menggeser puncak ke beban lebih tinggi</strong>, memperbesar rugi tembaga menggesernya ke beban lebih rendah, sesuai \\(x_{opt}=\\sqrt{P_{Fe}/P_{Cu}}\\). (2) Menurunkan faktor daya menurunkan seluruh kurva, karena rugi tetap tetapi daya aktif yang disalurkan berkurang. (3) Soal C4, C11, dan C12 memakai kurva ini.")
+    isi += anim_panel(3, "green", r"Pembagian Beban Dua Trafo Paralel \(S_i \propto S_{r,i}/Z_{\%,i}\)", "cvParalel",
+                      [("sl_pr_z1", "v_pr_z1", "Z T1 (%) — rating 1000 kVA", 3, 10, 0.1, 5, "5.0"), ("sl_pr_s2", "v_pr_s2", "Rating T2 (kVA)", 500, 2500, 50, 1600, "1600"), ("sl_pr_z2", "v_pr_z2", "Z T2 (%)", 3, 10, 0.1, 7, "7.0"), ("sl_pr_tot", "v_pr_tot", "Beban total (kVA)", 500, 3500, 50, 2200, "2200")],
+                      "btnParalel", "toggleParalel", "paralelInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Dua batang menunjukkan persentase pembebanan T1 dan T2; batang yang melewati garis 100% berkedip merah.<br>Amati: (1) <strong style=\"color:var(--green)\">Samakan Z% keduanya</strong>, maka beban terbagi tepat sebanding rating dan keduanya mencapai 100% bersamaan. (2) Beri T1 impedansi lebih kecil: ia menarik bagian lebih besar dan lebih beban lebih dulu, sementara T2 masih longgar. (3) Angka \"beban total maksimum\" di readout adalah batas sebelum salah satu trafo lebih beban, selalu di bawah jumlah rating bila Z% berbeda. Soal C13 memakai pembagian ini.")
     m += bagian(3, "m-trafo", "Transformator Daya:<br>Rasio, Rugi, Efisiensi, dan Impedansi",
                 "Transformator adalah komponen yang membuat sistem AC unggul: tegangan dapat dinaikkan untuk transmisi dan diturunkan kembali di dekat beban. Empat angka di papan namanya paling sering dipakai insinyur: rating kVA, rasio tegangan, rugi (inti dan tembaga), dan impedansi persen. Rasio dituliskan pada Persamaan (3), rugi dan efisiensi pada Persamaan (4)–(6), dan regulasi tegangan pada Persamaan (7). Gambar 3 memperlihatkan kurva efisiensinya.",
                 isi, "TRANSFORMATOR DAYA")
@@ -400,6 +411,11 @@ def materi():
         ["SF₆ 550 kV", "500 kV", "3150–4000 A", "40–63 kA", "GITET 500 kV"],
     ])
     isi += kotak("info-box", "<strong>📌 Yang Sering Disalahpahami:</strong> PMT bukan pengaman \"otomatis\" seperti MCB rumah. PMT hanya membuka bila relai memerintahkannya; relai membaca CT dan PT. Jadi tiga komponen ini selalu satu paket: tanpa CT relai buta, tanpa relai PMT tuli. Rating PMT pun dua macam: arus kontinu (yang dilewatkan terus-menerus) dan arus pemutusan (yang harus diputus sekali saat gangguan), dan angka kedua yang ratusan kali lebih besar.")
+    isi += anim_panel(4, "pink", r"Arus Hubung Singkat Trafo dan Pemilihan Rating PMT \(I_{sc} = I_n/Z_{pu}\)", "cvHubungSingkat",
+                      [("sl_hs_s", "v_hs_s", "Rating trafo S (MVA)", 5, 150, 5, 60, "60"), ("sl_hs_z", "v_hs_z", "Impedansi Z (%)", 4, 20, 0.5, 12, "12.0"), ("sl_hs_v", "v_hs_v", "Tegangan sisi hilir (kV)", 6, 150, 1, 20, "20")],
+                      "btnHubungSingkat", "toggleHubungSingkat", "hubungSingkatInfo",
+                      "<strong>📊 Cara Membaca Animasi 4:</strong> Batang merah adalah arus hubung singkat di sisi hilir trafo (sumber dianggap tak terhingga); batang di kanannya adalah rating pemutusan PMT yang tersedia di pasaran, dan yang hijau adalah rating terkecil yang masih di atas arus gangguan.<br>Amati: (1) <strong style=\"color:var(--pink)\">Memperbesar impedansi trafo menurunkan arus hubung singkat</strong>, itulah alasan trafo GI dibuat dengan Z 10–15%. (2) Menaikkan rating trafo pada Z tetap menaikkan arus gangguan sebanding. (3) Pada 6 kV arus gangguan jauh lebih besar daripada di 20 kV untuk MVA yang sama, sehingga peralatan tegangan rendah menghadapi arus gangguan terbesar. Soal C7 dan C8 memakai hubungan ini.")
+    isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> pada Animasi 4, atur trafo 30 MVA, Z 11,5%, sisi 20 kV, dan bandingkan arus hubung singkatnya dengan contoh di Bagian 05 (sekitar 7,5 kA). Lalu turunkan Z ke 6% dan catat PMT mana yang kini diperlukan. Terakhir, pada Animasi 3 cari Z T1 yang membuat T1 dan T2 mencapai 100% bersamaan pada beban 2600 kVA.")
     m += bagian(5, "m-gardu", "Gardu Induk: Rel, PMT,<br>PMS, dan Peralatan Proteksi",
                 "Gardu induk adalah simpul tempat saluran, transformator, dan penyulang bertemu pada rel, lengkap dengan pemutus, pemisah, trafo ukur, relai, dan arester. Komponen-komponen ini tidak menyalurkan daya, tetapi menentukan apakah gangguan di satu penyulang memadamkan seluruh kota atau cukup satu penyulang saja. Arus hubung singkat yang menentukan rating PMT dihitung dengan Persamaan (9). Gambar 5 memperlihatkan susunan satu bay.",
                 isi, "GARDU INDUK")
@@ -452,29 +468,7 @@ def materi():
                 "Papan nama (nameplate) adalah ringkasan kontrak antara pabrik dan pemakai: batas-batas yang dijamin selama peralatan dioperasikan di dalamnya. Insinyur yang dapat membaca papan nama dapat menghitung arus, rugi, efisiensi, dan arus hubung singkat tanpa mengukur apa pun. Bagian ini merangkum besaran yang lazim tertulis dan persamaan yang memakainya.",
                 isi, "NAMEPLATE")
 
-    # 08 — animasi
-    isi = anim_panel(1, "cyan", r"Rasio Belitan Transformator \(a = N_1/N_2 = V_1/V_2 = I_2/I_1\)", "cvRasio",
-                     [("sl_rs_n1", "v_rs_n1", "Lilitan primer N₁", 400, 2400, 20, 1000, "1000"), ("sl_rs_n2", "v_rs_n2", "Lilitan sekunder N₂", 10, 400, 2, 50, "50"), ("sl_rs_s", "v_rs_s", "Beban S (kVA)", 10, 400, 5, 100, "100")],
-                     "btnRasio", "toggleRasio", "rasioInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Primer 20 kV di kiri, sekunder di kanan; jumlah lingkaran lilitan sebanding N₁ dan N₂, partikel menggambarkan arus (makin cepat dan besar, makin besar arusnya).<br>Amati: (1) <strong style=\"color:var(--cyan)\">Memperbesar N₂ menaikkan V₂</strong> dan menurunkan I₂ untuk beban yang sama. (2) Hasil kali V·I di kedua sisi selalu sama dengan S beban: trafo menukar tegangan dengan arus, bukan mengubah daya. (3) Bandingkan hasil di readout dengan soal C1 dan C2.")
-    isi += anim_panel(2, "amber", r"Kurva Efisiensi Transformator \(\eta(x)\) dan Titik \(x_{opt}\)", "cvEfisiensi",
-                      [("sl_ef_fe", "v_ef_fe", "Rugi inti P<sub>Fe</sub> (kW)", 0.3, 3, 0.05, 1.0, "1.00"), ("sl_ef_cu", "v_ef_cu", "Rugi tembaga beban penuh P<sub>Cu</sub> (kW)", 1, 12, 0.1, 6.0, "6.00"), ("sl_ef_pf", "v_ef_pf", "Faktor daya beban", 0.5, 1, 0.01, 0.85, "0.85")],
-                      "btnEfisiensi", "toggleEfisiensi", "efisiensiInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva hijau adalah efisiensi trafo 630 kVA terhadap fraksi beban; titik merah muda menandai beban efisiensi maksimum, titik biru menyapu beban dari kecil ke lebih beban.<br>Amati: (1) <strong style=\"color:var(--amber)\">Memperbesar rugi inti menggeser puncak ke beban lebih tinggi</strong>, memperbesar rugi tembaga menggesernya ke beban lebih rendah, sesuai \\(x_{opt}=\\sqrt{P_{Fe}/P_{Cu}}\\). (2) Menurunkan faktor daya menurunkan seluruh kurva, karena rugi tetap tetapi daya aktif yang disalurkan berkurang. (3) Soal C4, C11, dan C12 memakai kurva ini.")
-    isi += anim_panel(3, "pink", r"Arus Hubung Singkat Trafo dan Pemilihan Rating PMT \(I_{sc} = I_n/Z_{pu}\)", "cvHubungSingkat",
-                      [("sl_hs_s", "v_hs_s", "Rating trafo S (MVA)", 5, 150, 5, 60, "60"), ("sl_hs_z", "v_hs_z", "Impedansi Z (%)", 4, 20, 0.5, 12, "12.0"), ("sl_hs_v", "v_hs_v", "Tegangan sisi hilir (kV)", 6, 150, 1, 20, "20")],
-                      "btnHubungSingkat", "toggleHubungSingkat", "hubungSingkatInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Batang merah adalah arus hubung singkat di sisi hilir trafo (sumber dianggap tak terhingga); batang di kanannya adalah rating pemutusan PMT yang tersedia di pasaran, dan yang hijau adalah rating terkecil yang masih di atas arus gangguan.<br>Amati: (1) <strong style=\"color:var(--pink)\">Memperbesar impedansi trafo menurunkan arus hubung singkat</strong>, itulah alasan trafo GI dibuat dengan Z 10–15%. (2) Menaikkan rating trafo pada Z tetap menaikkan arus gangguan sebanding. (3) Pada 6 kV arus gangguan jauh lebih besar daripada di 20 kV untuk MVA yang sama, sehingga peralatan tegangan rendah menghadapi arus gangguan terbesar. Soal C7 dan C8 memakai hubungan ini.")
-    isi += anim_panel(4, "green", r"Pembagian Beban Dua Trafo Paralel \(S_i \propto S_{r,i}/Z_{\%,i}\)", "cvParalel",
-                      [("sl_pr_z1", "v_pr_z1", "Z T1 (%) — rating 1000 kVA", 3, 10, 0.1, 5, "5.0"), ("sl_pr_s2", "v_pr_s2", "Rating T2 (kVA)", 500, 2500, 50, 1600, "1600"), ("sl_pr_z2", "v_pr_z2", "Z T2 (%)", 3, 10, 0.1, 7, "7.0"), ("sl_pr_tot", "v_pr_tot", "Beban total (kVA)", 500, 3500, 50, 2200, "2200")],
-                      "btnParalel", "toggleParalel", "paralelInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Dua batang menunjukkan persentase pembebanan T1 dan T2; batang yang melewati garis 100% berkedip merah.<br>Amati: (1) <strong style=\"color:var(--green)\">Samakan Z% keduanya</strong>, maka beban terbagi tepat sebanding rating dan keduanya mencapai 100% bersamaan. (2) Beri T1 impedansi lebih kecil: ia menarik bagian lebih besar dan lebih beban lebih dulu, sementara T2 masih longgar. (3) Angka \"beban total maksimum\" di readout adalah batas sebelum salah satu trafo lebih beban, selalu di bawah jumlah rating bila Z% berbeda. Soal C13 memakai pembagian ini.")
-    isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> pada Animasi 3, atur trafo 30 MVA, Z 11,5%, sisi 20 kV, dan bandingkan arus hubung singkatnya dengan contoh di Bagian 05 (sekitar 7,5 kA). Lalu turunkan Z ke 6% dan catat PMT mana yang kini diperlukan. Terakhir, pada Animasi 4 cari Z T1 yang membuat T1 dan T2 mencapai 100% bersamaan pada beban 2600 kVA.")
-    m += bagian(8, "m-animasi", "Animasi Interaktif<br>Komponen Sistem Tenaga Listrik",
-                "Geser parameter dan amati langsung bagaimana lilitan menentukan tegangan dan arus trafo, bagaimana rugi inti dan tembaga membentuk kurva efisiensi, bagaimana impedansi trafo membatasi arus hubung singkat dan menentukan PMT, serta bagaimana dua trafo paralel berbagi beban. Empat animasi ini adalah jembatan antara Persamaan (1)–(10) dan keputusan pemilihan komponen di lapangan.",
-                isi, "ANIMASI")
-
-    # 09 — python
+    # 08 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; cetak dengan angka desimal secukupnya dan jangan membulatkan di tengah perhitungan.")
     isi += kode("Cell 1 — Rating, Arus Nominal, dan Rasio Transformator", '''import numpy as np
 
@@ -562,7 +556,7 @@ I = 180.0
 dV_pct = np.sqrt(3) * I * R / 20e3 * 100
 print(f"R = {R:.4f} ohm/fasa;  jatuh tegangan pada {I:.0f} A = {dV_pct:.4f} %")''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan angka di Bagian 03–06: arus nominal sekunder trafo 630 kVA ≈ {ind(I2_630, 1)} A, efisiensi maksimum ≈ {ind(ETA_OPT, 2)}% pada {ind(X_OPT * 100, 0)}% beban, arus hubung singkat sisi 20 kV trafo GI ≈ {ind(ISC_GI, 2)} kA, dan T1 pada trafo paralel memikul ≈ {ind(B1, 0)} kVA. Cell 2–4 memuat pola penyelesaian soal Hard C11–C15; pahami langkahnya, jangan hanya menyalin angkanya.")
-    m += bagian(9, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut adalah fondasi kode untuk mengerjakan tugas. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya. Setiap perhitungan ditulis bertahap dan diberi nomor persamaan yang dipakainya, supaya dapat Anda telusuri kembali ke materi.",
                 isi, "IMPLEMENTASI PYTHON")
 

@@ -2500,7 +2500,6 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvPhysics)"], "teks
   <a href="#m-dmf">Logistic Regression</a>
   <a href="#m-resonashi">Confusion Matrix &amp; F1</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-isolasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2563,8 +2562,8 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvPhysics)"], "teks
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2770,6 +2769,33 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvPhysics)"], "teks
     <code>print(f"5-fold CV F1: {scores.mean():.3f} ± {scores.std():.3f}")</code>
   </div>
 
+  <!-- Animasi 1: Train/Test Split & Overfitting Curve -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 1 — Train/Test Split + Stratified Sampling: Anti Class Bias</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSweep" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Test Ratio — <span class="ctrl-val" id="v_rs">0.30</span></label>
+          <input type="range" id="sl_rs" min="0.1" max="0.5" step="0.05" value="0.30">
+        </div>
+        <div class="ctrl-group">
+          <label>Stratify (0=random, 1=stratified) — <span class="ctrl-val" id="v_zs">1</span></label>
+          <input type="range" id="sl_zs" min="0" max="1" step="1" value="1">
+        </div>
+        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
+      </div>
+      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Dataset visual dengan total 100 sample (kotak). Slider kontrol class imbalance ratio (1–50% positive class). Top section = random split TANPA stratify (test set bisa kebetulan 0% positive!). Bottom = split DENGAN <code>stratify=y</code> (test set guaranteed punya proporsi positive sama dengan original).<br>
+        <strong>Coba:</strong> (1) Balanced (50% positive) → random vs stratify hasil mirip, stratify tidak kritis. (2) Imbalanced (5% positive) → random split bisa kebetulan test set 0% positive (test metric meaningless), stratify guarantee 5% positive juga di test. (3) Severe imbalance (1% positive) → random split sering bermasalah, stratify wajib. <strong>Pelajaran</strong>: untuk imbalanced ML predictive maintenance (typical 1–5% fault), <code>train_test_split(X, y, stratify=y, random_state=42)</code> wajib. Pair dengan <code>StratifiedKFold</code> untuk cross-validation (lihat animasi modul P15).
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Supervised Learning Foundations: Dataset, Features, Labels &amp;amp; Training Workflow</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2876,6 +2902,33 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvPhysics)"], "teks
     Pilih top 1–2, lalu tune hyperparameter dengan <code>GridSearchCV</code>.
   </div>
 
+  <!-- Animasi 2: Decision Boundary 2D -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 2 — Sigmoid &amp; Linear Decision Boundary: Logistic Regression</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvPhysics" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Boundary Slope (w) — <span class="ctrl-val" id="v_rp">1.0</span></label>
+          <input type="range" id="sl_rp" min="-3" max="3" step="0.1" value="1.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Intercept Bias (b) — <span class="ctrl-val" id="v_zp">0.0</span></label>
+          <input type="range" id="sl_zp" min="-2" max="2" step="0.1" value="0.0">
+        </div>
+        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
+      </div>
+      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Scatter 2D feature space dengan dua kelas (healthy biru / fault merah). Garis = <em>linear decision boundary</em> Logistic Regression: <code>w₁x₁ + w₂x₂ + b = 0</code>. Kurva sigmoid di samping = <code>σ(z) = 1/(1+e<sup>−z</sup>)</code>: input z = wᵀx+b, output P(y=1|x). Slider kontrol noise level &amp; class separability.<br>
+        <strong>Coba:</strong> (1) Separability tinggi, noise rendah → boundary linear sempurna, sigmoid steep. (2) Separability rendah, noise tinggi → boundary linear masih ditarik tetapi banyak misclassification, sigmoid landai. (3) Pattern non-linear (XOR/spiral) → LogReg <em>gagal</em>, butuh RF/SVM (lihat animasi modul P15). Pelajaran: <strong>LogReg = baseline cepat &amp; interpretable untuk linearly separable problem</strong>. Coefficient w[i] = log-odds contribution per fitur (built-in feature importance).
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Logistic Regression: Linear Baseline Classifier untuk Healthy/Fault Detection</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
 
@@ -2976,6 +3029,56 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvPhysics)"], "teks
     </div>
   </div>
 
+  <!-- Animasi 3: Confusion Matrix dengan Threshold Slider -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--violet)"></div>
+      <span class="anim-title">Animasi 3 — Confusion Matrix Interaktif: Threshold vs Precision/Recall</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvIso" height="320"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Decision Threshold — <span class="ctrl-val" id="v_ri">0.50</span></label>
+          <input type="range" id="sl_ri" min="0" max="1" step="0.01" value="0.50">
+        </div>
+        <div class="ctrl-group">
+          <label>Difficulty (0=clear, 1=overlap) — <span class="ctrl-val" id="v_zi">0.30</span></label>
+          <input type="range" id="sl_zi" min="0" max="1" step="0.05" value="0.30">
+        </div>
+        <button class="btn-anim" id="btnIso" onclick="toggleIso()">⏸ PAUSE</button>
+      </div>
+      <div id="isoInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Top = scatter test sample dengan probability score. Mid = confusion matrix 2×2 yang berubah saat threshold geser. Bottom = bar chart precision, recall, F1 untuk threshold saat ini.<br>
+        <strong>Coba:</strong> (1) Threshold 0.5 (default) → balance. (2) Threshold 0.3 → recall naik (catch lebih banyak fault), precision turun (lebih false alarm). (3) Threshold 0.8 → precision naik, recall turun (miss fault). (4) Imbalance tinggi (1% positive) → accuracy misleading. Pelajaran: <strong>threshold tuning</strong> kritis untuk imbalanced data + cost-sensitive use case.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 4: ROC Curve dengan AUC -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 4 — Precision-Recall Trade-Off Curve: Threshold vs P/R/F1</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvHPB" height="380"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Decision Threshold — <span class="ctrl-val" id="v_rh">0.50</span></label>
+          <input type="range" id="sl_rh" min="0" max="1" step="0.01" value="0.50">
+        </div>
+        <button class="btn-anim" id="btnHPB" onclick="toggleHPB()">⏸ PAUSE</button>
+      </div>
+      <div id="hpbInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Top = Precision-Recall curve (X = recall, Y = precision). Tiap point di kurva = (recall, precision) pada threshold berbeda. Bottom = bar chart precision (cyan), recall (amber), F1 (violet) untuk threshold saat ini. Slider kontrol threshold (0.1–0.9).<br>
+        <strong>Coba:</strong> (1) Threshold rendah (0.2) → recall tinggi (catch banyak fault) tetapi precision rendah (banyak false alarm). (2) Threshold tinggi (0.8) → precision tinggi (sedikit false alarm) tetapi recall rendah (miss banyak fault). (3) Threshold default 0.5 = balance mid-curve, sering BUKAN optimal untuk imbalanced. (4) Pilih threshold di "knee" kurva untuk maximize F1. <strong>Pelajaran</strong>: untuk safety-critical PdM (FN cost ≫ FP cost), pilih threshold rendah supaya recall tinggi. Untuk operator-friendly (avoid alarm fatigue), threshold tinggi supaya precision tinggi. ROC-AUC threshold-independent ranking metric ditampilkan di animasi modul P15.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Evaluasi Dasar: Confusion Matrix, Accuracy, Precision, Recall &amp;amp; F1-Score</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -3029,152 +3132,10 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvPhysics)"], "teks
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Machine Learning di Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Visualisasi Logistic Regression, Train/Test Split &amp; Confusion Matrix</h2>
-  <p class="section-desc reveal">Lima animasi yang memvisualisasikan <strong>fondasi supervised learning</strong>: (1) <em>Sigmoid &amp; Linear Decision Boundary</em>, visualisasi cara Logistic Regression bagi feature space dengan hyperplane linear, sigmoid mengkonversi linear combiner ke probability. (2) <em>Train/Test Split + Stratified Sampling</em>, visualisasi 80/20 split dan kenapa stratify wajib untuk imbalanced data. (3) <em>Confusion Matrix Interaktif</em>, TP/FP/TN/FN dengan threshold geser, lihat precision, recall, F1 berubah live. (4) <em>Precision-Recall Trade-Off Curve</em>, bagaimana threshold tuning berdampak ke metric pasangan. Algoritma lanjut (Random Forest, SVM, ROC-AUC threshold-independent, k-fold CV) ditampilkan di animasi modul Pertemuan 15. Tujuan: build intuisi sebelum implementasi <code>LogisticRegression()</code> + <code>classification_report()</code> di Bagian 08.</p>
-
-  <!-- Animasi 1: Decision Boundary 2D -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Sigmoid &amp; Linear Decision Boundary: Logistic Regression</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvPhysics" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Boundary Slope (w) — <span class="ctrl-val" id="v_rp">1.0</span></label>
-          <input type="range" id="sl_rp" min="-3" max="3" step="0.1" value="1.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Intercept Bias (b) — <span class="ctrl-val" id="v_zp">0.0</span></label>
-          <input type="range" id="sl_zp" min="-2" max="2" step="0.1" value="0.0">
-        </div>
-        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
-      </div>
-      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Scatter 2D feature space dengan dua kelas (healthy biru / fault merah). Garis = <em>linear decision boundary</em> Logistic Regression: <code>w₁x₁ + w₂x₂ + b = 0</code>. Kurva sigmoid di samping = <code>σ(z) = 1/(1+e<sup>−z</sup>)</code>: input z = wᵀx+b, output P(y=1|x). Slider kontrol noise level &amp; class separability.<br>
-        <strong>Coba:</strong> (1) Separability tinggi, noise rendah → boundary linear sempurna, sigmoid steep. (2) Separability rendah, noise tinggi → boundary linear masih ditarik tetapi banyak misclassification, sigmoid landai. (3) Pattern non-linear (XOR/spiral) → LogReg <em>gagal</em>, butuh RF/SVM (lihat animasi modul P15). Pelajaran: <strong>LogReg = baseline cepat &amp; interpretable untuk linearly separable problem</strong>. Coefficient w[i] = log-odds contribution per fitur (built-in feature importance).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Train/Test Split & Overfitting Curve -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Train/Test Split + Stratified Sampling: Anti Class Bias</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSweep" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Test Ratio — <span class="ctrl-val" id="v_rs">0.30</span></label>
-          <input type="range" id="sl_rs" min="0.1" max="0.5" step="0.05" value="0.30">
-        </div>
-        <div class="ctrl-group">
-          <label>Stratify (0=random, 1=stratified) — <span class="ctrl-val" id="v_zs">1</span></label>
-          <input type="range" id="sl_zs" min="0" max="1" step="1" value="1">
-        </div>
-        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
-      </div>
-      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Dataset visual dengan total 100 sample (kotak). Slider kontrol class imbalance ratio (1–50% positive class). Top section = random split TANPA stratify (test set bisa kebetulan 0% positive!). Bottom = split DENGAN <code>stratify=y</code> (test set guaranteed punya proporsi positive sama dengan original).<br>
-        <strong>Coba:</strong> (1) Balanced (50% positive) → random vs stratify hasil mirip, stratify tidak kritis. (2) Imbalanced (5% positive) → random split bisa kebetulan test set 0% positive (test metric meaningless), stratify guarantee 5% positive juga di test. (3) Severe imbalance (1% positive) → random split sering bermasalah, stratify wajib. <strong>Pelajaran</strong>: untuk imbalanced ML predictive maintenance (typical 1–5% fault), <code>train_test_split(X, y, stratify=y, random_state=42)</code> wajib. Pair dengan <code>StratifiedKFold</code> untuk cross-validation (lihat animasi modul P15).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Confusion Matrix dengan Threshold Slider -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--violet)"></div>
-      <span class="anim-title">Animasi 3 — Confusion Matrix Interaktif: Threshold vs Precision/Recall</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvIso" height="320"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Decision Threshold — <span class="ctrl-val" id="v_ri">0.50</span></label>
-          <input type="range" id="sl_ri" min="0" max="1" step="0.01" value="0.50">
-        </div>
-        <div class="ctrl-group">
-          <label>Difficulty (0=clear, 1=overlap) — <span class="ctrl-val" id="v_zi">0.30</span></label>
-          <input type="range" id="sl_zi" min="0" max="1" step="0.05" value="0.30">
-        </div>
-        <button class="btn-anim" id="btnIso" onclick="toggleIso()">⏸ PAUSE</button>
-      </div>
-      <div id="isoInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Top = scatter test sample dengan probability score. Mid = confusion matrix 2×2 yang berubah saat threshold geser. Bottom = bar chart precision, recall, F1 untuk threshold saat ini.<br>
-        <strong>Coba:</strong> (1) Threshold 0.5 (default) → balance. (2) Threshold 0.3 → recall naik (catch lebih banyak fault), precision turun (lebih false alarm). (3) Threshold 0.8 → precision naik, recall turun (miss fault). (4) Imbalance tinggi (1% positive) → accuracy misleading. Pelajaran: <strong>threshold tuning</strong> kritis untuk imbalanced data + cost-sensitive use case.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: ROC Curve dengan AUC -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 4 — Precision-Recall Trade-Off Curve: Threshold vs P/R/F1</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvHPB" height="380"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Decision Threshold — <span class="ctrl-val" id="v_rh">0.50</span></label>
-          <input type="range" id="sl_rh" min="0" max="1" step="0.01" value="0.50">
-        </div>
-        <button class="btn-anim" id="btnHPB" onclick="toggleHPB()">⏸ PAUSE</button>
-      </div>
-      <div id="hpbInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Top = Precision-Recall curve (X = recall, Y = precision). Tiap point di kurva = (recall, precision) pada threshold berbeda. Bottom = bar chart precision (cyan), recall (amber), F1 (violet) untuk threshold saat ini. Slider kontrol threshold (0.1–0.9).<br>
-        <strong>Coba:</strong> (1) Threshold rendah (0.2) → recall tinggi (catch banyak fault) tetapi precision rendah (banyak false alarm). (2) Threshold tinggi (0.8) → precision tinggi (sedikit false alarm) tetapi recall rendah (miss banyak fault). (3) Threshold default 0.5 = balance mid-curve, sering BUKAN optimal untuk imbalanced. (4) Pilih threshold di "knee" kurva untuk maximize F1. <strong>Pelajaran</strong>: untuk safety-critical PdM (FN cost ≫ FP cost), pilih threshold rendah supaya recall tinggi. Untuk operator-friendly (avoid alarm fatigue), threshold tinggi supaya precision tinggi. ROC-AUC threshold-independent ranking metric ditampilkan di animasi modul P15.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Animasi 5 — Empat Aplikasi Supervised Learning (Dropdown) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Empat Aplikasi Supervised Learning (Dropdown)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih (Dropdown):</label>
-          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="binary">🎯 Binary Classification, fault/no-fault</option>
-            <option value="multi">🎨 Multi-class, fault type ID</option>
-            <option value="regression">📊 Regression, RUL prediction</option>
-            <option value="ranking">📈 Ranking, severity ordering</option>
-          </select>
-        </div>
-      </div>
-      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Pilih jenis supervised learning, formulasi target berbeda per use case.<br>
-        <strong>Insight:</strong> Binary: sigmoid → P(fault). Multi-class: softmax → P(class_k). Regression: MSE loss → RUL hours. Ranking: pairwise loss → severity order.
-      </div>
-    </div>
-  </div>
-
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Visualisasi Logistic Regression, Train/Test Split &amp;amp; Confusion Matrix</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — APLIKASI ML PREDICTIVE MAINTENANCE ═══ -->
+<!-- ═══ BAGIAN 06 — APLIKASI ML PREDICTIVE MAINTENANCE ═══ -->
 <hr class="divider">
 <div class="section" id="m-isolasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Aplikasi ML Predictive Maintenance di<br>Industri 4.0 &amp; Smart Manufacturing</h2>
   <p class="section-desc reveal">Empat studi kasus engineering yang langsung mengaplikasikan ML klasifikasi untuk predictive maintenance. Bukan demo teori; ini sistem deployed di pembangkit listrik (Siemens, GE), pabrik otomotif (Tesla, Toyota), penerbangan (Pratt &amp; Whitney, Rolls-Royce), dan kereta cepat (CRRC, Siemens Mobility). ML diintegrasikan sebagai <em>layer di atas rule-based</em> (P13), bukan pengganti, tetapi enhancement untuk early-warning + diagnosis multi-feature. Gambar 5 mengilustrasikan gagasan ini.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3224,13 +3185,40 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvPhysics)"], "teks
     </div>
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi ML Predictive Maintenance di Industri 4.0 &amp;amp; Smart Manufacturing</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <!-- Animasi 5: Animasi 5 — Empat Aplikasi Supervised Learning (Dropdown) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 5 — Empat Aplikasi Supervised Learning (Dropdown)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih (Dropdown):</label>
+          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="binary">🎯 Binary Classification, fault/no-fault</option>
+            <option value="multi">🎨 Multi-class, fault type ID</option>
+            <option value="regression">📊 Regression, RUL prediction</option>
+            <option value="ranking">📈 Ranking, severity ordering</option>
+          </select>
+        </div>
+      </div>
+      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Pilih jenis supervised learning, formulasi target berbeda per use case.<br>
+        <strong>Insight:</strong> Binary: sigmoid → P(fault). Multi-class: softmax → P(class_k). Regression: MSE loss → RUL hours. Ranking: pairwise loss → severity order.
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi ML Predictive Maintenance di Industri 4.0 &amp;amp; Smart Manufacturing</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — PYTHON ML KLASIFIKASI ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ML KLASIFIKASI ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>Machine Learning Klasifikasi di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat cell berikut membangun pipeline ML klasifikasi lengkap untuk fault detection: Cell 1 generate <strong>synthetic dataset</strong> (3 fitur RMS, peak, kurt; 2 kelas healthy/fault) + train/test split + Logistic Regression baseline. Cell 2 implementasi <strong>Random Forest Classifier</strong> dengan feature importance + confusion matrix + classification report. Cell 3 <strong>SVM dengan kernel RBF</strong> + standardize via Pipeline + ROC curve + AUC visualization. Cell 4 <strong>5-fold cross-validation</strong> + GridSearchCV hyperparameter tuning untuk optimasi Random Forest.</p>
 
@@ -3568,7 +3556,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
 <span class="fn">print</span>(<span class="st">f"   Production: save model dengan joblib.dump(best_rf, 'fault_detector.pkl')"</span>)</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python Machine Learning Klasifikasi di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python Machine Learning Klasifikasi di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3703,7 +3691,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 13</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -4195,7 +4183,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

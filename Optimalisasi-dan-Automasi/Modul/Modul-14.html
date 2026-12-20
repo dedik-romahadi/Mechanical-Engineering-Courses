@@ -2500,7 +2500,6 @@ window.__tpGambar = {"asli": [".anim-panel:has(#cvIso)"], "makna": [], "teks": [
   <a href="#m-dmf">SVM &amp; Pipeline</a>
   <a href="#m-resonashi">ROC-AUC &amp; GridSearchCV</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-isolasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2563,8 +2562,8 @@ window.__tpGambar = {"asli": [".anim-panel:has(#cvIso)"], "makna": [], "teks": [
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2770,6 +2769,33 @@ window.__tpGambar = {"asli": [".anim-panel:has(#cvIso)"], "makna": [], "teks": [
     <code>print(f"5-fold CV F1: {scores.mean():.3f} ± {scores.std():.3f}")</code>
   </div>
 
+  <!-- Animasi 1: Train/Test Split & Overfitting Curve -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 1 — Overfitting Curve: Train Accuracy vs Test Accuracy</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSweep" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Max Complexity (tree depth / poly order) — <span class="ctrl-val" id="v_rs">15</span></label>
+          <input type="range" id="sl_rs" min="3" max="30" step="1" value="15">
+        </div>
+        <div class="ctrl-group">
+          <label>Noise Level — <span class="ctrl-val" id="v_zs">0.15</span></label>
+          <input type="range" id="sl_zs" min="0" max="0.5" step="0.01" value="0.15">
+        </div>
+        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
+      </div>
+      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> X-axis = model complexity (mis. max_depth tree). Y-axis = accuracy. Kurva cyan = train accuracy (selalu naik dengan complexity). Kurva amber = test accuracy (naik lalu turun = overfitting).<br>
+        <strong>Coba:</strong> (1) Complexity rendah → underfit (train &amp; test sama-sama rendah). (2) Sweet spot di tengah → max test accuracy. (3) Complexity terlalu tinggi → overfit (train tinggi, test turun). (4) Naikkan training size → kurva test naik, gap mengecil. Pelajaran: <strong>more data &gt;&gt; more complex model</strong> untuk reduce overfit.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Random Forest: Ensemble Decision Tree dengan Bootstrap + Feature Bagging</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2876,6 +2902,33 @@ window.__tpGambar = {"asli": [".anim-panel:has(#cvIso)"], "makna": [], "teks": [
     Pilih top 1–2, lalu tune hyperparameter dengan <code>GridSearchCV</code>.
   </div>
 
+  <!-- Animasi 2: Decision Boundary 2D -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 2 — Decision Boundary: Random Forest (axis-aligned) vs SVM RBF (smooth)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvPhysics" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Data Complexity (0=linear → 1=spiral) — <span class="ctrl-val" id="v_rp">0.10</span></label>
+          <input type="range" id="sl_rp" min="0" max="1" step="0.01" value="0.40">
+        </div>
+        <div class="ctrl-group">
+          <label>Model Strength (RF n_est / SVM γ) — <span class="ctrl-val" id="v_zp">30</span></label>
+          <input type="range" id="sl_zp" min="0" max="1" step="0.01" value="0.50">
+        </div>
+        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
+      </div>
+      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Scatter 2D feature space dengan dua kelas. Boundary <em>Random Forest</em> (amber) = zigzag axis-aligned (sum of axis-aligned tree splits, ensemble averaged smooth-ish). Boundary <em>SVM RBF</em> (violet) = smooth circular/curved (RBF kernel = Gaussian, infinite-dim implicit mapping). Boundary <em>Logistic</em> (cyan, reference baseline) = single straight line.<br>
+        <strong>Coba:</strong> (1) Pattern linearly separable → all 3 OK, LogReg paling fast. (2) Pattern non-linear curve → SVM RBF paling smooth fit, RF jagged tetapi OK, LogReg fails (linear cannot bend). (3) Noise tinggi → RF lebih robust dari SVM (averaging cancel noise; SVM bisa overfit ke noise). (4) High dimensions / sparse data → SVM lebih kuat. Pelajaran: <strong>RF default winner untuk tabular mixed feature</strong>; <strong>SVM RBF untuk small-medium dataset dengan strong non-linear pattern</strong>; <strong>Logistic untuk linearly separable + butuh interpretability</strong>. Always start LogReg baseline → upgrade kalau perlu.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Support Vector Machine + Pipeline: Kernel Trick &amp;amp; Anti-Leakage Workflow</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
 
@@ -2976,120 +3029,6 @@ window.__tpGambar = {"asli": [".anim-panel:has(#cvIso)"], "makna": [], "teks": [
     </div>
   </div>
 
-  <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>ROC-AUC, Cross-Validation &amp;amp; GridSearchCV: Evaluasi Lanjutan &amp;amp; Hyperparameter Tuning</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 05 — ANALOGI MACHINE LEARNING ═══ -->
-<hr class="divider">
-<div class="section" id="m-analogi">
-  <div class="section-label reveal">Bagian 05</div>
-  <h2 class="section-title reveal">Analogi<br>Machine Learning di Sehari-hari</h2>
-  <p class="section-desc reveal">Machine learning bukan magic, kita interaksi dengan ML setiap hari tanpa sadar. Email spam filter, rekomendasi YouTube, deteksi wajah di kamera HP, autocomplete keyboard, prediksi cuaca, pemberian kredit bank, semua adalah <em>klasifikasi/regresi supervised learning</em>. Enam analogi berikut menunjukkan bagaimana <strong>ML pattern</strong> muncul di skenario sehari-hari, dari yang paling sederhana sampai industrial-grade predictive maintenance.</p>
-
-  <!-- Analogi 1 -->
-  <div class="analogy-box reveal">
-    <span class="analogy-label">📧 Analogi 1 — Email Spam Filter (Binary Classification)</span>
-    Gmail filter spam dengan akurasi &gt; 99.9%, Anda hampir tidak pernah lihat spam masuk inbox utama. Bagaimana? <strong>Binary classification</strong>: tiap email di-extract fitur (kata kunci "free money", jumlah link, sender reputation, kapital ratio, keberadaan attachment), lalu predict P(spam | x). Threshold 0.5: di atas → folder Spam. Training data: jutaan email manually labeled "spam"/"ham" oleh user. Re-train periodik (concept drift: spammer evolve tactics). Model: dulu Naive Bayes (1990s), sekarang ensemble + deep learning. Persis pattern P14: feature engineering → classifier → predict.
-  </div>
-
-  <!-- Analogi 2 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--amber);background:linear-gradient(135deg,rgba(255,64,129,.07),rgba(14,165,233,.03))">
-    <span class="analogy-label" style="color:var(--amber)">🎬 Analogi 2 — Rekomendasi YouTube (Multi-Class + Regression)</span>
-    YouTube punya 500+ jam video diunggah per menit. Algoritma rekomendasi memilih ~10 video untuk Anda dari miliaran. Pakai <em>collaborative filtering</em> + <em>content-based</em> + deep neural network. Fitur: history tonton, like, watch time, channel, topic. Output: ranked list (regresi: predicted watch time per video). Trained pada data engagement jutaan user. ML jauh lebih efektif dari rule-based ("rekomendasi video yang sama topik"), captures non-linear interactions. Sama dengan predictive maintenance: data-driven recommendation lebih powerful dari hand-crafted rule.
-  </div>
-
-  <!-- Analogi 3 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--green);background:linear-gradient(135deg,rgba(0,224,158,.07),rgba(14,165,233,.03))">
-    <span class="analogy-label" style="color:var(--green)">📷 Analogi 3 — Face Detection di Kamera (Computer Vision Classification)</span>
-    Kamera HP modern detect &amp; focus muka otomatis dalam &lt; 100 ms. Algoritma awal: <strong>Viola-Jones (2001)</strong>, Haar cascade + AdaBoost classifier (mirip Random Forest). Fitur: pola intensitas pixel di sliding window. Modern: <strong>CNN deep learning</strong> (Convolutional Neural Network), feature extraction otomatis. Training data: ImageNet, 1.5 juta foto labeled. Persis pipeline P14: <em>raw input</em> → <em>feature extraction</em> (manual atau learned) → <em>classifier</em> → <em>output</em>. Insight: vibrasi waveform analog dengan image, keduanya butuh feature engineering atau end-to-end deep learning.
-  </div>
-
-  <!-- Analogi 4 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--cyan);background:linear-gradient(135deg,rgba(14,165,233,.07),rgba(168,85,247,.03))">
-    <span class="analogy-label" style="color:var(--cyan)">💳 Analogi 4 — Bank Credit Scoring (Logistic Regression Klasik)</span>
-    Bank approve/reject pinjaman dalam hitungan detik. Pakai <strong>logistic regression</strong> dengan fitur: pendapatan, debt-to-income ratio, credit history, employment, age. Output: P(default | x). FICO score di US berbasis logistic regression yang regulated (Fair Lending Act). <strong>Interpretability wajib</strong>, bank harus bisa jelaskan kenapa application di-reject ("debt-to-income ratio terlalu tinggi"). Random forest atau deep learning kadang dipakai tetapi butuh post-hoc explainability (SHAP). Sama tantangan di industrial: rule-based + ML hybrid untuk audit + accuracy balance.
-  </div>
-
-  <!-- Analogi 5 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--pink);background:linear-gradient(135deg,rgba(239,68,68,.07),rgba(168,85,247,.03))">
-    <span class="analogy-label" style="color:var(--pink)">🩺 Analogi 5 — Diagnosis Medis ML (Decision Tree + Ensemble)</span>
-    IBM Watson Health, Google DeepMind Health classify diagnosis dari medical record + lab result. Fitur: blood test values, imaging, demographics, symptoms. Model: gradient boosting (XGBoost) + deep learning ensemble. Achieved superhuman accuracy untuk beberapa task (diabetic retinopathy, breast cancer screening). Tetapi <strong>FDA approval slow</strong> karena risk: false negative bisa fatal. Sama dengan predictive maintenance turbomachinery: missed fault = catastrophic. Wajib hybrid rule-based safety net + ML early-warning.
-  </div>
-
-  <!-- Analogi 6 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--violet);background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(255,64,129,.03))">
-    <span class="analogy-label">🚗 Analogi 6 — Self-Driving Car Object Detection (Real-Time ML)</span>
-    Tesla Autopilot, Waymo, Mobileye detect cars/pedestrians/lane markings &gt; \(30\) fps real-time. Stack: \(8\) kamera, radar, ultrasonic \(+\) GPU edge inference. Model: YOLO \(/\) SSD object detection (CNN). Output: bounding box \(+\) class \(+\) confidence. Decision: brake/accelerate/turn. Latency budget &lt; 100 ms (life-critical). Sama dengan industrial real-time inference: edge GPU (NVIDIA Jetson) untuk on-machine ML. Trade-off: cloud accuracy tinggi tetapi latency 200ms+; edge accuracy lebih rendah tetapi &lt; 50ms, silakan pilih tergantung use case. Predictive maintenance sering tolerate lebih banyak latency (1–10 detik OK) → bisa cloud.
-  </div>
-
-  <div class="tip-box reveal">
-    💡 <strong>Pola yang Sama di Semua Analogi:</strong> Setiap aplikasi ML sukses punya <em>3 elemen kunci</em>: (1) <strong>data labeled berkualitas</strong> (jutaan email spam/ham, foto wajah ImageNet, credit history bank); (2) <strong>feature engineering yang relevan</strong> (kata kunci email, pattern pixel wajah, debt-to-income ratio, RMS+kurtosis vibrasi); (3) <strong>model yang sesuai kompleksitas masalah</strong> (logistic regression untuk linear, RF/SVM untuk non-linear, deep learning untuk perceptual). Insight bagi engineer: <em>data quality &gt;&gt; algorithm choice</em>. Garbage in → garbage out. Investasi waktu di data collection + labeling + feature engineering biasanya lebih impactful dari hyperparameter tuning. Tetapi <strong>ML punya tanggung jawab khusus</strong>: explainability untuk regulated industries (bank, medical, aviation), monitoring concept drift, re-training periodik, dan <em>fallback ke rule-based</em> sebagai safety net. ML bukan magic bullet, selalu kombinasi: <em>rule-based core + ML adaptive layer</em>.
-  </div>
-
-  <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Machine Learning di Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Random Forest, SVM Kernel, Overfitting &amp; ROC-AUC</h2>
-  <p class="section-desc reveal">Lima animasi untuk <strong>algoritma ML lanjut</strong>: (1) <em>Decision Boundary Random Forest vs SVM RBF</em>, lalu bandingkan boundary axis-aligned (RF) vs smooth non-linear (SVM kernel trick) pada pattern non-linear (XOR, donut, spiral). (2) <em>Overfitting Curve: Train vs Test Accuracy</em>, bagaimana model complexity (max_depth tree) bikin overfit; demo bias-variance trade-off. (3) <em>GridSearchCV Heatmap</em>, visualisasi exhaustive search di hyperparameter grid (n_estimators × max_depth) dengan CV mean accuracy per cell. (4) <em>ROC Curve &amp; AUC Comparison</em>, silakan bandingkan 3 model (LogReg/RF/SVM) di satu plot, threshold-independent ranking. Konsep dasar (sigmoid, train/test split, confusion matrix) sudah dibahas di animasi modul Pertemuan 14. Tujuan: build intuisi sebelum implementasi <code>RandomForestClassifier</code> + <code>SVC(kernel='rbf')</code> + <code>GridSearchCV</code> di Bagian 08.</p>
-
-  <!-- Animasi 1: Decision Boundary 2D -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Decision Boundary: Random Forest (axis-aligned) vs SVM RBF (smooth)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvPhysics" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Data Complexity (0=linear → 1=spiral) — <span class="ctrl-val" id="v_rp">0.10</span></label>
-          <input type="range" id="sl_rp" min="0" max="1" step="0.01" value="0.40">
-        </div>
-        <div class="ctrl-group">
-          <label>Model Strength (RF n_est / SVM γ) — <span class="ctrl-val" id="v_zp">30</span></label>
-          <input type="range" id="sl_zp" min="0" max="1" step="0.01" value="0.50">
-        </div>
-        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
-      </div>
-      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Scatter 2D feature space dengan dua kelas. Boundary <em>Random Forest</em> (amber) = zigzag axis-aligned (sum of axis-aligned tree splits, ensemble averaged smooth-ish). Boundary <em>SVM RBF</em> (violet) = smooth circular/curved (RBF kernel = Gaussian, infinite-dim implicit mapping). Boundary <em>Logistic</em> (cyan, reference baseline) = single straight line.<br>
-        <strong>Coba:</strong> (1) Pattern linearly separable → all 3 OK, LogReg paling fast. (2) Pattern non-linear curve → SVM RBF paling smooth fit, RF jagged tetapi OK, LogReg fails (linear cannot bend). (3) Noise tinggi → RF lebih robust dari SVM (averaging cancel noise; SVM bisa overfit ke noise). (4) High dimensions / sparse data → SVM lebih kuat. Pelajaran: <strong>RF default winner untuk tabular mixed feature</strong>; <strong>SVM RBF untuk small-medium dataset dengan strong non-linear pattern</strong>; <strong>Logistic untuk linearly separable + butuh interpretability</strong>. Always start LogReg baseline → upgrade kalau perlu.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Train/Test Split & Overfitting Curve -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Overfitting Curve: Train Accuracy vs Test Accuracy</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSweep" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Max Complexity (tree depth / poly order) — <span class="ctrl-val" id="v_rs">15</span></label>
-          <input type="range" id="sl_rs" min="3" max="30" step="1" value="15">
-        </div>
-        <div class="ctrl-group">
-          <label>Noise Level — <span class="ctrl-val" id="v_zs">0.15</span></label>
-          <input type="range" id="sl_zs" min="0" max="0.5" step="0.01" value="0.15">
-        </div>
-        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
-      </div>
-      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> X-axis = model complexity (mis. max_depth tree). Y-axis = accuracy. Kurva cyan = train accuracy (selalu naik dengan complexity). Kurva amber = test accuracy (naik lalu turun = overfitting).<br>
-        <strong>Coba:</strong> (1) Complexity rendah → underfit (train &amp; test sama-sama rendah). (2) Sweet spot di tengah → max test accuracy. (3) Complexity terlalu tinggi → overfit (train tinggi, test turun). (4) Naikkan training size → kurva test naik, gap mengecil. Pelajaran: <strong>more data &gt;&gt; more complex model</strong> untuk reduce overfit.
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 3: Confusion Matrix dengan Threshold Slider -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3167,14 +3106,63 @@ window.__tpGambar = {"asli": [".anim-panel:has(#cvIso)"], "makna": [], "teks": [
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Random Forest, SVM Kernel, Overfitting &amp;amp; ROC-AUC</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
+  <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>ROC-AUC, Cross-Validation &amp;amp; GridSearchCV: Evaluasi Lanjutan &amp;amp; Hyperparameter Tuning</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 07 — APLIKASI ML PREDICTIVE MAINTENANCE ═══ -->
+<!-- ═══ BAGIAN 05 — ANALOGI MACHINE LEARNING ═══ -->
+<hr class="divider">
+<div class="section" id="m-analogi">
+  <div class="section-label reveal">Bagian 05</div>
+  <h2 class="section-title reveal">Analogi<br>Machine Learning di Sehari-hari</h2>
+  <p class="section-desc reveal">Machine learning bukan magic, kita interaksi dengan ML setiap hari tanpa sadar. Email spam filter, rekomendasi YouTube, deteksi wajah di kamera HP, autocomplete keyboard, prediksi cuaca, pemberian kredit bank, semua adalah <em>klasifikasi/regresi supervised learning</em>. Enam analogi berikut menunjukkan bagaimana <strong>ML pattern</strong> muncul di skenario sehari-hari, dari yang paling sederhana sampai industrial-grade predictive maintenance.</p>
+
+  <!-- Analogi 1 -->
+  <div class="analogy-box reveal">
+    <span class="analogy-label">📧 Analogi 1 — Email Spam Filter (Binary Classification)</span>
+    Gmail filter spam dengan akurasi &gt; 99.9%, Anda hampir tidak pernah lihat spam masuk inbox utama. Bagaimana? <strong>Binary classification</strong>: tiap email di-extract fitur (kata kunci "free money", jumlah link, sender reputation, kapital ratio, keberadaan attachment), lalu predict P(spam | x). Threshold 0.5: di atas → folder Spam. Training data: jutaan email manually labeled "spam"/"ham" oleh user. Re-train periodik (concept drift: spammer evolve tactics). Model: dulu Naive Bayes (1990s), sekarang ensemble + deep learning. Persis pattern P14: feature engineering → classifier → predict.
+  </div>
+
+  <!-- Analogi 2 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--amber);background:linear-gradient(135deg,rgba(255,64,129,.07),rgba(14,165,233,.03))">
+    <span class="analogy-label" style="color:var(--amber)">🎬 Analogi 2 — Rekomendasi YouTube (Multi-Class + Regression)</span>
+    YouTube punya 500+ jam video diunggah per menit. Algoritma rekomendasi memilih ~10 video untuk Anda dari miliaran. Pakai <em>collaborative filtering</em> + <em>content-based</em> + deep neural network. Fitur: history tonton, like, watch time, channel, topic. Output: ranked list (regresi: predicted watch time per video). Trained pada data engagement jutaan user. ML jauh lebih efektif dari rule-based ("rekomendasi video yang sama topik"), captures non-linear interactions. Sama dengan predictive maintenance: data-driven recommendation lebih powerful dari hand-crafted rule.
+  </div>
+
+  <!-- Analogi 3 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--green);background:linear-gradient(135deg,rgba(0,224,158,.07),rgba(14,165,233,.03))">
+    <span class="analogy-label" style="color:var(--green)">📷 Analogi 3 — Face Detection di Kamera (Computer Vision Classification)</span>
+    Kamera HP modern detect &amp; focus muka otomatis dalam &lt; 100 ms. Algoritma awal: <strong>Viola-Jones (2001)</strong>, Haar cascade + AdaBoost classifier (mirip Random Forest). Fitur: pola intensitas pixel di sliding window. Modern: <strong>CNN deep learning</strong> (Convolutional Neural Network), feature extraction otomatis. Training data: ImageNet, 1.5 juta foto labeled. Persis pipeline P14: <em>raw input</em> → <em>feature extraction</em> (manual atau learned) → <em>classifier</em> → <em>output</em>. Insight: vibrasi waveform analog dengan image, keduanya butuh feature engineering atau end-to-end deep learning.
+  </div>
+
+  <!-- Analogi 4 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--cyan);background:linear-gradient(135deg,rgba(14,165,233,.07),rgba(168,85,247,.03))">
+    <span class="analogy-label" style="color:var(--cyan)">💳 Analogi 4 — Bank Credit Scoring (Logistic Regression Klasik)</span>
+    Bank approve/reject pinjaman dalam hitungan detik. Pakai <strong>logistic regression</strong> dengan fitur: pendapatan, debt-to-income ratio, credit history, employment, age. Output: P(default | x). FICO score di US berbasis logistic regression yang regulated (Fair Lending Act). <strong>Interpretability wajib</strong>, bank harus bisa jelaskan kenapa application di-reject ("debt-to-income ratio terlalu tinggi"). Random forest atau deep learning kadang dipakai tetapi butuh post-hoc explainability (SHAP). Sama tantangan di industrial: rule-based + ML hybrid untuk audit + accuracy balance.
+  </div>
+
+  <!-- Analogi 5 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--pink);background:linear-gradient(135deg,rgba(239,68,68,.07),rgba(168,85,247,.03))">
+    <span class="analogy-label" style="color:var(--pink)">🩺 Analogi 5 — Diagnosis Medis ML (Decision Tree + Ensemble)</span>
+    IBM Watson Health, Google DeepMind Health classify diagnosis dari medical record + lab result. Fitur: blood test values, imaging, demographics, symptoms. Model: gradient boosting (XGBoost) + deep learning ensemble. Achieved superhuman accuracy untuk beberapa task (diabetic retinopathy, breast cancer screening). Tetapi <strong>FDA approval slow</strong> karena risk: false negative bisa fatal. Sama dengan predictive maintenance turbomachinery: missed fault = catastrophic. Wajib hybrid rule-based safety net + ML early-warning.
+  </div>
+
+  <!-- Analogi 6 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--violet);background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(255,64,129,.03))">
+    <span class="analogy-label">🚗 Analogi 6 — Self-Driving Car Object Detection (Real-Time ML)</span>
+    Tesla Autopilot, Waymo, Mobileye detect cars/pedestrians/lane markings &gt; \(30\) fps real-time. Stack: \(8\) kamera, radar, ultrasonic \(+\) GPU edge inference. Model: YOLO \(/\) SSD object detection (CNN). Output: bounding box \(+\) class \(+\) confidence. Decision: brake/accelerate/turn. Latency budget &lt; 100 ms (life-critical). Sama dengan industrial real-time inference: edge GPU (NVIDIA Jetson) untuk on-machine ML. Trade-off: cloud accuracy tinggi tetapi latency 200ms+; edge accuracy lebih rendah tetapi &lt; 50ms, silakan pilih tergantung use case. Predictive maintenance sering tolerate lebih banyak latency (1–10 detik OK) → bisa cloud.
+  </div>
+
+  <div class="tip-box reveal">
+    💡 <strong>Pola yang Sama di Semua Analogi:</strong> Setiap aplikasi ML sukses punya <em>3 elemen kunci</em>: (1) <strong>data labeled berkualitas</strong> (jutaan email spam/ham, foto wajah ImageNet, credit history bank); (2) <strong>feature engineering yang relevan</strong> (kata kunci email, pattern pixel wajah, debt-to-income ratio, RMS+kurtosis vibrasi); (3) <strong>model yang sesuai kompleksitas masalah</strong> (logistic regression untuk linear, RF/SVM untuk non-linear, deep learning untuk perceptual). Insight bagi engineer: <em>data quality &gt;&gt; algorithm choice</em>. Garbage in → garbage out. Investasi waktu di data collection + labeling + feature engineering biasanya lebih impactful dari hyperparameter tuning. Tetapi <strong>ML punya tanggung jawab khusus</strong>: explainability untuk regulated industries (bank, medical, aviation), monitoring concept drift, re-training periodik, dan <em>fallback ke rule-based</em> sebagai safety net. ML bukan magic bullet, selalu kombinasi: <em>rule-based core + ML adaptive layer</em>.
+  </div>
+
+  <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Machine Learning di Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
+</div>
+
+<!-- ═══ BAGIAN 06 — APLIKASI ML PREDICTIVE MAINTENANCE ═══ -->
 <hr class="divider">
 <div class="section" id="m-isolasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Aplikasi ML Predictive Maintenance di<br>Industri 4.0 &amp; Smart Manufacturing</h2>
   <p class="section-desc reveal">Empat studi kasus engineering yang langsung mengaplikasikan ML klasifikasi untuk predictive maintenance. Bukan demo teori; ini sistem deployed di pembangkit listrik (Siemens, GE), pabrik otomotif (Tesla, Toyota), penerbangan (Pratt &amp; Whitney, Rolls-Royce), dan kereta cepat (CRRC, Siemens Mobility). ML diintegrasikan sebagai <em>layer di atas rule-based</em> (P13), bukan pengganti, tetapi enhancement untuk early-warning + diagnosis multi-feature. Gambar 5 mengilustrasikan gagasan ini.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3224,13 +3212,13 @@ window.__tpGambar = {"asli": [".anim-panel:has(#cvIso)"], "makna": [], "teks": [
     </div>
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi ML Predictive Maintenance di Industri 4.0 &amp;amp; Smart Manufacturing</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi ML Predictive Maintenance di Industri 4.0 &amp;amp; Smart Manufacturing</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — PYTHON ML KLASIFIKASI ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ML KLASIFIKASI ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>Machine Learning Klasifikasi di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat cell berikut membangun pipeline ML klasifikasi lengkap untuk fault detection: Cell 1 generate <strong>synthetic dataset</strong> (3 fitur RMS, peak, kurt; 2 kelas healthy/fault) + train/test split + Logistic Regression baseline. Cell 2 implementasi <strong>Random Forest Classifier</strong> dengan feature importance + confusion matrix + classification report. Cell 3 <strong>SVM dengan kernel RBF</strong> + standardize via Pipeline + ROC curve + AUC visualization. Cell 4 <strong>5-fold cross-validation</strong> + GridSearchCV hyperparameter tuning untuk optimasi Random Forest.</p>
 
@@ -3568,7 +3556,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
 <span class="fn">print</span>(<span class="st">f"   Production: save model dengan joblib.dump(best_rf, 'fault_detector.pkl')"</span>)</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python Machine Learning Klasifikasi di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python Machine Learning Klasifikasi di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3703,7 +3691,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 15</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -4190,7 +4178,7 @@ import pandas as pd
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

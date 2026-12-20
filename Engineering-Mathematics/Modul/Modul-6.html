@@ -2606,7 +2606,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-wronskian">Wronskian</a>
   <a href="#m-ivp">IVP</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2643,8 +2642,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2804,6 +2803,59 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="warn-box reveal">
     ⚠ <strong>Jangan tertukar antara dua bentuk persamaan karakteristik.</strong> Sumber lain mungkin menulis <code>a·m(m−1) + bm + c = 0</code>, sumber lain <code>am² + (b−a)m + c = 0</code>. Keduanya <em>identik</em>, hanya bentuk diskriminan berbeda: bentuk pertama <code>D = (a+b−1)² − 4(ab+c−b)</code> (lebih rumit), bentuk kedua <code>D = (b−a)² − 4ac</code> (lebih bersih). <strong>Gunakan bentuk kedua untuk perhitungan diskriminan.</strong>
+  </div>
+
+  <!-- Animasi 1: m-plane (M6-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi \(1\;\text{---}\) Akar \(m\) di Bidang Kompleks: \(m^2 + (b-1)m + c = 0\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m6cvMPlane" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Koefisien <strong>b</strong> — <span class="ctrl-val" id="m6vb2">3.00</span></label>
+          <input type="range" id="m6slb2" min="-4" max="6" step="0.05" value="3.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Koefisien <strong>c</strong> — <span class="ctrl-val" id="m6vc2">2.00</span></label>
+          <input type="range" id="m6slc2" min="-12" max="12" step="0.1" value="2.0">
+        </div>
+      </div>
+      <div id="m6MPlaneInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Bidang kompleks <em>m</em>: sumbu horizontal = Re(m), vertikal = Im(m). Dua akar <code>m₁, m₂</code> ditandai. <strong>Tanda Re(m) → behavior x<sup>m</sup> saat x → ∞:</strong> Re(m) &gt; 0 = solusi tumbuh; Re(m) &lt; 0 = meluruh; Re(m) = 0 = osilasi pure dalam ln x. Stability boundaries: garis Re(m) = 0 (kuning).
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 2: Toggle Substitusi t = ln x (M6-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 2 — Substitusi t = ln x: Cauchy → Koefisien Konstan (Toggle)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m6cvSubst" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
+            Tampilkan dalam:
+            <button type="button" onclick="window.m6ToggleSubst()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+              <span id="m6_subst_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
+                <span id="m6_subst_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
+              </span>
+              <span id="m6_subst_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">\(x\)-domain: \(y(x)\), kurva tidak periodik</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="m6SubstInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> <strong>Trick utama Euler-Cauchy:</strong> dengan substitusi t = ln x, PD <code>x²y'' + bxy' + cy = 0</code> menjadi <code>Y'' + (b−1)Y' + cY = 0</code>, koefisien konstan! Toggle: domain <strong>x</strong> (kurva <em>tidak</em> periodik, periode "stretching") vs domain <strong>t = ln x</strong> (kurva <em>periodik tetap</em>, sin/cos murni). Pilih kasus kompleks (b=1, c=4) untuk lihat efek paling dramatis: di x-domain kurva osilasi ke kanan makin lebar, di t-domain ia osilasi konstan.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Persamaan Karakteristik dalam m: Substitusi y = x m</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
@@ -3298,6 +3350,32 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong style="color:var(--cyan)">✓ Solusi Khusus:   \(y(x) = x^3 \cdot [3 \cdot \cos(2 \cdot \ln x) + 8 \cdot \sin(2 \cdot \ln\) x)]</strong>
   </div>
 
+  <!-- Animasi 3: Euler-Cauchy Solver (M6-specific, REAL solver via y=x^m) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 3 — Solver Euler-Cauchy: <code>x²y'' + bxy' + cy = 0</code> (closed-form via y=x<sup>m</sup>)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m6cvCauchy" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Koefisien <strong>b</strong> — <span class="ctrl-val" id="m6vb">1.00</span></label>
+          <input type="range" id="m6slb" min="-4" max="6" step="0.05" value="1.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Koefisien <strong>c</strong> — <span class="ctrl-val" id="m6vc">−4.00</span></label>
+          <input type="range" id="m6slc" min="-12" max="12" step="0.1" value="-4.0">
+        </div>
+        <button class="btn-anim" id="m6btnCauchy" onclick="window.m6ToggleCauchy()">⏸ PAUSE</button>
+      </div>
+      <div id="m6CauchyInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Kurva = solusi <em>\(y(x)\)</em> dari PD Euler-Cauchy <code>x²y'' + b·x·y' + c·y = 0</code> dengan IVP <code>y(1)=1, y'(1)=0</code> di interval <code>x ∈ (0.1, 10)</code>. Substitusi y = x<sup>m</sup> menghasilkan persamaan karakteristik <code>m² + (b−1)m + c = 0</code> dengan diskriminan D = (b−1)² − 4c. Warna: <strong style="color:var(--amber)">amber = D &gt; 0 (real berbeda)</strong>, <strong style="color:#a855f7">violet = D = 0 (real berulang, ada term ln x)</strong>, <strong style="color:var(--cyan)">cyan = D &lt; 0 (kompleks → osilasi log scale)</strong>.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Kasus 3 — Akar Kompleks Konjugat (D &amp;lt; 0)</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
@@ -3363,6 +3441,34 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="info-box reveal">
     <strong>Penerapan praktis:</strong> Saat diberi PD Euler-Cauchy dengan dua solusi calon (dari teman/sumber berbeda), Wronskian membuktikan apakah keduanya membentuk basis. Misalnya: <code>y₁ = x², y₂ = x² ln x</code> → <code>W = x²·(2x ln x + x) − x² ln x · 2x = x³ ≠ 0</code>. Independen, basis valid. Sebaliknya <code>y₁ = x², y₂ = 5x²</code> → <code>W = x²·10x − 5x²·2x = 0</code>. Bukan basis.
+  </div>
+
+  <!-- Animasi 4: Bentuk Solusi Fundamental Euler-Cauchy (Radio, M6-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 4 — Bentuk Solusi Fundamental Euler-Cauchy: Tiga Kasus Akar</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m6cvBasis" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih kasus akar persamaan karakteristik (radio):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m6_basis_radio" id="m6_b1" checked onchange="window.m6SetBasis('distinct')" style="display:none;">
+            <label for="m6_b1" class="m6-basis-lbl" data-c="distinct" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">🔵 D &gt; 0: x<sup>m₁</sup>, x<sup>m₂</sup> ✓</label>
+            <input type="radio" name="m6_basis_radio" id="m6_b2" onchange="window.m6SetBasis('repeated')" style="display:none;">
+            <label for="m6_b2" class="m6-basis-lbl" data-c="repeated" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🟣 D = 0: x<sup>m</sup>, x<sup>m</sup>·ln(x)</label>
+            <input type="radio" name="m6_basis_radio" id="m6_b3" onchange="window.m6SetBasis('complex')" style="display:none;">
+            <label for="m6_b3" class="m6-basis-lbl" data-c="complex" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🔶 D &lt; 0: x<sup>α</sup>·cos(β ln x), x<sup>α</sup>·sin(β ln x)</label>
+          </div>
+        </div>
+      </div>
+      <div id="m6BasisInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Setiap kasus akar memberi <em>basis solusi fundamental</em> yang berbeda. <strong>D &gt; 0</strong>: dua pangkat berbeda x<sup>m₁</sup>, x<sup>m₂</sup>. <strong>D = 0</strong>: pangkat tunggal + suku ln x (lambda repeated multiplicity). <strong>D &lt; 0</strong>: x<sup>α</sup> dengan osilasi cos/sin di skala log. Plot y₁(x), y₂(x), dan y(x) = y₁ + y₂. Wronskian non-zero ⇒ basis valid (independensi linier).
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Independensi Linier &amp;amp; Wronskian: Kapan Solusi Membentuk Basis?</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
@@ -3510,123 +3616,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Pola Universal:</strong> Setiap kali <em>koordinat fisik bersifat radial</em> (jarak dari pusat) atau <em>variabel multiplikatif</em> (harga, capital, ukuran), persamaan Euler-Cauchy muncul secara alami. Tiga kasus akar (D &gt; 0, D = 0, D &lt; 0) memberikan tiga karakter respons yang berbeda, pangkat polinomial, polinomial-logaritmik, dan polinomial-osilasi. Itulah keindahan: satu kerangka matematika menyatukan masalah-masalah engineering dan ekonomi yang tampak sangat berbeda.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi &amp;amp; Aplikasi Industri: Mengapa Euler-Cauchy Penting</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Tiga Kasus Euler-Cauchy Live</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 6 — Persamaan Euler-Cauchy</strong>: (1) <strong>Solver Euler-Cauchy real</strong> via substitusi y = x<sup>m</sup>, (2) <strong>akar m</strong> di bidang kompleks dengan stability boundaries, (3) <strong>toggle Substitusi t = ln x</strong> mengubah Cauchy → koefisien konstan, (4) <strong>radio Bentuk Solusi Fundamental</strong> (x<sup>m</sup>, x<sup>m</sup>·ln x, x<sup>α</sup>·cos(β ln x)), (5) <strong>dropdown aplikasi industri</strong> (pipa, balok radial, kapasitor silindris).</p>
-
-  <!-- Animasi 1: Euler-Cauchy Solver (M6-specific, REAL solver via y=x^m) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Solver Euler-Cauchy: <code>x²y'' + bxy' + cy = 0</code> (closed-form via y=x<sup>m</sup>)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m6cvCauchy" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Koefisien <strong>b</strong> — <span class="ctrl-val" id="m6vb">1.00</span></label>
-          <input type="range" id="m6slb" min="-4" max="6" step="0.05" value="1.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Koefisien <strong>c</strong> — <span class="ctrl-val" id="m6vc">−4.00</span></label>
-          <input type="range" id="m6slc" min="-12" max="12" step="0.1" value="-4.0">
-        </div>
-        <button class="btn-anim" id="m6btnCauchy" onclick="window.m6ToggleCauchy()">⏸ PAUSE</button>
-      </div>
-      <div id="m6CauchyInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Kurva = solusi <em>\(y(x)\)</em> dari PD Euler-Cauchy <code>x²y'' + b·x·y' + c·y = 0</code> dengan IVP <code>y(1)=1, y'(1)=0</code> di interval <code>x ∈ (0.1, 10)</code>. Substitusi y = x<sup>m</sup> menghasilkan persamaan karakteristik <code>m² + (b−1)m + c = 0</code> dengan diskriminan D = (b−1)² − 4c. Warna: <strong style="color:var(--amber)">amber = D &gt; 0 (real berbeda)</strong>, <strong style="color:#a855f7">violet = D = 0 (real berulang, ada term ln x)</strong>, <strong style="color:var(--cyan)">cyan = D &lt; 0 (kompleks → osilasi log scale)</strong>.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: m-plane (M6-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi \(2\;\text{---}\) Akar \(m\) di Bidang Kompleks: \(m^2 + (b-1)m + c = 0\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m6cvMPlane" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Koefisien <strong>b</strong> — <span class="ctrl-val" id="m6vb2">3.00</span></label>
-          <input type="range" id="m6slb2" min="-4" max="6" step="0.05" value="3.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Koefisien <strong>c</strong> — <span class="ctrl-val" id="m6vc2">2.00</span></label>
-          <input type="range" id="m6slc2" min="-12" max="12" step="0.1" value="2.0">
-        </div>
-      </div>
-      <div id="m6MPlaneInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Bidang kompleks <em>m</em>: sumbu horizontal = Re(m), vertikal = Im(m). Dua akar <code>m₁, m₂</code> ditandai. <strong>Tanda Re(m) → behavior x<sup>m</sup> saat x → ∞:</strong> Re(m) &gt; 0 = solusi tumbuh; Re(m) &lt; 0 = meluruh; Re(m) = 0 = osilasi pure dalam ln x. Stability boundaries: garis Re(m) = 0 (kuning).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Toggle Substitusi t = ln x (M6-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — Substitusi t = ln x: Cauchy → Koefisien Konstan (Toggle)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m6cvSubst" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
-            Tampilkan dalam:
-            <button type="button" onclick="window.m6ToggleSubst()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-              <span id="m6_subst_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
-                <span id="m6_subst_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
-              </span>
-              <span id="m6_subst_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">\(x\)-domain: \(y(x)\), kurva tidak periodik</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div id="m6SubstInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> <strong>Trick utama Euler-Cauchy:</strong> dengan substitusi t = ln x, PD <code>x²y'' + bxy' + cy = 0</code> menjadi <code>Y'' + (b−1)Y' + cY = 0</code>, koefisien konstan! Toggle: domain <strong>x</strong> (kurva <em>tidak</em> periodik, periode "stretching") vs domain <strong>t = ln x</strong> (kurva <em>periodik tetap</em>, sin/cos murni). Pilih kasus kompleks (b=1, c=4) untuk lihat efek paling dramatis: di x-domain kurva osilasi ke kanan makin lebar, di t-domain ia osilasi konstan.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Bentuk Solusi Fundamental Euler-Cauchy (Radio, M6-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Bentuk Solusi Fundamental Euler-Cauchy: Tiga Kasus Akar</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m6cvBasis" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih kasus akar persamaan karakteristik (radio):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m6_basis_radio" id="m6_b1" checked onchange="window.m6SetBasis('distinct')" style="display:none;">
-            <label for="m6_b1" class="m6-basis-lbl" data-c="distinct" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">🔵 D &gt; 0: x<sup>m₁</sup>, x<sup>m₂</sup> ✓</label>
-            <input type="radio" name="m6_basis_radio" id="m6_b2" onchange="window.m6SetBasis('repeated')" style="display:none;">
-            <label for="m6_b2" class="m6-basis-lbl" data-c="repeated" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🟣 D = 0: x<sup>m</sup>, x<sup>m</sup>·ln(x)</label>
-            <input type="radio" name="m6_basis_radio" id="m6_b3" onchange="window.m6SetBasis('complex')" style="display:none;">
-            <label for="m6_b3" class="m6-basis-lbl" data-c="complex" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🔶 D &lt; 0: x<sup>α</sup>·cos(β ln x), x<sup>α</sup>·sin(β ln x)</label>
-          </div>
-        </div>
-      </div>
-      <div id="m6BasisInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Setiap kasus akar memberi <em>basis solusi fundamental</em> yang berbeda. <strong>D &gt; 0</strong>: dua pangkat berbeda x<sup>m₁</sup>, x<sup>m₂</sup>. <strong>D = 0</strong>: pangkat tunggal + suku ln x (lambda repeated multiplicity). <strong>D &lt; 0</strong>: x<sup>α</sup> dengan osilasi cos/sin di skala log. Plot y₁(x), y₂(x), dan y(x) = y₁ + y₂. Wronskian non-zero ⇒ basis valid (independensi linier).
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 5: Dropdown (Topic-specific) + Signal Trace 1000 samples -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3654,15 +3643,14 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Tiga Kasus Euler-Cauchy Live</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi &amp;amp; Aplikasi Industri: Mengapa Euler-Cauchy Penting</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Aplikasi Industri &amp; Komputasi Python</h2>
   <p class="section-desc reveal">Sebelum mengerjakan tugas, pelajari bagaimana persamaan Euler-Cauchy muncul di tiga aplikasi engineering klasik (konduksi panas radial, defleksi balok tirus, tegangan pipa bertekanan), lalu praktekkan menyelesaikannya secara <em>simbolik</em> dengan SymPy dan secara <em>numerik</em> dengan SciPy via substitusi \(x = e^{t}\).</p>
 
@@ -3875,7 +3863,7 @@ plt.<span class="fn">show</span>()
     Untuk validasi IVP, gunakan <code>dsolve(ode, y(x), ics={y(1):5, y(x).diff(x).subs(x,1):1})</code>, pada Contoh 3.4 hasilnya <code>(5 − 19·ln x)·x⁴</code>, sesuai penyelesaian manual di atas.
   </p>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Industri &amp;amp; Komputasi Python</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Industri &amp;amp; Komputasi Python</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 
@@ -4005,7 +3993,7 @@ plt.<span class="fn">show</span>()
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 6:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 6:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.2);border-left:4px solid var(--cyan);border-radius:12px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px">
@@ -4222,7 +4210,7 @@ plt.<span class="fn">show</span>()
       Koefisien <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">a = 1</code> &nbsp;|&nbsp;
       <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">b = −2</code> &nbsp;|&nbsp;
       <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">c = −4</code><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Persamaan karakteristik: <code>m(m−1) − 2m − 4 = 0</code> ⟺ <code>m² − 3m − 4 = 0</code> → akar m₁ = 4, m₂ = −1. Solusi: <code>y(x) = −0.2·x⁴ + 2.2/x</code>. Gunakan PD ini sebagai sistem referensi C1–C5 (soal khusus akan menyebut PD lain). Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 10</strong> untuk contoh kode Python.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Persamaan karakteristik: <code>m(m−1) − 2m − 4 = 0</code> ⟺ <code>m² − 3m − 4 = 0</code> → akar m₁ = 4, m₂ = −1. Solusi: <code>y(x) = −0.2·x⁴ + 2.2/x</code>. Gunakan PD ini sebagai sistem referensi C1–C5 (soal khusus akan menyebut PD lain). Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 09</strong> untuk contoh kode Python.</span>
     </div>
 
     <!-- COMP 1 — Akar terbesar dari persamaan karakteristik Euler-Cauchy -->
@@ -4500,7 +4488,7 @@ plt.<span class="fn">show</span>()
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

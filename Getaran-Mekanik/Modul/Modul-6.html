@@ -2507,7 +2507,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-dmf">Transmissibility</a>
   <a href="#m-resonansi">Rotating Unbalance</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-isolasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2595,8 +2594,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2764,6 +2763,40 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Interpretasi Fisik 3 Zona:</strong> (1) <strong>r &lt; 1</strong>: Massa "ikut" pondasi, X ≈ Y (rigid coupling). (2) <strong>r = 1</strong>: Resonansi, X ≫ Y (amplifikasi besar). (3) <strong>\(r\) &gt; \(\sqrt{2}\)</strong>: Massa "diam" relatif, X &lt; Y (isolasi efektif). Inilah mengapa untuk meredam gempa pada gedung, atau gangguan jalanan pada kabin mobil, kita harus <em>menurunkan \(\omega _n\) sistem</em> agar r operasi &gt; √2.
   </div>
 
+  <!-- Animasi 1: BASE MOTION LIVE -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi \(1\;\text{---}\) Base Motion Live: Pondasi Bergerak \(y(t)\) Menggerakkan Massa</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvPhysics" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Rasio Frekuensi r = ω/ωₙ — preset push buttons — <span class="ctrl-val" id="v_rp">0.80</span></label>
+          <input type="hidden" id="sl_rp" value="0.8">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="rp-pbtn" onclick="setBaseR(0.5)" data-r="0.5" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">r=0.5 (T<sub>d</sub>~1, ikut)</button>
+            <button class="rp-pbtn" onclick="setBaseR(0.8)" data-r="0.8" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid #0ea5e9;background:#0ea5e9;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(14,165,233,.6);transform:scale(1.05);transition:all .15s;">r=0.8 ✓</button>
+            <button class="rp-pbtn" onclick="setBaseR(1.0)" data-r="1.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.10);color:#ef4444;">r=1 RESONANSI</button>
+            <button class="rp-pbtn" onclick="setBaseR(1.41)" data-r="1.41" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">r=√2 crossover</button>
+            <button class="rp-pbtn" onclick="setBaseR(3.0)" data-r="3.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">r=3 (isolasi)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zp">0.10</span></label>
+          <input type="range" id="sl_zp" min="0.02" max="0.5" step="0.01" value="0.10">
+        </div>
+        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
+      </div>
+      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Pondasi (kotak abu-abu di bawah) bergerak harmonik <strong>\(y(t) = Y \cdot \sin(\omega t)\)</strong>. Pegas + peredam menghubungkan pondasi ke massa M. Massa merespon dengan x(t) = \(X \cdot \sin(\omega t - \varphi)\), dengan <strong>\(X = T_{d} \cdot Y\)</strong>. Bar cyan: amplitudo pondasi Y. Bar ungu: amplitudo massa X.<br>
+        <strong>Coba:</strong> (1) <strong>r = 0.5</strong>, massa "ikut" pondasi (X ≈ Y, T<sub>d</sub> ≈ 1, rigid coupling). (2) <strong>r = 1</strong> (resonansi), massa bergerak <em>jauh lebih banyak</em> dari pondasi! (3) <strong>\(r = \sqrt{2} \approx 1.41\)</strong>, crossover, T<sub>d</sub> = 1 untuk semua ζ. (4) <strong>r = 3</strong>, massa hampir diam relatif lantai (T<sub>d</sub> &lt; 0.2, isolasi efektif!).
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Base Motion: Saat Pondasi yang Bergerak</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2841,6 +2874,30 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <div>
       <h4>Bahaya Suspensi Mobil di Kecepatan Sedang</h4>
       <p>Suspensi mobil dirancang dengan ωₙ ≈ 8–12 rad/s (1.3–2 Hz). Saat melalui jalan bergelombang dengan <em>panjang gelombang</em> sekitar 5–10 m pada kecepatan 30–50 km/jam, frekuensi eksitasi mendekati ωₙ, penumpang merasakan amplifikasi getaran (tergetar parah). Solusi: percepat (r &gt; √2) atau perlambat (r &lt; 1). Inilah mengapa engineer suspensi merancang shock absorber dengan ζ ≈ 0.3, untuk meredam puncak resonansi tanpa mengorbankan isolasi di kecepatan tinggi.</p>
+    </div>
+  </div>
+
+  <!-- Animasi 2: T_d Sweep — Build Curve Transmissibility -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi \(2\;\text{---}\) Sweep \(T_{d}(r,\zeta ):\) Bangun Kurva Transmissibility &amp; Lihat Crossover \(r=\sqrt{2}\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvIso" height="360"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_ri">0.10</span></label>
+          <input type="range" id="sl_ri" min="0.02" max="0.5" step="0.01" value="0.10">
+        </div>
+        <button class="btn-anim" id="btnIso" onclick="runTdSweep()">▶ START SWEEP</button>
+        <button class="btn-anim" onclick="resetTdSweep()" style="background:rgba(168,85,247,.15);color:var(--violet);border-color:rgba(168,85,247,.3)">↺ RESET</button>
+      </div>
+      <div id="isoInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Tekan <strong>▶ START SWEEP</strong>, frekuensi naik dari r=0 ke r=4 dalam 10 detik. Atas: visualisasi pondasi & massa real-time. Bawah: kurva T<sub>d</sub>(r) yang sedang dibangun titik demi titik.<br>
+        <strong>Amati:</strong> (1) Saat r mendekati 1, T<sub>d</sub> melonjak ke ~1/(2ζ). (2) Pada <strong>\(r = \sqrt{2} \approx 1.414\)</strong>, T<sub>d</sub> turun tepat ke 1 (titik crossover marker hijau), <em>untuk semua nilai ζ</em>. (3) Untuk r &gt; √2, T<sub>d</sub> &lt; 1: massa bergerak lebih sedikit dari pondasi. (4) Coba ζ rendah (0.05) lalu ζ tinggi (0.3): puncak resonansi turun, tapi penurunan setelah crossover lebih lambat (paradox redaman).
+      </div>
     </div>
   </div>
 
@@ -2928,6 +2985,69 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>ISO 1940 Balance Quality:</strong> Standar internasional untuk batas residual unbalance <strong>\(e \cdot \omega =\) const</strong>. Grade umum: G6.3 (mesin pertanian, 6.3 mm/s), G2.5 (motor industri, 2.5 mm/s), G1.0 (turbin, 1 mm/s), G0.4 (gyroscope presisi, 0.4 mm/s). Engineer rotor bekerja keras menjaga m₀·e di bawah ambang ini agar \(X \cdot M\)/(m₀·e) tetap diam meski ω besar.
   </div>
 
+  <!-- Animasi 3: ROTATING UNBALANCE LIVE -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 3 — Rotating Unbalance Live: Rotor Eksentrik &amp; Gaya Sentrifugal</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSweep" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Rasio Frekuensi r = ω/ωₙ — <span class="ctrl-val" id="v_zs">1.00</span></label>
+          <input type="range" id="sl_zs" min="0.1" max="3.5" step="0.02" value="1.00">
+        </div>
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zsd">0.10</span></label>
+          <input type="range" id="sl_zsd" min="0.02" max="0.5" step="0.01" value="0.10">
+        </div>
+        <button class="btn-anim" id="btnSweep" onclick="toggleRotor()">⏸ PAUSE</button>
+      </div>
+      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Rotor (lingkaran biru) berputar pada kecepatan \(\omega\). Massa eksentrik <strong>m₀</strong> (titik merah) di radius e dari pusat menghasilkan gaya sentrifugal <strong>\(F = m_0 \cdot e \cdot \omega ^2\)</strong>. Frame mesin (kotak ungu) merespon dengan amplitudo <strong>\(X = R \cdot m_0e/M\)</strong>, dengan R = \(r^2\)/√[(1−\(r^2\))²+(2ζr)²].<br>
+        <strong>Amati:</strong> (1) <strong>r → 0</strong>, rotor lambat, F kecil, mesin hampir diam (R → 0). (2) <strong>r = 1</strong> (resonansi), R = 1/(2ζ), getaran ekstrem! (3) <strong>r ≫ 1</strong>, meski F = m₀·e·ω² besar, mesin "diam" pada amplitudo asimptotik <strong>X = m₀e/M</strong> (R → 1). Inilah strategi <em>supercritical operation</em> untuk turbin.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 4: R(r,ζ) Curve — Rotating Unbalance Magnification Factor -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 4 — Faktor Pembesaran R(r,ζ) Rotating Unbalance — Asymptote R→1</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvHPB" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Geser Operasi r = ω/ωₙ — <span class="ctrl-val" id="v_zh">1.00</span></label>
+          <input type="range" id="sl_zh" min="0.1" max="4.0" step="0.02" value="1.00">
+        </div>
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Rasio Redaman ζ, radio group — <span class="ctrl-val" id="v_line">0.10</span></label>
+          <input type="hidden" id="sl_line" value="0.10">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="run_zeta_radio" id="run_z_r1" onchange="setRunZeta(0.05)" style="display:none;">
+            <label for="run_z_r1" class="run-z-rlbl" data-z="0.05" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(220,38,38,.4);background:rgba(220,38,38,.10);color:#dc2626;">ζ=0.05 (resonansi tajam)</label>
+            <input type="radio" name="run_zeta_radio" id="run_z_r2" checked onchange="setRunZeta(0.10)" style="display:none;">
+            <label for="run_z_r2" class="run-z-rlbl" data-z="0.10" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">ζ=0.10 ✓</label>
+            <input type="radio" name="run_zeta_radio" id="run_z_r3" onchange="setRunZeta(0.20)" style="display:none;">
+            <label for="run_z_r3" class="run-z-rlbl" data-z="0.20" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">ζ=0.20 (sedang)</label>
+            <input type="radio" name="run_zeta_radio" id="run_z_r4" onchange="setRunZeta(0.40)" style="display:none;">
+            <label for="run_z_r4" class="run-z-rlbl" data-z="0.40" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">ζ=0.40 (heavy)</label>
+          </div>
+        </div>
+      </div>
+      <div id="hpbInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Plot menampilkan <strong>\(R(r,\zeta ) = X \cdot M/(m_0 \cdot e)\)</strong>, faktor pembesaran rotating unbalance untuk 4 nilai ζ berbeda. Garis hijau putus-putus = asymptote <strong>R = 1</strong> (limit fundamental saat r→∞).<br>
+        <strong>Amati:</strong> (1) <strong>r → 0</strong>: R → 0 (gaya sentrifugal kecil). (2) Puncak R berada di <strong>\(r = 1/\sqrt{1-2\zeta ^2}\)</strong>, sedikit <em>di atas</em> 1 (kebalikan dari DMF biasa!). (3) Saat r → ∞, semua kurva ζ konvergen ke R = 1, artinya X → m₀e/M tidak peduli ζ. (4) Geser slider r untuk lihat operating point berpindah; perhatikan bagaimana <em>menambah ζ</em> hanya berguna di sekitar r=1, di r besar tidak banyak berbeda.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Rotating Unbalance: Gaya Sentrifugal Harmonik</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -2981,168 +3101,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Base Motion &amp; Rotating Unbalance</h2>
-  <p class="section-desc reveal">Lima animasi untuk Pertemuan 6 (Base Motion + Rotating Unbalance): (1) Base motion live dengan <strong>preset push button</strong> r, (2) rotating unbalance live dengan slider, (3) sweep T<sub>d</sub>(r,ζ) build kurva, (4) R(r,ζ) curve dengan <strong>radio group</strong> ζ preset, dan (5) <strong>4 jenis balancing rotor</strong> dengan <strong>dropdown</strong> (Static, Two-plane Dynamic, Multi-plane, Field). Geser, tekan, pilih, eksplorasi!</p>
-
-  <!-- Animasi 1: BASE MOTION LIVE -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi \(1\;\text{---}\) Base Motion Live: Pondasi Bergerak \(y(t)\) Menggerakkan Massa</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvPhysics" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Rasio Frekuensi r = ω/ωₙ — preset push buttons — <span class="ctrl-val" id="v_rp">0.80</span></label>
-          <input type="hidden" id="sl_rp" value="0.8">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="rp-pbtn" onclick="setBaseR(0.5)" data-r="0.5" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">r=0.5 (T<sub>d</sub>~1, ikut)</button>
-            <button class="rp-pbtn" onclick="setBaseR(0.8)" data-r="0.8" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid #0ea5e9;background:#0ea5e9;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(14,165,233,.6);transform:scale(1.05);transition:all .15s;">r=0.8 ✓</button>
-            <button class="rp-pbtn" onclick="setBaseR(1.0)" data-r="1.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.10);color:#ef4444;">r=1 RESONANSI</button>
-            <button class="rp-pbtn" onclick="setBaseR(1.41)" data-r="1.41" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">r=√2 crossover</button>
-            <button class="rp-pbtn" onclick="setBaseR(3.0)" data-r="3.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">r=3 (isolasi)</button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zp">0.10</span></label>
-          <input type="range" id="sl_zp" min="0.02" max="0.5" step="0.01" value="0.10">
-        </div>
-        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
-      </div>
-      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Pondasi (kotak abu-abu di bawah) bergerak harmonik <strong>\(y(t) = Y \cdot \sin(\omega t)\)</strong>. Pegas + peredam menghubungkan pondasi ke massa M. Massa merespon dengan x(t) = \(X \cdot \sin(\omega t - \varphi)\), dengan <strong>\(X = T_{d} \cdot Y\)</strong>. Bar cyan: amplitudo pondasi Y. Bar ungu: amplitudo massa X.<br>
-        <strong>Coba:</strong> (1) <strong>r = 0.5</strong>, massa "ikut" pondasi (X ≈ Y, T<sub>d</sub> ≈ 1, rigid coupling). (2) <strong>r = 1</strong> (resonansi), massa bergerak <em>jauh lebih banyak</em> dari pondasi! (3) <strong>\(r = \sqrt{2} \approx 1.41\)</strong>, crossover, T<sub>d</sub> = 1 untuk semua ζ. (4) <strong>r = 3</strong>, massa hampir diam relatif lantai (T<sub>d</sub> &lt; 0.2, isolasi efektif!).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: ROTATING UNBALANCE LIVE -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Rotating Unbalance Live: Rotor Eksentrik &amp; Gaya Sentrifugal</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSweep" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Rasio Frekuensi r = ω/ωₙ — <span class="ctrl-val" id="v_zs">1.00</span></label>
-          <input type="range" id="sl_zs" min="0.1" max="3.5" step="0.02" value="1.00">
-        </div>
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zsd">0.10</span></label>
-          <input type="range" id="sl_zsd" min="0.02" max="0.5" step="0.01" value="0.10">
-        </div>
-        <button class="btn-anim" id="btnSweep" onclick="toggleRotor()">⏸ PAUSE</button>
-      </div>
-      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Rotor (lingkaran biru) berputar pada kecepatan \(\omega\). Massa eksentrik <strong>m₀</strong> (titik merah) di radius e dari pusat menghasilkan gaya sentrifugal <strong>\(F = m_0 \cdot e \cdot \omega ^2\)</strong>. Frame mesin (kotak ungu) merespon dengan amplitudo <strong>\(X = R \cdot m_0e/M\)</strong>, dengan R = \(r^2\)/√[(1−\(r^2\))²+(2ζr)²].<br>
-        <strong>Amati:</strong> (1) <strong>r → 0</strong>, rotor lambat, F kecil, mesin hampir diam (R → 0). (2) <strong>r = 1</strong> (resonansi), R = 1/(2ζ), getaran ekstrem! (3) <strong>r ≫ 1</strong>, meski F = m₀·e·ω² besar, mesin "diam" pada amplitudo asimptotik <strong>X = m₀e/M</strong> (R → 1). Inilah strategi <em>supercritical operation</em> untuk turbin.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: T_d Sweep — Build Curve Transmissibility -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi \(3\;\text{---}\) Sweep \(T_{d}(r,\zeta ):\) Bangun Kurva Transmissibility &amp; Lihat Crossover \(r=\sqrt{2}\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvIso" height="360"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_ri">0.10</span></label>
-          <input type="range" id="sl_ri" min="0.02" max="0.5" step="0.01" value="0.10">
-        </div>
-        <button class="btn-anim" id="btnIso" onclick="runTdSweep()">▶ START SWEEP</button>
-        <button class="btn-anim" onclick="resetTdSweep()" style="background:rgba(168,85,247,.15);color:var(--violet);border-color:rgba(168,85,247,.3)">↺ RESET</button>
-      </div>
-      <div id="isoInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Tekan <strong>▶ START SWEEP</strong>, frekuensi naik dari r=0 ke r=4 dalam 10 detik. Atas: visualisasi pondasi & massa real-time. Bawah: kurva T<sub>d</sub>(r) yang sedang dibangun titik demi titik.<br>
-        <strong>Amati:</strong> (1) Saat r mendekati 1, T<sub>d</sub> melonjak ke ~1/(2ζ). (2) Pada <strong>\(r = \sqrt{2} \approx 1.414\)</strong>, T<sub>d</sub> turun tepat ke 1 (titik crossover marker hijau), <em>untuk semua nilai ζ</em>. (3) Untuk r &gt; √2, T<sub>d</sub> &lt; 1: massa bergerak lebih sedikit dari pondasi. (4) Coba ζ rendah (0.05) lalu ζ tinggi (0.3): puncak resonansi turun, tapi penurunan setelah crossover lebih lambat (paradox redaman).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: R(r,ζ) Curve — Rotating Unbalance Magnification Factor -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Faktor Pembesaran R(r,ζ) Rotating Unbalance — Asymptote R→1</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvHPB" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Geser Operasi r = ω/ωₙ — <span class="ctrl-val" id="v_zh">1.00</span></label>
-          <input type="range" id="sl_zh" min="0.1" max="4.0" step="0.02" value="1.00">
-        </div>
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Rasio Redaman ζ, radio group — <span class="ctrl-val" id="v_line">0.10</span></label>
-          <input type="hidden" id="sl_line" value="0.10">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="run_zeta_radio" id="run_z_r1" onchange="setRunZeta(0.05)" style="display:none;">
-            <label for="run_z_r1" class="run-z-rlbl" data-z="0.05" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(220,38,38,.4);background:rgba(220,38,38,.10);color:#dc2626;">ζ=0.05 (resonansi tajam)</label>
-            <input type="radio" name="run_zeta_radio" id="run_z_r2" checked onchange="setRunZeta(0.10)" style="display:none;">
-            <label for="run_z_r2" class="run-z-rlbl" data-z="0.10" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">ζ=0.10 ✓</label>
-            <input type="radio" name="run_zeta_radio" id="run_z_r3" onchange="setRunZeta(0.20)" style="display:none;">
-            <label for="run_z_r3" class="run-z-rlbl" data-z="0.20" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">ζ=0.20 (sedang)</label>
-            <input type="radio" name="run_zeta_radio" id="run_z_r4" onchange="setRunZeta(0.40)" style="display:none;">
-            <label for="run_z_r4" class="run-z-rlbl" data-z="0.40" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">ζ=0.40 (heavy)</label>
-          </div>
-        </div>
-      </div>
-      <div id="hpbInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Plot menampilkan <strong>\(R(r,\zeta ) = X \cdot M/(m_0 \cdot e)\)</strong>, faktor pembesaran rotating unbalance untuk 4 nilai ζ berbeda. Garis hijau putus-putus = asymptote <strong>R = 1</strong> (limit fundamental saat r→∞).<br>
-        <strong>Amati:</strong> (1) <strong>r → 0</strong>: R → 0 (gaya sentrifugal kecil). (2) Puncak R berada di <strong>\(r = 1/\sqrt{1-2\zeta ^2}\)</strong>, sedikit <em>di atas</em> 1 (kebalikan dari DMF biasa!). (3) Saat r → ∞, semua kurva ζ konvergen ke R = 1, artinya X → m₀e/M tidak peduli ζ. (4) Geser slider r untuk lihat operating point berpindah; perhatikan bagaimana <em>menambah ζ</em> hanya berguna di sekitar r=1, di r besar tidak banyak berbeda.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Rotor Balancing Types Dropdown -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Empat Jenis Balancing Rotor: Static, Two-Plane, Multi-Plane, Field</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvBalance" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih Jenis Balancing (Dropdown):</label>
-          <select id="sl_balance_type" onchange="setBalanceType(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="static">⚖️ Static Balancing (Single-Plane), disk tipis L/D&lt;0.5</option>
-            <option value="twoplane">⚖️⚖️ Two-Plane Dynamic Balancing, rotor sedang L/D ~1-3</option>
-            <option value="multiplane">🌀 Multi-Plane (Modal) Balancing, rotor flexible L/D&gt;3</option>
-            <option value="field">🔧 Field/On-Site Balancing, sensor accelerometer real-time</option>
-          </select>
-        </div>
-      </div>
-      <div id="balanceInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Pilih jenis balancing dari dropdown. Animasi menampilkan visualisasi rotor dengan unbalance dan strategi koreksi.<br>
-        <strong>Standar industri:</strong> ISO 1940-1 (rigid rotor: G grades), ISO 21940-12 (flexible rotor), ISO 21940-21 (field balancing). Pemilihan: Static (cocok L/D&lt;0.5, disk grinding), Two-plane (~1-3, motor armature), Multi-plane (&gt;3, turbine), Field (tanpa bongkar mesin, pakai vibration analyzer).
-      </div>
-    </div>
-  </div>
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Base Motion &amp;amp; Rotating Unbalance</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — APLIKASI INDUSTRI: BASE MOTION & ROTATING UNBALANCE ═══ -->
+<!-- ═══ BAGIAN 06 — APLIKASI INDUSTRI: BASE MOTION & ROTATING UNBALANCE ═══ -->
 <hr class="divider">
 <div class="section" id="m-isolasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Aplikasi Industri:<br>Strategi Desain untuk 2 Kasus</h2>
   <p class="section-desc reveal">Pertemuan 6 mengalir langsung ke <strong>desain praktis</strong>. Dua kasus eksitasi memerlukan strategi berbeda: <strong>base motion</strong> butuh isolator dengan ωₙ rendah agar r &gt; √2 (massa diam relatif terhadap pondasi); <strong>rotating unbalance</strong> butuh balance presisi + massa M besar agar amplitudo asimptotik m₀·e/M kecil. Bagian ini memberikan workflow desain dan checklist industri. Gambar 5 mengilustrasikan gagasan ini. Hubungan ini dirangkum dalam Persamaan (5) di bawah.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3228,13 +3190,40 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Aturan Cepat untuk Insinyur Lapangan:</strong> Untuk <strong>base motion</strong>: targetkan r ≥ 3 untuk isolasi 90% (T<sub>d</sub> ≈ 0.10). Untuk <strong>rotating unbalance</strong>: jalankan supercritical (r ≥ 2) dengan inertia block M ≥ 5× massa rotor. Estimasi defleksi statik δ<sub>st</sub> = g/ωₙ²: untuk ω<sub>n,iso</sub> = 6 rad/s, δ<sub>st</sub> ≈ 273 mm, lalu pakai air spring; untuk ωₙ = 30 rad/s, δ<sub>st</sub> ≈ 11 mm, silakan pakai rubber/coil composite.
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Industri: Strategi Desain untuk 2 Kasus</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <!-- Animasi 5: Rotor Balancing Types Dropdown -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 5 — Empat Jenis Balancing Rotor: Static, Two-Plane, Multi-Plane, Field</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvBalance" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih Jenis Balancing (Dropdown):</label>
+          <select id="sl_balance_type" onchange="setBalanceType(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="static">⚖️ Static Balancing (Single-Plane), disk tipis L/D&lt;0.5</option>
+            <option value="twoplane">⚖️⚖️ Two-Plane Dynamic Balancing, rotor sedang L/D ~1-3</option>
+            <option value="multiplane">🌀 Multi-Plane (Modal) Balancing, rotor flexible L/D&gt;3</option>
+            <option value="field">🔧 Field/On-Site Balancing, sensor accelerometer real-time</option>
+          </select>
+        </div>
+      </div>
+      <div id="balanceInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Pilih jenis balancing dari dropdown. Animasi menampilkan visualisasi rotor dengan unbalance dan strategi koreksi.<br>
+        <strong>Standar industri:</strong> ISO 1940-1 (rigid rotor: G grades), ISO 21940-12 (flexible rotor), ISO 21940-21 (field balancing). Pemilihan: Static (cocok L/D&lt;0.5, disk grinding), Two-plane (~1-3, motor armature), Multi-plane (&gt;3, turbine), Field (tanpa bongkar mesin, pakai vibration analyzer).
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi Industri: Strategi Desain untuk 2 Kasus</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat Cell Python berikut mengimplementasikan konsep kunci Pertemuan 6: <strong>Setup parameter base motion + transmissibility</strong> (Cell 1), <strong>Plot kurva T<sub>d</sub>(r,ζ) untuk base motion</strong> (Cell 2), <strong>Faktor pembesaran R rotating unbalance</strong> (Cell 3), dan <strong>Simulasi run-up turbin dengan ode integration</strong> (Cell 4). Semua langsung runnable di Jupyter VS Code.</p>
 
@@ -3467,7 +3456,7 @@ ax2.<span class="fn">legend</span>(); ax2.<span class="fn">grid</span>(alpha=<sp
 plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3589,7 +3578,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 6</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3801,7 +3790,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
       <code style="font-family:'JetBrains Mono',monospace;color:var(--amber)">e = 0.15 m</code>,
       <code style="font-family:'JetBrains Mono',monospace;color:var(--amber)">k = 120000 N/m</code>,
       <code style="font-family:'JetBrains Mono',monospace;color:var(--amber)">ζ = 0.08</code><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini sesuai konteks soal. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 08</strong> untuk contoh kode Python.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini sesuai konteks soal. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 07</strong> untuk contoh kode Python.</span>
     </div>
 
     <!-- COMP 1 -->
@@ -4079,7 +4068,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

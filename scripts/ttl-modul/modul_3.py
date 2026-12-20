@@ -170,7 +170,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-energi">Daya &amp; Efisiensi</a>
   <a href="#m-transfer">Transfer Daya</a>
   <a href="#m-kabel">Kabel DC</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -276,7 +275,7 @@ def materi():
         ["Pengisi daya EV 400 V", "400 V", "50 kW", "125 A", "3,2 Ω"],
     ])
     isi += kotak("info-box", "<strong>📜 Sedikit Sejarah:</strong> Georg Simon Ohm menerbitkan hubungan tegangan–arus–resistansi pada 1827 dan sempat dicemooh, sampai Royal Society menganugerahinya Copley Medal pada 1841. Gustav Kirchhoff, saat masih mahasiswa pada 1845, merumuskan dua hukum jaringan yang menyusul di Bagian 03. Kedua hukum ini cukup untuk menyelesaikan seluruh rangkaian resistif, dan tetap menjadi dasar perangkat lunak analisis aliran daya yang dipakai di Pertemuan 15.")
-    isi += kotak("tip-box", "💡 <strong>Cara Membaca Modul Ini:</strong> Bagian 01–03 adalah alat: hukum Ohm, seri–paralel, dan Kirchhoff. Bagian 04–06 memakainya pada persoalan tenaga: rugi dan efisiensi, sumber nyata dan transfer daya, serta kabel DC. Setiap persamaan diberi nomor dan dipakai lagi di animasi (Bagian 07), cell Python (Bagian 08), dan tugas.")
+    isi += kotak("tip-box", "💡 <strong>Cara Membaca Modul Ini:</strong> Bagian 01–03 adalah alat: hukum Ohm, seri–paralel, dan Kirchhoff. Bagian 04–06 memakainya pada persoalan tenaga: rugi dan efisiensi, sumber nyata dan transfer daya, serta kabel DC. Setiap persamaan diberi nomor dan dipakai lagi di animasi pada bagiannya masing-masing, cell Python (Bagian 07), dan tugas.")
     m += bagian(1, "m-ohm", "Hukum Ohm,<br>Daya, dan Energi",
                 "Jaringan DC dengan satu sumber adalah laboratorium paling sederhana untuk memahami tenaga listrik: tidak ada fasa, tidak ada reaktansi, hanya tegangan, arus, resistansi, dan daya. Semua perhitungan modul ini dan Modul 4 dibangun dari dua hubungan: hukum Ohm pada Persamaan (1) dan daya pada Persamaan (2). Gambar 1 memperlihatkan rangkaian dasarnya.",
                 isi, "HUKUM OHM DAN DAYA")
@@ -306,6 +305,10 @@ def materi():
         ["(4 Ω seri 12 Ω) ‖ 6 Ω", ind(16 * 6 / 22, 3) + " Ω", ind(48 / (16 * 6 / 22), 3) + " A", ind(48 * 48 / (16 * 6 / 22), 1) + " W"],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> resistor yang sama memberi daya total yang sangat berbeda tergantung susunannya, dari 105 W (seri) sampai 1152 W (paralel). Sumber 48 V yang sama 'melihat' beban yang berbeda. Saat merancang rangkaian pemanas atau lampu, susunan menentukan daya total sekaligus arus yang harus disediakan sumber dan kabelnya.")
+    isi += anim_panel(1, "cyan", r"Jaringan Seri–Paralel: Reduksi, Arus, dan Tegangan \(R_1 + (R_2 \parallel R_3)\)", "cvSeriParalel",
+                     [("sl_sp_v", "v_sp_v", "Tegangan sumber V (V)", 12, 96, 1, 48, "48"), ("sl_sp_r1", "v_sp_r1", "R₁ seri (Ω)", 0.5, 20, 0.5, 4, "4.0"), ("sl_sp_r2", "v_sp_r2", "R₂ paralel (Ω)", 1, 40, 0.5, 12, "12.0"), ("sl_sp_r3", "v_sp_r3", "R₃ paralel (Ω)", 1, 40, 0.5, 6, "6.0")],
+                     "btnSeriParalel", "toggleSeriParalel", "seriParalelInfo",
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Titik-titik bergerak menggambarkan arus; makin rapat, makin besar arusnya. Readout menunjukkan hasil reduksi dan pemeriksaan KCL/KVL.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Memperkecil R₃ menarik lebih banyak arus ke cabangnya</strong> dan memperkecil R<sub>par</sub>, sehingga arus total naik dan tegangan pada R₁ ikut naik. (2) V₁ + V<sub>par</sub> selalu sama dengan V (KVL) dan I₂ + I₃ selalu sama dengan I (KCL). (3) Soal C12 memakai jaringan ini.")
     m += bagian(2, "m-seriparalel", "Hubungan Seri<br>dan Paralel",
                 "Beban di dunia nyata jarang sendirian: pemanas, lampu, dan motor dipasang paralel pada rel yang sama, dan kabel menuju mereka seri dengan bebannya. Dua aturan penggabungan pada Persamaan (3) dan (4) memungkinkan jaringan apa pun direduksi menjadi satu resistor ekuivalen, lalu dibuka kembali untuk mendapatkan arus dan tegangan setiap elemen. Gambar 2 membandingkan keduanya.",
                 isi, "SERI DAN PARALEL")
@@ -382,6 +385,14 @@ def materi():
     isi += tabel(["Arus beban (A)", "V terminal (V)", "P beban (W)", "P rugi dalam (W)", "Efisiensi"],
                  [[f"{i}", ind(E_BAT - i * R_BAT, 2), ind((E_BAT - i * R_BAT) * i, 1), ind(i * i * R_BAT, 1), ind((E_BAT - i * R_BAT) / E_BAT * 100, 1) + "%"] for i in [10, 30, 60, 126, 200]])
     isi += kotak("tip-box", f"💡 <strong>Membaca Tabel di Atas:</strong> baterai 12,6 V/{ind(R_BAT, 2)} Ω memberi daya terbesar pada 126 A, tetapi efisiensinya tinggal 50% dan separuh energi memanaskan baterai. Pada 30 A efisiensi 88%; itulah wilayah kerja yang wajar. Soal C11 dan C15 memakai kedua sudut pandang ini: daya maksimum dan efisiensi.")
+    isi += anim_panel(2, "amber", r"Transfer Daya Maksimum dan Efisiensi terhadap \(R_L\)", "cvTransfer",
+                      [("sl_td_e", "v_td_e", "Ggl sumber E (V)", 6, 48, 1, 24, "24"), ("sl_td_r", "v_td_r", "Hambatan dalam r (Ω)", 0.1, 3, 0.05, 1.0, "1.00")],
+                      "btnTransfer", "toggleTransfer", "transferInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva hijau adalah daya beban, kurva jingga putus-putus efisiensi, sumbu mendatar R<sub>L</sub> dalam kelipatan r; titik-titik menyapu R<sub>L</sub> dari kecil ke besar.<br>Amati: (1) <strong style=\"color:var(--amber)\">Daya memuncak tepat di R<sub>L</sub> = r</strong> dengan nilai E²/4r, dan efisiensi di sana 50%. (2) Memperkecil r menaikkan puncak daya dengan cepat (∝ 1/r). (3) Di R<sub>L</sub> = 4r efisiensi sudah 80% walau daya tinggal 64% dari puncak; sistem tenaga memilih wilayah ini. Soal C11 dan C15.")
+    isi += anim_panel(3, "pink", r"Sumber Nyata: Tegangan Terminal dan Daya terhadap Arus \(V_t = E - Ir\)", "cvSumber",
+                      [("sl_sn_e", "v_sn_e", "Ggl E (V)", 6, 60, 0.2, 12.6, "12.6"), ("sl_sn_r", "v_sn_r", "Hambatan dalam r (Ω)", 0.005, 0.5, 0.005, 0.05, "0.050"), ("sl_sn_imax", "v_sn_imax", "Rentang arus tampilan (A)", 20, 400, 10, 120, "120")],
+                      "btnSumber", "toggleSumber", "sumberInfo",
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Garis biru adalah tegangan terminal yang turun linear terhadap arus; kurva hijau putus-putus adalah daya yang diterima beban.<br>Amati: (1) <strong style=\"color:var(--pink)\">Memperbesar r membuat garis tegangan lebih curam</strong>; sumber 'lemah' cepat kehilangan tegangan. (2) Daya beban memuncak di I = E/2r (setengah arus hubung singkat), titik yang sama dengan R<sub>L</sub> = r. (3) Readout menampilkan arus hubung singkat E/r, angka yang menentukan sekring di dekat baterai. Soal C8.")
     m += bagian(5, "m-transfer", "Sumber Nyata dan<br>Transfer Daya Maksimum",
                 "Setiap sumber punya hambatan dalam, sehingga tegangan terminalnya turun saat dibebani dan sebagian daya hilang di dalam sumber itu sendiri. Dari sini lahir dua hasil penting: tegangan terminal pada Persamaan (8) dan teorema transfer daya maksimum pada Persamaan (9), yang sekaligus menunjukkan mengapa sistem tenaga tidak pernah dioperasikan pada titik daya maksimum. Gambar 5 memperlihatkan kedua kurvanya.",
                 isi, "SUMBER NYATA DAN TRANSFER DAYA")
@@ -403,33 +414,16 @@ def materi():
     isi += tabel(["Kabel Cu", "R pergi-pulang 30 m", "ΔV pada 25 A", "ΔV (%)", "Rugi (W)", "Memenuhi 3%?"],
                  [[f"{A} mm²", ind(2 * RHO_CU * 30 / A, 4) + " Ω", ind(2 * RHO_CU * 30 * 25 / A, 2) + " V", ind(2 * RHO_CU * 30 * 25 / A / 48 * 100, 2), ind(25 * 2 * RHO_CU * 30 * 25 / A, 1), "✓" if 2 * RHO_CU * 30 * 25 / A <= 1.44 else "✗"] for A in [4, 6, 10, 16, 25, 35]])
     isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> saat memasang mesin bertenaga DC (bor, pompa, kompresor 48 V di bengkel bertenaga surya) atau pengisi daya, dua pertanyaan menentukan: berapa arusnya dan berapa jauh dari sumber. Tabel di atas menunjukkan bahwa memindahkan beban 30 m jauhnya mengubah kabel dari 6 mm² menjadi 25 mm². Mendekatkan sumber, menaikkan tegangan, atau memperbesar kabel adalah tiga cara yang selalu tersedia.")
+    isi += anim_panel(4, "green", r"Jatuh Tegangan Kabel DC dan Pemilihan Penampang \(\Delta V = I\rho\,2L/A\)", "cvKabel",
+                      [("sl_kb_i", "v_kb_i", "Arus beban I (A)", 5, 100, 1, 25, "25"), ("sl_kb_l", "v_kb_l", "Panjang satu arah L (m)", 5, 100, 1, 30, "30"), ("sl_kb_b", "v_kb_b", "Batas jatuh tegangan (%)", 1, 8, 0.5, 3, "3.0")],
+                      "btnKabel", "toggleKabel", "kabelInfo",
+                      "<strong>📊 Cara Membaca Animasi 4:</strong> Setiap batang adalah jatuh tegangan untuk satu ukuran kabel tembaga standar pada sistem 48 V; batang merah melampaui batas, hijau adalah ukuran terkecil yang memenuhi.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan panjang menggandakan jatuh tegangan</strong>, dan penampang yang diperlukan ikut berlipat. (2) Batas 3% pada 48 V hanya 1,44 V, sangat ketat dibanding pada 400 V. (3) Readout memberi penampang minimum hasil Persamaan (10); soal C10 dan C13 memakainya.")
+    isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> pada Animasi 4 atur 25 A, 30 m, batas 3%: kabel yang dipilih harus 25 mm², sesuai Bagian 06. Naikkan batas ke 5% dan lihat kabel mana yang kini cukup. Lalu pada Animasi 2 cari R<sub>L</sub> yang memberi efisiensi 90% dan bandingkan dayanya dengan puncak.")
     m += bagian(6, "m-kabel", "Kabel DC: Jatuh Tegangan<br>dan Pemilihan Penampang",
                 "Semua hukum di atas bertemu pada satu keputusan praktis: seberapa tebal kabel dari sumber ke beban. Kabel adalah resistor seri dengan beban; ia menjatuhkan tegangan dan membuang daya, dan keduanya berbanding lurus dengan panjang serta berbanding terbalik dengan penampang. Persamaan (10) menghitung jatuh tegangan dan penampang minimum. Gambar 6 membandingkan dua penampang untuk beban yang sama.",
                 isi, "KABEL DC")
 
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Jaringan Seri–Paralel: Reduksi, Arus, dan Tegangan \(R_1 + (R_2 \parallel R_3)\)", "cvSeriParalel",
-                     [("sl_sp_v", "v_sp_v", "Tegangan sumber V (V)", 12, 96, 1, 48, "48"), ("sl_sp_r1", "v_sp_r1", "R₁ seri (Ω)", 0.5, 20, 0.5, 4, "4.0"), ("sl_sp_r2", "v_sp_r2", "R₂ paralel (Ω)", 1, 40, 0.5, 12, "12.0"), ("sl_sp_r3", "v_sp_r3", "R₃ paralel (Ω)", 1, 40, 0.5, 6, "6.0")],
-                     "btnSeriParalel", "toggleSeriParalel", "seriParalelInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Titik-titik bergerak menggambarkan arus; makin rapat, makin besar arusnya. Readout menunjukkan hasil reduksi dan pemeriksaan KCL/KVL.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Memperkecil R₃ menarik lebih banyak arus ke cabangnya</strong> dan memperkecil R<sub>par</sub>, sehingga arus total naik dan tegangan pada R₁ ikut naik. (2) V₁ + V<sub>par</sub> selalu sama dengan V (KVL) dan I₂ + I₃ selalu sama dengan I (KCL). (3) Soal C12 memakai jaringan ini.")
-    isi += anim_panel(2, "amber", r"Transfer Daya Maksimum dan Efisiensi terhadap \(R_L\)", "cvTransfer",
-                      [("sl_td_e", "v_td_e", "Ggl sumber E (V)", 6, 48, 1, 24, "24"), ("sl_td_r", "v_td_r", "Hambatan dalam r (Ω)", 0.1, 3, 0.05, 1.0, "1.00")],
-                      "btnTransfer", "toggleTransfer", "transferInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva hijau adalah daya beban, kurva jingga putus-putus efisiensi, sumbu mendatar R<sub>L</sub> dalam kelipatan r; titik-titik menyapu R<sub>L</sub> dari kecil ke besar.<br>Amati: (1) <strong style=\"color:var(--amber)\">Daya memuncak tepat di R<sub>L</sub> = r</strong> dengan nilai E²/4r, dan efisiensi di sana 50%. (2) Memperkecil r menaikkan puncak daya dengan cepat (∝ 1/r). (3) Di R<sub>L</sub> = 4r efisiensi sudah 80% walau daya tinggal 64% dari puncak; sistem tenaga memilih wilayah ini. Soal C11 dan C15.")
-    isi += anim_panel(3, "green", r"Jatuh Tegangan Kabel DC dan Pemilihan Penampang \(\Delta V = I\rho\,2L/A\)", "cvKabel",
-                      [("sl_kb_i", "v_kb_i", "Arus beban I (A)", 5, 100, 1, 25, "25"), ("sl_kb_l", "v_kb_l", "Panjang satu arah L (m)", 5, 100, 1, 30, "30"), ("sl_kb_b", "v_kb_b", "Batas jatuh tegangan (%)", 1, 8, 0.5, 3, "3.0")],
-                      "btnKabel", "toggleKabel", "kabelInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Setiap batang adalah jatuh tegangan untuk satu ukuran kabel tembaga standar pada sistem 48 V; batang merah melampaui batas, hijau adalah ukuran terkecil yang memenuhi.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan panjang menggandakan jatuh tegangan</strong>, dan penampang yang diperlukan ikut berlipat. (2) Batas 3% pada 48 V hanya 1,44 V, sangat ketat dibanding pada 400 V. (3) Readout memberi penampang minimum hasil Persamaan (10); soal C10 dan C13 memakainya.")
-    isi += anim_panel(4, "pink", r"Sumber Nyata: Tegangan Terminal dan Daya terhadap Arus \(V_t = E - Ir\)", "cvSumber",
-                      [("sl_sn_e", "v_sn_e", "Ggl E (V)", 6, 60, 0.2, 12.6, "12.6"), ("sl_sn_r", "v_sn_r", "Hambatan dalam r (Ω)", 0.005, 0.5, 0.005, 0.05, "0.050"), ("sl_sn_imax", "v_sn_imax", "Rentang arus tampilan (A)", 20, 400, 10, 120, "120")],
-                      "btnSumber", "toggleSumber", "sumberInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Garis biru adalah tegangan terminal yang turun linear terhadap arus; kurva hijau putus-putus adalah daya yang diterima beban.<br>Amati: (1) <strong style=\"color:var(--pink)\">Memperbesar r membuat garis tegangan lebih curam</strong>; sumber 'lemah' cepat kehilangan tegangan. (2) Daya beban memuncak di I = E/2r (setengah arus hubung singkat), titik yang sama dengan R<sub>L</sub> = r. (3) Readout menampilkan arus hubung singkat E/r, angka yang menentukan sekring di dekat baterai. Soal C8.")
-    isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> pada Animasi 3 atur 25 A, 30 m, batas 3%: kabel yang dipilih harus 25 mm², sesuai Bagian 06. Naikkan batas ke 5% dan lihat kabel mana yang kini cukup. Lalu pada Animasi 2 cari R<sub>L</sub> yang memberi efisiensi 90% dan bandingkan dayanya dengan puncak.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Jaringan DC",
-                "Geser parameter dan amati langsung bagaimana arus terbagi di jaringan seri–paralel, di mana daya beban memuncak dan berapa efisiensinya, bagaimana panjang dan penampang kabel menentukan jatuh tegangan, serta bagaimana sumber nyata melemah saat dibebani. Empat animasi ini menghubungkan Persamaan (1)–(10) dengan keputusan rancangan yang nyata.",
-                isi, "ANIMASI")
-
-    # 08 — python
+    # 07 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code> dan <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; cetak dengan angka desimal secukupnya dan jangan membulatkan di tengah perhitungan.")
     isi += kode("Cell 1 — Hukum Ohm, Daya, Energi, dan Sumber Nyata", '''import numpy as np
 
@@ -502,7 +496,7 @@ for A in [6, 16, 25]:
     dV = 2 * rho_Cu * L * I / A
     print(f"{A:3.0f} mm^2: dV = {dV:.4f} V ({dV/V_sistem*100:.2f} %), rugi = {I*dV:.2f} W, eta = {V_sistem*I/(V_sistem*I+I*dV)*100:.3f} %")''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan angka di Bagian 03–06: I = {ind(I_REF, 3)} A pada jaringan contoh, P<sub>maks</sub> = 144 W untuk sumber 24 V/1 Ω, dan kabel 25 mm² untuk 25 A sejauh 30 m. Cell 2–4 memuat pola penyelesaian soal Hard C11–C15; pahami langkahnya, jangan hanya menyalin angkanya.")
-    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut adalah fondasi kode untuk mengerjakan tugas. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya. Setiap perhitungan diberi nomor persamaan yang dipakainya supaya dapat ditelusuri kembali ke materi.",
                 isi, "IMPLEMENTASI PYTHON")
 

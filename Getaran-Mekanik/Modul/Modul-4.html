@@ -2512,7 +2512,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-dmf">DMF</a>
   <a href="#m-resonansi">Resonansi</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-isolasi">Isolasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2600,8 +2599,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">25</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2763,6 +2762,65 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Kenapa transien tidak boleh diabaikan?</strong> Pada mesin yang start/stop berkali-kali (misal kompresor udara), setiap kali start sistem melewati fase transien. Jika \(\zeta\) kecil dan \(r \approx 1\) saat start-up, amplitudo puncak sesaat bisa melebihi amplitudo steady-state; inilah momen paling berbahaya untuk fatigue baut dan bantalan.
   </div>
 
+  <!-- Animasi 1: Response Time -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 1 — Gaya Eksitasi vs Respons Steady-State dalam Domain Waktu</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvResp" height="240"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Rasio frekuensi r = ω/ωₙ — <span class="ctrl-val" id="v_r">0.80</span></label>
+          <input type="range" id="sl_r" min="0.1" max="2.0" step="0.05" value="0.8">
+        </div>
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zr">0.15</span></label>
+          <input type="range" id="sl_zr" min="0.01" max="0.7" step="0.01" value="0.15">
+        </div>
+        <button class="btn-anim" id="btnResp" onclick="toggleResp()">⏸ PAUSE</button>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
+        <span style="color:#f97316">── Gaya eksitasi \(F(t) = F_0\sin(\omega t)\)</span>
+        <span style="color:#0ea5e9">── Respons steady-state \(x(t) = X \sin(\omega t-\phi )\)</span>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Grafik Ini:</strong> Kurva amber = gaya eksitasi \(F(t)\) (normalisasi); kurva cyan = respons perpindahan \(x(t)\) steady-state. Perhatikan pergeseran fase: respons tertinggal \(\varphi\) dari eksitasi.<br>
+        Amati: \((1)\) Saat \(r \to 0: \varphi \approx 0^\circ\), artinya dua kurva hampir sefase, amplitudo respons \(\approx X_{st}. (2)\) Saat \(r = 1: \varphi = 90^\circ\;\text{---}\) respons tertinggal seperempat siklus, amplitudo besar. \((3)\) Saat \(r \gg 1: \varphi \to 180^\circ\), artinya respons berlawanan fase, amplitudo kecil.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 2: Transien + Steady build-up -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 2 — Build-Up Respons (Transien + Steady-State) dengan RK4</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvBuild" height="260"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Rasio frekuensi r — <span class="ctrl-val" id="v_rb">0.95</span></label>
+          <input type="range" id="sl_rb" min="0.3" max="1.8" step="0.02" value="0.95">
+        </div>
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zb">0.08</span></label>
+          <input type="range" id="sl_zb" min="0.02" max="0.5" step="0.01" value="0.08">
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
+        <span style="color:#00e09e">── Respons total x(t) = transien + steady-state</span>
+        <span style="color:rgba(239,68,68,.55)">-- Amplop steady-state ±X</span>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Grafik Ini:</strong> Dihitung dengan metode numerik Runge-Kutta orde 4 (RK4), metode yang sama yang digunakan di Jupyter Notebook (lihat Bagian 07 Cell 3). Sumbu X = waktu (0 hingga 30 s). Amplop merah putus-putus = nilai steady-state teoritis \(\pm X\).<br>
+        Amati: (1) Di awal (\(t\) kecil), respons berosilasi tidak beraturan; ini fase transien. \((2)\) Secara bertahap, amplitudo "menyesuaikan diri" ke nilai steady-state (amplop merah). \((3)\) Semakin kecil \(\zeta,\) semakin lama transien berlangsung sebelum mencapai steady-state. (4) Saat \(r \approx 1\) dan \(\zeta\) kecil, awal respons bisa jauh melampaui amplop steady-state — inilah kondisi berbahaya saat mesin dinyalakan.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Solusi Lengkap: Transien + Steady-State</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2822,6 +2880,53 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
+  <!-- Animasi 3: DMF Curve -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 3 — Kurva DMF dan Sudut Fase vs Rasio Frekuensi r</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvDMF" height="280"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ₁ — <span class="ctrl-val" id="v_z1">0.05</span></label>
+          <input type="range" id="sl_z1" min="0.02" max="0.8" step="0.01" value="0.05">
+        </div>
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ₂ — <span class="ctrl-val" id="v_z2">0.20</span></label>
+          <input type="range" id="sl_z2" min="0.02" max="0.8" step="0.01" value="0.20">
+        </div>
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ₃ — <span class="ctrl-val" id="v_z3">0.50</span></label>
+          <input type="range" id="sl_z3" min="0.02" max="0.8" step="0.01" value="0.50">
+        </div>
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Tandai titik r — preset push buttons — <span class="ctrl-val" id="v_rmark">0.90</span></label>
+          <input type="hidden" id="sl_rmark" value="0.9">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="rm-pbtn" onclick="setRMark(0.3)" data-r="0.3" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">r=0.3 (kaku)</button>
+            <button class="rm-pbtn" onclick="setRMark(0.9)" data-r="0.9" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid #0ea5e9;background:#0ea5e9;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(14,165,233,.6);transform:scale(1.05);transition:all .15s;">r=0.9 ✓</button>
+            <button class="rm-pbtn" onclick="setRMark(1.0)" data-r="1.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.10);color:#ef4444;">r=1.0 RESONANSI</button>
+            <button class="rm-pbtn" onclick="setRMark(1.41)" data-r="1.41" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">r=√2 (batas)</button>
+            <button class="rm-pbtn" onclick="setRMark(2.0)" data-r="2.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">r=2 (isolasi)</button>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
+        <span style="color:#0ea5e9">── ζ₁ DMF (cyan)</span>
+        <span style="color:#f97316">── ζ₂ DMF (amber)</span>
+        <span style="color:#ef4444">── ζ₃ DMF (pink)</span>
+        <span style="color:rgba(255,255,255,.35)">┄ Fase φ(ζ₂), skala kanan 0–180°</span>
+      </div>
+      <div id="dmfInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Grafik Ini:</strong> Sumbu X = \(r\) (rasio frekuensi \(\omega/\omega_n\), dari 0 hingga 2.5). Sumbu Y kiri = DMF (amplifikasi amplitudo). Garis merah putus-putus di \(r=1\) menandai resonansi. Garis hijau di \(r=\sqrt{2}\) menandai batas isolasi transmissibility.<br>
+        Amati: \((1)\) Semakin kecil \(\zeta,\) puncak DMF semakin tinggi dan tajam. \((2)\) Semua kurva bertemu di \(\text{DMF}=1\) saat \(r=0\) (statis). \((3)\) Saat \(r \gg 1,\) semua kurva mendekati \(0\;\text{---}\) massa tidak bergerak mengikuti gaya frekuensi tinggi. \((4)\) Garis putus-putus (fase \(\varphi\)) naik dari \(0^\circ\) ke \(180^\circ\) — laju kenaikan paling cepat di dekat resonansi.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Dynamic Magnification Factor (DMF)</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
 
@@ -2867,6 +2972,33 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="info-box reveal">
     <strong>Kasus Nyata, Jembatan Tacoma Narrows (1940):</strong> Jembatan suspensi sepanjang 853 m runtuh akibat angin 67 km/jam yang menginduksi getaran torsi pada frekuensi mendekati frekuensi natural jembatan. Ini bukan resonansi biasa, melainkan <em>flutter</em> (aeroelastic instability), tapi prinsip amplifikasi dinamisnya sama. Peristiwa ini mengubah cara insinyur merancang struktur fleksibel selamanya.
+  </div>
+
+  <!-- Animasi 4: Famous Resonance Disasters Dropdown -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 4 — Famous Resonance Disasters: Tacoma, Millennium, F-14, Helicopter</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvDisaster" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih Skenario Resonansi (Dropdown):</label>
+          <select id="sl_disaster" onchange="setDisaster(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="tacoma">🌉 Tacoma Narrows Bridge (1940), Aeroelastic Flutter</option>
+            <option value="millennium">🚶 Millennium Bridge London (2000), Synchronous Lateral</option>
+            <option value="f14">✈️ F-14 Tomcat, Wing Flutter Mach 0.95</option>
+            <option value="helicopter">🚁 Helicopter, Ground Resonance Lead-Lag</option>
+          </select>
+        </div>
+      </div>
+      <div id="disasterInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Pilih kasus resonansi dari dropdown, animasi menggambar progresif build-up amplitudo getaran dari kondisi awal kecil hingga divergent (puncak runtuh). Empat kasus klasik vibration engineering yang wajib diketahui.<br>
+        <strong>Pelajaran:</strong> (1) Setiap kasus punya mekanisme unik (vortex shedding, sinkronisasi pejalan kaki, transonic flutter, ground coupling). (2) Pencegahan: tuning frekuensi natural jauh dari ω eksitasi, tambah damping, redesign geometri. (3) Standar industri (FAA, MIL-HDBK, ISO 10137) sekarang mensyaratkan analisis resonansi sebelum sertifikasi. (4) Contoh sukses pasca-Tacoma: Akashi Kaikyo Bridge (1998) yang dilengkapi dengan TMD multi-mode.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Resonansi: Kondisi &amp;amp; Penanganan</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
@@ -2922,188 +3054,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Getaran Paksa</h2>
-  <p class="section-desc reveal">Lima animasi untuk eksplorasi DMF, sudut fase, respons waktu, transmissibility, dan kegagalan resonansi industri: (1) kurva DMF dengan <strong>preset push button</strong> r marker, (2) gaya vs respons steady-state real-time, (3) build-up transien + steady RK4, (4) transmissibility dengan <strong>radio group</strong> ζ preset, dan (5) <strong>Famous Resonance Disasters</strong> dengan <strong>dropdown</strong> (Tacoma, Millennium, F-14, Helicopter). Geser, tekan, pilih, eksplorasi!</p>
-
-  <!-- Animasi 1: DMF Curve -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Kurva DMF dan Sudut Fase vs Rasio Frekuensi r</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvDMF" height="280"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ₁ — <span class="ctrl-val" id="v_z1">0.05</span></label>
-          <input type="range" id="sl_z1" min="0.02" max="0.8" step="0.01" value="0.05">
-        </div>
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ₂ — <span class="ctrl-val" id="v_z2">0.20</span></label>
-          <input type="range" id="sl_z2" min="0.02" max="0.8" step="0.01" value="0.20">
-        </div>
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ₃ — <span class="ctrl-val" id="v_z3">0.50</span></label>
-          <input type="range" id="sl_z3" min="0.02" max="0.8" step="0.01" value="0.50">
-        </div>
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Tandai titik r — preset push buttons — <span class="ctrl-val" id="v_rmark">0.90</span></label>
-          <input type="hidden" id="sl_rmark" value="0.9">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="rm-pbtn" onclick="setRMark(0.3)" data-r="0.3" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">r=0.3 (kaku)</button>
-            <button class="rm-pbtn" onclick="setRMark(0.9)" data-r="0.9" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid #0ea5e9;background:#0ea5e9;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(14,165,233,.6);transform:scale(1.05);transition:all .15s;">r=0.9 ✓</button>
-            <button class="rm-pbtn" onclick="setRMark(1.0)" data-r="1.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.10);color:#ef4444;">r=1.0 RESONANSI</button>
-            <button class="rm-pbtn" onclick="setRMark(1.41)" data-r="1.41" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">r=√2 (batas)</button>
-            <button class="rm-pbtn" onclick="setRMark(2.0)" data-r="2.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">r=2 (isolasi)</button>
-          </div>
-        </div>
-      </div>
-      <div style="margin-top:12px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
-        <span style="color:#0ea5e9">── ζ₁ DMF (cyan)</span>
-        <span style="color:#f97316">── ζ₂ DMF (amber)</span>
-        <span style="color:#ef4444">── ζ₃ DMF (pink)</span>
-        <span style="color:rgba(255,255,255,.35)">┄ Fase φ(ζ₂), skala kanan 0–180°</span>
-      </div>
-      <div id="dmfInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Grafik Ini:</strong> Sumbu X = \(r\) (rasio frekuensi \(\omega/\omega_n\), dari 0 hingga 2.5). Sumbu Y kiri = DMF (amplifikasi amplitudo). Garis merah putus-putus di \(r=1\) menandai resonansi. Garis hijau di \(r=\sqrt{2}\) menandai batas isolasi transmissibility.<br>
-        Amati: \((1)\) Semakin kecil \(\zeta,\) puncak DMF semakin tinggi dan tajam. \((2)\) Semua kurva bertemu di \(\text{DMF}=1\) saat \(r=0\) (statis). \((3)\) Saat \(r \gg 1,\) semua kurva mendekati \(0\;\text{---}\) massa tidak bergerak mengikuti gaya frekuensi tinggi. \((4)\) Garis putus-putus (fase \(\varphi\)) naik dari \(0^\circ\) ke \(180^\circ\) — laju kenaikan paling cepat di dekat resonansi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Response Time -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Gaya Eksitasi vs Respons Steady-State dalam Domain Waktu</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvResp" height="240"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Rasio frekuensi r = ω/ωₙ — <span class="ctrl-val" id="v_r">0.80</span></label>
-          <input type="range" id="sl_r" min="0.1" max="2.0" step="0.05" value="0.8">
-        </div>
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zr">0.15</span></label>
-          <input type="range" id="sl_zr" min="0.01" max="0.7" step="0.01" value="0.15">
-        </div>
-        <button class="btn-anim" id="btnResp" onclick="toggleResp()">⏸ PAUSE</button>
-      </div>
-      <div style="margin-top:10px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
-        <span style="color:#f97316">── Gaya eksitasi \(F(t) = F_0\sin(\omega t)\)</span>
-        <span style="color:#0ea5e9">── Respons steady-state \(x(t) = X \sin(\omega t-\phi )\)</span>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Grafik Ini:</strong> Kurva amber = gaya eksitasi \(F(t)\) (normalisasi); kurva cyan = respons perpindahan \(x(t)\) steady-state. Perhatikan pergeseran fase: respons tertinggal \(\varphi\) dari eksitasi.<br>
-        Amati: \((1)\) Saat \(r \to 0: \varphi \approx 0^\circ\), artinya dua kurva hampir sefase, amplitudo respons \(\approx X_{st}. (2)\) Saat \(r = 1: \varphi = 90^\circ\;\text{---}\) respons tertinggal seperempat siklus, amplitudo besar. \((3)\) Saat \(r \gg 1: \varphi \to 180^\circ\), artinya respons berlawanan fase, amplitudo kecil.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Transien + Steady build-up -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — Build-Up Respons (Transien + Steady-State) dengan RK4</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvBuild" height="260"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Rasio frekuensi r — <span class="ctrl-val" id="v_rb">0.95</span></label>
-          <input type="range" id="sl_rb" min="0.3" max="1.8" step="0.02" value="0.95">
-        </div>
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zb">0.08</span></label>
-          <input type="range" id="sl_zb" min="0.02" max="0.5" step="0.01" value="0.08">
-        </div>
-      </div>
-      <div style="margin-top:10px;display:flex;gap:20px;flex-wrap:wrap;font-size:12px;font-family:'JetBrains Mono',monospace">
-        <span style="color:#00e09e">── Respons total x(t) = transien + steady-state</span>
-        <span style="color:rgba(239,68,68,.55)">-- Amplop steady-state ±X</span>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Grafik Ini:</strong> Dihitung dengan metode numerik Runge-Kutta orde 4 (RK4), metode yang sama yang digunakan di Jupyter Notebook (lihat Bagian 08 Cell 3). Sumbu X = waktu (0 hingga 30 s). Amplop merah putus-putus = nilai steady-state teoritis \(\pm X\).<br>
-        Amati: (1) Di awal (\(t\) kecil), respons berosilasi tidak beraturan; ini fase transien. \((2)\) Secara bertahap, amplitudo "menyesuaikan diri" ke nilai steady-state (amplop merah). \((3)\) Semakin kecil \(\zeta,\) semakin lama transien berlangsung sebelum mencapai steady-state. (4) Saat \(r \approx 1\) dan \(\zeta\) kecil, awal respons bisa jauh melampaui amplop steady-state — inilah kondisi berbahaya saat mesin dinyalakan.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Transmissibility -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Kurva Transmissibility (Tᵣ) vs r: Efektivitas Isolasi Getaran</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvTrans" height="260"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih Skenario Komparasi 3 Isolator, radio group</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="trans_radio" id="tr_r1" checked onchange="setTransPreset(1)" style="display:none;">
-            <label for="tr_r1" class="tr-rlbl" data-p="1" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">Default: ζ=0.05/0.20/0.50 ✓</label>
-            <input type="radio" name="trans_radio" id="tr_r2" onchange="setTransPreset(2)" style="display:none;">
-            <label for="tr_r2" class="tr-rlbl" data-p="2" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">Industri: ζ=0.02/0.08/0.15</label>
-            <input type="radio" name="trans_radio" id="tr_r3" onchange="setTransPreset(3)" style="display:none;">
-            <label for="tr_r3" class="tr-rlbl" data-p="3" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">Heavy Damp: ζ=0.30/0.50/0.70</label>
-          </div>
-          <div style="margin-top:8px;font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace">
-            ζ₁=<span id="v_zt1" style="color:#0ea5e9">0.05</span> · ζ₂=<span id="v_zt2" style="color:#f97316">0.20</span> · ζ₃=<span id="v_zt3" style="color:#ef4444">0.50</span>
-            <input type="hidden" id="sl_zt1" value="0.05">
-            <input type="hidden" id="sl_zt2" value="0.20">
-            <input type="hidden" id="sl_zt3" value="0.50">
-          </div>
-        </div>
-      </div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Grafik Ini:</strong> Sumbu Y = Transmissibility \(T_r\) (rasio getaran yang diteruskan ke fondasi). Garis putus-putus horizontal = \(T_r = 1\) (batas). Garis hijau vertikal = \(r = \sqrt{2} \approx 1.414\).<br>
-        Interpretasi: (1) <strong style="color:var(--pink)">Area kiri \(r=\sqrt{2}\)</strong>: \(T_r &gt; 1\), semua isolator justru MEMPERBESAR getaran ke fondasi. (2) <strong style="color:var(--green)">Area kanan \(r=\sqrt{2}\)</strong>: \(T_r &lt; 1\), isolasi efektif, getaran berkurang sebelum mencapai fondasi. (3) Di area isolasi (\(r&gt;\sqrt{2}\)): kurva dengan \(\zeta\) LEBIH KECIL memberikan isolasi LEBIH BAIK. Ini berlawanan dengan intuisi, terlalu banyak redaman justru buruk untuk isolasi di frekuensi tinggi. (4) Kesimpulan desain: gunakan isolator lunak (\(k\) kecil → \(\omega_n\) kecil → \(r\) besar) dengan redaman cukup (\(\zeta \approx 0.1\text{–}0.15\)) untuk mesin berfrekuensi tinggi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Famous Resonance Disasters Dropdown -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Famous Resonance Disasters: Tacoma, Millennium, F-14, Helicopter</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvDisaster" height="300" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih Skenario Resonansi (Dropdown):</label>
-          <select id="sl_disaster" onchange="setDisaster(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="tacoma">🌉 Tacoma Narrows Bridge (1940), Aeroelastic Flutter</option>
-            <option value="millennium">🚶 Millennium Bridge London (2000), Synchronous Lateral</option>
-            <option value="f14">✈️ F-14 Tomcat, Wing Flutter Mach 0.95</option>
-            <option value="helicopter">🚁 Helicopter, Ground Resonance Lead-Lag</option>
-          </select>
-        </div>
-      </div>
-      <div id="disasterInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Pilih kasus resonansi dari dropdown, animasi menggambar progresif build-up amplitudo getaran dari kondisi awal kecil hingga divergent (puncak runtuh). Empat kasus klasik vibration engineering yang wajib diketahui.<br>
-        <strong>Pelajaran:</strong> (1) Setiap kasus punya mekanisme unik (vortex shedding, sinkronisasi pejalan kaki, transonic flutter, ground coupling). (2) Pencegahan: tuning frekuensi natural jauh dari ω eksitasi, tambah damping, redesign geometri. (3) Standar industri (FAA, MIL-HDBK, ISO 10137) sekarang mensyaratkan analisis resonansi sebelum sertifikasi. (4) Contoh sukses pasca-Tacoma: Akashi Kaikyo Bridge (1998) yang dilengkapi dengan TMD multi-mode.
-      </div>
-    </div>
-  </div>
-
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Getaran Paksa</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — ISOLASI GETARAN ═══ -->
+<!-- ═══ BAGIAN 06 — ISOLASI GETARAN ═══ -->
 <hr class="divider">
 <div class="section" id="m-isolasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Isolasi Getaran &amp;<br>Transmissibility</h2>
   <p class="section-desc reveal">Transmissibility (\(T_r\)) mengukur rasio gaya/perpindahan yang diteruskan ke fondasi terhadap gaya/perpindahan eksitasi. Nilai \(T_r &lt; 1\) berarti isolasi berhasil; nilai \(T_r &gt; 1\) berarti isolator justru memperburuk keadaan. Gambar 5 mengilustrasikan gagasan ini. Hubungan ini dirangkum dalam Persamaan (5) di bawah.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3165,13 +3119,47 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </table>
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Isolasi Getaran &amp;amp; Transmissibility</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <!-- Animasi 5: Transmissibility -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 5 — Kurva Transmissibility (Tᵣ) vs r: Efektivitas Isolasi Getaran</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvTrans" height="260"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih Skenario Komparasi 3 Isolator, radio group</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="trans_radio" id="tr_r1" checked onchange="setTransPreset(1)" style="display:none;">
+            <label for="tr_r1" class="tr-rlbl" data-p="1" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">Default: ζ=0.05/0.20/0.50 ✓</label>
+            <input type="radio" name="trans_radio" id="tr_r2" onchange="setTransPreset(2)" style="display:none;">
+            <label for="tr_r2" class="tr-rlbl" data-p="2" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">Industri: ζ=0.02/0.08/0.15</label>
+            <input type="radio" name="trans_radio" id="tr_r3" onchange="setTransPreset(3)" style="display:none;">
+            <label for="tr_r3" class="tr-rlbl" data-p="3" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">Heavy Damp: ζ=0.30/0.50/0.70</label>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace">
+            ζ₁=<span id="v_zt1" style="color:#0ea5e9">0.05</span> · ζ₂=<span id="v_zt2" style="color:#f97316">0.20</span> · ζ₃=<span id="v_zt3" style="color:#ef4444">0.50</span>
+            <input type="hidden" id="sl_zt1" value="0.05">
+            <input type="hidden" id="sl_zt2" value="0.20">
+            <input type="hidden" id="sl_zt3" value="0.50">
+          </div>
+        </div>
+      </div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Grafik Ini:</strong> Sumbu Y = Transmissibility \(T_r\) (rasio getaran yang diteruskan ke fondasi). Garis putus-putus horizontal = \(T_r = 1\) (batas). Garis hijau vertikal = \(r = \sqrt{2} \approx 1.414\).<br>
+        Interpretasi: (1) <strong style="color:var(--pink)">Area kiri \(r=\sqrt{2}\)</strong>: \(T_r &gt; 1\), semua isolator justru MEMPERBESAR getaran ke fondasi. (2) <strong style="color:var(--green)">Area kanan \(r=\sqrt{2}\)</strong>: \(T_r &lt; 1\), isolasi efektif, getaran berkurang sebelum mencapai fondasi. (3) Di area isolasi (\(r&gt;\sqrt{2}\)): kurva dengan \(\zeta\) LEBIH KECIL memberikan isolasi LEBIH BAIK. Ini berlawanan dengan intuisi, terlalu banyak redaman justru buruk untuk isolasi di frekuensi tinggi. (4) Kesimpulan desain: gunakan isolator lunak (\(k\) kecil → \(\omega_n\) kecil → \(r\) besar) dengan redaman cukup (\(\zeta \approx 0.1\text{–}0.15\)) untuk mesin berfrekuensi tinggi.
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Isolasi Getaran &amp;amp; Transmissibility</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>di Jupyter Notebook</h2>
   <p class="section-desc reveal">Berikut contoh kode Python yang dapat langsung dijalankan di Jupyter Notebook (VS Code). Setiap Cell dirancang untuk satu konsep spesifik. Salin ke notebook Anda dan eksplorasi!</p>
 
@@ -3333,7 +3321,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
         <span class="fn">print</span>(<span class="st">f"r minimum untuk Tr &lt; 0.3: {r_test:.3f}"</span>); <span class="kw">break</span></pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3455,7 +3443,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 4</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3660,7 +3648,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       Kekakuan <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">k = 2000 N/m</code> &nbsp;|&nbsp;
       Koefisien redaman <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">c = 40 Ns/m</code> &nbsp;|&nbsp;
       Gaya eksitasi <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">F₀ = 100 N</code><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini kecuali dinyatakan lain. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 08</strong> untuk contoh kode Python.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini kecuali dinyatakan lain. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 07</strong> untuk contoh kode Python.</span>
     </div>
 
     <!-- COMP 1 -->
@@ -3938,7 +3926,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input
@@ -6683,7 +6671,7 @@ function drawTrans(){
 (function(){['sl_zt1','sl_zt2','sl_zt3'].forEach(id=>{const s=document.getElementById(id); if(s) s.addEventListener('input',drawTrans);});})();
 setTimeout(drawTrans,700);
 
-// Animasi 1: r-mark push button helper
+// Animasi 3: r-mark push button helper
 window.setRMark = function(r){
   const e=document.getElementById('sl_rmark');if(e){e.value=r;const v=document.getElementById('v_rmark');if(v)v.textContent=r.toFixed(2);}
   document.querySelectorAll('.rm-pbtn').forEach(b=>{
@@ -6699,7 +6687,7 @@ window.setRMark = function(r){
   if(typeof drawDMF==='function')drawDMF();
 };
 
-// Animasi 4: Transmissibility radio group preset helper
+// Animasi 5: Transmissibility radio group preset helper
 window.setTransPreset = function(p){
   const presets = {
     1: [0.05, 0.20, 0.50],
@@ -6723,7 +6711,7 @@ window.setTransPreset = function(p){
   if(typeof drawTrans==='function')drawTrans();
 };
 
-// Animasi 5: Famous Resonance Disasters Dropdown
+// Animasi 4: Famous Resonance Disasters Dropdown
 let _disType = 'tacoma';
 let _disFrame = 0;
 window.setDisaster = function(mode){ _disType = mode; _disFrame = 0; };

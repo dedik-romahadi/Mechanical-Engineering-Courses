@@ -2500,7 +2500,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["cyan (ζ=0.2", "putih (
   <a href="#m-tiga-regim">Tiga Regim</a>
   <a href="#m-logdec">Log Decrement</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-fase">Diagram Fase</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2588,8 +2587,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["cyan (ζ=0.2", "putih (
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2696,6 +2695,33 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["cyan (ζ=0.2", "putih (
 
   <div class="tip-box reveal">
     💡 <strong>Mekanisme Redaman di Dunia Nyata:</strong> Selain viscous, ada juga: <strong>(1) Coulomb friction</strong>, gaya konstan F = μN, menghasilkan EOM nonlinear. <strong>(2) Hysteretic/structural damping</strong>, redaman material akibat deformasi siklik (logam, beton). <strong>(3) Aerodynamic damping</strong>, gesekan udara, sebanding ẋ². Insinyur sering memodelkan ini sebagai <em>equivalent viscous damping</em> dengan ζ ekuivalen yang menyamakan disipasi energi per siklus.
+  </div>
+
+  <!-- Animasi 1: Damping Type Comparison -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 1 — Jenis Redaman: Viscous vs Coulomb vs Quadratic vs Hysteretic</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvDampType" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih Model Redaman (Dropdown):</label>
+          <select id="sl_damp_type" onchange="setDampType(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="viscous">⚙️ Viscous: Fd = -c·ẋ (linear, paling umum)</option>
+            <option value="coulomb">🔧 Coulomb: Fd = -μN·sign(ẋ) (gesekan kering, decay linier)</option>
+            <option value="quadratic">💨 Quadratic: Fd = -c·ẋ·|ẋ| (aerodinamik)</option>
+            <option value="hysteretic">🏗️ Hysteretic: Fd = -h·x·sign(ẋ) (structural)</option>
+          </select>
+        </div>
+      </div>
+      <div id="dampTypeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Pilih jenis redaman dari dropdown, animasi menggambar progresif x(t) dengan model redaman yang dipilih. Empat model umum: Viscous (linier proporsional ẋ), Coulomb (gesekan kering konstan), Quadratic (proporsional ẋ²), dan Hysteretic (proporsional x).<br>
+        <strong>Insight engineering:</strong> (1) Viscous: persamaan analitik bersih, dipakai untuk preliminary. (2) Coulomb: real di engsel/bearing kering, decay <em>linier</em> (bukan eksponensial). (3) Quadratic: penting di aerodinamik (mobil, sayap). (4) Hysteretic: redaman material, ratio decay konstan, dasar SAE J1739, ASTM E756.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="0"><input type="checkbox" disabled aria-describedby="pm-status-0"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Konsep Redaman: Mengapa Energi Hilang?</b>.</span><em class="pm-status" id="pm-status-0"></em></label>
@@ -2846,6 +2872,57 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["cyan (ζ=0.2", "putih (
     </div>
   </div>
 
+  <!-- Animasi 2: 4 REGIM SIDE-BY-SIDE -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 2 — Empat Regim Side-by-Side: Tak Teredam vs Underdamped vs Critical vs Overdamped</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvRegimes" height="380"></canvas>
+      <div class="ctrl-row">
+        <button class="btn-anim" id="btnRegimes" onclick="toggleRegimes()">⏸ PAUSE</button>
+        <button class="btn-anim" onclick="restartRegimes()" style="background:rgba(168,85,247,.15);color:var(--violet);border-color:rgba(168,85,247,.3)">↺ DROP AGAIN</button>
+      </div>
+      <div id="regimesInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Empat sistem identik dengan <strong>\(\omega _n = 4 \text{ rad/s}\)</strong> (T ≈ 1.57s) dijatuhkan bersamaan dari x₀=0.05 m, ẋ₀=0. Hanya <strong>ζ yang berbeda</strong>: kuning (ζ=0, tak teredam), cyan (ζ=0.2, underdamped), hijau (ζ=1, critical), violet (ζ=2, overdamped). Lihat masing-masing kembali ke kesetimbangan dengan cara berbeda!<br>
+        <strong>Amati:</strong> (1) Kuning <em>tidak pernah berhenti</em>, osilasi abadi. (2) Cyan berosilasi 3-4 siklus sebelum stabil. (3) Hijau merosot ke 0 paling cepat <em>tanpa overshoot</em>. (4) Violet juga monoton tapi LEBIH LAMBAT dari hijau. Kesimpulan: <strong>Critical damping = settling time minimum</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 3: SINGLE MASS DROP — ZETA SLIDER -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 3 — Drop Test Interaktif: Geser ζ untuk Lihat Transisi 3 Regim</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvDropTest" height="360"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Rasio Redaman ζ — preset push buttons — <span class="ctrl-val" id="v_zd">0.20</span></label>
+          <input type="hidden" id="sl_zd" value="0.2">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="zd-pbtn" onclick="setDropZeta(0)" data-z="0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(250,204,21,.4);background:rgba(250,204,21,.10);color:#facc15;">ζ=0 (tak teredam)</button>
+            <button class="zd-pbtn" onclick="setDropZeta(0.2)" data-z="0.2" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--amber);background:var(--amber);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,179,0,.6);transform:scale(1.05);transition:all .15s;">ζ=0.2 underdamped ✓</button>
+            <button class="zd-pbtn" onclick="setDropZeta(0.7)" data-z="0.7" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">ζ=0.7 (tinggi)</button>
+            <button class="zd-pbtn" onclick="setDropZeta(1.0)" data-z="1.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">ζ=1.0 critical</button>
+            <button class="zd-pbtn" onclick="setDropZeta(2.0)" data-z="2.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">ζ=2.0 overdamped</button>
+          </div>
+        </div>
+        <button class="btn-anim" id="btnDrop" onclick="dropMass()">▶ DROP</button>
+        <button class="btn-anim" onclick="resetDrop()" style="background:rgba(168,85,247,.15);color:var(--violet);border-color:rgba(168,85,247,.3)">↺ RESET</button>
+      </div>
+      <div id="dropInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Geser slider <strong>ζ</strong> ke nilai yang Anda mau, lalu tekan <strong>▶ DROP</strong>. Massa akan dilepaskan dari x₀=0.05 m. Atas: massa bergerak vertikal real-time. Bawah: time response x(t) digambar progresif dengan envelope merah.<br>
+        <strong>Coba:</strong> (1) ζ=0, lalu lihat osilasi abadi tanpa decay. (2) ζ=0.05, banyak siklus, decay lambat. (3) ζ=0.5, beberapa siklus, decay cepat. (4) ζ=1 (critical), TIDAK ADA osilasi, slope mulus. (5) ζ=2 (overdamped), sangat lambat, massa "ngantuk" turun pelan-pelan. Klasifikasi otomatis muncul di info.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Tiga Regim Redaman: Underdamped, Critical &amp;amp; Overdamped</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
 
@@ -2929,6 +3006,61 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["cyan (ζ=0.2", "putih (
     💡 <strong>Aplikasi Diagnostik:</strong> Bearing yang mulai aus akan mengubah karakteristik redaman struktural. Engineer monitoring vibrasi sering melihat <strong>perubahan δ dari waktu ke waktu</strong>, penurunan δ (redaman menurun) = tanda fatigue, looseness, atau crack berkembang. Trending δ adalah <em>predictive maintenance</em> yang sederhana tapi powerful.
   </div>
 
+  <!-- Animasi 4: LOGARITHMIC DECREMENT EXTRACTION LIVE -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 4 — Logarithmic Decrement Live: Ekstrak ζ dari Data Eksperimental</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvLogDec" height="380"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>ζ "Sebenarnya" (Sistem Misterius), radio group — <span class="ctrl-val" id="v_zl">0.15</span></label>
+          <input type="hidden" id="sl_zl" value="0.15">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="zl_radio" id="zl_r1" onchange="setLogDecZeta(0.05)" style="display:none;">
+            <label for="zl_r1" class="zl-rlbl" data-z="0.05" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(220,38,38,.4);background:rgba(220,38,38,.10);color:#dc2626;">ζ=0.05 (~baja)</label>
+            <input type="radio" name="zl_radio" id="zl_r2" checked onchange="setLogDecZeta(0.15)" style="display:none;">
+            <label for="zl_r2" class="zl-rlbl" data-z="0.15" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--green);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(0,224,158,.4);transform:scale(1.05);transition:all .15s;">ζ=0.15 ✓</label>
+            <input type="radio" name="zl_radio" id="zl_r3" onchange="setLogDecZeta(0.25)" style="display:none;">
+            <label for="zl_r3" class="zl-rlbl" data-z="0.25" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">ζ=0.25 (~karet)</label>
+            <input type="radio" name="zl_radio" id="zl_r4" onchange="setLogDecZeta(0.35)" style="display:none;">
+            <label for="zl_r4" class="zl-rlbl" data-z="0.35" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">ζ=0.35 (~viscous)</label>
+          </div>
+        </div>
+        <button class="btn-anim" id="btnLogDec" onclick="toggleLogDec()">⏸ PAUSE</button>
+      </div>
+      <div id="logDecInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Bayangkan Anda sedang melakukan vibration measurement di lapangan, sensor mencatat x(t), tetapi Anda tidak tahu nilai ζ sistem (parameter "tersembunyi"). Animasi ini mensimulasikan: kurva x(t) tergambar progresif, setiap puncak positif <strong>otomatis dideteksi dan dimark</strong>. Live: δ = ln(\(x_{\text{peak1}}\)/x<sub>peak2</sub>) dihitung, lalu dikonversi ke ζ<sub>estimated</sub>.<br>
+        <strong>Tujuan:</strong> Verifikasi bahwa metode logarithmic decrement <em>akurat</em>. (1) Geser slider untuk ubah ζ "sebenarnya". (2) Animasi restart dan deteksi puncak otomatis. (3) ζ<sub>estimated</sub> harus mendekati ζ "sebenarnya", error tipikal &lt; 5%. (4) Untuk ζ besar (&gt; 0.3), error meningkat karena aproksimasi.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 5: SETTLING TIME vs ZETA — Interactive Curve Explorer -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 5 — Settling Time vs ζ: Eksplorasi Kurva &amp; Live Mini-Simulation</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSettling" height="380"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Pilih ζ pada Kurva — <span class="ctrl-val" id="v_zs">0.50</span></label>
+          <input type="range" id="sl_zs" min="0.05" max="3.0" step="0.02" value="0.5">
+        </div>
+      </div>
+      <div id="settlingInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Kiri: kurva <strong>\(t_s vs \zeta\)</strong> (settling time untuk ±2% amplitudo). Marker di kurva mengikuti slider ζ. Kanan: <strong>mini-simulation x(t)</strong> dari sistem dengan ζ yang dipilih, animasi real-time. Garis horizontal hijau = ±2% threshold; perpotongan = settling time visual.<br>
+        <strong>Coba:</strong> (1) Geser ζ dari 0.05 ke 1.0, maka \(t_s\) turun curam. (2) ζ=1 (critical) memberi \(t_s\) minimum untuk underdamped → critical transition. (3) ζ &gt; 1 (overdamped): \(t_s\) justru NAIK kembali karena slow eigenvalue dominan. (4) Catat: \(t_s\) tidak monoton, ada nilai optimal di sekitar ζ ≈ 0.7-1.0.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Logarithmic Decrement &amp;amp; Settling Time</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -2982,153 +3114,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["cyan (ζ=0.2", "putih (
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Visualisasi Tiga Regim Redaman</h2>
-  <p class="section-desc reveal">Lima animasi visual untuk memahami getaran bebas teredam: (1) Empat regim side-by-side dengan tombol DROP, (2) drop test interaktif dengan <strong>preset push button</strong> ζ, (3) logarithmic decrement live dengan <strong>radio group</strong> ζ "sistem misterius", (4) settling time vs ζ explorer dengan slider, dan (5) <strong>perbandingan jenis redaman</strong> dengan <strong>dropdown</strong> (Viscous, Coulomb, Quadratic, Hysteretic). Geser slider, tekan tombol, pilih preset, eksplorasi!</p>
-
-  <!-- Animasi 1: 4 REGIM SIDE-BY-SIDE -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Empat Regim Side-by-Side: Tak Teredam vs Underdamped vs Critical vs Overdamped</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvRegimes" height="380"></canvas>
-      <div class="ctrl-row">
-        <button class="btn-anim" id="btnRegimes" onclick="toggleRegimes()">⏸ PAUSE</button>
-        <button class="btn-anim" onclick="restartRegimes()" style="background:rgba(168,85,247,.15);color:var(--violet);border-color:rgba(168,85,247,.3)">↺ DROP AGAIN</button>
-      </div>
-      <div id="regimesInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Empat sistem identik dengan <strong>\(\omega _n = 4 \text{ rad/s}\)</strong> (T ≈ 1.57s) dijatuhkan bersamaan dari x₀=0.05 m, ẋ₀=0. Hanya <strong>ζ yang berbeda</strong>: kuning (ζ=0, tak teredam), cyan (ζ=0.2, underdamped), hijau (ζ=1, critical), violet (ζ=2, overdamped). Lihat masing-masing kembali ke kesetimbangan dengan cara berbeda!<br>
-        <strong>Amati:</strong> (1) Kuning <em>tidak pernah berhenti</em>, osilasi abadi. (2) Cyan berosilasi 3-4 siklus sebelum stabil. (3) Hijau merosot ke 0 paling cepat <em>tanpa overshoot</em>. (4) Violet juga monoton tapi LEBIH LAMBAT dari hijau. Kesimpulan: <strong>Critical damping = settling time minimum</strong>.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: SINGLE MASS DROP — ZETA SLIDER -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Drop Test Interaktif: Geser ζ untuk Lihat Transisi 3 Regim</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvDropTest" height="360"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Rasio Redaman ζ — preset push buttons — <span class="ctrl-val" id="v_zd">0.20</span></label>
-          <input type="hidden" id="sl_zd" value="0.2">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="zd-pbtn" onclick="setDropZeta(0)" data-z="0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(250,204,21,.4);background:rgba(250,204,21,.10);color:#facc15;">ζ=0 (tak teredam)</button>
-            <button class="zd-pbtn" onclick="setDropZeta(0.2)" data-z="0.2" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--amber);background:var(--amber);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,179,0,.6);transform:scale(1.05);transition:all .15s;">ζ=0.2 underdamped ✓</button>
-            <button class="zd-pbtn" onclick="setDropZeta(0.7)" data-z="0.7" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">ζ=0.7 (tinggi)</button>
-            <button class="zd-pbtn" onclick="setDropZeta(1.0)" data-z="1.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">ζ=1.0 critical</button>
-            <button class="zd-pbtn" onclick="setDropZeta(2.0)" data-z="2.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">ζ=2.0 overdamped</button>
-          </div>
-        </div>
-        <button class="btn-anim" id="btnDrop" onclick="dropMass()">▶ DROP</button>
-        <button class="btn-anim" onclick="resetDrop()" style="background:rgba(168,85,247,.15);color:var(--violet);border-color:rgba(168,85,247,.3)">↺ RESET</button>
-      </div>
-      <div id="dropInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Geser slider <strong>ζ</strong> ke nilai yang Anda mau, lalu tekan <strong>▶ DROP</strong>. Massa akan dilepaskan dari x₀=0.05 m. Atas: massa bergerak vertikal real-time. Bawah: time response x(t) digambar progresif dengan envelope merah.<br>
-        <strong>Coba:</strong> (1) ζ=0, lalu lihat osilasi abadi tanpa decay. (2) ζ=0.05, banyak siklus, decay lambat. (3) ζ=0.5, beberapa siklus, decay cepat. (4) ζ=1 (critical), TIDAK ADA osilasi, slope mulus. (5) ζ=2 (overdamped), sangat lambat, massa "ngantuk" turun pelan-pelan. Klasifikasi otomatis muncul di info.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: LOGARITHMIC DECREMENT EXTRACTION LIVE -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — Logarithmic Decrement Live: Ekstrak ζ dari Data Eksperimental</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvLogDec" height="380"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>ζ "Sebenarnya" (Sistem Misterius), radio group — <span class="ctrl-val" id="v_zl">0.15</span></label>
-          <input type="hidden" id="sl_zl" value="0.15">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="zl_radio" id="zl_r1" onchange="setLogDecZeta(0.05)" style="display:none;">
-            <label for="zl_r1" class="zl-rlbl" data-z="0.05" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(220,38,38,.4);background:rgba(220,38,38,.10);color:#dc2626;">ζ=0.05 (~baja)</label>
-            <input type="radio" name="zl_radio" id="zl_r2" checked onchange="setLogDecZeta(0.15)" style="display:none;">
-            <label for="zl_r2" class="zl-rlbl" data-z="0.15" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--green);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(0,224,158,.4);transform:scale(1.05);transition:all .15s;">ζ=0.15 ✓</label>
-            <input type="radio" name="zl_radio" id="zl_r3" onchange="setLogDecZeta(0.25)" style="display:none;">
-            <label for="zl_r3" class="zl-rlbl" data-z="0.25" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">ζ=0.25 (~karet)</label>
-            <input type="radio" name="zl_radio" id="zl_r4" onchange="setLogDecZeta(0.35)" style="display:none;">
-            <label for="zl_r4" class="zl-rlbl" data-z="0.35" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">ζ=0.35 (~viscous)</label>
-          </div>
-        </div>
-        <button class="btn-anim" id="btnLogDec" onclick="toggleLogDec()">⏸ PAUSE</button>
-      </div>
-      <div id="logDecInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Bayangkan Anda sedang melakukan vibration measurement di lapangan, sensor mencatat x(t), tetapi Anda tidak tahu nilai ζ sistem (parameter "tersembunyi"). Animasi ini mensimulasikan: kurva x(t) tergambar progresif, setiap puncak positif <strong>otomatis dideteksi dan dimark</strong>. Live: δ = ln(\(x_{\text{peak1}}\)/x<sub>peak2</sub>) dihitung, lalu dikonversi ke ζ<sub>estimated</sub>.<br>
-        <strong>Tujuan:</strong> Verifikasi bahwa metode logarithmic decrement <em>akurat</em>. (1) Geser slider untuk ubah ζ "sebenarnya". (2) Animasi restart dan deteksi puncak otomatis. (3) ζ<sub>estimated</sub> harus mendekati ζ "sebenarnya", error tipikal &lt; 5%. (4) Untuk ζ besar (&gt; 0.3), error meningkat karena aproksimasi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: SETTLING TIME vs ZETA — Interactive Curve Explorer -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Settling Time vs ζ: Eksplorasi Kurva &amp; Live Mini-Simulation</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSettling" height="380"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Pilih ζ pada Kurva — <span class="ctrl-val" id="v_zs">0.50</span></label>
-          <input type="range" id="sl_zs" min="0.05" max="3.0" step="0.02" value="0.5">
-        </div>
-      </div>
-      <div id="settlingInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Kiri: kurva <strong>\(t_s vs \zeta\)</strong> (settling time untuk ±2% amplitudo). Marker di kurva mengikuti slider ζ. Kanan: <strong>mini-simulation x(t)</strong> dari sistem dengan ζ yang dipilih, animasi real-time. Garis horizontal hijau = ±2% threshold; perpotongan = settling time visual.<br>
-        <strong>Coba:</strong> (1) Geser ζ dari 0.05 ke 1.0, maka \(t_s\) turun curam. (2) ζ=1 (critical) memberi \(t_s\) minimum untuk underdamped → critical transition. (3) ζ &gt; 1 (overdamped): \(t_s\) justru NAIK kembali karena slow eigenvalue dominan. (4) Catat: \(t_s\) tidak monoton, ada nilai optimal di sekitar ζ ≈ 0.7-1.0.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Damping Type Comparison -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Jenis Redaman: Viscous vs Coulomb vs Quadratic vs Hysteretic</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvDampType" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih Model Redaman (Dropdown):</label>
-          <select id="sl_damp_type" onchange="setDampType(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="viscous">⚙️ Viscous: Fd = -c·ẋ (linear, paling umum)</option>
-            <option value="coulomb">🔧 Coulomb: Fd = -μN·sign(ẋ) (gesekan kering, decay linier)</option>
-            <option value="quadratic">💨 Quadratic: Fd = -c·ẋ·|ẋ| (aerodinamik)</option>
-            <option value="hysteretic">🏗️ Hysteretic: Fd = -h·x·sign(ẋ) (structural)</option>
-          </select>
-        </div>
-      </div>
-      <div id="dampTypeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Pilih jenis redaman dari dropdown, animasi menggambar progresif x(t) dengan model redaman yang dipilih. Empat model umum: Viscous (linier proporsional ẋ), Coulomb (gesekan kering konstan), Quadratic (proporsional ẋ²), dan Hysteretic (proporsional x).<br>
-        <strong>Insight engineering:</strong> (1) Viscous: persamaan analitik bersih, dipakai untuk preliminary. (2) Coulomb: real di engsel/bearing kering, decay <em>linier</em> (bukan eksponensial). (3) Quadratic: penting di aerodinamik (mobil, sayap). (4) Hysteretic: redaman material, ratio decay konstan, dasar SAE J1739, ASTM E756.
-      </div>
-    </div>
-  </div>
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Visualisasi Tiga Regim Redaman</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — DIAGRAM FASE ═══ -->
+<!-- ═══ BAGIAN 06 — DIAGRAM FASE ═══ -->
 <hr class="divider">
 <div class="section" id="m-fase">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Diagram Fase:<br>Visualisasi Geometris Dinamika</h2>
   <p class="section-desc reveal"><strong>Diagram fase (phase portrait)</strong> adalah plot 2-D dengan sumbu posisi <strong>x</strong> dan kecepatan <strong>ẋ</strong>. Setiap kondisi sistem direpresentasikan sebagai titik, dan evolusi waktu sebagai trajektori. Tool ini memberikan pemahaman <strong>geometris</strong> tentang dinamika tanpa perlu solusi analitis, sangat berguna untuk klasifikasi sistem dan deteksi ketidakstabilan. Gambar 5 mengilustrasikan gagasan ini. Hubungan ini dirangkum dalam Persamaan (5) di bawah.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3351,14 +3340,14 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["cyan (ζ=0.2", "putih (
     💡 <strong>Hubungan Energi:</strong> Pada sistem konservatif (ζ = 0), energi total E = ½mẋ² + ½kx² <em>konstan</em>; ini menjelaskan mengapa diagram fase berbentuk elips tertutup (kontur energi). Pada sistem teredam, energi monoton menurun (dE/dt = −cẋ² ≤ 0); itulah mengapa trajektori spiral ke dalam. Phase portrait pada dasarnya adalah <strong>visualisasi energi</strong> dalam ruang state.
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Diagram Fase: Visualisasi Geometris Dinamika</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Diagram Fase: Visualisasi Geometris Dinamika</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
 
-<!-- ═══ BAGIAN 08 — PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat Cell Python untuk simulasi getaran bebas teredam di Pertemuan 3: <strong>Hitung parameter dinamik</strong> (Cell 1), <strong>RK4 simulation untuk 4 skenario ζ</strong> (Cell 2), <strong>Logarithmic decrement extraction</strong> dari time series (Cell 3), dan <strong>Settling time analysis</strong> (Cell 4). Semua langsung runnable di Jupyter VS Code.</p>
 
@@ -3564,7 +3553,7 @@ ax.<span class="fn">set_yscale</span>(<span class="st">'linear'</span>)
 plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 
@@ -3687,7 +3676,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 5</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3893,7 +3882,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
       Kekakuan <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">k = 2000 N/m</code> &nbsp;|&nbsp;
       Koefisien redaman <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">c = 40 Ns/m</code> &nbsp;|&nbsp;
       Gaya eksitasi <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">F₀ = 100 N</code><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini kecuali dinyatakan lain. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 08</strong> untuk contoh kode Python.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini kecuali dinyatakan lain. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 07</strong> untuk contoh kode Python.</span>
     </div>
 
     <!-- COMP 1 -->
@@ -4161,7 +4150,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input
@@ -7577,7 +7566,7 @@ setTimeout(() => { drawSettling(); _settTick(); }, 800);
 
 
 
-// Push button preset for Animasi 2 (DropTest)
+// Push button preset for Animasi 3 (DropTest)
 window.setDropZeta=function(z){
   const e=document.getElementById('sl_zd');if(e){e.value=z;const v=document.getElementById('v_zd');if(v)v.textContent=z.toFixed(2);}
   document.querySelectorAll('.zd-pbtn').forEach(b=>{
@@ -7592,7 +7581,7 @@ window.setDropZeta=function(z){
   });
 };
 
-// Radio group for Animasi 3 (LogDec)
+// Radio group for Animasi 4 (LogDec)
 window.setLogDecZeta=function(z){
   const e=document.getElementById('sl_zl');if(e){e.value=z;const v=document.getElementById('v_zl');if(v)v.textContent=z.toFixed(3);}
   document.querySelectorAll('.zl-rlbl').forEach(lbl=>{
@@ -7607,7 +7596,7 @@ window.setLogDecZeta=function(z){
   if(typeof drawLogDec==='function')drawLogDec();
 };
 
-// Animasi 5: Damping Type Comparison (Viscous/Coulomb/Quadratic/Hysteretic)
+// Animasi 1: Damping Type Comparison (Viscous/Coulomb/Quadratic/Hysteretic)
 let _dampType = 'viscous';
 let _dampFrame = 0;
 window.setDampType = function(mode){ _dampType = mode; _dampFrame = 0; };

@@ -2500,7 +2500,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-dmf">DMF</a>
   <a href="#m-resonansi">Resonansi</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-isolasi">Isolasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2588,8 +2587,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2694,6 +2693,40 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Intuisi Fisik Resonansi:</strong> Bayangkan mendorong ayunan. Jika setiap dorongan diberikan pada <strong style="color:var(--cyan)">waktu yang tepat</strong> (saat ayunan kembali ke Anda), sedikit gaya menghasilkan amplitudo besar. Jika Anda mendorong dengan ritme acak, ayunan tidak pernah mencapai tinggi maksimum. Resonansi dalam mesin berputar mengikuti prinsip yang sama, dan inilah kenapa <em>kecepatan putar kritis</em> harus dihindari dalam desain poros.
   </div>
 
+  <!-- Animasi 1: PHYSICAL Mass-Spring-Damper LIVE -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 1 — Simulasi Fisik: Massa-Pegas-Peredam Bergetar (Lihat Amplitudo di Resonansi!)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvPhysics" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Rasio Frekuensi r = ω/ωₙ — preset push buttons — <span class="ctrl-val" id="v_rp">0.80</span></label>
+          <input type="hidden" id="sl_rp" value="0.8">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="rp-pbtn" onclick="setPhysicsR(0.5)" data-r="0.5" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">r=0.5 (sub)</button>
+            <button class="rp-pbtn" onclick="setPhysicsR(0.8)" data-r="0.8" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid #0ea5e9;background:#0ea5e9;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(14,165,233,.6);transform:scale(1.05);transition:all .15s;">r=0.8 ✓</button>
+            <button class="rp-pbtn" onclick="setPhysicsR(1.0)" data-r="1.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.10);color:#ef4444;">r=1.0 RESONANSI</button>
+            <button class="rp-pbtn" onclick="setPhysicsR(1.4)" data-r="1.4" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">r=√2 (batas)</button>
+            <button class="rp-pbtn" onclick="setPhysicsR(2.0)" data-r="2.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">r=2 (isolasi)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zp">0.10</span></label>
+          <input type="range" id="sl_zp" min="0.02" max="0.5" step="0.01" value="0.10">
+        </div>
+        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
+      </div>
+      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Massa (kotak ungu) tergantung pada pegas + peredam. Gaya eksitasi F(t)=F₀sin(ωt) ditampilkan sebagai panah oranye yang berubah arah. Bar biru di bawah = amplitudo live.<br>
+        <strong>Coba:</strong> (1) Mulai dengan r=0.5, massa bergoyang ringan. (2) Geser r ke 1.0 (resonansi), lalu lihat amplitudo <em>meledak</em>! (3) Geser ke r=2.5, amplitudo kecil karena inersia dominan. (4) Di r=1, coba ubah ζ dari 0.02 ke 0.3, silakan lihat betapa redaman mengendalikan puncak resonansi.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="0"><input type="checkbox" disabled aria-describedby="pm-status-0"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Fenomena Resonansi: Saat Getaran Meledak</b>.</span><em class="pm-status" id="pm-status-0"></em></label>
 </div>
 
@@ -2755,6 +2788,30 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Aturan Praktis Desain:</strong> Untuk sistem industri, targetkan <strong>ζ ≥ 0.05</strong> (5%) untuk menjaga \(\text{DMF}_{\text{max}}\) ≤ 10. Untuk sistem kritis (turbin, helicopter rotor), ζ ≥ 0.10. Pendekatan umum: <em>pilih material \(+\) geometri dulu untuk menentukan \(\omega _n\)</em>, lalu <em>tambah damper</em> jika ζ tidak cukup.
+  </div>
+
+  <!-- Animasi 2: Resonance Sweep Demo (dramatic amplitude vs frequency) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 2 — Sweep Frekuensi: Lihat Puncak Resonansi Dibangun Real-Time</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSweep" height="320"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zs">0.05</span></label>
+          <input type="range" id="sl_zs" min="0.01" max="0.5" step="0.01" value="0.05">
+        </div>
+        <button class="btn-anim" id="btnSweep" onclick="runSweep()">▶ START SWEEP</button>
+        <button class="btn-anim" onclick="resetSweep()" style="background:rgba(168,85,247,.15);color:var(--violet);border-color:rgba(168,85,247,.3)">↺ RESET</button>
+      </div>
+      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Tekan <strong>▶ START SWEEP</strong>, eksitasi frekuensi akan naik perlahan dari ω=0 ke ω=2.5ωₙ selama 8 detik. Atas: massa bergetar real-time. Bawah: kurva DMF yang sedang "digambar" titik demi titik saat sweep berlangsung.<br>
+        <strong>Amati:</strong> (1) Saat ω mendekati ωₙ (r=1), amplitudo membengkak dramatis, massa bergoyang gila-gilaan. (2) Titik DMF bertambah membentuk puncak yang tajam. (3) Geser ζ lebih tinggi sebelum sweep, puncaknya lebih tumpul + amplitudo max lebih kecil. (4) Tekan ↺ RESET untuk coba lagi dengan ζ berbeda.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analisis Kurva DMF: Lokasi Puncak &amp;amp; Pengaruh ζ</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
@@ -2837,6 +2894,33 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
+  <!-- Animasi 3: Side-by-Side Isolator Comparison -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 3 — Perbandingan: Mesin TANPA Isolator vs DENGAN Isolator (Lihat Transmisi Gaya!)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvIso" height="360"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Rasio Frekuensi r = ω/ω<sub>n,iso</sub> — <span class="ctrl-val" id="v_ri">2.50</span></label>
+          <input type="range" id="sl_ri" min="0.3" max="5" step="0.05" value="2.5">
+        </div>
+        <div class="ctrl-group">
+          <label>Redaman Isolator ζ<sub>iso</sub> — <span class="ctrl-val" id="v_zi">0.08</span></label>
+          <input type="range" id="sl_zi" min="0.02" max="0.5" step="0.01" value="0.08">
+        </div>
+        <button class="btn-anim" id="btnIso" onclick="toggleIso()">⏸ PAUSE</button>
+      </div>
+      <div id="isoInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Kiri: mesin terbaut langsung ke pondasi, gaya dari mesin 100% diteruskan (Tᵣ=1). Kanan: mesin di atas isolator (pegas+peredam). Bar merah di bawah masing-masing menunjukkan <em>gaya yang diteruskan ke lantai</em>.<br>
+        <strong>Coba:</strong> (1) Mulai dengan r=0.5 (di bawah √2), lantai kanan justru bergetar lebih parah! Isolator di zona amplifikasi. (2) Geser r=√2≈1.414, Tᵣ=1 tepat (kedua lantai sama). (3) Geser r=3, lantai kanan hampir diam, isolasi 90%! (4) Geser ζ lebih tinggi pada r besar → Tᵣ sedikit naik (paradox redaman).
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Transmisibilitas: Gaya &amp;amp; Gerak</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
 
@@ -2913,6 +2997,42 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Trik Insinyur:</strong> Saat melakukan vibration survey di pabrik, log |X(ω)|² secara langsung dari accelerometer di titik-titik frekuensi yang menarik. Gunakan spektrum analyzer yang punya built-in half-power cursor, langsung tampilkan ζ eksperimental. Akurasi ini cukup untuk merekomendasikan isolator, memprediksi fatigue life, dan memvalidasi model FEA.
   </div>
 
+  <!-- Animasi 4: Half-Power Bandwidth Interactive -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 4 — Half-Power Bandwidth: Ekstrak ζ dan Q dari Kurva FRF secara Visual</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvHPB" height="320"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Rasio Redaman TRUE ζ, radio group — <span class="ctrl-val" id="v_zh">0.08</span></label>
+          <input type="hidden" id="sl_zh" value="0.08">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="zh_radio" id="zh_r1" onchange="setHPBZeta(0.03)" style="display:none;">
+            <label for="zh_r1" class="zh-rlbl" data-z="0.03" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(220,38,38,.4);background:rgba(220,38,38,.10);color:#dc2626;">ζ=0.03 (puncak tajam, Q tinggi)</label>
+            <input type="radio" name="zh_radio" id="zh_r2" checked onchange="setHPBZeta(0.08)" style="display:none;">
+            <label for="zh_r2" class="zh-rlbl" data-z="0.08" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">ζ=0.08 ✓</label>
+            <input type="radio" name="zh_radio" id="zh_r3" onchange="setHPBZeta(0.15)" style="display:none;">
+            <label for="zh_r3" class="zh-rlbl" data-z="0.15" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">ζ=0.15 (sedang)</label>
+            <input type="radio" name="zh_radio" id="zh_r4" onchange="setHPBZeta(0.25)" style="display:none;">
+            <label for="zh_r4" class="zh-rlbl" data-z="0.25" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">ζ=0.25 (Q rendah)</label>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Geser Garis Horizontal — <span class="ctrl-val" id="v_line">0.50</span></label>
+          <input type="range" id="sl_line" min="0.10" max="0.95" step="0.01" value="0.50">
+        </div>
+      </div>
+      <div id="hpbInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Kurva cyan = |H(ω)|² (amplitudo kuadrat, proxy untuk power). Garis horizontal kuning = <em>half-power line</em> yang bisa Anda geser. Saat Anda menggeser garis tepat di <strong>\(\tfrac{1}{2} \times H^2_{max}\)</strong>, titik ω₁ dan ω₂ akan dideteksi.<br>
+        <strong>Coba:</strong> (1) Geser slider "Garis Horizontal" perlahan ke 0.50, kemudian lihat garis turun. Saat tepat di 0.50 × \(H^2\)_max, titik-titik hijau muncul di persimpangan kurva. (2) Δω = ω₂ − ω₁ terlihat jelas. (3) Q = ωₙ/Δω dan ζ<sub>estimated</sub> muncul di info. (4) Geser ζ<sub>TRUE</sub>, lalu lihat lebar puncak berubah, Q berubah, dan formula ζ ≈ 1/(2Q) terverifikasi.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Half-Power Bandwidth &amp;amp; Q-Factor</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -2966,169 +3086,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Resonansi &amp; Isolasi</h2>
-  <p class="section-desc reveal">Lima animasi visual untuk memahami Resonansi, DMF & Transmissibility: (1) Mass-spring-damper bergetar dengan <strong>preset push button</strong> rasio frekuensi, (2) sweep frekuensi otomatis lihat puncak DMF terbentuk, (3) perbandingan TANPA vs DENGAN isolator dengan <strong>radio group</strong> regime, (4) half-power bandwidth dengan <strong>radio group</strong> ζ preset, dan (5) <strong>5 jenis isolator industri</strong> dengan <strong>dropdown</strong> (Rubber, Helical, Pneumatic, Wire-Rope, Polymer). Eksplorasi!</p>
-
-  <!-- Animasi 1: PHYSICAL Mass-Spring-Damper LIVE -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Simulasi Fisik: Massa-Pegas-Peredam Bergetar (Lihat Amplitudo di Resonansi!)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvPhysics" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Rasio Frekuensi r = ω/ωₙ — preset push buttons — <span class="ctrl-val" id="v_rp">0.80</span></label>
-          <input type="hidden" id="sl_rp" value="0.8">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="rp-pbtn" onclick="setPhysicsR(0.5)" data-r="0.5" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">r=0.5 (sub)</button>
-            <button class="rp-pbtn" onclick="setPhysicsR(0.8)" data-r="0.8" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid #0ea5e9;background:#0ea5e9;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(14,165,233,.6);transform:scale(1.05);transition:all .15s;">r=0.8 ✓</button>
-            <button class="rp-pbtn" onclick="setPhysicsR(1.0)" data-r="1.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.10);color:#ef4444;">r=1.0 RESONANSI</button>
-            <button class="rp-pbtn" onclick="setPhysicsR(1.4)" data-r="1.4" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">r=√2 (batas)</button>
-            <button class="rp-pbtn" onclick="setPhysicsR(2.0)" data-r="2.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">r=2 (isolasi)</button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zp">0.10</span></label>
-          <input type="range" id="sl_zp" min="0.02" max="0.5" step="0.01" value="0.10">
-        </div>
-        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
-      </div>
-      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Massa (kotak ungu) tergantung pada pegas + peredam. Gaya eksitasi F(t)=F₀sin(ωt) ditampilkan sebagai panah oranye yang berubah arah. Bar biru di bawah = amplitudo live.<br>
-        <strong>Coba:</strong> (1) Mulai dengan r=0.5, massa bergoyang ringan. (2) Geser r ke 1.0 (resonansi), lalu lihat amplitudo <em>meledak</em>! (3) Geser ke r=2.5, amplitudo kecil karena inersia dominan. (4) Di r=1, coba ubah ζ dari 0.02 ke 0.3, silakan lihat betapa redaman mengendalikan puncak resonansi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Resonance Sweep Demo (dramatic amplitude vs frequency) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Sweep Frekuensi: Lihat Puncak Resonansi Dibangun Real-Time</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSweep" height="320"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zs">0.05</span></label>
-          <input type="range" id="sl_zs" min="0.01" max="0.5" step="0.01" value="0.05">
-        </div>
-        <button class="btn-anim" id="btnSweep" onclick="runSweep()">▶ START SWEEP</button>
-        <button class="btn-anim" onclick="resetSweep()" style="background:rgba(168,85,247,.15);color:var(--violet);border-color:rgba(168,85,247,.3)">↺ RESET</button>
-      </div>
-      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Tekan <strong>▶ START SWEEP</strong>, eksitasi frekuensi akan naik perlahan dari ω=0 ke ω=2.5ωₙ selama 8 detik. Atas: massa bergetar real-time. Bawah: kurva DMF yang sedang "digambar" titik demi titik saat sweep berlangsung.<br>
-        <strong>Amati:</strong> (1) Saat ω mendekati ωₙ (r=1), amplitudo membengkak dramatis, massa bergoyang gila-gilaan. (2) Titik DMF bertambah membentuk puncak yang tajam. (3) Geser ζ lebih tinggi sebelum sweep, puncaknya lebih tumpul + amplitudo max lebih kecil. (4) Tekan ↺ RESET untuk coba lagi dengan ζ berbeda.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Side-by-Side Isolator Comparison -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — Perbandingan: Mesin TANPA Isolator vs DENGAN Isolator (Lihat Transmisi Gaya!)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvIso" height="360"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Rasio Frekuensi r = ω/ω<sub>n,iso</sub> — <span class="ctrl-val" id="v_ri">2.50</span></label>
-          <input type="range" id="sl_ri" min="0.3" max="5" step="0.05" value="2.5">
-        </div>
-        <div class="ctrl-group">
-          <label>Redaman Isolator ζ<sub>iso</sub> — <span class="ctrl-val" id="v_zi">0.08</span></label>
-          <input type="range" id="sl_zi" min="0.02" max="0.5" step="0.01" value="0.08">
-        </div>
-        <button class="btn-anim" id="btnIso" onclick="toggleIso()">⏸ PAUSE</button>
-      </div>
-      <div id="isoInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Kiri: mesin terbaut langsung ke pondasi, gaya dari mesin 100% diteruskan (Tᵣ=1). Kanan: mesin di atas isolator (pegas+peredam). Bar merah di bawah masing-masing menunjukkan <em>gaya yang diteruskan ke lantai</em>.<br>
-        <strong>Coba:</strong> (1) Mulai dengan r=0.5 (di bawah √2), lantai kanan justru bergetar lebih parah! Isolator di zona amplifikasi. (2) Geser r=√2≈1.414, Tᵣ=1 tepat (kedua lantai sama). (3) Geser r=3, lantai kanan hampir diam, isolasi 90%! (4) Geser ζ lebih tinggi pada r besar → Tᵣ sedikit naik (paradox redaman).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Half-Power Bandwidth Interactive -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Half-Power Bandwidth: Ekstrak ζ dan Q dari Kurva FRF secara Visual</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvHPB" height="320"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Rasio Redaman TRUE ζ, radio group — <span class="ctrl-val" id="v_zh">0.08</span></label>
-          <input type="hidden" id="sl_zh" value="0.08">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="zh_radio" id="zh_r1" onchange="setHPBZeta(0.03)" style="display:none;">
-            <label for="zh_r1" class="zh-rlbl" data-z="0.03" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(220,38,38,.4);background:rgba(220,38,38,.10);color:#dc2626;">ζ=0.03 (puncak tajam, Q tinggi)</label>
-            <input type="radio" name="zh_radio" id="zh_r2" checked onchange="setHPBZeta(0.08)" style="display:none;">
-            <label for="zh_r2" class="zh-rlbl" data-z="0.08" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">ζ=0.08 ✓</label>
-            <input type="radio" name="zh_radio" id="zh_r3" onchange="setHPBZeta(0.15)" style="display:none;">
-            <label for="zh_r3" class="zh-rlbl" data-z="0.15" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">ζ=0.15 (sedang)</label>
-            <input type="radio" name="zh_radio" id="zh_r4" onchange="setHPBZeta(0.25)" style="display:none;">
-            <label for="zh_r4" class="zh-rlbl" data-z="0.25" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">ζ=0.25 (Q rendah)</label>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Geser Garis Horizontal — <span class="ctrl-val" id="v_line">0.50</span></label>
-          <input type="range" id="sl_line" min="0.10" max="0.95" step="0.01" value="0.50">
-        </div>
-      </div>
-      <div id="hpbInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Kurva cyan = |H(ω)|² (amplitudo kuadrat, proxy untuk power). Garis horizontal kuning = <em>half-power line</em> yang bisa Anda geser. Saat Anda menggeser garis tepat di <strong>\(\tfrac{1}{2} \times H^2_{max}\)</strong>, titik ω₁ dan ω₂ akan dideteksi.<br>
-        <strong>Coba:</strong> (1) Geser slider "Garis Horizontal" perlahan ke 0.50, kemudian lihat garis turun. Saat tepat di 0.50 × \(H^2\)_max, titik-titik hijau muncul di persimpangan kurva. (2) Δω = ω₂ − ω₁ terlihat jelas. (3) Q = ωₙ/Δω dan ζ<sub>estimated</sub> muncul di info. (4) Geser ζ<sub>TRUE</sub>, lalu lihat lebar puncak berubah, Q berubah, dan formula ζ ≈ 1/(2Q) terverifikasi.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Industrial Isolator Types Dropdown -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Lima Jenis Isolator Industri: Rubber, Helical, Pneumatic, Wire-Rope, Polymer</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvIsoType" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih Jenis Isolator (Dropdown):</label>
-          <select id="sl_iso_type" onchange="setIsoType(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="rubber">🟦 Rubber Pad / Mount, fn=8 Hz, ζ=0.05 (paling umum)</option>
-            <option value="helical">🟩 Helical Spring + Damper, fn=4.5 Hz (low-freq)</option>
-            <option value="pneumatic">🟧 Pneumatic / Air Spring, fn=1.5 Hz (adjustable)</option>
-            <option value="wirerope">🟪 Wire Rope / Cable, fn=12 Hz (shock+vibration MIL-STD)</option>
-            <option value="polymer">🟨 Polymer / Elastomer, fn=20 Hz (electronics, high-freq)</option>
-          </select>
-        </div>
-      </div>
-      <div id="isoTypeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Pilih jenis isolator dari dropdown, kurva transmissibility \(T_r\) vs frekuensi (log scale) digambar progresif. Setiap jenis isolator punya rentang frekuensi optimal yang berbeda berdasarkan fn dan ζ.<br>
-        <strong>Pemilihan praktis:</strong> (1) <strong>Rubber pad</strong>: 25-3000 Hz, paling murah, untuk pompa/motor menengah. (2) <strong>Helical spring</strong>: low-freq 15-150 Hz, untuk kompresor besar. (3) <strong>Pneumatic</strong>: 5-100 Hz, presisi tinggi (lab equipment, microscope). (4) <strong>Wire rope</strong>: shock+vibrasi militer, fn tinggi. (5) <strong>Polymer</strong>: 20-2000 Hz, electronics PCB mounting. Aturan emas: pilih isolator dengan fn ≤ ω<sub>eksitasi</sub>/√2.
-      </div>
-    </div>
-  </div>
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Resonansi &amp;amp; Isolasi</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — DESAIN ISOLATOR INDUSTRI ═══ -->
+<!-- ═══ BAGIAN 06 — DESAIN ISOLATOR INDUSTRI ═══ -->
 <hr class="divider">
 <div class="section" id="m-isolasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Desain Isolator Industri:<br>Workflow Step-by-Step</h2>
   <p class="section-desc reveal">Merancang isolator getaran bukan soal "pilih karet tebal". Ini adalah <strong>optimasi parameter \(\omega _n, \zeta\)</strong> dengan constraint Tᵣ target, space limit, dan beban mesin. Bagian ini memberikan <strong>workflow formal 5 langkah</strong> yang dipakai di industri, dari kompresor AC rumah tangga sampai turbin gas 500 MW. Gambar 5 mengilustrasikan gagasan ini. Hubungan ini dirangkum dalam Persamaan (5) di bawah.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3213,13 +3174,41 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Quick Formula untuk Engineer di Lapangan:</strong> Banyak engineer menghafal aturan cepat, misalnya <strong>\(Tᵣ \approx 1/r^2\)</strong> untuk r &gt; 3 dan ζ &lt; 0.1. Jadi "Tᵣ = 5%" → r = √20 ≈ 4.5 → ω<sub>n,iso</sub> ≈ ω/4.5. Dalam Hz: \(f_n\)_iso = \(f_{\text{operasi}}\)/4.5. Untuk pompa 50 Hz → pilih isolator dengan \(f_n\) ≈ 11 Hz. Ini shortcut 30-detik yang cukup akurat untuk preliminary design.
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Desain Isolator Industri: Workflow Step-by-Step</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <!-- Animasi 5: Industrial Isolator Types Dropdown -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 5 — Lima Jenis Isolator Industri: Rubber, Helical, Pneumatic, Wire-Rope, Polymer</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvIsoType" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih Jenis Isolator (Dropdown):</label>
+          <select id="sl_iso_type" onchange="setIsoType(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="rubber">🟦 Rubber Pad / Mount, fn=8 Hz, ζ=0.05 (paling umum)</option>
+            <option value="helical">🟩 Helical Spring + Damper, fn=4.5 Hz (low-freq)</option>
+            <option value="pneumatic">🟧 Pneumatic / Air Spring, fn=1.5 Hz (adjustable)</option>
+            <option value="wirerope">🟪 Wire Rope / Cable, fn=12 Hz (shock+vibration MIL-STD)</option>
+            <option value="polymer">🟨 Polymer / Elastomer, fn=20 Hz (electronics, high-freq)</option>
+          </select>
+        </div>
+      </div>
+      <div id="isoTypeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Pilih jenis isolator dari dropdown, kurva transmissibility \(T_r\) vs frekuensi (log scale) digambar progresif. Setiap jenis isolator punya rentang frekuensi optimal yang berbeda berdasarkan fn dan ζ.<br>
+        <strong>Pemilihan praktis:</strong> (1) <strong>Rubber pad</strong>: 25-3000 Hz, paling murah, untuk pompa/motor menengah. (2) <strong>Helical spring</strong>: low-freq 15-150 Hz, untuk kompresor besar. (3) <strong>Pneumatic</strong>: 5-100 Hz, presisi tinggi (lab equipment, microscope). (4) <strong>Wire rope</strong>: shock+vibrasi militer, fn tinggi. (5) <strong>Polymer</strong>: 20-2000 Hz, electronics PCB mounting. Aturan emas: pilih isolator dengan fn ≤ ω<sub>eksitasi</sub>/√2.
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Desain Isolator Industri: Workflow Step-by-Step</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat Cell Python berikut mengimplementasikan konsep kunci Pertemuan 5: <strong>DMF curve analysis</strong> (Cell 1–2), <strong>Half-Power Bandwidth &amp; Q-factor extraction</strong> (Cell 3), dan <strong>Desain Isolator Industri dengan Bode Plot</strong> (Cell 4). Semua langsung runnable di Jupyter VS Code.</p>
 
@@ -3431,7 +3420,7 @@ ax2.<span class="fn">set_title</span>(<span class="st">'Phase Response'</span>);
 plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3553,7 +3542,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 5</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3758,7 +3747,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
       Kekakuan <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">k = 2000 N/m</code> &nbsp;|&nbsp;
       Koefisien redaman <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">c = 40 Ns/m</code> &nbsp;|&nbsp;
       Gaya eksitasi <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">F₀ = 100 N</code><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini kecuali dinyatakan lain. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 08</strong> untuk contoh kode Python.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini kecuali dinyatakan lain. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 07</strong> untuk contoh kode Python.</span>
     </div>
 
     <!-- COMP 1 -->
@@ -4036,7 +4025,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

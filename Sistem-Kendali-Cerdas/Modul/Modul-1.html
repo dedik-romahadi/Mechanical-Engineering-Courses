@@ -2598,7 +2598,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-jenis">Konfigurasi Loop</a>
   <a href="#m-persamaan">Respons Loop</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Aplikasi Industri</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2673,7 +2672,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
       <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
@@ -2877,6 +2876,27 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong>⚠️ Kesalahan Umum:</strong> menyamakan <em>controller</em> dengan <em>aktuator</em>. Controller adalah pengambil keputusan (biasanya perhitungan/elektronik); aktuator adalah pelaksana fisik. Pada mesin cuci, mikrokontroler adalah controller, sedangkan motor dan katup air adalah aktuator. Membedakan keduanya penting saat menganalisis mengapa sebuah sistem gagal: salah hitung, atau salah eksekusi? Dua penyebab itu menuntut perbaikan yang sama sekali berbeda.
   </div>
 
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--violet)"></div>
+      <span class="anim-title">Animasi 1 — Aliran Sinyal pada Diagram Blok \(r \to e \to u \to y\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvBlock" height="280"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Kecepatan aliran — <span class="ctrl-val" id="v_bl_spd">1.0</span></label>
+          <input type="range" id="sl_bl_spd" min="0.2" max="3" step="0.1" value="1">
+        </div>
+        <button class="btn-anim" id="btnBlock" onclick="toggleBlock()">⏸ PAUSE</button>
+      </div>
+      <div id="blockInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi 1:</strong> Titik terang mewakili sinyal yang mengalir mengelilingi loop. Perhatikan bahwa jalur umpan balik kembali ke komparator dengan <strong>tanda minus</strong>; itulah yang membuat sistem mengoreksi diri. Diagram inilah yang akan diformalkan secara matematis dengan aturan Mason pada Pertemuan 11, dan menjadi bahasa standar seluruh literatur kontrol.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komponen Sistem Kontrol</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2943,6 +2963,32 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="info-box reveal">
     <strong>📌 Yang Sering Disalahpahami:</strong> umpan balik negatif <em>bukan</em> berarti "hasilnya negatif". Kata "negatif" merujuk pada tanda pengurangan di komparator: sinyal terukur <strong>dikurangkan</strong> dari setpoint. Kalau tandanya dibalik menjadi umpan balik positif, penyimpangan justru diperkuat dan sistem lari menjauh dari setpoint, prinsip yang justru dimanfaatkan pada osilator dan pengeras suara yang melolong.
+  </div>
+
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 2 — Loop Terbuka vs Loop Tertutup Saat Terjadi Gangguan</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvLoop" height="280"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Besar gangguan d — <span class="ctrl-val" id="v_lp_d">0.30</span></label>
+          <input type="range" id="sl_lp_d" min="0" max="0.8" step="0.05" value="0.3">
+        </div>
+        <div class="ctrl-group">
+          <label>Gain controller K<sub>p</sub> — <span class="ctrl-val" id="v_lp_kp">4.0</span></label>
+          <input type="range" id="sl_lp_kp" min="0.2" max="20" step="0.2" value="4">
+        </div>
+        <button class="btn-anim" id="btnLoop" onclick="toggleLoop()">⏸ PAUSE</button>
+      </div>
+      <div id="loopInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi 2:</strong> Kedua sistem berjalan bersamaan. Pada detik ke-5 sebuah gangguan step disuntikkan ke plant.<br>
+        Amati: (1) <strong style="color:var(--pink)">Loop terbuka</strong> menyimpang dan <em>tetap</em> menyimpang, sebab ia tidak punya cara mengetahui ada gangguan. (2) <strong style="color:var(--cyan)">Loop tertutup</strong> menyimpang sesaat lalu kembali mendekati setpoint. (3) Semakin besar \(K_p\), semakin kecil sisa penyimpangannya, persisnya ditekan faktor \(1/(1+L)\). Inilah nilai praktis umpan balik yang tidak bisa digantikan kalibrasi sebaik apa pun.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Loop Terbuka vs Loop Tertutup</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
@@ -3034,6 +3080,62 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Sensitivitas dan Komplementaritas:</strong> definisikan \(S = 1/(1+L)\) (sensitivitas terhadap gangguan) dan \(T = L/(1+L)\) (fungsi komplementer). Untuk struktur umpan balik standar selalu berlaku <strong>\(S + T = 1\)</strong>. Identitas ini adalah salah satu batasan paling fundamental dalam teori kontrol: kita tidak bisa membuat keduanya kecil sekaligus, yakni menekan gangguan dan menekan sensitivitas terhadap derau sensor selalu merupakan pertukaran. Anda akan bertemu identitas ini lagi dalam bentuk yang lebih umum saat membahas kestabilan dan robustness.
   </div>
 
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 3 — Respons Step Loop Tertutup \(y(t) = \frac{L}{1+L}(1-e^{-t/\tau_{cl}})\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvStep" height="280"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Gain controller K<sub>p</sub> — <span class="ctrl-val" id="v_st_kp">4.0</span></label>
+          <input type="range" id="sl_st_kp" min="0.2" max="20" step="0.2" value="4">
+        </div>
+        <div class="ctrl-group">
+          <label>Gain plant K — <span class="ctrl-val" id="v_st_k">2.0</span></label>
+          <input type="range" id="sl_st_k" min="0.5" max="5" step="0.1" value="2">
+        </div>
+        <div class="ctrl-group">
+          <label>Konstanta waktu τ (s) — <span class="ctrl-val" id="v_st_tau">3.0</span></label>
+          <input type="range" id="sl_st_tau" min="0.5" max="8" step="0.1" value="3">
+        </div>
+        <button class="btn-anim" id="btnStep" onclick="toggleStep()">⏸ PAUSE</button>
+      </div>
+      <div id="stepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi 3:</strong> Garis putus-putus jingga adalah setpoint \(r = 1\); kurva ungu adalah keluaran \(y(t)\); garis merah tipis di antaranya adalah error yang tersisa.<br>
+        Amati: (1) <strong style="color:var(--cyan)">Menaikkan \(K_p\)</strong> membuat kurva naik lebih cepat <em>dan</em> mengecilkan jarak akhir ke setpoint. (2) <strong style="color:var(--amber)">Error tunak tidak pernah nol</strong> pada controller proporsional murni, hanya mengecil. (3) Memperbesar \(\tau\) memperlambat respons, tetapi umpan balik tetap mempercepatnya menjadi \(\tau/(1+L)\). (4) Bandingkan angka pada readout dengan hasil hitungan Anda di soal C1–C6, karena keduanya harus sama.
+      </div>
+    </div>
+  </div>
+
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 4 — Kurva Perancangan: \(e_{ss}\) dan \(t_s\) sebagai Fungsi \(K_p\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvDesign" height="280"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>K<sub>p</sub> terpilih — <span class="ctrl-val" id="v_dz_kp">4.0</span></label>
+          <input type="range" id="sl_dz_kp" min="0.2" max="20" step="0.2" value="4">
+        </div>
+        <div class="ctrl-group">
+          <label>Target e<sub>ss</sub> maksimum — <span class="ctrl-val" id="v_dz_tgt">0.05</span></label>
+          <input type="range" id="sl_dz_tgt" min="0.01" max="0.30" step="0.01" value="0.05">
+        </div>
+        <button class="btn-anim" id="btnDesign" onclick="toggleDesign()">⏸ PAUSE</button>
+      </div>
+      <div id="designInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi 4:</strong> Sumbu mendatar adalah \(K_p\). Kurva hijau adalah error tunak \(e_{ss}=1/(1+K_pK)\), kurva jingga adalah waktu settling \(t_s\). Garis merah mendatar adalah target error yang Anda tetapkan.<br>
+        Amati: (1) Perpotongan kurva hijau dengan garis target menunjukkan <strong style="color:var(--pink)">\(K_p\) minimum</strong> yang memenuhi spesifikasi; inilah yang Anda hitung di soal C11. (2) Keduanya turun bersama, tetapi <strong>semakin landai</strong>: menaikkan \(K_p\) dari 1 ke 5 sangat terasa, dari 15 ke 20 hampir tidak. (3) Inilah bentuk khas <em>diminishing returns</em> dalam perancangan kontrol, sekaligus alasan mengapa menaikkan gain terus-menerus bukan strategi yang baik.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Persamaan Respons Loop Tertutup</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -3099,149 +3201,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Sistem Kontrol dalam Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Respons Sistem Kontrol</h2>
-  <p class="section-desc reveal">Geser parameter dan amati langsung bagaimana gain controller mengubah kecepatan respons, error tunak, dan ketahanan terhadap gangguan. Lima animasi ini adalah jembatan antara rumus di Bagian 04 dan intuisi teknik yang akan Anda pakai saat merancang PID nanti.</p>
-
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Respons Step Loop Tertutup \(y(t) = \frac{L}{1+L}(1-e^{-t/\tau_{cl}})\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvStep" height="280"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Gain controller K<sub>p</sub> — <span class="ctrl-val" id="v_st_kp">4.0</span></label>
-          <input type="range" id="sl_st_kp" min="0.2" max="20" step="0.2" value="4">
-        </div>
-        <div class="ctrl-group">
-          <label>Gain plant K — <span class="ctrl-val" id="v_st_k">2.0</span></label>
-          <input type="range" id="sl_st_k" min="0.5" max="5" step="0.1" value="2">
-        </div>
-        <div class="ctrl-group">
-          <label>Konstanta waktu τ (s) — <span class="ctrl-val" id="v_st_tau">3.0</span></label>
-          <input type="range" id="sl_st_tau" min="0.5" max="8" step="0.1" value="3">
-        </div>
-        <button class="btn-anim" id="btnStep" onclick="toggleStep()">⏸ PAUSE</button>
-      </div>
-      <div id="stepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi 1:</strong> Garis putus-putus jingga adalah setpoint \(r = 1\); kurva ungu adalah keluaran \(y(t)\); garis merah tipis di antaranya adalah error yang tersisa.<br>
-        Amati: (1) <strong style="color:var(--cyan)">Menaikkan \(K_p\)</strong> membuat kurva naik lebih cepat <em>dan</em> mengecilkan jarak akhir ke setpoint. (2) <strong style="color:var(--amber)">Error tunak tidak pernah nol</strong> pada controller proporsional murni, hanya mengecil. (3) Memperbesar \(\tau\) memperlambat respons, tetapi umpan balik tetap mempercepatnya menjadi \(\tau/(1+L)\). (4) Bandingkan angka pada readout dengan hasil hitungan Anda di soal C1–C6, karena keduanya harus sama.
-      </div>
-    </div>
-  </div>
-
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Loop Terbuka vs Loop Tertutup Saat Terjadi Gangguan</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvLoop" height="280"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Besar gangguan d — <span class="ctrl-val" id="v_lp_d">0.30</span></label>
-          <input type="range" id="sl_lp_d" min="0" max="0.8" step="0.05" value="0.3">
-        </div>
-        <div class="ctrl-group">
-          <label>Gain controller K<sub>p</sub> — <span class="ctrl-val" id="v_lp_kp">4.0</span></label>
-          <input type="range" id="sl_lp_kp" min="0.2" max="20" step="0.2" value="4">
-        </div>
-        <button class="btn-anim" id="btnLoop" onclick="toggleLoop()">⏸ PAUSE</button>
-      </div>
-      <div id="loopInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi 2:</strong> Kedua sistem berjalan bersamaan. Pada detik ke-5 sebuah gangguan step disuntikkan ke plant.<br>
-        Amati: (1) <strong style="color:var(--pink)">Loop terbuka</strong> menyimpang dan <em>tetap</em> menyimpang, sebab ia tidak punya cara mengetahui ada gangguan. (2) <strong style="color:var(--cyan)">Loop tertutup</strong> menyimpang sesaat lalu kembali mendekati setpoint. (3) Semakin besar \(K_p\), semakin kecil sisa penyimpangannya, persisnya ditekan faktor \(1/(1+L)\). Inilah nilai praktis umpan balik yang tidak bisa digantikan kalibrasi sebaik apa pun.
-      </div>
-    </div>
-  </div>
-
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--violet)"></div>
-      <span class="anim-title">Animasi 3 — Aliran Sinyal pada Diagram Blok \(r \to e \to u \to y\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvBlock" height="280"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Kecepatan aliran — <span class="ctrl-val" id="v_bl_spd">1.0</span></label>
-          <input type="range" id="sl_bl_spd" min="0.2" max="3" step="0.1" value="1">
-        </div>
-        <button class="btn-anim" id="btnBlock" onclick="toggleBlock()">⏸ PAUSE</button>
-      </div>
-      <div id="blockInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi 3:</strong> Titik terang mewakili sinyal yang mengalir mengelilingi loop. Perhatikan bahwa jalur umpan balik kembali ke komparator dengan <strong>tanda minus</strong>; itulah yang membuat sistem mengoreksi diri. Diagram inilah yang akan diformalkan secara matematis dengan aturan Mason pada Pertemuan 11, dan menjadi bahasa standar seluruh literatur kontrol.
-      </div>
-    </div>
-  </div>
-
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 4 — Kurva Perancangan: \(e_{ss}\) dan \(t_s\) sebagai Fungsi \(K_p\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvDesign" height="280"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>K<sub>p</sub> terpilih — <span class="ctrl-val" id="v_dz_kp">4.0</span></label>
-          <input type="range" id="sl_dz_kp" min="0.2" max="20" step="0.2" value="4">
-        </div>
-        <div class="ctrl-group">
-          <label>Target e<sub>ss</sub> maksimum — <span class="ctrl-val" id="v_dz_tgt">0.05</span></label>
-          <input type="range" id="sl_dz_tgt" min="0.01" max="0.30" step="0.01" value="0.05">
-        </div>
-        <button class="btn-anim" id="btnDesign" onclick="toggleDesign()">⏸ PAUSE</button>
-      </div>
-      <div id="designInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi 4:</strong> Sumbu mendatar adalah \(K_p\). Kurva hijau adalah error tunak \(e_{ss}=1/(1+K_pK)\), kurva jingga adalah waktu settling \(t_s\). Garis merah mendatar adalah target error yang Anda tetapkan.<br>
-        Amati: (1) Perpotongan kurva hijau dengan garis target menunjukkan <strong style="color:var(--pink)">\(K_p\) minimum</strong> yang memenuhi spesifikasi; inilah yang Anda hitung di soal C11. (2) Keduanya turun bersama, tetapi <strong>semakin landai</strong>: menaikkan \(K_p\) dari 1 ke 5 sangat terasa, dari 15 ke 20 hampir tidak. (3) Inilah bentuk khas <em>diminishing returns</em> dalam perancangan kontrol, sekaligus alasan mengapa menaikkan gain terus-menerus bukan strategi yang baik.
-      </div>
-    </div>
-  </div>
-
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 5 — Kontrol On–Off vs Proporsional (Mengapa Termostat Bergelombang)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvOnOff" height="280"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Lebar histeresis — <span class="ctrl-val" id="v_oo_hys">0.05</span></label>
-          <input type="range" id="sl_oo_hys" min="0.01" max="0.20" step="0.01" value="0.05">
-        </div>
-        <div class="ctrl-group">
-          <label>Gain proporsional K<sub>p</sub> — <span class="ctrl-val" id="v_oo_kp">4.0</span></label>
-          <input type="range" id="sl_oo_kp" min="0.5" max="20" step="0.5" value="4">
-        </div>
-        <button class="btn-anim" id="btnOnOff" onclick="toggleOnOff()">⏸ PAUSE</button>
-      </div>
-      <div id="onoffInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi 5:</strong> Kurva merah muda adalah kontrol <strong>on–off</strong> (heater hidup penuh atau mati total, seperti termostat oven); kurva biru adalah kontrol <strong>proporsional</strong>.<br>
-        Amati: (1) On–off tidak pernah diam di setpoint, melainkan selalu <strong>bergelombang</strong> (ripple) dengan amplitudo yang ditentukan lebar histeresis. (2) Memperbesar histeresis mengurangi frekuensi hidup–mati (aktuator lebih awet) tetapi memperbesar ripple, sebuah pertukaran nyata di lapangan. (3) Kontrol proporsional halus dan diam, tetapi menyisakan error tunak. Tidak ada yang "selalu lebih baik"; keduanya menjawab kebutuhan berbeda.
-      </div>
-    </div>
-  </div>
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Respons Sistem Kontrol</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — APLIKASI INDUSTRI ═══ -->
+<!-- ═══ BAGIAN 06 — APLIKASI INDUSTRI ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Penerapan pada<br>Sistem Industri</h2>
   <p class="section-desc reveal">Struktur yang sama muncul di hampir semua industri. Yang berbeda hanyalah plant, sensor, dan seberapa ketat spesifikasi kinerjanya, serta konsekuensi bila sistem gagal, yang menentukan seberapa konservatif perancangan harus dilakukan. Skemanya diperlihatkan pada Gambar 6.</p>
 <!-- ILUSTRASI-M1:6:START -->
@@ -3309,13 +3272,39 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Menghubungkan ke Pertemuan Berikutnya:</strong> semua sistem di atas dimodelkan lebih dahulu sebelum dikendalikan. Pertemuan 3 (Transformasi Laplace) dan Pertemuan 4 (Fungsi Transfer) memberi alat untuk mengubah deskripsi fisik menjadi \(G(s)\); Pertemuan 5–7 memberi cara mensimulasikannya; baru setelah itu perancangan PID di Pertemuan 8–10 menjadi mungkin. Modul 1 adalah peta jalannya.
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Penerapan pada Sistem Industri</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 5 — Kontrol On–Off vs Proporsional (Mengapa Termostat Bergelombang)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvOnOff" height="280"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Lebar histeresis — <span class="ctrl-val" id="v_oo_hys">0.05</span></label>
+          <input type="range" id="sl_oo_hys" min="0.01" max="0.20" step="0.01" value="0.05">
+        </div>
+        <div class="ctrl-group">
+          <label>Gain proporsional K<sub>p</sub> — <span class="ctrl-val" id="v_oo_kp">4.0</span></label>
+          <input type="range" id="sl_oo_kp" min="0.5" max="20" step="0.5" value="4">
+        </div>
+        <button class="btn-anim" id="btnOnOff" onclick="toggleOnOff()">⏸ PAUSE</button>
+      </div>
+      <div id="onoffInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi 5:</strong> Kurva merah muda adalah kontrol <strong>on–off</strong> (heater hidup penuh atau mati total, seperti termostat oven); kurva biru adalah kontrol <strong>proporsional</strong>.<br>
+        Amati: (1) On–off tidak pernah diam di setpoint, melainkan selalu <strong>bergelombang</strong> (ripple) dengan amplitudo yang ditentukan lebar histeresis. (2) Memperbesar histeresis mengurangi frekuensi hidup–mati (aktuator lebih awet) tetapi memperbesar ripple, sebuah pertukaran nyata di lapangan. (3) Kontrol proporsional halus dan diam, tetapi menyisakan error tunak. Tidak ada yang "selalu lebih baik"; keduanya menjawab kebutuhan berbeda.
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Penerapan pada Sistem Industri</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — IMPLEMENTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — IMPLEMENTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat cell berikut adalah fondasi kode yang dipakai untuk mengerjakan tugas. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya untuk bereksperimen. Kode ditulis eksplisit dan bertahap, bukan diringkas, supaya setiap langkah perhitungannya dapat Anda telusuri.</p>
 
@@ -3480,10 +3469,10 @@ akar = np.<span class="fn">roots</span>([<span class="nm">1</span>, a1, a0])
     💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell di atas dan pastikan angkanya sesuai dengan yang dibahas di Bagian 04 (\(L=8\), \(\tau_{cl}=1/3\), \(e_{ss}=1/9\)). Kalau sudah cocok, sebagian besar soal komputasi tinggal mengganti parameter atau menyusun ulang rumus yang sama. Perhatikan juga bahwa Cell 3 dan Cell 4 sudah memuat pola penyelesaian untuk soal Hard C11–C15, maka pahami penurunannya, jangan hanya menyalin angkanya.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 09 — PUSTAKA ═══ -->
+<!-- ═══ BAGIAN 08 — PUSTAKA ═══ -->
 <hr class="divider">
 <div class="section" id="m-pustaka" style="padding-bottom:40px">
   <div class="section-label reveal">Referensi</div>
@@ -3611,7 +3600,7 @@ akar = np.<span class="fn">roots</span>([<span class="nm">1</span>, a1, a0])
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 1</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, dan poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, dan poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -4088,7 +4077,7 @@ akar = np.<span class="fn">roots</span>([<span class="nm">1</span>, a1, a0])
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

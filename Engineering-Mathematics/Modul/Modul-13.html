@@ -2606,7 +2606,6 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#m13cvFactor)"], "te
   <a href="#m-wronskian">Cover-Up Rule</a>
   <a href="#m-ivp">Inversi Laplace via PFD</a>
   <a href="#m-analogi">Aplikasi PD &amp; Integral</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2643,8 +2642,8 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#m13cvFactor)"], "te
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2820,6 +2819,32 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#m13cvFactor)"], "te
 
   <div class="warn-box reveal">
     ⚠ <strong>Pitfall pra-PFD:</strong> <strong>(1)</strong> Lupa cek syarat, proceeding tanpa long division pada improper memberi PFD yang salah. <strong>(2)</strong> Salah faktorkan Q(s), silakan pastikan akar riil dipilah dari kompleks; SymPy <code>sp.factor()</code> dapat membantu. <strong>(3)</strong> Kuadratik <em>tereduksi</em> (diskriminan ≥ 0) sebenarnya bukan kasus 3; itu produk dua faktor linear; faktorkan lagi. <strong>(4)</strong> Multiplicity akar harus dihitung dengan benar, contohnya <code>(s−1)³</code> butuh tiga term <code>A/(s−1) + B/(s−1)² + C/(s−1)³</code>, bukan satu. <strong>(5)</strong> Tanda, kemudian pastikan ekspresi penyebut dengan tanda yang konsisten; <code>(s+2)</code> berbeda dari <code>(2−s)</code>.
+  </div>
+
+  <!-- Animasi 1: Q(s) Factorization Visualizer (M13-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 1 — Q(s) Factorization: Plot Polynomial &amp; Akar di s-plane</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m13cvFactor" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih polinomial Q(s) preset:</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="m13q-pbtn" onclick="window.m13SetQ('linear')" data-q="linear" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">Q = (s+1)(s+3) ✓</button>
+            <button class="m13q-pbtn" onclick="window.m13SetQ('cubic')" data-q="cubic" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">Q = (s+1)(s+2)(s+5)</button>
+            <button class="m13q-pbtn" onclick="window.m13SetQ('repeated')" data-q="repeated" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">Q = (s+2)²·(s+5)</button>
+            <button class="m13q-pbtn" onclick="window.m13SetQ('complex')" data-q="complex" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">Q = (\(s^2\)+2s+5)(s+1)</button>
+          </div>
+        </div>
+      </div>
+      <div id="m13FactorInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Layout split: kiri = plot Q(s) untuk s real (x-axis crossings = akar real), kanan = s-plane scatter dengan pole markers (X) untuk semua akar (real + complex). <strong>Warna pole:</strong> green (Re&lt;0, stable), red (Re&gt;0, unstable), amber (Re=0, marginal). Setiap akar Q(s) memberikan satu term di PFD dan satu mode di f(t).
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Bentuk Umum &amp;amp; Syarat — Faktorisasi Q(s) dan Polynomial Division</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
@@ -3254,6 +3279,40 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#m13cvFactor)"], "te
     ⚠ <strong>Pitfall faktor kuadratik:</strong> <strong>(1)</strong> Cek diskriminan dulu: Δ ≥ 0 berarti faktor tereduksi (= produk dua linear), gunakan kasus 1 atau 2. <strong>(2)</strong> Numerator template harus <strong>(As+B)</strong>, bukan konstanta, total 2 koefisien per faktor kuadratik. <strong>(3)</strong> Jangan lupa <em>melengkapi kuadrat</em>: pisahkan <code>α = p/2</code> dan <code>ω² = q − p²/4</code>; salah perhitungan ω memberi inversi yang salah. <strong>(4)</strong> Untuk numerator s+3 dengan denom (s+1)²+4, tulis ulang: <code>s+3 = (s+1)+2</code> agar match tabel. <strong>(5)</strong> SymPy <code>sp.apart(F, s)</code> + <code>sp.inverse_laplace_transform(F, s, t)</code> untuk verifikasi.
   </div>
 
+  <!-- Animasi 2: 4 Kasus PFD (Radio, M13-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 2 — 4 Kasus PFD: Linear Distinct/Repeated/Quadratic/Mixed (Radio)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m13cvCases" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih kasus PFD (radio):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m13_case_radio" id="m13_c1" checked onchange="window.m13SetCase('distinct')" style="display:none;">
+            <label for="m13_c1" class="m13-case-lbl" data-c="distinct" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">🔵 Linear Distinct: 1/((s+1)(s+3)) ✓</label>
+            <input type="radio" name="m13_case_radio" id="m13_c2" onchange="window.m13SetCase('repeated')" style="display:none;">
+            <label for="m13_c2" class="m13-case-lbl" data-c="repeated" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🟣 Linear Repeated: 1/(s+2)²(s+5)</label>
+            <input type="radio" name="m13_case_radio" id="m13_c3" onchange="window.m13SetCase('quadratic')" style="display:none;">
+            <label for="m13_c3" class="m13-case-lbl" data-c="quadratic" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🔶 Quadratic: 1/((\(s^2\)+2s+5)(s+1))</label>
+            <input type="radio" name="m13_case_radio" id="m13_c4" onchange="window.m13SetCase('mixed')" style="display:none;">
+            <label for="m13_c4" class="m13-case-lbl" data-c="mixed" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:#00e09e">🎯 Mixed: 1/(s(\(s^2\)+1))</label>
+          </div>
+        </div>
+      </div>
+      <div id="m13CaseInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Empat kasus dekomposisi pecahan parsial:
+        (1) <strong>Linear Distinct</strong>: F(s) = ΣAᵢ/(s−aᵢ) → f(t) = ΣAᵢ·e<sup>aᵢt</sup>;
+        (2) <strong>Linear Repeated</strong> (mult k): butuh A/(s−a) + B/(s−a)² → \(A \cdot e^{at}\) + \(B \cdot t\)·\(e^{at}\);
+        (3) <strong>Quadratic Tak Tereduksi</strong>: (As+B)/(\(s^2\)+ps+q) → completing-the-square jadi \(e^{\alpha t}\)·(...);
+        (4) <strong>Mixed</strong>: kombinasi. Plot f(t) hasil inversi.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Kasus 3 — Faktor Kuadratik Tak Tereduksi P(s)/(\(s^2\)+ps+q) dengan Δ &amp;lt; 0</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
@@ -3345,6 +3404,27 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#m13cvFactor)"], "te
 
   <div class="warn-box reveal">
     ⚠ <strong>Pitfall cover-up rule:</strong> <strong>(1)</strong> Hanya untuk faktor linear non-berulang, JANGAN pakai langsung untuk akar berulang (kecuali untuk Aₖ pangkat tertinggi). <strong>(2)</strong> Tanda, cover-up factor (s−a), substitusi s=a; cover-up factor (s+a), substitusi s=−a. <strong>(3)</strong> Untuk numerator polinomial, jangan lupa evaluasi P(s) juga, bukan hanya 1/(sisa). <strong>(4)</strong> Untuk faktor kuadratik tak tereduksi, tidak ada cover-up, tetap samakan koefisien polinomial. <strong>(5)</strong> Cover-up identik dengan <em>residue calculation</em> di teori fungsi kompleks, Aᵢ adalah residu F(s) di pole sederhana aᵢ.
+  </div>
+
+  <!-- Animasi 3: Cover-Up Rule (Heaviside) Animation (M13-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 3 — Cover-Up Rule: Shortcut Heaviside untuk Linear Factor</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m13cvCoverUp" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Pilih akar yang ditutup <strong>r</strong> — <span class="ctrl-val" id="m13rIdx">−1 (s+1)</span></label>
+          <input type="range" id="m13slR" min="0" max="2" step="1" value="0">
+        </div>
+      </div>
+      <div id="m13CoverUpInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Cover-Up Rule: untuk F(s) = P(s)/[(s−a₁)(s−a₂)(s−a₃)], residue di pole s = aᵢ adalah <strong>P(aᵢ)/Q'(aᵢ)</strong> = "tutup faktor (s−aᵢ) dan substitusi s = aᵢ ke sisa". Slider memilih akar untuk tutup. Animasi: panel atas tampilkan formula F(s) dengan faktor (s−aᵢ) di-highlight (covered). Hasil residue Aᵢ dihitung otomatis.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Cover-Up Rule — Shortcut Heaviside untuk Faktor Linear</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
@@ -3443,6 +3523,34 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#m13cvFactor)"], "te
     ⚠ <strong>Tips inversi via PFD:</strong> <strong>(1)</strong> Selalu mulai dengan cek syarat, improper rational butuh long division dahulu. <strong>(2)</strong> Faktorisasi Q(s) yang lengkap penting, akar yang terlewat memberi PFD salah. <strong>(3)</strong> Untuk faktor kuadratik, lengkapi kuadrat <em>sebelum</em> tulis (Bs+C)/(...). <strong>(4)</strong> Untuk numerator (Bs+C) di kasus 3, pisahkan jadi \(B \cdot (s\)+α) + (C−Bα) untuk dapat bentuk cos &amp; sin terpisah. <strong>(5)</strong> Verifikasi solusi PD: substitusi IVP, y(0) dan y′(0) harus match. SymPy: <code>sp.inverse_laplace_transform(Y, s, t)</code>.
   </div>
 
+  <!-- Animasi 4: Toggle PFD Form ↔ Time Domain Inversi (M13-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 4 — PFD Form ↔ Time Domain: Term-by-Term Inversi (Toggle)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m13cvPFDInv" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
+            View:
+            <button type="button" onclick="window.m13TogglePFD()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+              <span id="m13_pfd_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
+                <span id="m13_pfd_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
+              </span>
+              <span id="m13_pfd_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">PFD FORM: F(s) = ΣAᵢ/(s−aᵢ)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="m13PFDInvInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Contoh: F(s) = (s+5)/[(s+1)(s+3)] = 2/(s+1) − 1/(s+3). <strong>PFD FORM</strong>: tampilkan tiap term Aᵢ/(s−aᵢ) sebagai badge dengan formula. <strong>TIME DOMAIN</strong>: plot tiap term hasil inversi (Aᵢ·e<sup>aᵢt</sup>) dan jumlah f(t). Setiap pole Q(s) → satu mode eksponensial di f(t).
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Inversi Laplace Lengkap via PFD — Workflow F(s) → f(t)</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
@@ -3487,125 +3595,6 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#m13cvFactor)"], "te
     💡 <strong>Sintesis Pertemuan 14:</strong> <strong>Metode Jumlahan Pecahan Parsial (PFD)</strong> adalah <em>universal decomposition tool</em> untuk fungsi rasional. (1) Tiga kasus dasar: faktor linear berbeda (<code>A/(s−a)</code>), faktor linear berulang (<code>A₁/(s−a)+A₂/(s−a)²+…</code>), faktor kuadratik tak tereduksi (<code>(As+B)/(s²+ps+q)</code>). (2) Cover-up rule = shortcut elegan untuk faktor linear non-berulang. (3) Aplikasi terbesar: inversi Laplace untuk solve PD orde n dan integral fungsi rasional. (4) Beyond mathematics: muncul di control system, signal processing, dan numerical analysis. Penguasaan PFD = unlocking semua langkah lanjutan analisis sistem dinamis di engineering. Pertemuan 15 akan beralih ke <em>Deret Fourier</em>, perspektif komplementer untuk sinyal periodik di domain frekuensi.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi PFD di Engineering — Beyond Inversi Laplace</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>PFD: Faktorisasi, Cover-Up, &amp; Inversi Laplace</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 14 — Pecahan Parsial</strong>: (1) <strong>Q(s) Factorization Visualizer</strong> menampilkan akar polinomial denominator, (2) <strong>Cover-Up Rule (Heaviside)</strong> animation untuk shortcut residue, (3) <strong>toggle PFD Form ↔ Time Domain</strong> visualisasi term-by-term inversi, (4) <strong>radio 4 Kasus PFD</strong> (linear distinct/repeated/quadratic/mixed), (5) <strong>dropdown aplikasi engineering</strong> dengan mode dominant identification.</p>
-
-  <!-- Animasi 1: Q(s) Factorization Visualizer (M13-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Q(s) Factorization: Plot Polynomial &amp; Akar di s-plane</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m13cvFactor" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih polinomial Q(s) preset:</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="m13q-pbtn" onclick="window.m13SetQ('linear')" data-q="linear" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">Q = (s+1)(s+3) ✓</button>
-            <button class="m13q-pbtn" onclick="window.m13SetQ('cubic')" data-q="cubic" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">Q = (s+1)(s+2)(s+5)</button>
-            <button class="m13q-pbtn" onclick="window.m13SetQ('repeated')" data-q="repeated" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">Q = (s+2)²·(s+5)</button>
-            <button class="m13q-pbtn" onclick="window.m13SetQ('complex')" data-q="complex" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">Q = (\(s^2\)+2s+5)(s+1)</button>
-          </div>
-        </div>
-      </div>
-      <div id="m13FactorInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Layout split: kiri = plot Q(s) untuk s real (x-axis crossings = akar real), kanan = s-plane scatter dengan pole markers (X) untuk semua akar (real + complex). <strong>Warna pole:</strong> green (Re&lt;0, stable), red (Re&gt;0, unstable), amber (Re=0, marginal). Setiap akar Q(s) memberikan satu term di PFD dan satu mode di f(t).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Cover-Up Rule (Heaviside) Animation (M13-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 2 — Cover-Up Rule: Shortcut Heaviside untuk Linear Factor</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m13cvCoverUp" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Pilih akar yang ditutup <strong>r</strong> — <span class="ctrl-val" id="m13rIdx">−1 (s+1)</span></label>
-          <input type="range" id="m13slR" min="0" max="2" step="1" value="0">
-        </div>
-      </div>
-      <div id="m13CoverUpInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Cover-Up Rule: untuk F(s) = P(s)/[(s−a₁)(s−a₂)(s−a₃)], residue di pole s = aᵢ adalah <strong>P(aᵢ)/Q'(aᵢ)</strong> = "tutup faktor (s−aᵢ) dan substitusi s = aᵢ ke sisa". Slider memilih akar untuk tutup. Animasi: panel atas tampilkan formula F(s) dengan faktor (s−aᵢ) di-highlight (covered). Hasil residue Aᵢ dihitung otomatis.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Toggle PFD Form ↔ Time Domain Inversi (M13-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — PFD Form ↔ Time Domain: Term-by-Term Inversi (Toggle)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m13cvPFDInv" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
-            View:
-            <button type="button" onclick="window.m13TogglePFD()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-              <span id="m13_pfd_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
-                <span id="m13_pfd_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
-              </span>
-              <span id="m13_pfd_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">PFD FORM: F(s) = ΣAᵢ/(s−aᵢ)</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div id="m13PFDInvInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Contoh: F(s) = (s+5)/[(s+1)(s+3)] = 2/(s+1) − 1/(s+3). <strong>PFD FORM</strong>: tampilkan tiap term Aᵢ/(s−aᵢ) sebagai badge dengan formula. <strong>TIME DOMAIN</strong>: plot tiap term hasil inversi (Aᵢ·e<sup>aᵢt</sup>) dan jumlah f(t). Setiap pole Q(s) → satu mode eksponensial di f(t).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: 4 Kasus PFD (Radio, M13-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — 4 Kasus PFD: Linear Distinct/Repeated/Quadratic/Mixed (Radio)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m13cvCases" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih kasus PFD (radio):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m13_case_radio" id="m13_c1" checked onchange="window.m13SetCase('distinct')" style="display:none;">
-            <label for="m13_c1" class="m13-case-lbl" data-c="distinct" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">🔵 Linear Distinct: 1/((s+1)(s+3)) ✓</label>
-            <input type="radio" name="m13_case_radio" id="m13_c2" onchange="window.m13SetCase('repeated')" style="display:none;">
-            <label for="m13_c2" class="m13-case-lbl" data-c="repeated" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">🟣 Linear Repeated: 1/(s+2)²(s+5)</label>
-            <input type="radio" name="m13_case_radio" id="m13_c3" onchange="window.m13SetCase('quadratic')" style="display:none;">
-            <label for="m13_c3" class="m13-case-lbl" data-c="quadratic" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🔶 Quadratic: 1/((\(s^2\)+2s+5)(s+1))</label>
-            <input type="radio" name="m13_case_radio" id="m13_c4" onchange="window.m13SetCase('mixed')" style="display:none;">
-            <label for="m13_c4" class="m13-case-lbl" data-c="mixed" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:#00e09e">🎯 Mixed: 1/(s(\(s^2\)+1))</label>
-          </div>
-        </div>
-      </div>
-      <div id="m13CaseInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Empat kasus dekomposisi pecahan parsial:
-        (1) <strong>Linear Distinct</strong>: F(s) = ΣAᵢ/(s−aᵢ) → f(t) = ΣAᵢ·e<sup>aᵢt</sup>;
-        (2) <strong>Linear Repeated</strong> (mult k): butuh A/(s−a) + B/(s−a)² → \(A \cdot e^{at}\) + \(B \cdot t\)·\(e^{at}\);
-        (3) <strong>Quadratic Tak Tereduksi</strong>: (As+B)/(\(s^2\)+ps+q) → completing-the-square jadi \(e^{\alpha t}\)·(...);
-        (4) <strong>Mixed</strong>: kombinasi. Plot f(t) hasil inversi.
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 5: Dropdown (Topic-specific) + Signal Trace 1000 samples -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3633,15 +3622,14 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#m13cvFactor)"], "te
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif PFD: Faktorisasi, Cover-Up, &amp;amp; Inversi Laplace</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi PFD di Engineering — Beyond Inversi Laplace</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Komputasi Python untuk<br>Pecahan Parsial &amp; Inversi Laplace</h2>
   <p class="section-desc reveal">Python untuk konsep Pertemuan 14: <code>sp.apart()</code> untuk dekomposisi pecahan parsial otomatis, <code>sp.inverse_laplace_transform()</code> untuk invers ke domain waktu, plus implementasi manual cover-up rule untuk verifikasi pemahaman. Empat cell menunjukkan workflow lengkap PFD dari fungsi rasional kompleks hingga solusi PD orde tinggi.</p>
 
@@ -3910,7 +3898,7 @@ print(sp.inverse_laplace_transform(F2, s, t))  # 3*e^(-t) - 5*e^t + 3*e^(2t)</pr
     Output SymPy identik dengan langkah cover-up, bukti bahwa rumus <code>A<sub>i</sub> = lim<sub>s→a<sub>i</sub></sub>(s − a<sub>i</sub>)·F(s)</code> selalu reliable untuk Kasus 1.
   </div>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk Pecahan Parsial &amp;amp; Inversi Laplace</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Komputasi Python untuk Pecahan Parsial &amp;amp; Inversi Laplace</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 
@@ -4040,7 +4028,7 @@ print(sp.inverse_laplace_transform(F2, s, t))  # 3*e^(-t) - 5*e^t + 3*e^(2t)</pr
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 13:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 13:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.2);border-left:4px solid var(--cyan);border-radius:12px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px">
@@ -4253,7 +4241,7 @@ print(sp.inverse_laplace_transform(F2, s, t))  # 3*e^(-t) - 5*e^t + 3*e^(2t)</pr
     <div class="info-box" style="margin-bottom:28px">
       <strong>📌 F(s) Referensi:</strong> &nbsp;<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">F(s) = (3s+5)/[(s−1)(s+2)]</code> &nbsp; (kasus 1, dipakai di C1–C3)<br>
       &nbsp;<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">G(s) = (s+3)/(s−1)²</code> &nbsp; (kasus 2, dipakai di C4–C5)<br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Soal komputasi fokus pada implementasi PFD: cover-up rule, samakan koefisien polinomial, lengkapi kuadrat untuk kasus kuadratik tak tereduksi, polynomial long division untuk improper, dan inversi Laplace lengkap. Gunakan SymPy <code>sp.apart()</code> dan <code>sp.inverse_laplace_transform()</code> untuk verifikasi. Lihat <strong>Bagian 10</strong> untuk contoh kode.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Soal komputasi fokus pada implementasi PFD: cover-up rule, samakan koefisien polinomial, lengkapi kuadrat untuk kasus kuadratik tak tereduksi, polynomial long division untuk improper, dan inversi Laplace lengkap. Gunakan SymPy <code>sp.apart()</code> dan <code>sp.inverse_laplace_transform()</code> untuk verifikasi. Lihat <strong>Bagian 09</strong> untuk contoh kode.</span>
     </div>
 
     <!-- COMP 1 — Cover-up A untuk F = 1/[(s-1)(s+2)] -->
@@ -4531,7 +4519,7 @@ print(sp.inverse_laplace_transform(F2, s, t))  # 3*e^(-t) - 5*e^t + 3*e^(2t)</pr
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

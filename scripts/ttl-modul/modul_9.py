@@ -187,7 +187,6 @@ SUBNAV = '''<div id="modulSubnav" class="subnav-bar show">
   <a href="#m-abcd">ABCD</a>
   <a href="#m-panjang">Saluran Panjang</a>
   <a href="#m-sil"><span class="opsi-teks">Z<sub>c</sub>, SIL, Profil</span></a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>'''
@@ -315,6 +314,11 @@ def materi():
         ["4 × ACSR 400, s 45 cm (GMD 15,1 m)", ind((4 * 0.7788 * 1.43 * 45 ** 3) ** 0.25, 2), ind((4 * 1.43 * 45 ** 3) ** 0.25, 2), ind(0.2 * math.log(15.1 / ((4 * 0.7788 * 1.43 * 45 ** 3) ** 0.25 / 100)), 4), ind(K_C / math.log(15.1 / ((4 * 1.43 * 45 ** 3) ** 0.25 / 100)) * 1000, 3), ind(math.sqrt(W_ * 0.2 * math.log(15.1 / ((4 * 0.7788 * 1.43 * 45 ** 3) ** 0.25 / 100)) / 1000 / (W_ * K_C / math.log(15.1 / ((4 * 1.43 * 45 ** 3) ** 0.25 / 100)) * 1e-6)), 0), "—"],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> mengganti ACSR 240 dengan 400 (penampang +67 %) hanya menurunkan L 4 %, sedangkan berkas dua dari konduktor yang sama menurunkannya 28 %. Baris terakhir adalah konfigurasi SUTET 500 kV: Z<sub>c</sub> di bawah 250 Ω sehingga SIL 500 kV melampaui 1000 MW. Soal C3, C4, dan C5 memakai Persamaan (3)–(4).")
+    isi += anim_panel(1, "cyan", r"Geometri Konduktor → \(L\), \(C\), \(x\), \(b\), dan \(Z_c\)", "cvGeometri",
+                     [("sl_gm_d", "v_gm_d", "Jarak fasa berdekatan D (m)", 2, 14, 0.5, 6, "6.0"), ("sl_gm_r", "v_gm_r", "Jari-jari sub-konduktor r (cm)", 0.5, 2.5, 0.01, 1.09, "1.09"), ("sl_gm_n", "v_gm_n", "Sub-konduktor per fasa", 1, 4, 1, 1, "1"), ("sl_gm_s", "v_gm_s", "Jarak sub-konduktor s (cm)", 20, 60, 5, 40, "40")],
+                     "btnGeometri", "toggleGeometri", "geometriInfo",
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Kiri: tiga fasa mendatar dengan GMD dan GMR yang dihitung; kanan: batang L, C, x, dan b per km, dengan Z<sub>c</sub> dan SIL di readout.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Menggandakan D hanya menambah L sekitar 10 %</strong> (logaritma). (2) Menambah sub-konduktor menurunkan L dan menaikkan C sekaligus: Z<sub>c</sub> turun, SIL naik. (3) Jari-jari konduktor berpengaruh lebih kecil daripada berkas. Soal C1–C5 dan C11.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur D = 6 m, r = 1,09 cm, 1 sub-konduktor dan cocokkan L = {ind(L_KM, 4)} mH/km, C = {ind(C_KM * 1000, 3)} nF/km, Z<sub>c</sub> ≈ {ind(ZC, 0)} Ω dengan Gambar 1; pada Animasi 2 atur x = {ind(X_KM, 2)}, b = {ind(B_KM * 1e6, 2)}, ℓ = {ind(L_LONG, 0)} km dan cocokkan A = {ind(math.cos(BL), 4)} dengan tabel Bagian 05.")
     m += bagian(2, "m-kapasitansi", "Kapasitansi dan<br>Konduktor Berkas",
                 "Di antara konduktor bertegangan dan tanah terbentang kapasitor raksasa yang menarik arus pengisian bahkan tanpa beban. Persamaan (3) menurunkan kapasitansi dari geometri yang sama dengan induktansi, dan Persamaan (4) memperlihatkan bagaimana konduktor berkas mengubah keduanya sekaligus. Gambar 2 membandingkan konduktor tunggal dengan berkas dua.",
                 isi, "KAPASITANSI DAN BERKAS")
@@ -391,6 +395,10 @@ def materi():
     isi += tabel(["Panjang (parameter contoh)", "βℓ (rad)", "A tersebar", "A nominal-π", "Selisih", "Ferranti (V<sub>R</sub>/V<sub>S</sub> − 1)"],
                  [[f"{l:.0f} km", ind(BETA * l, 4), ind(math.cos(BETA * l), 5), ind(1 - X_KM * l * B_KM * l / 2, 5), ind((1 - X_KM * l * B_KM * l / 2 - math.cos(BETA * l)) / math.cos(BETA * l) * 100, 2) + " %", ind((1 / math.cos(BETA * l) - 1) * 100, 2) + " %"] for l in [100, 200, 300, 400, 600]])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> selisih nominal-π terhadap model tersebar tumbuh dengan pangkat empat panjang: 0,01 % pada 100 km, 1,4 % pada 600 km. Kolom terakhir adalah efek Ferranti murni dari kapasitansi: 400 km sudah menaikkan tegangan tanpa beban 9 %, alasan reaktor shunt pada SUTET (Modul 6). Soal C9, C13, C14, dan C15 memakai Persamaan (7)–(8).")
+    isi += anim_panel(2, "amber", r"Konstanta \(A\) dan \(B\): Nominal-π vs Parameter Tersebar terhadap Panjang", "cvABCD",
+                      [("sl_ab_x", "v_ab_x", "x (Ω/km)", 0.2, 0.6, 0.01, 0.42, "0.42"), ("sl_ab_b", "v_ab_b", "b (µS/km)", 1, 6, 0.1, 2.7, "2.70"), ("sl_ab_l", "v_ab_l", "Rentang panjang (km)", 200, 1500, 50, 600, "600"), ("sl_ab_ln", "v_ab_ln", "Panjang saluran ditinjau (km)", 20, 1500, 10, 200, "200")],
+                      "btnABCD", "toggleABCD", "abcdInfo",
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Atas: A = cos(βℓ) (hijau) vs 1 − xbℓ²/2 (kuning putus-putus); bawah: |B| = Z<sub>c</sub> sin(βℓ) (biru) vs xℓ (ungu). Garis merah muda adalah panjang yang ditinjau; readout memberi selisih persen keduanya.<br>Amati: (1) <strong style=\"color:var(--amber)\">Di bawah 250 km kedua kurva berimpit</strong>; di atas 500 km nominal-π terlalu 'pesimis' pada A dan terlalu besar pada B. (2) Menaikkan b (kabel, berkas) membuat penyimpangan muncul pada panjang lebih pendek. (3) Pada ℓ = λ/4 ≈ 1500 km, A → 0. Soal C6, C8, C13, dan C15.")
     m += bagian(5, "m-panjang", "Saluran Panjang:<br>γ, Z<sub>c</sub>, dan Fungsi Hiperbolik",
                 "Di atas ± 250 km, kapasitansi dan induktansi yang tersebar sepanjang saluran tidak lagi boleh dikumpulkan di ujung: tegangan dan arus berperilaku sebagai gelombang. Persamaan (7) memperkenalkan konstanta propagasi dan impedansi karakteristik, dan Persamaan (8) memberi konstanta ABCD eksak beserta π-ekuivalen yang menggantikan nominal-π; Gambar 5 memperlihatkan seberapa jauh nominal-π menyimpang.",
                 isi, "SALURAN PANJANG")
@@ -412,19 +420,6 @@ def materi():
     isi += tabel(["Beban (saluran contoh, 400 km, V<sub>S</sub> = 1 pu)", "I<sub>R</sub> (pu terhadap V<sub>R</sub>/Z<sub>c</sub>)", "V<sub>R</sub>/V<sub>S</sub>", "Keterangan"],
                  [[f"{r:.2f} SIL", ind(r, 2), ind(1 / math.hypot(math.cos(BL), r * math.sin(BL)), 4), "tegangan naik ke ujung (Ferranti)" if r < 0.98 else ("profil rata" if r < 1.02 else "tegangan turun ke ujung")] for r in [0.0, 0.5, 1.0, 1.5, 2.0]])
     isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> tanpa beban tegangan ujung terima 9 % lebih tinggi daripada kirim, pada 2 SIL 15 % lebih rendah; keduanya melampaui batas ±5 % sehingga saluran 400 km hampir selalu memerlukan kompensasi di kedua keadaan. Soal C10 memakai Persamaan (9).")
-    m += bagian(6, "m-sil", "Impedansi Karakteristik, SIL,<br>dan Profil Tegangan",
-                "Dua bilangan yang lahir dari model saluran panjang, Z<sub>c</sub> dan SIL, merangkum perilaku sebuah saluran dalam satu kalimat: bebani tepat pada SIL dan tegangannya rata dari ujung ke ujung. Persamaan (9) menurunkan profil tegangan sepanjang saluran dan menjelaskan mengapa kompensasi reaktif Modul 6 diperlukan di kedua sisi SIL; Gambar 6 memperlihatkan profilnya.",
-                isi, "SIL DAN PROFIL TEGANGAN")
-
-    # 07 — animasi
-    isi = anim_panel(1, "cyan", r"Geometri Konduktor → \(L\), \(C\), \(x\), \(b\), dan \(Z_c\)", "cvGeometri",
-                     [("sl_gm_d", "v_gm_d", "Jarak fasa berdekatan D (m)", 2, 14, 0.5, 6, "6.0"), ("sl_gm_r", "v_gm_r", "Jari-jari sub-konduktor r (cm)", 0.5, 2.5, 0.01, 1.09, "1.09"), ("sl_gm_n", "v_gm_n", "Sub-konduktor per fasa", 1, 4, 1, 1, "1"), ("sl_gm_s", "v_gm_s", "Jarak sub-konduktor s (cm)", 20, 60, 5, 40, "40")],
-                     "btnGeometri", "toggleGeometri", "geometriInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Kiri: tiga fasa mendatar dengan GMD dan GMR yang dihitung; kanan: batang L, C, x, dan b per km, dengan Z<sub>c</sub> dan SIL di readout.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Menggandakan D hanya menambah L sekitar 10 %</strong> (logaritma). (2) Menambah sub-konduktor menurunkan L dan menaikkan C sekaligus: Z<sub>c</sub> turun, SIL naik. (3) Jari-jari konduktor berpengaruh lebih kecil daripada berkas. Soal C1–C5 dan C11.")
-    isi += anim_panel(2, "amber", r"Konstanta \(A\) dan \(B\): Nominal-π vs Parameter Tersebar terhadap Panjang", "cvABCD",
-                      [("sl_ab_x", "v_ab_x", "x (Ω/km)", 0.2, 0.6, 0.01, 0.42, "0.42"), ("sl_ab_b", "v_ab_b", "b (µS/km)", 1, 6, 0.1, 2.7, "2.70"), ("sl_ab_l", "v_ab_l", "Rentang panjang (km)", 200, 1500, 50, 600, "600"), ("sl_ab_ln", "v_ab_ln", "Panjang saluran ditinjau (km)", 20, 1500, 10, 200, "200")],
-                      "btnABCD", "toggleABCD", "abcdInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Atas: A = cos(βℓ) (hijau) vs 1 − xbℓ²/2 (kuning putus-putus); bawah: |B| = Z<sub>c</sub> sin(βℓ) (biru) vs xℓ (ungu). Garis merah muda adalah panjang yang ditinjau; readout memberi selisih persen keduanya.<br>Amati: (1) <strong style=\"color:var(--amber)\">Di bawah 250 km kedua kurva berimpit</strong>; di atas 500 km nominal-π terlalu 'pesimis' pada A dan terlalu besar pada B. (2) Menaikkan b (kabel, berkas) membuat penyimpangan muncul pada panjang lebih pendek. (3) Pada ℓ = λ/4 ≈ 1500 km, A → 0. Soal C6, C8, C13, dan C15.")
     isi += anim_panel(3, "green", r"Profil Tegangan Saluran Panjang terhadap Beban (kelipatan SIL)", "cvProfilPanjang",
                       [("sl_pp_l", "v_pp_l", "Panjang saluran (km)", 100, 800, 10, 400, "400"), ("sl_pp_zc", "v_pp_zc", "Z<sub>c</sub> (Ω)", 200, 400, 5, 280, "280"), ("sl_pp_p", "v_pp_p", "Beban resistif (× SIL)", 0, 2.5, 0.05, 1.0, "1.00")],
                       "btnProfilPanjang", "toggleProfilPanjang", "profilPanjangInfo",
@@ -433,12 +428,11 @@ def materi():
                       [("sl_sl_d", "v_sl_d", "Jarak fasa berdekatan D (m)", 4, 16, 0.5, 10, "10.0"), ("sl_sl_r", "v_sl_r", "Jari-jari sub-konduktor r (cm)", 0.8, 2.0, 0.01, 1.43, "1.43"), ("sl_sl_v", "v_sl_v", "Tegangan saluran (kV)", 150, 765, 5, 500, "500"), ("sl_sl_l", "v_sl_l", "Panjang untuk Ferranti (km)", 100, 800, 10, 350, "350")],
                       "btnSIL", "toggleSIL", "silInfo",
                       "<strong>📊 Cara Membaca Animasi 4:</strong> Empat batang adalah SIL untuk 1–4 sub-konduktor per fasa (s = 45 cm) pada geometri yang sama; di tiap batang tertulis Z<sub>c</sub>, x per km, dan kenaikan Ferranti untuk panjang yang dipilih.<br>Amati: (1) <strong style=\"color:var(--pink)\">Berkas 4 menaikkan SIL ± 30 %</strong> dibanding konduktor tunggal. (2) SIL ∝ V²: 765 kV memberi 2,3 kali SIL 500 kV pada Z<sub>c</sub> sama. (3) Ferranti hampir tidak bergantung berkas karena β ≈ ω√(LC) hampir tetap (kecepatan cahaya). Soal C9 dan C10.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur D = 6 m, r = 1,09 cm, 1 sub-konduktor dan cocokkan L = {ind(L_KM, 4)} mH/km, C = {ind(C_KM * 1000, 3)} nF/km, Z<sub>c</sub> ≈ {ind(ZC, 0)} Ω dengan Gambar 1; pada Animasi 2 atur x = {ind(X_KM, 2)}, b = {ind(B_KM * 1e6, 2)}, ℓ = {ind(L_LONG, 0)} km dan cocokkan A = {ind(math.cos(BL), 4)} dengan tabel Bagian 05.")
-    m += bagian(7, "m-animasi", "Animasi Interaktif<br>Pemodelan Saluran",
-                "Geser jarak fasa, jari-jari, jumlah sub-konduktor, panjang saluran, dan beban, lalu amati parameter per km, konstanta ABCD kedua model, profil tegangan sepanjang saluran, dan SIL. Empat animasi ini memvisualkan Persamaan (1)–(9).",
-                isi, "ANIMASI")
+    m += bagian(6, "m-sil", "Impedansi Karakteristik, SIL,<br>dan Profil Tegangan",
+                "Dua bilangan yang lahir dari model saluran panjang, Z<sub>c</sub> dan SIL, merangkum perilaku sebuah saluran dalam satu kalimat: bebani tepat pada SIL dan tegangannya rata dari ujung ke ujung. Persamaan (9) menurunkan profil tegangan sepanjang saluran dan menjelaskan mengapa kompensasi reaktif Modul 6 diperlukan di kedua sisi SIL; Gambar 6 memperlihatkan profilnya.",
+                isi, "SIL DAN PROFIL TEGANGAN")
 
-    # 08 — python
+    # 07 — python
     isi = kotak("info-box", "<strong>📦 Paket yang Diperlukan:</strong> <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">numpy</code>, <code style=\"font-family:'JetBrains Mono',monospace;color:var(--cyan)\">matplotlib</code>, dan <code>cmath</code> bawaan untuk fungsi hiperbolik kompleks. Untuk soal tugas, yang dinilai adalah <strong>nilai numerik yang Anda <code>print()</code></strong>; perhatikan satuan (mH/km, nF/km, µS, Ω, kV, MW) dan jumlah desimal yang diminta.")
     isi += kode("Cell 1 — Parameter Saluran dari Geometri: GMD, GMR, L, C, Berkas", f'''import numpy as np
 
@@ -507,7 +501,7 @@ for rasio in [0, 0.5, 1.0, 1.5, 2.0]:
 plt.axhline(1.05, ls=':', color='r'); plt.axhline(0.95, ls=':', color='r')
 plt.xlabel('jarak dari ujung kirim (km)'); plt.ylabel('|V| (pu)'); plt.legend(); plt.grid(True); plt.title('Profil tegangan saluran tanpa rugi'); plt.show()''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan Bagian 01–06: L = {ind(L_KM, 4)} mH/km, C = {ind(C_KM * 1000, 3)} nF/km, V<sub>S</sub> nominal-π {ind(VS_LL, 2)} kV, A(400 km) = {ind(math.cos(BL), 4)}, dan SIL 150 kV {ind(SIL150, 1)} MW. Cell 1–4 memuat pola penyelesaian soal Hard C11–C15; ubah angkanya sesuai soal Anda, jangan hanya menyalin.")
-    m += bagian(8, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
+    m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut mengerjakan seluruh contoh modul ini: parameter dari geometri dan berkas, nominal-π dengan kaskade trafo, saluran panjang dengan fungsi hiperbolik kompleks, dan profil tegangan terhadap beban. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
                 isi, "IMPLEMENTASI PYTHON")
 

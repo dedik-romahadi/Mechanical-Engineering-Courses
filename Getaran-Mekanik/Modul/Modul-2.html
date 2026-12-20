@@ -2500,7 +2500,6 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvHPB)"], "teks": [
   <a href="#m-klasifikasi">Klasifikasi</a>
   <a href="#m-dof">DoF & Multibody</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-fase">Diagram Fase</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2588,8 +2587,8 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvHPB)"], "teks": [
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2757,6 +2756,40 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvHPB)"], "teks": [
     💡 <strong>Trick Sederhana, Pegas Vertikal:</strong> Jika massa tergantung dari pegas vertikal dan kita ukur x dari posisi kesetimbangan, gaya gravitasi mg <em>langsung lenyap</em> dari EOM. Hasilnya tetap mẍ + cẋ + kx = F(t). Ini bukan sihir, gravitasi sudah "diserap" oleh defleksi statik δ<sub>st</sub> = mg/k. Konvensi ini wajib digunakan agar EOM bersih.
   </div>
 
+  <!-- Animasi 1: PHYSICAL Mass-Spring-Damper LIVE -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi \(1\;\text{---}\) Simulasi Fisik: Massa-Pegas-Peredam Bergetar (Pengaruh \(\zeta\) dan \(\omega\))</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvPhysics" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Rasio Frekuensi r = ω/ωₙ — preset push buttons — <span class="ctrl-val" id="v_rp">0.80</span></label>
+          <input type="hidden" id="sl_rp" value="0.8">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="rp-pbtn" onclick="setPhysicsR(0.5)" data-r="0.5" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">r=0.5 (sub)</button>
+            <button class="rp-pbtn" onclick="setPhysicsR(0.8)" data-r="0.8" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid #0ea5e9;background:#0ea5e9;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(14,165,233,.6);transform:scale(1.05);transition:all .15s;">r=0.8 (dekat)</button>
+            <button class="rp-pbtn" onclick="setPhysicsR(1.0)" data-r="1.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.10);color:#ef4444;">r=1.0 RESONANSI</button>
+            <button class="rp-pbtn" onclick="setPhysicsR(1.4)" data-r="1.4" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">r=√2 (batas)</button>
+            <button class="rp-pbtn" onclick="setPhysicsR(2.0)" data-r="2.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">r=2 (isolasi)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zp">0.10</span></label>
+          <input type="range" id="sl_zp" min="0.02" max="0.5" step="0.01" value="0.10">
+        </div>
+        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
+      </div>
+      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca Animasi Ini:</strong> Massa (kotak ungu) tergantung pada pegas + peredam. Gaya eksitasi F(t)=F₀sin(ωt) ditampilkan sebagai panah oranye yang berubah arah. Bar biru di bawah = amplitudo live.<br>
+        <strong>Coba:</strong> (1) Mulai dengan r=0.5, massa bergoyang ringan. (2) Geser r ke 1.0 (resonansi), silakan lihat amplitudo <em>meledak</em>! (3) Geser ke r=2.5, amplitudo kecil karena inersia dominan. (4) Di r=1, coba ubah ζ dari 0.02 ke 0.3, kemudian lihat betapa redaman mengendalikan puncak resonansi.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Persamaan Gerak SDOF: Newton, D'Alembert &amp;amp; Energi</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2832,182 +2865,6 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvHPB)"], "teks": [
 
   <div class="tip-box reveal">
     💡 <strong>Cara Cepat Identifikasi:</strong> Lihat <strong>kanan</strong> persamaan. Jika 0 → bebas. Jika F(t) eksternal → paksa. Lihat <strong>koefisien</strong>: jika konstan → time-invariant. Jika tergantung x atau ẋ → nonlinear/parametrik. Lihat <strong>orde turunan</strong> tertinggi: 2 untuk getaran translasi standar, 4 untuk balok lentur (beam vibration, sistem kontinu).
-  </div>
-
-  <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Klasifikasi: Bebas, Paksa, Linear &amp;amp; Nonlinear</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 04 — DOF & MULTIBODY SYSTEMS ═══ -->
-<hr class="divider">
-<div class="section" id="m-dof">
-  <div class="section-label reveal">Bagian 04</div>
-  <h2 class="section-title reveal">Derajat Kebebasan<br>&amp; Sistem Multibody</h2>
-  <p class="section-desc reveal"><strong>Derajat Kebebasan (DoF)</strong> adalah jumlah koordinat independen minimum yang diperlukan untuk mendeskripsikan posisi sistem secara lengkap. Klasifikasi ini menentukan kompleksitas analisis: 1-DoF dapat diselesaikan secara analitis, MDoF memerlukan analisis modal, sistem terdistribusi (∞-DoF) butuh PDE. Gambar 4 merangkum alurnya secara visual. Rangkuman kuantitatifnya tertulis pada Persamaan (4).</p>
-<!-- ILUSTRASI-STATIS:4:START -->
-  <figure class="ilustrasi reveal">
-    <svg viewBox="0 0 660 222" role="img" aria-label="Gambar 4 — Jumlah derajat kebebasan menentukan jumlah frekuensi" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="660" height="222" fill="#0a101f"/><line x1="92" y1="103" x2="330" y2="80" stroke="#243653" stroke-width="1"/><line x1="92" y1="103" x2="330" y2="126" stroke="#243653" stroke-width="1"/><line x1="330" y1="80" x2="568" y2="57" stroke="#243653" stroke-width="1"/><line x1="330" y1="80" x2="568" y2="103" stroke="#243653" stroke-width="1"/><line x1="330" y1="80" x2="568" y2="149" stroke="#243653" stroke-width="1"/><line x1="330" y1="126" x2="568" y2="57" stroke="#243653" stroke-width="1"/><line x1="330" y1="126" x2="568" y2="103" stroke="#243653" stroke-width="1"/><line x1="330" y1="126" x2="568" y2="149" stroke="#243653" stroke-width="1"/><circle cx="92" cy="103" r="13" fill="#0e1628" stroke="#00e09e" stroke-width="2"/><circle cx="330" cy="80" r="13" fill="#0e1628" stroke="#22d3ee" stroke-width="2"/><circle cx="330" cy="126" r="13" fill="#0e1628" stroke="#22d3ee" stroke-width="2"/><circle cx="568" cy="57" r="13" fill="#0e1628" stroke="#a855f7" stroke-width="2"/><circle cx="568" cy="103" r="13" fill="#0e1628" stroke="#a855f7" stroke-width="2"/><circle cx="568" cy="149" r="13" fill="#0e1628" stroke="#a855f7" stroke-width="2"/><text x="92" y="20" text-anchor="middle" font-size="11.5" fill="#94a3b8"  font-family="'Inter',system-ui,sans-serif">SDOF</text><text x="330" y="20" text-anchor="middle" font-size="11.5" fill="#94a3b8"  font-family="'Inter',system-ui,sans-serif">2 DoF</text><text x="568" y="20" text-anchor="middle" font-size="11.5" fill="#94a3b8"  font-family="'Inter',system-ui,sans-serif">3 DoF</text><text x="330" y="212" text-anchor="middle" font-size="12" fill="#94a3b8"  font-family="'Inter',system-ui,sans-serif">n derajat kebebasan berarti n frekuensi pribadi</text></svg>
-    <figcaption><strong>Gambar 4</strong> — Jumlah derajat kebebasan menentukan jumlah frekuensi. Setiap koordinat bebas menambah satu persamaan gerak sekaligus satu frekuensi pribadi yang harus dicari.</figcaption>
-  </figure>
-<!-- ILUSTRASI-STATIS:4:END -->
-
-  <div class="formula-block reveal">
-    <div class="label">Hirarki Derajat Kebebasan</div>
-    1-DoF (1 koordinat) → MDoF (n koordinat, matriks n×n) → Continuous (∞-DoF, PDE)
-  <span class="formula-number">(4)</span></div>
-<!-- PERSAMAAN-STATIS:4:START -->
-  <div class="tip-box reveal rumus-jelas">
-    <strong>📐 Persamaan (4)</strong> — Tangga jumlah derajat kebebasan: dari satu koordinat, ke banyak koordinat dengan matriks, sampai benda kontinu yang derajat kebebasannya tak terhingga.
-    <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(n\)</span><span>Jumlah koordinat bebas</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(n \times n\)</span><span>Ukuran matriks sistem MDoF</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(\infty\)</span><span>Benda kontinu, dijelaskan persamaan diferensial parsial</span></span></div>
-  </div>
-<!-- PERSAMAAN-STATIS:4:END -->
-
-  <div class="cards reveal" style="margin-bottom:32px">
-    <div class="card">
-      <div class="card-icon">⚪</div>
-      <h3>1-DoF (Single Degree of Freedom)</h3>
-      <p>Satu koordinat <strong>x(t)</strong> mendeskripsikan posisi seluruh sistem. EOM = satu PDE orde-2: <code>mẍ + cẋ + kx = F(t)</code>. Mayoritas analisis dasar di Pertemuan 1-7 menggunakan model ini. Contoh: massa di atas pegas vertikal, pendulum sederhana.</p>
-      <div class="formula">m·ẍ + c·ẋ + \(k \cdot x\) = F(t)</div>
-    </div>
-    <div class="card">
-      <div class="card-icon">⚫</div>
-      <h3>MDoF (Multi Degree of Freedom)</h3>
-      <p>n koordinat <strong>{x₁, x₂, ..., xₙ}</strong>. EOM = sistem matriks <strong>[M]ẍ + [C]ẋ + [K]x = F(t)</strong>. Memiliki <em>n frekuensi natural</em> dan <em>n mode shape</em>. Contoh: gedung n-lantai (n DoF horizontal), drivetrain mobil (banyak gear).</p>
-      <div class="formula">\([M]\ddot{x} + [C]\dot{x} + [K]x = F(t)\)</div>
-    </div>
-    <div class="card">
-      <div class="card-icon">∞</div>
-      <h3>Continuous (Distributed)</h3>
-      <p>Massa dan kekakuan <strong>terdistribusi</strong> di sepanjang body, tidak ada lump point. Memerlukan PDE: <strong>\(EI \cdot (\partial ^4w/\partial x^4) + \rho A \cdot (\partial ^2w/\partial t^2) = q(x,t)\)</strong> untuk balok lentur. Memiliki <strong style="color:var(--pink)">tak terhingga</strong> mode getaran. Praktis: beam, plat, shaft, kabel.</p>
-      <div class="formula">\(\text{PDE 4-orde } (\text{beam})\)</div>
-    </div>
-    <div class="card">
-      <div class="card-icon">🔢</div>
-      <h3>Aturan Counting DoF</h3>
-      <p>Untuk rigid body di 3D: 6 DoF (3 translasi + 3 rotasi). Setiap <strong>constraint</strong> mengurangi 1 DoF. Contoh: massa terikat hanya bisa gerak vertikal → 1 DoF. Massa di lantai, hanya bisa rotasi terhadap satu sumbu → 1 DoF. Roda mobil dengan suspensi vertikal + rotasi → 2 DoF.</p>
-      <div class="formula">\(\text{DoF} = 6 -\;\text{constraints}\)</div>
-    </div>
-  </div>
-
-  <div class="tbl-wrap reveal" style="margin:32px 0">
-    <table class="data-table">
-      <thead><tr><th>Sistem</th><th>DoF</th><th>Tipe</th><th>Pendekatan Analisis</th></tr></thead>
-      <tbody>
-        <tr><td>Massa-pegas vertikal sederhana</td><td>1</td><td>SDoF</td><td>Solusi analitik orde-2</td></tr>
-        <tr><td>Pendulum 2-D</td><td>1</td><td>SDoF (sudut θ)</td><td>EOM dari Lagrangian</td></tr>
-        <tr><td>Suspensi mobil (1 roda)</td><td>2</td><td>MDoF</td><td>Quarter-car model</td></tr>
-        <tr><td>Gedung 3-lantai</td><td>3</td><td>MDoF</td><td>Analisis modal, eigen-vektor</td></tr>
-        <tr><td>Crankshaft 4-silinder</td><td>~10–15</td><td>MDoF</td><td>FEA + analisis modal</td></tr>
-        <tr><td>Beam cantilever</td><td>∞</td><td>Continuous</td><td>PDE 4-orde, mode shape sin/cos</td></tr>
-        <tr><td>Plat persegi (membrane)</td><td>∞</td><td>Continuous 2-D</td><td>PDE 2-D, fungsi Bessel</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-  <div class="info-box reveal">
-    <strong>Strategi Modeling, When to Lump?</strong><br>
-    Engineer sering <em>menyederhanakan</em> sistem MDoF/continuous menjadi 1-DoF jika:<br>
-    (1) ada <strong>satu mode dominan</strong> yang tereksitasi (misal mode pertama balok cantilever),<br>
-    (2) frekuensi eksitasi <strong>jauh dari mode lainnya</strong>,<br>
-    (3) akurasi 10–20% sudah cukup untuk preliminary design.<br>
-    Untuk validasi final, gunakan model lengkap (FEA, transfer matrix). Model 1-DoF adalah <strong>working hypothesis</strong>, bukan jawaban final.
-  </div>
-
-  <div class="tip-box reveal">
-    💡 <strong>Cara Menghitung DoF Mesin Industri:</strong> Gambar struktur mesin, identifikasi setiap <em>massa significant</em>. Tanyakan: "berapa koordinat yang harus saya catat agar saya bisa rekonstruksi posisi seluruh sistem?" Mesin pompa pada pondasi: 1 DoF (pompa naik-turun saja). Mesin punch dengan flywheel: 2 DoF (translasi punch + rotasi flywheel). Auto engine 4-silinder: ~6 DoF (4 piston + crankshaft + bodi).
-  </div>
-
-  <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Derajat Kebebasan &amp;amp; Sistem Multibody</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 05 — ANALOGI ═══ -->
-<hr class="divider">
-<div class="section" id="m-analogi">
-  <div class="section-label reveal">Bagian 05</div>
-  <h2 class="section-title reveal">Analogi<br>Kehidupan Sehari-hari</h2>
-  <p class="section-desc reveal">Konsep getaran mekanik mungkin terasa abstrak, massa, pegas, peredam, derajat kebebasan. Namun analogi dari kehidupan sehari-hari menunjukkan bahwa sistem ini ada di mana-mana. Enam analogi di bawah ini menjelaskan <strong>tiga elemen dasar</strong>, <strong>klasifikasi getaran</strong>, dan <strong>derajat kebebasan</strong> melalui pengalaman nyata yang familier.</p>
-
-  <!-- Analogi 1 -->
-  <div class="analogy-box reveal">
-    <span class="analogy-label">🛏️ Analogi 1 — Kasur Pegas &amp; Tubuh Anda</span>
-    Saat Anda berbaring di kasur pegas, tiga elemen sistem getaran lengkap: <strong style="color:var(--cyan)">tubuh = massa (m)</strong>, <strong style="color:var(--amber)">pegas kasur = kekakuan (k)</strong>, <strong style="color:var(--pink)">busa kasur = peredam (c)</strong>. Saat Anda melompat, tubuh bergetar 1-2 kali lalu berhenti; itu adalah <em>getaran bebas teredam</em>. Tanpa busa (kasur per saja), Anda akan terus berosilasi seperti trampolin (getaran bebas tak teredam, idealisasi). Kasur yang baik memiliki <strong>ζ ≈ 0.5–0.7</strong> agar tubuh stabil dengan cepat tetapi tidak kaku.
-  </div>
-
-  <!-- Analogi 2 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--amber);background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(14,165,233,.03))">
-    <span class="analogy-label" style="color:var(--amber)">🚗 Analogi 2 — Mobil di Polisi Tidur (Getaran Bebas)</span>
-    Saat mobil melewati polisi tidur, suspensi <em>terkompresi sebentar</em>, lalu mobil bergetar naik-turun beberapa kali sebelum kembali stabil. Ini adalah contoh klasik <strong style="color:var(--amber)">getaran bebas teredam</strong>: kondisi awal (defleksi pegas), tidak ada gaya kontinu, dan amplitudo meluruh karena shock absorber. Bila shock absorber rusak (\(\zeta\) turun), mobil terus bergoyang, tidak nyaman dan berbahaya. Bila shock absorber terlalu kaku (\(\zeta\) tinggi), suspensi mobil kasar, penumpang merasa setiap lubang. Desain ideal: \(\zeta \approx 0.3\) untuk kenyamanan optimal.
-  </div>
-
-  <!-- Analogi 3 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--green);background:linear-gradient(135deg,rgba(0,224,158,.07),rgba(14,165,233,.03))">
-    <span class="analogy-label" style="color:var(--green)">🌀 Analogi 3 — Mesin Cuci Spin-Dry (Getaran Paksa)</span>
-    Saat mesin cuci masuk fase <em>spin-dry</em>, drum berputar ribuan rpm. Massa pakaian basah yang tidak seimbang (unbalanced) menjadi <strong>gaya eksitasi harmonik</strong> \(F(t) = m_e \omega^2 \sin(\omega t)\) yang tergantung kuadrat kecepatan. Inilah <strong style="color:var(--green)">getaran paksa</strong>: gaya eksternal kontinu menggerakkan sistem. Mesin cuci memiliki <em>damper</em> dan suspensi internal untuk meredam getaran. Tanpa itu, drum akan menabrak dinding mesin pada kecepatan tertentu (resonansi). Inilah mengapa mesin cuci modern memiliki sensor balance yang menghentikan spin jika beban tidak seimbang.
-  </div>
-
-  <!-- Analogi 4 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--cyan);background:linear-gradient(135deg,rgba(14,165,233,.07),rgba(168,85,247,.03))">
-    <span class="analogy-label" style="color:var(--cyan)">🎸 Analogi 4 — Senar Gitar (Continuous System, ∞-DoF)</span>
-    Senar gitar yang dipetik bergetar tidak pada satu frekuensi saja, tetapi pada <strong>banyak frekuensi sekaligus</strong>, frekuensi dasar (fundamental) plus harmonik (2×, 3×, ...). Setiap mode getaran memiliki bentuk berbeda: mode-1 = setengah gelombang, mode-2 = gelombang penuh, dst. Ini contoh <strong style="color:var(--cyan)">sistem continuous (∞-DoF)</strong>. Berbeda dari pegas-massa sederhana (1-DoF) yang hanya punya satu \(\omega_n\). Itulah mengapa gitar bisa menghasilkan timbre yang kaya, kombinasi banyak mode sekaligus. Insinyur menggunakan FEA untuk menganalisis sistem continuous seperti turbin blade dan beam jembatan.
-  </div>
-
-  <!-- Analogi 5 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--pink);background:linear-gradient(135deg,rgba(239,68,68,.07),rgba(168,85,247,.03))">
-    <span class="analogy-label" style="color:var(--pink)">🏠 Analogi 5 — Gempa &amp; Gedung Multi-Lantai (MDoF)</span>
-    Gedung 3-lantai bukan 1-DoF, setiap lantai bergerak <strong>independen</strong>, jadi 3 koordinat horizontal diperlukan: \(x_1, x_2, x_3\). Ini sistem <strong style="color:var(--pink)">MDoF (Multi-Degree-of-Freedom)</strong>. Gedung punya <strong>3 frekuensi natural</strong> dan <strong>3 mode shape</strong>: mode-1 (semua lantai bergerak searah), mode-2 (lantai atas berlawanan dengan lantai bawah), mode-3 (zigzag). Saat gempa terjadi pada frekuensi yang dekat dengan salah satu \(\omega_n\), gedung beresonansi pada mode tersebut. Inilah dasar <em>structural dynamic analysis</em> dan mengapa code bangunan tahan gempa membatasi tinggi gedung di zona seismik.
-  </div>
-
-  <!-- Analogi 6 -->
-  <div class="analogy-box reveal" style="border-left-color:var(--violet);background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(249,115,22,.03))">
-    <span class="analogy-label">⏰ Analogi 6 — Pendulum Jam (Linear vs Nonlinear)</span>
-    Untuk amplitudo kecil (sudut θ &lt; 10°), pendulum mengikuti sin(θ) ≈ θ, persamaan menjadi <strong>linear</strong>: \(m L^2 \ddot{\theta} + mgL\theta = 0\), dengan \(\omega_n = \sqrt{g/L}\) tidak tergantung amplitudo. Inilah mengapa <strong style="color:var(--cyan)">jam pendulum tradisional</strong> akurat, periode konstan terlepas dari amplitudo ayunan. Tetapi pada amplitudo besar (θ &gt; 30°), sin(θ) ≠ θ, sistem menjadi <strong style="color:var(--pink)">nonlinear</strong>, periode bertambah dengan amplitudo. Inilah perbedaan antara pendulum jam yang teratur dan ayunan taman yang tidak. Asumsi linear adalah <em>tools simplifikasi</em> yang sah hanya pada perturbasi kecil di sekitar titik kerja.
-  </div>
-
-  <div class="tip-box reveal">
-    💡 <strong>Pola Kunci dari Analogi:</strong> Tiga elemen (m, k, c) dan klasifikasi (bebas/paksa/linear) muncul di mana-mana, mulai dari kasur, mobil, mesin cuci, gitar, gedung, hingga jam. Bila Anda dapat mengidentifikasi tiga elemen ini dan membuat asumsi linear yang valid, maka Anda dapat menulis EOM dan mulai menganalisis. Itulah filosofi modeling: <em>find the lumped parameters, write the EOM, then solve</em>.
-  </div>
-
-  <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Visualisasi Sistem Getaran</h2>
-  <p class="section-desc reveal">Lima animasi visual untuk memahami konsep dasar Pertemuan 2: (1) Mass-spring-damper fisik bergetar dengan <strong>preset push button</strong> rasio frekuensi, (2) sweep frekuensi otomatis untuk mengeksplorasi respons sistem terhadap eksitasi, (3) perbandingan sistem TANPA vs DENGAN isolator dengan <strong>radio group</strong> regime, (4) spektrum frekuensi-respons dengan <strong>radio group ζ preset</strong>, dan (5) visualisasi <strong>derajat kebebasan (DoF)</strong> dengan <strong>dropdown</strong> jenis sistem multibody. Geser slider, tekan tombol, pilih preset, eksplorasi!</p>
-
-  <!-- Animasi 1: PHYSICAL Mass-Spring-Damper LIVE -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi \(1\;\text{---}\) Simulasi Fisik: Massa-Pegas-Peredam Bergetar (Pengaruh \(\zeta\) dan \(\omega\))</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvPhysics" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Rasio Frekuensi r = ω/ωₙ — preset push buttons — <span class="ctrl-val" id="v_rp">0.80</span></label>
-          <input type="hidden" id="sl_rp" value="0.8">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="rp-pbtn" onclick="setPhysicsR(0.5)" data-r="0.5" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">r=0.5 (sub)</button>
-            <button class="rp-pbtn" onclick="setPhysicsR(0.8)" data-r="0.8" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid #0ea5e9;background:#0ea5e9;color:#fff;font-weight:700;box-shadow:0 0 12px rgba(14,165,233,.6);transform:scale(1.05);transition:all .15s;">r=0.8 (dekat)</button>
-            <button class="rp-pbtn" onclick="setPhysicsR(1.0)" data-r="1.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(239,68,68,.4);background:rgba(239,68,68,.10);color:#ef4444;">r=1.0 RESONANSI</button>
-            <button class="rp-pbtn" onclick="setPhysicsR(1.4)" data-r="1.4" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">r=√2 (batas)</button>
-            <button class="rp-pbtn" onclick="setPhysicsR(2.0)" data-r="2.0" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">r=2 (isolasi)</button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Rasio Redaman ζ — <span class="ctrl-val" id="v_zp">0.10</span></label>
-          <input type="range" id="sl_zp" min="0.02" max="0.5" step="0.01" value="0.10">
-        </div>
-        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
-      </div>
-      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca Animasi Ini:</strong> Massa (kotak ungu) tergantung pada pegas + peredam. Gaya eksitasi F(t)=F₀sin(ωt) ditampilkan sebagai panah oranye yang berubah arah. Bar biru di bawah = amplitudo live.<br>
-        <strong>Coba:</strong> (1) Mulai dengan r=0.5, massa bergoyang ringan. (2) Geser r ke 1.0 (resonansi), silakan lihat amplitudo <em>meledak</em>! (3) Geser ke r=2.5, amplitudo kecil karena inersia dominan. (4) Di r=1, coba ubah ζ dari 0.02 ke 0.3, kemudian lihat betapa redaman mengendalikan puncak resonansi.
-      </div>
-    </div>
   </div>
 
   <!-- Animasi 2: Resonance Sweep Demo (dramatic amplitude vs frequency) -->
@@ -3097,6 +2954,88 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvHPB)"], "teks": [
     </div>
   </div>
 
+  <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Klasifikasi: Bebas, Paksa, Linear &amp;amp; Nonlinear</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
+</div>
+
+<!-- ═══ BAGIAN 04 — DOF & MULTIBODY SYSTEMS ═══ -->
+<hr class="divider">
+<div class="section" id="m-dof">
+  <div class="section-label reveal">Bagian 04</div>
+  <h2 class="section-title reveal">Derajat Kebebasan<br>&amp; Sistem Multibody</h2>
+  <p class="section-desc reveal"><strong>Derajat Kebebasan (DoF)</strong> adalah jumlah koordinat independen minimum yang diperlukan untuk mendeskripsikan posisi sistem secara lengkap. Klasifikasi ini menentukan kompleksitas analisis: 1-DoF dapat diselesaikan secara analitis, MDoF memerlukan analisis modal, sistem terdistribusi (∞-DoF) butuh PDE. Gambar 4 merangkum alurnya secara visual. Rangkuman kuantitatifnya tertulis pada Persamaan (4).</p>
+<!-- ILUSTRASI-STATIS:4:START -->
+  <figure class="ilustrasi reveal">
+    <svg viewBox="0 0 660 222" role="img" aria-label="Gambar 4 — Jumlah derajat kebebasan menentukan jumlah frekuensi" preserveAspectRatio="xMidYMid meet"><rect x="0" y="0" width="660" height="222" fill="#0a101f"/><line x1="92" y1="103" x2="330" y2="80" stroke="#243653" stroke-width="1"/><line x1="92" y1="103" x2="330" y2="126" stroke="#243653" stroke-width="1"/><line x1="330" y1="80" x2="568" y2="57" stroke="#243653" stroke-width="1"/><line x1="330" y1="80" x2="568" y2="103" stroke="#243653" stroke-width="1"/><line x1="330" y1="80" x2="568" y2="149" stroke="#243653" stroke-width="1"/><line x1="330" y1="126" x2="568" y2="57" stroke="#243653" stroke-width="1"/><line x1="330" y1="126" x2="568" y2="103" stroke="#243653" stroke-width="1"/><line x1="330" y1="126" x2="568" y2="149" stroke="#243653" stroke-width="1"/><circle cx="92" cy="103" r="13" fill="#0e1628" stroke="#00e09e" stroke-width="2"/><circle cx="330" cy="80" r="13" fill="#0e1628" stroke="#22d3ee" stroke-width="2"/><circle cx="330" cy="126" r="13" fill="#0e1628" stroke="#22d3ee" stroke-width="2"/><circle cx="568" cy="57" r="13" fill="#0e1628" stroke="#a855f7" stroke-width="2"/><circle cx="568" cy="103" r="13" fill="#0e1628" stroke="#a855f7" stroke-width="2"/><circle cx="568" cy="149" r="13" fill="#0e1628" stroke="#a855f7" stroke-width="2"/><text x="92" y="20" text-anchor="middle" font-size="11.5" fill="#94a3b8"  font-family="'Inter',system-ui,sans-serif">SDOF</text><text x="330" y="20" text-anchor="middle" font-size="11.5" fill="#94a3b8"  font-family="'Inter',system-ui,sans-serif">2 DoF</text><text x="568" y="20" text-anchor="middle" font-size="11.5" fill="#94a3b8"  font-family="'Inter',system-ui,sans-serif">3 DoF</text><text x="330" y="212" text-anchor="middle" font-size="12" fill="#94a3b8"  font-family="'Inter',system-ui,sans-serif">n derajat kebebasan berarti n frekuensi pribadi</text></svg>
+    <figcaption><strong>Gambar 4</strong> — Jumlah derajat kebebasan menentukan jumlah frekuensi. Setiap koordinat bebas menambah satu persamaan gerak sekaligus satu frekuensi pribadi yang harus dicari.</figcaption>
+  </figure>
+<!-- ILUSTRASI-STATIS:4:END -->
+
+  <div class="formula-block reveal">
+    <div class="label">Hirarki Derajat Kebebasan</div>
+    1-DoF (1 koordinat) → MDoF (n koordinat, matriks n×n) → Continuous (∞-DoF, PDE)
+  <span class="formula-number">(4)</span></div>
+<!-- PERSAMAAN-STATIS:4:START -->
+  <div class="tip-box reveal rumus-jelas">
+    <strong>📐 Persamaan (4)</strong> — Tangga jumlah derajat kebebasan: dari satu koordinat, ke banyak koordinat dengan matriks, sampai benda kontinu yang derajat kebebasannya tak terhingga.
+    <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(n\)</span><span>Jumlah koordinat bebas</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(n \times n\)</span><span>Ukuran matriks sistem MDoF</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(\infty\)</span><span>Benda kontinu, dijelaskan persamaan diferensial parsial</span></span></div>
+  </div>
+<!-- PERSAMAAN-STATIS:4:END -->
+
+  <div class="cards reveal" style="margin-bottom:32px">
+    <div class="card">
+      <div class="card-icon">⚪</div>
+      <h3>1-DoF (Single Degree of Freedom)</h3>
+      <p>Satu koordinat <strong>x(t)</strong> mendeskripsikan posisi seluruh sistem. EOM = satu PDE orde-2: <code>mẍ + cẋ + kx = F(t)</code>. Mayoritas analisis dasar di Pertemuan 1-7 menggunakan model ini. Contoh: massa di atas pegas vertikal, pendulum sederhana.</p>
+      <div class="formula">m·ẍ + c·ẋ + \(k \cdot x\) = F(t)</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚫</div>
+      <h3>MDoF (Multi Degree of Freedom)</h3>
+      <p>n koordinat <strong>{x₁, x₂, ..., xₙ}</strong>. EOM = sistem matriks <strong>[M]ẍ + [C]ẋ + [K]x = F(t)</strong>. Memiliki <em>n frekuensi natural</em> dan <em>n mode shape</em>. Contoh: gedung n-lantai (n DoF horizontal), drivetrain mobil (banyak gear).</p>
+      <div class="formula">\([M]\ddot{x} + [C]\dot{x} + [K]x = F(t)\)</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">∞</div>
+      <h3>Continuous (Distributed)</h3>
+      <p>Massa dan kekakuan <strong>terdistribusi</strong> di sepanjang body, tidak ada lump point. Memerlukan PDE: <strong>\(EI \cdot (\partial ^4w/\partial x^4) + \rho A \cdot (\partial ^2w/\partial t^2) = q(x,t)\)</strong> untuk balok lentur. Memiliki <strong style="color:var(--pink)">tak terhingga</strong> mode getaran. Praktis: beam, plat, shaft, kabel.</p>
+      <div class="formula">\(\text{PDE 4-orde } (\text{beam})\)</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔢</div>
+      <h3>Aturan Counting DoF</h3>
+      <p>Untuk rigid body di 3D: 6 DoF (3 translasi + 3 rotasi). Setiap <strong>constraint</strong> mengurangi 1 DoF. Contoh: massa terikat hanya bisa gerak vertikal → 1 DoF. Massa di lantai, hanya bisa rotasi terhadap satu sumbu → 1 DoF. Roda mobil dengan suspensi vertikal + rotasi → 2 DoF.</p>
+      <div class="formula">\(\text{DoF} = 6 -\;\text{constraints}\)</div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap reveal" style="margin:32px 0">
+    <table class="data-table">
+      <thead><tr><th>Sistem</th><th>DoF</th><th>Tipe</th><th>Pendekatan Analisis</th></tr></thead>
+      <tbody>
+        <tr><td>Massa-pegas vertikal sederhana</td><td>1</td><td>SDoF</td><td>Solusi analitik orde-2</td></tr>
+        <tr><td>Pendulum 2-D</td><td>1</td><td>SDoF (sudut θ)</td><td>EOM dari Lagrangian</td></tr>
+        <tr><td>Suspensi mobil (1 roda)</td><td>2</td><td>MDoF</td><td>Quarter-car model</td></tr>
+        <tr><td>Gedung 3-lantai</td><td>3</td><td>MDoF</td><td>Analisis modal, eigen-vektor</td></tr>
+        <tr><td>Crankshaft 4-silinder</td><td>~10–15</td><td>MDoF</td><td>FEA + analisis modal</td></tr>
+        <tr><td>Beam cantilever</td><td>∞</td><td>Continuous</td><td>PDE 4-orde, mode shape sin/cos</td></tr>
+        <tr><td>Plat persegi (membrane)</td><td>∞</td><td>Continuous 2-D</td><td>PDE 2-D, fungsi Bessel</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="info-box reveal">
+    <strong>Strategi Modeling, When to Lump?</strong><br>
+    Engineer sering <em>menyederhanakan</em> sistem MDoF/continuous menjadi 1-DoF jika:<br>
+    (1) ada <strong>satu mode dominan</strong> yang tereksitasi (misal mode pertama balok cantilever),<br>
+    (2) frekuensi eksitasi <strong>jauh dari mode lainnya</strong>,<br>
+    (3) akurasi 10–20% sudah cukup untuk preliminary design.<br>
+    Untuk validasi final, gunakan model lengkap (FEA, transfer matrix). Model 1-DoF adalah <strong>working hypothesis</strong>, bukan jawaban final.
+  </div>
+
+  <div class="tip-box reveal">
+    💡 <strong>Cara Menghitung DoF Mesin Industri:</strong> Gambar struktur mesin, identifikasi setiap <em>massa significant</em>. Tanyakan: "berapa koordinat yang harus saya catat agar saya bisa rekonstruksi posisi seluruh sistem?" Mesin pompa pada pondasi: 1 DoF (pompa naik-turun saja). Mesin punch dengan flywheel: 2 DoF (translasi punch + rotasi flywheel). Auto engine 4-silinder: ~6 DoF (4 piston + crankshaft + bodi).
+  </div>
+
   <!-- Animasi 5: Multibody DoF Dropdown -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3124,13 +3063,63 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvHPB)"], "teks": [
     </div>
   </div>
 
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Visualisasi Sistem Getaran</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
+  <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Derajat Kebebasan &amp;amp; Sistem Multibody</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 07 — DIAGRAM FASE ═══ -->
+<!-- ═══ BAGIAN 05 — ANALOGI ═══ -->
+<hr class="divider">
+<div class="section" id="m-analogi">
+  <div class="section-label reveal">Bagian 05</div>
+  <h2 class="section-title reveal">Analogi<br>Kehidupan Sehari-hari</h2>
+  <p class="section-desc reveal">Konsep getaran mekanik mungkin terasa abstrak, massa, pegas, peredam, derajat kebebasan. Namun analogi dari kehidupan sehari-hari menunjukkan bahwa sistem ini ada di mana-mana. Enam analogi di bawah ini menjelaskan <strong>tiga elemen dasar</strong>, <strong>klasifikasi getaran</strong>, dan <strong>derajat kebebasan</strong> melalui pengalaman nyata yang familier.</p>
+
+  <!-- Analogi 1 -->
+  <div class="analogy-box reveal">
+    <span class="analogy-label">🛏️ Analogi 1 — Kasur Pegas &amp; Tubuh Anda</span>
+    Saat Anda berbaring di kasur pegas, tiga elemen sistem getaran lengkap: <strong style="color:var(--cyan)">tubuh = massa (m)</strong>, <strong style="color:var(--amber)">pegas kasur = kekakuan (k)</strong>, <strong style="color:var(--pink)">busa kasur = peredam (c)</strong>. Saat Anda melompat, tubuh bergetar 1-2 kali lalu berhenti; itu adalah <em>getaran bebas teredam</em>. Tanpa busa (kasur per saja), Anda akan terus berosilasi seperti trampolin (getaran bebas tak teredam, idealisasi). Kasur yang baik memiliki <strong>ζ ≈ 0.5–0.7</strong> agar tubuh stabil dengan cepat tetapi tidak kaku.
+  </div>
+
+  <!-- Analogi 2 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--amber);background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(14,165,233,.03))">
+    <span class="analogy-label" style="color:var(--amber)">🚗 Analogi 2 — Mobil di Polisi Tidur (Getaran Bebas)</span>
+    Saat mobil melewati polisi tidur, suspensi <em>terkompresi sebentar</em>, lalu mobil bergetar naik-turun beberapa kali sebelum kembali stabil. Ini adalah contoh klasik <strong style="color:var(--amber)">getaran bebas teredam</strong>: kondisi awal (defleksi pegas), tidak ada gaya kontinu, dan amplitudo meluruh karena shock absorber. Bila shock absorber rusak (\(\zeta\) turun), mobil terus bergoyang, tidak nyaman dan berbahaya. Bila shock absorber terlalu kaku (\(\zeta\) tinggi), suspensi mobil kasar, penumpang merasa setiap lubang. Desain ideal: \(\zeta \approx 0.3\) untuk kenyamanan optimal.
+  </div>
+
+  <!-- Analogi 3 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--green);background:linear-gradient(135deg,rgba(0,224,158,.07),rgba(14,165,233,.03))">
+    <span class="analogy-label" style="color:var(--green)">🌀 Analogi 3 — Mesin Cuci Spin-Dry (Getaran Paksa)</span>
+    Saat mesin cuci masuk fase <em>spin-dry</em>, drum berputar ribuan rpm. Massa pakaian basah yang tidak seimbang (unbalanced) menjadi <strong>gaya eksitasi harmonik</strong> \(F(t) = m_e \omega^2 \sin(\omega t)\) yang tergantung kuadrat kecepatan. Inilah <strong style="color:var(--green)">getaran paksa</strong>: gaya eksternal kontinu menggerakkan sistem. Mesin cuci memiliki <em>damper</em> dan suspensi internal untuk meredam getaran. Tanpa itu, drum akan menabrak dinding mesin pada kecepatan tertentu (resonansi). Inilah mengapa mesin cuci modern memiliki sensor balance yang menghentikan spin jika beban tidak seimbang.
+  </div>
+
+  <!-- Analogi 4 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--cyan);background:linear-gradient(135deg,rgba(14,165,233,.07),rgba(168,85,247,.03))">
+    <span class="analogy-label" style="color:var(--cyan)">🎸 Analogi 4 — Senar Gitar (Continuous System, ∞-DoF)</span>
+    Senar gitar yang dipetik bergetar tidak pada satu frekuensi saja, tetapi pada <strong>banyak frekuensi sekaligus</strong>, frekuensi dasar (fundamental) plus harmonik (2×, 3×, ...). Setiap mode getaran memiliki bentuk berbeda: mode-1 = setengah gelombang, mode-2 = gelombang penuh, dst. Ini contoh <strong style="color:var(--cyan)">sistem continuous (∞-DoF)</strong>. Berbeda dari pegas-massa sederhana (1-DoF) yang hanya punya satu \(\omega_n\). Itulah mengapa gitar bisa menghasilkan timbre yang kaya, kombinasi banyak mode sekaligus. Insinyur menggunakan FEA untuk menganalisis sistem continuous seperti turbin blade dan beam jembatan.
+  </div>
+
+  <!-- Analogi 5 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--pink);background:linear-gradient(135deg,rgba(239,68,68,.07),rgba(168,85,247,.03))">
+    <span class="analogy-label" style="color:var(--pink)">🏠 Analogi 5 — Gempa &amp; Gedung Multi-Lantai (MDoF)</span>
+    Gedung 3-lantai bukan 1-DoF, setiap lantai bergerak <strong>independen</strong>, jadi 3 koordinat horizontal diperlukan: \(x_1, x_2, x_3\). Ini sistem <strong style="color:var(--pink)">MDoF (Multi-Degree-of-Freedom)</strong>. Gedung punya <strong>3 frekuensi natural</strong> dan <strong>3 mode shape</strong>: mode-1 (semua lantai bergerak searah), mode-2 (lantai atas berlawanan dengan lantai bawah), mode-3 (zigzag). Saat gempa terjadi pada frekuensi yang dekat dengan salah satu \(\omega_n\), gedung beresonansi pada mode tersebut. Inilah dasar <em>structural dynamic analysis</em> dan mengapa code bangunan tahan gempa membatasi tinggi gedung di zona seismik.
+  </div>
+
+  <!-- Analogi 6 -->
+  <div class="analogy-box reveal" style="border-left-color:var(--violet);background:linear-gradient(135deg,rgba(168,85,247,.08),rgba(249,115,22,.03))">
+    <span class="analogy-label">⏰ Analogi 6 — Pendulum Jam (Linear vs Nonlinear)</span>
+    Untuk amplitudo kecil (sudut θ &lt; 10°), pendulum mengikuti sin(θ) ≈ θ, persamaan menjadi <strong>linear</strong>: \(m L^2 \ddot{\theta} + mgL\theta = 0\), dengan \(\omega_n = \sqrt{g/L}\) tidak tergantung amplitudo. Inilah mengapa <strong style="color:var(--cyan)">jam pendulum tradisional</strong> akurat, periode konstan terlepas dari amplitudo ayunan. Tetapi pada amplitudo besar (θ &gt; 30°), sin(θ) ≠ θ, sistem menjadi <strong style="color:var(--pink)">nonlinear</strong>, periode bertambah dengan amplitudo. Inilah perbedaan antara pendulum jam yang teratur dan ayunan taman yang tidak. Asumsi linear adalah <em>tools simplifikasi</em> yang sah hanya pada perturbasi kecil di sekitar titik kerja.
+  </div>
+
+  <div class="tip-box reveal">
+    💡 <strong>Pola Kunci dari Analogi:</strong> Tiga elemen (m, k, c) dan klasifikasi (bebas/paksa/linear) muncul di mana-mana, mulai dari kasur, mobil, mesin cuci, gitar, gedung, hingga jam. Bila Anda dapat mengidentifikasi tiga elemen ini dan membuat asumsi linear yang valid, maka Anda dapat menulis EOM dan mulai menganalisis. Itulah filosofi modeling: <em>find the lumped parameters, write the EOM, then solve</em>.
+  </div>
+
+  <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
+</div>
+
+<!-- ═══ BAGIAN 06 — DIAGRAM FASE ═══ -->
 <hr class="divider">
 <div class="section" id="m-fase">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Diagram Fase:<br>Visualisasi Geometris Dinamika</h2>
   <p class="section-desc reveal"><strong>Diagram fase (phase portrait)</strong> adalah plot 2-D dengan sumbu posisi <strong>x</strong> dan kecepatan <strong>ẋ</strong>. Setiap kondisi sistem direpresentasikan sebagai titik, dan evolusi waktu sebagai trajektori. Tool ini memberikan pemahaman <strong>geometris</strong> tentang dinamika tanpa perlu solusi analitis, sangat berguna untuk klasifikasi sistem dan deteksi ketidakstabilan. Gambar 5 mengilustrasikan gagasan ini. Hubungan ini dirangkum dalam Persamaan (5) di bawah.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3199,14 +3188,14 @@ window.__tpGambar = {"asli": [], "makna": [".anim-panel:has(#cvHPB)"], "teks": [
     💡 <strong>Hubungan Energi:</strong> Pada sistem konservatif (ζ = 0), energi total E = ½mẋ² + ½kx² <em>konstan</em>; ini menjelaskan mengapa diagram fase berbentuk elips tertutup (kontur energi). Pada sistem teredam, energi monoton menurun (dE/dt = −cẋ² ≤ 0); itulah mengapa trajektori spiral ke dalam. Phase portrait pada dasarnya adalah <strong>visualisasi energi</strong> dalam ruang state.
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Diagram Fase: Visualisasi Geometris Dinamika</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Diagram Fase: Visualisasi Geometris Dinamika</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
 
-<!-- ═══ BAGIAN 08 — PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat Cell Python yang mengimplementasikan konsep dasar Pertemuan 2: <strong>Hitung parameter sistem</strong> (Cell 1), <strong>Simulasi getaran bebas dengan RK4</strong> untuk berbagai ζ (Cell 2), <strong>Phase Portrait Generator</strong> untuk semua jenis redaman (Cell 3), dan <strong>Energy Conservation Plot</strong> untuk validasi (Cell 4). Semua langsung runnable di Jupyter VS Code.</p>
 
@@ -3439,7 +3428,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
 <span class="fn">print</span>(<span class="st">f"Drift numerik:    {abs(E[-1]-E[0])/E[0]*100:.4f}% (harus ≈ 0)"</span>)</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 
@@ -3562,7 +3551,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 5</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3768,7 +3757,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       Kekakuan <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">k = 2000 N/m</code> &nbsp;|&nbsp;
       Koefisien redaman <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">c = 40 Ns/m</code> &nbsp;|&nbsp;
       Gaya eksitasi <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">F₀ = 100 N</code><br>
-      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini kecuali dinyatakan lain. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 08</strong> untuk contoh kode Python.</span>
+      <span style="font-size:13px;color:var(--muted);margin-top:6px;display:block">Gunakan parameter ini kecuali dinyatakan lain. Kerjakan di Jupyter Notebook, lalu tempel kode ke kolom yang tersedia. Lihat <strong>Bagian 07</strong> untuk contoh kode Python.</span>
     </div>
 
     <!-- COMP 1 -->
@@ -4036,7 +4025,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

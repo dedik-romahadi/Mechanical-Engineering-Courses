@@ -2606,7 +2606,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-wronskian">Contoh 2.4 (IC)</a>
   <a href="#m-ivp">Newton</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2643,8 +2642,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2859,6 +2858,41 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Hati-hati dengan absolut!</strong> Saat <code>∫dy/y = ln|y|</code>, terdapat tanda absolut. Setelah eksponensiasi, gabungkan dengan <code>C</code> baru: \(y = \pm e^{C} \cdot e^{...} = C_1 \cdot e^{...}\) (di mana <code>C₁</code> bisa positif atau negatif). Ini cara umum mengatasi tanda absolut tanpa kehilangan generalitas.
   </div>
 
+  <!-- Animasi 1: Slope Field + Animated Trajectory (M2-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 1 — Slope Field + Trajectory: <code>dy/dx = f(x)·g(y)</code></span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m2cvSlope" height="360" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih PD separable, preset push buttons:</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="m2sl-pbtn" onclick="window.m2SetSlope('xy')" data-f="xy" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">dy/dx = \(x \cdot y\) ✓</button>
+            <button class="m2sl-pbtn" onclick="window.m2SetSlope('xoy')" data-f="xoy" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">dy/dx = x/y</button>
+            <button class="m2sl-pbtn" onclick="window.m2SetSlope('y2')" data-f="y2" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">dy/dx = \(y^2\)</button>
+            <button class="m2sl-pbtn" onclick="window.m2SetSlope('siny')" data-f="siny" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">dy/dx = sin(x)·y</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Titik awal <strong>x₀</strong> — <span class="ctrl-val" id="m2x0v">−1.5</span></label>
+          <input type="range" id="m2slX0" min="-2.5" max="2.5" step="0.1" value="-1.5">
+        </div>
+        <div class="ctrl-group">
+          <label>Titik awal <strong>y₀</strong> — <span class="ctrl-val" id="m2y0v">0.5</span></label>
+          <input type="range" id="m2slY0" min="-2" max="2" step="0.1" value="0.5">
+        </div>
+        <button class="btn-anim" id="m2btnSlope" onclick="window.m2ToggleSlope()">⏸ PAUSE</button>
+      </div>
+      <div id="m2SlopeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Panah pada grid menunjukkan <em>arah slope</em> di setiap titik (x, y). Bola putih bergerak menyusuri arah panah dari titik awal (x₀, y₀); itulah <strong>kurva solusi</strong> dari PD. Variabel Terpisah punya struktur f(x)·g(y) yang membuat slope field terlihat "berlapis": kontribusi x dan y bisa dipisah. Geser slider untuk lihat trajectory dari titik awal berbeda.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Langkah-Langkah Pemisahan Variabel</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
 </div>
 
@@ -2907,6 +2941,35 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Konstanta gabungan:</strong> Dalam langkah eksponensiasi \(y = e^{...+C} = e^{C} \cdot e^{...}\), kita boleh mengganti \(e^{C}\) dengan satu konstanta baru <code>C₁</code> (yang otomatis positif). Jika perlu solusi negatif, anggap <code>C₁ ∈ ℝ \\ {0}</code>.
+  </div>
+
+  <!-- Animasi 2: Solution Family — multiple integral curves (M2-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 2 — Solution Family: Banyak Kurva Integral untuk C Berbeda</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m2cvFam" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>PD \(dy/dx = k \cdot y\) &nbsp; konstanta <strong>k</strong> — <span class="ctrl-val" id="m2kv">0.30</span></label>
+          <input type="range" id="m2slK" min="-1" max="1" step="0.05" value="0.3">
+        </div>
+        <div class="ctrl-group">
+          <label>Jumlah kurva keluarga — <span class="ctrl-val" id="m2nv">7</span></label>
+          <input type="range" id="m2slN" min="3" max="15" step="2" value="7">
+        </div>
+        <div class="ctrl-group">
+          <label>Range konstanta <strong>C</strong> — ±<span class="ctrl-val" id="m2cv">2.0</span></label>
+          <input type="range" id="m2slC" min="0.5" max="4" step="0.1" value="2.0">
+        </div>
+      </div>
+      <div id="m2FamInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Untuk PD <code>dy/dx = k·y</code>, solusi umum y = \(C \cdot e^{kx}\) adalah <em>keluarga kurva</em>, satu untuk tiap nilai C. Tanpa <strong>syarat awal</strong> (IC), tidak ada solusi tunggal, semua kurva valid! Bola putih bergerak di setiap kurva dengan kecepatan sama (di koordinat x), sehingga pergerakan tampak terkoordinasi. Variabel Terpisah selalu menghasilkan keluarga 1-parameter seperti ini.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Konstanta Integrasi &amp;amp; Solusi Umum</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
@@ -3031,6 +3094,34 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <p class="reveal" style="margin-top:14px">
     Contoh ini menonjolkan keterampilan <strong>manipulasi aljabar</strong> sebelum integrasi, pembagian dengan faktor pengganggu dan trik "tambah-kurang" <code>y/(1+y) = 1 − 1/(1+y)</code>. Pola serupa muncul di banyak soal Tugas 2.
   </p>
+
+  <!-- Animasi 3: Implicit vs Explicit Toggle (M2-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 3 — Bentuk Solusi: Implicit F(x,y)=C ↔ Explicit y=g(x) (Toggle)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m2cvIE" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
+            Bentuk solusi:
+            <button type="button" onclick="window.m2ToggleIE()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+              <span id="m2_ie_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
+                <span id="m2_ie_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
+              </span>
+              <span id="m2_ie_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">IMPLICIT: \(x^2 + y^2 = C\) (lingkaran)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="m2IEInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Hasil integrasi variabel terpisah sering keluar dalam <em>bentuk implicit</em> F(x, y) = C. Untuk PD <code>dy/dx = −x/y</code>, hasil integrasi: ½y² = −½x² + C, atau \(x^2\) + \(y^2\) = 2C, <strong>lingkaran</strong>! Bentuk explicit y = ±\(\sqrt{2C - x^2}\) <em>kehilangan informasi</em> tentang cabang ± dan domain. Implicit adalah bentuk paling lengkap; explicit hanya valid jika invertible.
+      </div>
+    </div>
+  </div>
 
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Contoh: PD Sederhana &amp;amp; Faktorisasi</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
@@ -3230,6 +3321,36 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     Template <strong>tiga-langkah baku</strong> ini: <em>(1) Model Matematika → (2) Penyelesaian PD → (3) Hitung kuantitas yang ditanya</em>, berlaku untuk hampir semua soal aplikasi PD variabel terpisah, termasuk peluruhan radioaktif, kinetika reaksi orde 1, dan rangkaian RC. Pola serupa juga muncul pada soal pelenturan balok (mekanika struktur) di mana momen lentur menghasilkan PD orde 2 untuk lenturan <code>y(x)</code>.
   </p>
 
+  <!-- Animasi 4: 4 Tipe Aplikasi Separable (Radio) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 4 — Tipe Aplikasi Separable: Pilih Bentuk PD (Radio Group)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m2cvType" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih bentuk PD separable:</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m2_type_radio" id="m2_t1" checked onchange="window.m2SetType('exp')" style="display:none;">
+            <label for="m2_t1" class="m2-type-lbl" data-c="exp" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">📈 Exp Growth: dy/dx=\(k \cdot y\) ✓</label>
+            <input type="radio" name="m2_type_radio" id="m2_t2" onchange="window.m2SetType('log')" style="display:none;">
+            <label for="m2_t2" class="m2-type-lbl" data-c="log" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">🐛 Logistic: dy/dx=\(r \cdot y(1\)−y/K)</label>
+            <input type="radio" name="m2_type_radio" id="m2_t3" onchange="window.m2SetType('cool')" style="display:none;">
+            <label for="m2_t3" class="m2-type-lbl" data-c="cool" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🌡️ Cooling: dT/dt=−k(T−Tₐ)</label>
+            <input type="radio" name="m2_type_radio" id="m2_t4" onchange="window.m2SetType('decay')" style="display:none;">
+            <label for="m2_t4" class="m2-type-lbl" data-c="decay" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">☢️ Decay: dN/dt=−λN</label>
+          </div>
+        </div>
+      </div>
+      <div id="m2TypeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Empat PD klasik yang semuanya separable, dengan signature solusi sangat berbeda: <em>Exp</em> tumbuh tak terbatas, <em>Logistic</em> tumbuh ke saturation K, <em>Cooling</em> meluruh ke asimptot Tₐ, <em>Decay</em> meluruh ke 0. Canvas menampilkan kurva solusi + label asimptot/perilaku khas setiap tipe. Ini adalah PD nyata yang muncul di biologi, termal, dan fisika nuklir.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi: Hukum Pendinginan Newton</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
@@ -3268,138 +3389,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Kunci Universal:</strong> Setiap kali Anda melihat fenomena di mana <em>laju perubahan sebanding dengan jumlah saat ini</em>, atau dengan <em>fungsi sederhana dari jumlah saat ini</em>; ini adalah PD variabel terpisah. Termasuk: charging/discharging kapasitor (RC), Newton's second law dengan gaya bergantung kecepatan (<code>m·dv/dt = -kv</code>), kinetika reaksi orde 1 (kimia), Beer's law absorbsi cahaya, dan banyak lagi.
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Variabel Terpisah: Slope Field &amp; Solusi</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 2 — Variabel Terpisah</strong>: (1) <strong>Slope Field + Trajectory</strong> menyusuri arah panah dari titik awal yang dipilih, (2) <strong>Solution Family</strong> menampilkan banyak kurva integral untuk nilai C berbeda, (3) <strong>toggle Implicit ↔ Explicit</strong> bandingkan F(x,y)=C vs y=g(x), (4) <strong>radio 4 tipe aplikasi separable</strong> (eksponensial, logistik, pendinginan, peluruhan), (5) <strong>dropdown aplikasi nyata</strong> dengan signal trace 1000 samples.</p>
-
-  <!-- Animasi 1: Slope Field + Animated Trajectory (M2-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — Slope Field + Trajectory: <code>dy/dx = f(x)·g(y)</code></span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m2cvSlope" height="360" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih PD separable, preset push buttons:</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="m2sl-pbtn" onclick="window.m2SetSlope('xy')" data-f="xy" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">dy/dx = \(x \cdot y\) ✓</button>
-            <button class="m2sl-pbtn" onclick="window.m2SetSlope('xoy')" data-f="xoy" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">dy/dx = x/y</button>
-            <button class="m2sl-pbtn" onclick="window.m2SetSlope('y2')" data-f="y2" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">dy/dx = \(y^2\)</button>
-            <button class="m2sl-pbtn" onclick="window.m2SetSlope('siny')" data-f="siny" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">dy/dx = sin(x)·y</button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Titik awal <strong>x₀</strong> — <span class="ctrl-val" id="m2x0v">−1.5</span></label>
-          <input type="range" id="m2slX0" min="-2.5" max="2.5" step="0.1" value="-1.5">
-        </div>
-        <div class="ctrl-group">
-          <label>Titik awal <strong>y₀</strong> — <span class="ctrl-val" id="m2y0v">0.5</span></label>
-          <input type="range" id="m2slY0" min="-2" max="2" step="0.1" value="0.5">
-        </div>
-        <button class="btn-anim" id="m2btnSlope" onclick="window.m2ToggleSlope()">⏸ PAUSE</button>
-      </div>
-      <div id="m2SlopeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Panah pada grid menunjukkan <em>arah slope</em> di setiap titik (x, y). Bola putih bergerak menyusuri arah panah dari titik awal (x₀, y₀); itulah <strong>kurva solusi</strong> dari PD. Variabel Terpisah punya struktur f(x)·g(y) yang membuat slope field terlihat "berlapis": kontribusi x dan y bisa dipisah. Geser slider untuk lihat trajectory dari titik awal berbeda.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Solution Family — multiple integral curves (M2-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 2 — Solution Family: Banyak Kurva Integral untuk C Berbeda</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m2cvFam" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>PD \(dy/dx = k \cdot y\) &nbsp; konstanta <strong>k</strong> — <span class="ctrl-val" id="m2kv">0.30</span></label>
-          <input type="range" id="m2slK" min="-1" max="1" step="0.05" value="0.3">
-        </div>
-        <div class="ctrl-group">
-          <label>Jumlah kurva keluarga — <span class="ctrl-val" id="m2nv">7</span></label>
-          <input type="range" id="m2slN" min="3" max="15" step="2" value="7">
-        </div>
-        <div class="ctrl-group">
-          <label>Range konstanta <strong>C</strong> — ±<span class="ctrl-val" id="m2cv">2.0</span></label>
-          <input type="range" id="m2slC" min="0.5" max="4" step="0.1" value="2.0">
-        </div>
-      </div>
-      <div id="m2FamInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Untuk PD <code>dy/dx = k·y</code>, solusi umum y = \(C \cdot e^{kx}\) adalah <em>keluarga kurva</em>, satu untuk tiap nilai C. Tanpa <strong>syarat awal</strong> (IC), tidak ada solusi tunggal, semua kurva valid! Bola putih bergerak di setiap kurva dengan kecepatan sama (di koordinat x), sehingga pergerakan tampak terkoordinasi. Variabel Terpisah selalu menghasilkan keluarga 1-parameter seperti ini.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Implicit vs Explicit Toggle (M2-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — Bentuk Solusi: Implicit F(x,y)=C ↔ Explicit y=g(x) (Toggle)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m2cvIE" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
-            Bentuk solusi:
-            <button type="button" onclick="window.m2ToggleIE()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-              <span id="m2_ie_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
-                <span id="m2_ie_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
-              </span>
-              <span id="m2_ie_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">IMPLICIT: \(x^2 + y^2 = C\) (lingkaran)</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div id="m2IEInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Hasil integrasi variabel terpisah sering keluar dalam <em>bentuk implicit</em> F(x, y) = C. Untuk PD <code>dy/dx = −x/y</code>, hasil integrasi: ½y² = −½x² + C, atau \(x^2\) + \(y^2\) = 2C, <strong>lingkaran</strong>! Bentuk explicit y = ±\(\sqrt{2C - x^2}\) <em>kehilangan informasi</em> tentang cabang ± dan domain. Implicit adalah bentuk paling lengkap; explicit hanya valid jika invertible.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: 4 Tipe Aplikasi Separable (Radio) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Tipe Aplikasi Separable: Pilih Bentuk PD (Radio Group)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m2cvType" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih bentuk PD separable:</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m2_type_radio" id="m2_t1" checked onchange="window.m2SetType('exp')" style="display:none;">
-            <label for="m2_t1" class="m2-type-lbl" data-c="exp" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">📈 Exp Growth: dy/dx=\(k \cdot y\) ✓</label>
-            <input type="radio" name="m2_type_radio" id="m2_t2" onchange="window.m2SetType('log')" style="display:none;">
-            <label for="m2_t2" class="m2-type-lbl" data-c="log" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">🐛 Logistic: dy/dx=\(r \cdot y(1\)−y/K)</label>
-            <input type="radio" name="m2_type_radio" id="m2_t3" onchange="window.m2SetType('cool')" style="display:none;">
-            <label for="m2_t3" class="m2-type-lbl" data-c="cool" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">🌡️ Cooling: dT/dt=−k(T−Tₐ)</label>
-            <input type="radio" name="m2_type_radio" id="m2_t4" onchange="window.m2SetType('decay')" style="display:none;">
-            <label for="m2_t4" class="m2-type-lbl" data-c="decay" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">☢️ Decay: dN/dt=−λN</label>
-          </div>
-        </div>
-      </div>
-      <div id="m2TypeInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Empat PD klasik yang semuanya separable, dengan signature solusi sangat berbeda: <em>Exp</em> tumbuh tak terbatas, <em>Logistic</em> tumbuh ke saturation K, <em>Cooling</em> meluruh ke asimptot Tₐ, <em>Decay</em> meluruh ke 0. Canvas menampilkan kurva solusi + label asimptot/perilaku khas setiap tipe. Ini adalah PD nyata yang muncul di biologi, termal, dan fisika nuklir.
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 5: Aplikasi Variabel Terpisah Dunia Nyata (Dropdown) -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3427,14 +3416,13 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Variabel Terpisah: Slope Field &amp;amp; Solusi</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Solusi PD<br>dengan Python &amp; SymPy</h2>
   <p class="section-desc reveal">Python dengan <strong>SymPy</strong> bisa menyelesaikan PD variabel terpisah secara simbolik via <code>dsolve</code>; <strong><code>scipy.integrate.solve_ivp</code></strong> menyelesaikan numerik. Berikut implementasi tiga contoh utama.</p>
 
@@ -3532,7 +3520,7 @@ plt.<span class="fn">show</span>()</pre>
     Untuk eksplorasi lebih lanjut, coba replikasi PD <code>y(1 − sin x) dx + 2(x + cos x)·ln y dy = 0</code> dengan <code>y(0) = e</code> menggunakan <code>sp.dsolve</code> + <code>ics={y(0): sp.E}</code> setelah menulis ulang ke bentuk variabel terpisah <code>(1 − sin x)/(x + cos x) dx + 2 ln y/y dy = 0</code>, solusinya: <code>ln(x + cos x) + (ln y)² = 1</code>.
   </p>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Solusi PD dengan Python &amp;amp; SymPy</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Solusi PD dengan Python &amp;amp; SymPy</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3647,7 +3635,7 @@ plt.<span class="fn">show</span>()</pre>
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 2:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 2:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.2);border-left:4px solid var(--cyan);border-radius:12px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px">
@@ -4143,7 +4131,7 @@ plt.<span class="fn">show</span>()</pre>
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

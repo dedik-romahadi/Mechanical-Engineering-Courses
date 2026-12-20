@@ -140,6 +140,12 @@ i = s.index("<!-- ═══ BAGIAN 01 — ")
 akhir_modul = s.index("</div><!-- end page-modul -->")
 j = s.rindex("</footer>", 0, akhir_modul) + len("</footer>")
 s = s[:i] + materi + "\n" + s[j:]
+# Rujukan tab Tugas ke bagian Python mengikuti nomor bagian m-jupyter modul ini (kerangka Modul 1
+# memakai nomornya sendiri; sejak bagian Animasi Interaktif dilebur ke bagian topiknya, 20 Des 2026,
+# nomor itu berbeda antarmodul).
+_no_py = re.search(r'id="m-jupyter">\s*<div class="section-label reveal">Bagian (\d+)</div>', materi).group(1)
+ganti_re(r"implementasi Python \(Bagian \d+ Modul\)", f"implementasi Python (Bagian {_no_py} Modul)")
+ganti_re(r"dijelaskan di Modul \(Bagian \d+\)", f"dijelaskan di Modul (Bagian {_no_py})")
 
 # ── 3. Tugas ──
 i = s.index('<div class="hero" data-tab="tugas" style="min-height:60vh">')

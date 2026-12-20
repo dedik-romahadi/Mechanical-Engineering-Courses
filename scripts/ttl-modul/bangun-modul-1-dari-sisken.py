@@ -86,8 +86,8 @@ s = s[:i] + K.TUGAS_HERO + s[j:]
 i = s.index("  <!-- ─── PILIHAN GANDA ─── -->")
 j = s.index("  <!-- ─── KOMPUTASI EASY/MEDIUM ─── -->", i)
 s = s[:i] + K.mc_block() + "\n" + s[j:]
-ganti("<strong>kode implementasi Python (Bagian 08 Modul)</strong>", "<strong>kode implementasi Python (Bagian 09 Modul)</strong>")
-ganti("seperti yang dijelaskan di Modul (Bagian 08)", "seperti yang dijelaskan di Modul (Bagian 09)")
+ganti("<strong>kode implementasi Python (Bagian 08 Modul)</strong>", "<strong>kode implementasi Python (Bagian 08 Modul)</strong>")  # Bagian 08 sejak animasi dilebur, 20 Des 2026
+ganti("seperti yang dijelaskan di Modul (Bagian 08)", "seperti yang dijelaskan di Modul (Bagian 08)")
 
 # ── 4. Forum ──
 i = s.index('<div class="page" id="page-forum">')

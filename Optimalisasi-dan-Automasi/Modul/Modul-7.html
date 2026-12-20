@@ -2500,7 +2500,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-dmf">Bentuk Sinyal</a>
   <a href="#m-resonansi">Crest, Kurtosis, Skewness</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-isolasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2563,8 +2562,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2666,7 +2665,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   </div>
 
   <div class="tip-box reveal">
-    💡 <strong>Prinsip Utama:</strong> Sebelum FFT, sinyal harus <strong>stasioner secara lokal</strong> di window analisis. Untuk sinyal non-stasioner pakai <em>STFT/spectrogram</em> (lihat Bagian 06). Selalu (1) <em>buang DC offset</em> sebelum FFT; (2) terapkan <em>window function</em> (Hann, Hamming, Blackman) untuk menekan spectral leakage; (3) gunakan <em>Welch's method</em> untuk PSD yang lebih halus dan robust dibanding periodogram tunggal.
+    💡 <strong>Prinsip Utama:</strong> Sebelum FFT, sinyal harus <strong>stasioner secara lokal</strong> di window analisis. Untuk sinyal non-stasioner pakai <em>STFT/spectrogram</em> (lihat Bagian 03). Selalu (1) <em>buang DC offset</em> sebelum FFT; (2) terapkan <em>window function</em> (Hann, Hamming, Blackman) untuk menekan spectral leakage; (3) gunakan <em>Welch's method</em> untuk PSD yang lebih halus dan robust dibanding periodogram tunggal.
   </div>
 
   <label class="pm-centang" data-pm="0"><input type="checkbox" disabled aria-describedby="pm-status-0"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Mengapa Domain Frekuensi: Sidik Jari Periodik yang Tersembunyi di Domain Waktu</b>.</span><em class="pm-status" id="pm-status-0"></em></label>
@@ -2730,6 +2729,33 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Aturan Praktis Pemilihan N:</strong> (1) Untuk monitoring umum (RMS, broadband), N = 1024–2048 cukup. (2) Untuk identifikasi BPFO/BPFI yang dekat dengan harmoni line frequency, N = 8192–32768 (Δf &lt; 1 Hz). (3) <strong>N harus pangkat 2</strong> untuk FFT optimal, silakan gunakan <code>N = next_pow2(target_N)</code>. (4) Sinyal pendek bisa di-zero-pad ke pangkat 2; ini memberi interpolasi spektral, bukan resolusi tambahan; resolusi sejati tetap fs/N<sub>asli</sub>.
+  </div>
+
+  <!-- Animasi 1: RMS / Peak / PP Live -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi 1 — FFT Spectrum Builder: Decompose Sinyal jadi Peak Frekuensi</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvPhysics" height="300"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Amplitudo Sinusoidal — <span class="ctrl-val" id="v_rp">1.00</span></label>
+          <input type="range" id="sl_rp" min="0" max="2" step="0.05" value="1.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Level Noise Gaussian — <span class="ctrl-val" id="v_zp">0.30</span></label>
+          <input type="range" id="sl_zp" min="0" max="1.5" step="0.05" value="0.3">
+        </div>
+        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
+      </div>
+      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Atas = sinyal di domain waktu (sinusoidal pada frekuensi tertentu + noise). Bawah = magnitude spectrum hasil FFT, peak diskrit pada frekuensi sinyal, latar flat dari noise. Slider kontrol amplitude sinyal &amp; level noise.<br>
+        <strong>Coba:</strong> (1) Amplitudo = 1.0, Noise = 0 → 1 peak sharp di frekuensi sinyal di spektrum. (2) Tambah noise → peak masih ada tetapi <em>noise floor naik</em>. (3) Amplitudo = 0, Noise tinggi → spektrum flat (white noise = energi merata di semua frekuensi). Pelajaran: FFT bagus untuk identifikasi frekuensi diskrit, tetapi peak bisa tertutup noise floor. Pakai <em>windowing (Hann)</em> dan <em>averaging</em> untuk reduce noise floor.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>DFT &amp;amp; FFT: Dari Sampel Diskrit ke Spektrum Frekuensi</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
@@ -2806,6 +2832,56 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Hubungan Antarfitur (sinyal Gaussian noise):</strong> Untuk sinyal noise putih Gaussian: \(|x|_{avg} \approx 0.798 \cdot \text{RMS}\), \(x_{peak} \approx 3 \cdot \text{RMS}\) (3-sigma rule), <code>PP ≈ 6·RMS</code>. Deviasi dari rasio-rasio ini menandakan <em>sinyal non-Gaussian</em>, biasanya karena ada komponen impulsif atau periodik. Sangat berguna untuk <em>quick health check</em> sebelum menghitung fitur orde tinggi yang lebih mahal.
+  </div>
+
+  <!-- Animasi 2: Distribusi & Skewness/Kurtosis -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--violet)"></div>
+      <span class="anim-title">Animasi 2 — Magnitude Spectrum vs PSD: Linear vs Power Density</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvIso" height="300"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Jumlah Peak Frekuensi — <span class="ctrl-val" id="v_ri">2</span></label>
+          <input type="range" id="sl_ri" min="1" max="5" step="1" value="2">
+        </div>
+        <div class="ctrl-group">
+          <label>Level Noise Floor — <span class="ctrl-val" id="v_zi">0.30</span></label>
+          <input type="range" id="sl_zi" min="0" max="2" step="0.05" value="0.3">
+        </div>
+        <button class="btn-anim" id="btnIso" onclick="toggleIso()">⏸ PAUSE</button>
+      </div>
+      <div id="isoInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Atas = magnitude spectrum (linear amplitude mm/s vs frekuensi Hz). Bawah = Power Spectral Density / PSD (power per Hz, mm²/\(s^2\)/Hz vs Hz). Slider kontrol jumlah peak frekuensi &amp; level noise. PSD memperlihatkan <em>distribusi energi</em>, magnitude spectrum memperlihatkan <em>amplitudo komponen</em>.<br>
+        <strong>Coba:</strong> (1) Single peak → magnitude amplitude tinggi, PSD menunjukkan power di band sempit. (2) Multi peak → magnitude menampilkan tiap peak, PSD menampilkan sebagai delta function thin. (3) Pure noise → magnitude flat tetapi noisy, PSD smooth karena averaging. <em>Kapan pakai mana</em>: <strong>Magnitude</strong> untuk identifikasi peak frekuensi (BPFO, harmonics). <strong>PSD</strong> untuk band energy comparison (energi 0–500 Hz vs 500–1000 Hz), random vibration analysis, dan compliance test (MIL-STD 810, IEC 61373).
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 3: Bearing Lifetime Trajectory -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 3 — Spectrogram (STFT): Time-Frequency Map untuk Sinyal Non-Stationary</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvHPB" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Posisi Lifetime (0 = baru, 1 = rusak) — <span class="ctrl-val" id="v_rh">0.40</span></label>
+          <input type="range" id="sl_rh" min="0" max="1" step="0.02" value="0.40">
+        </div>
+        <button class="btn-anim" id="btnHPB" onclick="toggleHPB()">⏸ PAUSE</button>
+      </div>
+      <div id="hpbInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Spectrogram = STFT (Short-Time Fourier Transform), series FFT di window sliding di sinyal. Sumbu X = waktu, Y = frekuensi, warna = amplitude. Visualisasi <em>bagaimana spektrum berubah seiring waktu</em>. FFT klasik asumsikan sinyal stasioner (statistik konstan). Untuk sinyal non-stationary (run-up/run-down turbine, impak transient, frequency sweep), spectrogram membuka informasi yang FFT global tidak bisa kasih.<br>
+        <strong>Coba:</strong> (1) Slider posisi waktu rendah (early lifetime) → spectrogram menampilkan peak di shaft frequency saja. (2) Slider tengah (early fault) → peak baru muncul di BPFO + harmonik. (3) Slider akhir (severe fault) → spectrogram chaos dengan banyak peak + harmonik + broadband. Tools: <code>scipy.signal.spectrogram(x, fs, nperseg=256)</code>. <strong>Wavelet transform</strong> = alternative untuk analisis time-frequency dengan resolusi adaptif (lebih detail di transient pendek).
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Magnitude Spectrum &amp;amp; Power Spectral Density: "Berapa Energi pada Frekuensi Berapa"</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
@@ -2900,6 +2976,33 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
+  <!-- Animasi 4: Impak Transient → Crest Factor & Kurtosis -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 4 — Bearing Fault Frequencies: BPFO, BPFI, BSF, FTF di Spektrum</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSweep" height="300"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Pilih Fault (FTF→BSF→BPFO→BPFI) — <span class="ctrl-val" id="v_rs">2.50</span></label>
+          <input type="range" id="sl_rs" min="0" max="10" step="0.5" value="5.0">
+        </div>
+        <div class="ctrl-group">
+          <label>Severity (peak height + sidebands) — <span class="ctrl-val" id="v_zs">3.00</span></label>
+          <input type="range" id="sl_zs" min="0" max="8" step="0.2" value="3.0">
+        </div>
+        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
+      </div>
+      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Atas = sinyal vibrasi bearing dengan injeksi periodic impulses (impak periodic dari fault). Bawah = magnitude spectrum dengan peak pada <em>frekuensi karakteristik</em>: BPFO (Ball Pass Frequency Outer), BPFI (inner race), BSF (ball spin), FTF (fundamental train). Tiap fault punya signature peak berbeda.<br>
+        <strong>Coba:</strong> (1) Frekuensi impak rendah (~mendekati BPFO ~3.6× shaft RPM) → peak di posisi BPFO. (2) Tambah amplitudo impak → peak height naik &amp; harmonik (2×, 3× BPFO) muncul. (3) Frekuensi mendekati BPFI (~5.4× RPM) → peak shift, sidebands muncul (modulasi shaft RPM). Pelajaran: <strong>frekuensi peak posisi = jenis fault</strong>; harmonik &amp; sidebands = severity. Wajib hitung BPFO/BPFI dari geometri bearing (datasheet SKF/FAG) sebelum interpretasi spektrum.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Frekuensi Karakteristik Bearing: BPFO, BPFI, BSF, FTF — Sidik Jari Kerusakan</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -2953,152 +3056,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi Kehidupan Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Visualisasi FFT, Spektrum &amp; Bearing Fault Frequencies</h2>
-  <p class="section-desc reveal">Lima animasi yang memvisualisasikan <strong>konsep inti domain frekuensi</strong>: (1) <em>FFT Spectrum Builder</em>, bagaimana sinyal multi-komponen di domain waktu ter-decompose jadi peak diskrit di spektrum frekuensi (sinusoidal pure → 1 peak; multi-tone → multiple peaks; noise → flat spectrum). (2) <em>Bearing Fault Frequencies</em>, visualisasi BPFO, BPFI, BSF, FTF yang muncul sebagai peak spesifik di spectrum tergantung jenis fault. (3) <em>Magnitude Spectrum vs PSD</em>, perbedaan amplitude (mm/s) vs power density (mm²/\(s^2\)/Hz) dan kapan pakai mana. (4) <em>Envelope Spectrum / Spectrogram</em>, teknik lanjut untuk modulated signal seperti bearing fault yang signature-nya hidden di carrier frequency. Setelah animasi ini, Anda siap implementasi <code>numpy.fft</code> dan <code>scipy.signal</code> di Bagian 08.</p>
-
-  <!-- Animasi 1: RMS / Peak / PP Live -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi 1 — FFT Spectrum Builder: Decompose Sinyal jadi Peak Frekuensi</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvPhysics" height="300"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Amplitudo Sinusoidal — <span class="ctrl-val" id="v_rp">1.00</span></label>
-          <input type="range" id="sl_rp" min="0" max="2" step="0.05" value="1.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Level Noise Gaussian — <span class="ctrl-val" id="v_zp">0.30</span></label>
-          <input type="range" id="sl_zp" min="0" max="1.5" step="0.05" value="0.3">
-        </div>
-        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
-      </div>
-      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Atas = sinyal di domain waktu (sinusoidal pada frekuensi tertentu + noise). Bawah = magnitude spectrum hasil FFT, peak diskrit pada frekuensi sinyal, latar flat dari noise. Slider kontrol amplitude sinyal &amp; level noise.<br>
-        <strong>Coba:</strong> (1) Amplitudo = 1.0, Noise = 0 → 1 peak sharp di frekuensi sinyal di spektrum. (2) Tambah noise → peak masih ada tetapi <em>noise floor naik</em>. (3) Amplitudo = 0, Noise tinggi → spektrum flat (white noise = energi merata di semua frekuensi). Pelajaran: FFT bagus untuk identifikasi frekuensi diskrit, tetapi peak bisa tertutup noise floor. Pakai <em>windowing (Hann)</em> dan <em>averaging</em> untuk reduce noise floor.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Impak Transient → Crest Factor & Kurtosis -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — Bearing Fault Frequencies: BPFO, BPFI, BSF, FTF di Spektrum</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSweep" height="300"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Pilih Fault (FTF→BSF→BPFO→BPFI) — <span class="ctrl-val" id="v_rs">2.50</span></label>
-          <input type="range" id="sl_rs" min="0" max="10" step="0.5" value="5.0">
-        </div>
-        <div class="ctrl-group">
-          <label>Severity (peak height + sidebands) — <span class="ctrl-val" id="v_zs">3.00</span></label>
-          <input type="range" id="sl_zs" min="0" max="8" step="0.2" value="3.0">
-        </div>
-        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
-      </div>
-      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Atas = sinyal vibrasi bearing dengan injeksi periodic impulses (impak periodic dari fault). Bawah = magnitude spectrum dengan peak pada <em>frekuensi karakteristik</em>: BPFO (Ball Pass Frequency Outer), BPFI (inner race), BSF (ball spin), FTF (fundamental train). Tiap fault punya signature peak berbeda.<br>
-        <strong>Coba:</strong> (1) Frekuensi impak rendah (~mendekati BPFO ~3.6× shaft RPM) → peak di posisi BPFO. (2) Tambah amplitudo impak → peak height naik &amp; harmonik (2×, 3× BPFO) muncul. (3) Frekuensi mendekati BPFI (~5.4× RPM) → peak shift, sidebands muncul (modulasi shaft RPM). Pelajaran: <strong>frekuensi peak posisi = jenis fault</strong>; harmonik &amp; sidebands = severity. Wajib hitung BPFO/BPFI dari geometri bearing (datasheet SKF/FAG) sebelum interpretasi spektrum.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Distribusi & Skewness/Kurtosis -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--violet)"></div>
-      <span class="anim-title">Animasi 3 — Magnitude Spectrum vs PSD: Linear vs Power Density</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvIso" height="300"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Jumlah Peak Frekuensi — <span class="ctrl-val" id="v_ri">2</span></label>
-          <input type="range" id="sl_ri" min="1" max="5" step="1" value="2">
-        </div>
-        <div class="ctrl-group">
-          <label>Level Noise Floor — <span class="ctrl-val" id="v_zi">0.30</span></label>
-          <input type="range" id="sl_zi" min="0" max="2" step="0.05" value="0.3">
-        </div>
-        <button class="btn-anim" id="btnIso" onclick="toggleIso()">⏸ PAUSE</button>
-      </div>
-      <div id="isoInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Atas = magnitude spectrum (linear amplitude mm/s vs frekuensi Hz). Bawah = Power Spectral Density / PSD (power per Hz, mm²/\(s^2\)/Hz vs Hz). Slider kontrol jumlah peak frekuensi &amp; level noise. PSD memperlihatkan <em>distribusi energi</em>, magnitude spectrum memperlihatkan <em>amplitudo komponen</em>.<br>
-        <strong>Coba:</strong> (1) Single peak → magnitude amplitude tinggi, PSD menunjukkan power di band sempit. (2) Multi peak → magnitude menampilkan tiap peak, PSD menampilkan sebagai delta function thin. (3) Pure noise → magnitude flat tetapi noisy, PSD smooth karena averaging. <em>Kapan pakai mana</em>: <strong>Magnitude</strong> untuk identifikasi peak frekuensi (BPFO, harmonics). <strong>PSD</strong> untuk band energy comparison (energi 0–500 Hz vs 500–1000 Hz), random vibration analysis, dan compliance test (MIL-STD 810, IEC 61373).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Bearing Lifetime Trajectory -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 4 — Spectrogram (STFT): Time-Frequency Map untuk Sinyal Non-Stationary</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvHPB" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Posisi Lifetime (0 = baru, 1 = rusak) — <span class="ctrl-val" id="v_rh">0.40</span></label>
-          <input type="range" id="sl_rh" min="0" max="1" step="0.02" value="0.40">
-        </div>
-        <button class="btn-anim" id="btnHPB" onclick="toggleHPB()">⏸ PAUSE</button>
-      </div>
-      <div id="hpbInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Spectrogram = STFT (Short-Time Fourier Transform), series FFT di window sliding di sinyal. Sumbu X = waktu, Y = frekuensi, warna = amplitude. Visualisasi <em>bagaimana spektrum berubah seiring waktu</em>. FFT klasik asumsikan sinyal stasioner (statistik konstan). Untuk sinyal non-stationary (run-up/run-down turbine, impak transient, frequency sweep), spectrogram membuka informasi yang FFT global tidak bisa kasih.<br>
-        <strong>Coba:</strong> (1) Slider posisi waktu rendah (early lifetime) → spectrogram menampilkan peak di shaft frequency saja. (2) Slider tengah (early fault) → peak baru muncul di BPFO + harmonik. (3) Slider akhir (severe fault) → spectrogram chaos dengan banyak peak + harmonik + broadband. Tools: <code>scipy.signal.spectrogram(x, fs, nperseg=256)</code>. <strong>Wavelet transform</strong> = alternative untuk analisis time-frequency dengan resolusi adaptif (lebih detail di transient pendek).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Animasi 5 — Empat Fitur Frequency-Domain (Dropdown) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Empat Fitur Frequency-Domain (Dropdown)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih (Dropdown):</label>
-          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="fft">🌊 FFT Magnitude, spektrum frekuensi</option>
-            <option value="psd">📊 PSD, power spectral density</option>
-            <option value="cepstrum">🔁 Cepstrum, periodicity in spectrum</option>
-            <option value="envelope">📡 Envelope, demodulation bearing fault</option>
-          </select>
-        </div>
-      </div>
-      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Pilih fitur frequency-domain, masing-masing reveal aspek berbeda dari sinyal.<br>
-        <strong>Insight:</strong> FFT: amplitude per frequency. PSD: power normalisasi. Cepstrum: deteksi periodicity sidebands. Envelope: high-freq demod untuk bearing fault.
-      </div>
-    </div>
-  </div>
-
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Visualisasi FFT, Spektrum &amp;amp; Bearing Fault Frequencies</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — APLIKASI TEKNIK MESIN ═══ -->
+<!-- ═══ BAGIAN 06 — APLIKASI TEKNIK MESIN ═══ -->
 <hr class="divider">
 <div class="section" id="m-isolasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Aplikasi di<br>Teknik Mesin &amp; Industri 4.0</h2>
   <p class="section-desc reveal">Empat studi kasus industri yang langsung menggunakan analisis domain frekuensi dari modul ini. Bukan teori; ini teknik yang benar-benar dipakai di SKF Multilog (Envelope Analysis), Bently Nevada (gear mesh sideband), GE SmartSignal (motor current spectrum), dan platform CMMS modern dengan automated peak detection. Gambar 5 mengilustrasikan gagasan ini.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3148,13 +3109,40 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi di Teknik Mesin &amp;amp; Industri 4.0</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <!-- Animasi 5: Animasi 5 — Empat Fitur Frequency-Domain (Dropdown) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 5 — Empat Fitur Frequency-Domain (Dropdown)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih (Dropdown):</label>
+          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="fft">🌊 FFT Magnitude, spektrum frekuensi</option>
+            <option value="psd">📊 PSD, power spectral density</option>
+            <option value="cepstrum">🔁 Cepstrum, periodicity in spectrum</option>
+            <option value="envelope">📡 Envelope, demodulation bearing fault</option>
+          </select>
+        </div>
+      </div>
+      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Pilih fitur frequency-domain, masing-masing reveal aspek berbeda dari sinyal.<br>
+        <strong>Insight:</strong> FFT: amplitude per frequency. PSD: power normalisasi. Cepstrum: deteksi periodicity sidebands. Envelope: high-freq demod untuk bearing fault.
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi di Teknik Mesin &amp;amp; Industri 4.0</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — PYTHON ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat cell berikut menerapkan teori frequency-domain pada sinyal vibrasi sintetis bearing 6205: Cell 1 men-generate sinyal sinusoidal+noise dengan injeksi impak periodik dan plot raw signal, Cell 2 menghitung FFT magnitude spectrum + Welch PSD dengan window Hann lalu mendeteksi peak, Cell 3 menghitung frekuensi fault bearing (BPFO/BPFI/BSF/FTF) dan overlay pada spektrum, Cell 4 mendefinisikan <strong>fungsi <code>extract_features_freq(x, fs)</code></strong> + envelope analysis (bandpass + Hilbert + FFT) untuk diagnosis early bearing fault.</p>
 
@@ -3377,7 +3365,7 @@ peak_env = freqs_e[mask_e][np.<span class="fn">argmax</span>(Env_f[mask_e])]
 <span class="fn">print</span>(<span class="st">f"Verifikasi Parseval: Σ|X|²/N = {feat['total_power']:.4f}, N·mean(x²) = {N*np.mean(sig**2):.4f}"</span>)</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3507,7 +3495,7 @@ peak_env = freqs_e[mask_e][np.<span class="fn">argmax</span>(Env_f[mask_e])]
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 7</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -3994,7 +3982,7 @@ ratio = d / D                                    # ≈ 0.2034
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

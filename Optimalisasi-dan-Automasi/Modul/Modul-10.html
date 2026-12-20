@@ -2500,7 +2500,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-dmf">One-Way ANOVA</a>
   <a href="#m-resonashi">Two-Way &amp; Faktorial</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-isolasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
   <a href="#m-pustaka">Referensi</a>
@@ -2563,8 +2562,8 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">8</div><div class="stat-lbl">Bagian Materi</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Animasi</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Animasi</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
     </div>
@@ -2755,6 +2754,60 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Implementasi <code>scipy.stats.f_oneway</code>:</strong> One-liner dalam Python: <code>from scipy.stats import f_oneway; F, p = f_oneway(group1, group2, group3)</code>. <strong>statsmodels</strong> memberikan tabel ANOVA lengkap: <code>import statsmodels.api as sm; from statsmodels.formula.api import ols; model = ols('y ~ C(faktor)', data=df).fit(); table = sm.stats.anova_lm(model, typ=2); print(table)</code>. Untuk effect size dan power analysis: <strong>pingouin</strong> (<code>pg.anova</code> + <code>pg.power_anova</code>). Visualisasi efek: <strong>seaborn.pointplot(x='faktor', y='y', data=df)</strong> + boxplot.
   </div>
 
+  <!-- Animasi 1: Variance Partition -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi \(1\;\text{---}\) Variance Partition: \(SS_{\text{between}} \text{ vs } SS_{\text{within}}\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvPhysics" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Effect Size, separasi mean grup (Δ) — <span class="ctrl-val" id="v_rp">1.50</span></label>
+          <input type="range" id="sl_rp" min="0" max="3" step="0.05" value="1.5">
+        </div>
+        <div class="ctrl-group">
+          <label>Within-group Noise (σ) — <span class="ctrl-val" id="v_zp">0.80</span></label>
+          <input type="range" id="sl_zp" min="0.05" max="2" step="0.05" value="0.8">
+        </div>
+        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
+      </div>
+      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Scatter = data 3 grup berbeda warna (level faktor 1, 2, 3). Garis horizontal terang = mean tiap grup; garis putus = grand mean. Jarak vertikal data ke mean grup-nya = \(SS_{\text{within}}\) (noise); jarak mean grup ke grand mean = \(SS_{\text{between}}\) (efek faktor).<br>
+        <strong>Coba:</strong> (1) Effect size kecil (0.05) → mean grup berdekatan, \(SS_b\) kecil, F kecil, p tidak signifikan. (2) Effect size besar (0.4) → mean grup terpisah jelas, \(SS_b\) besar, F &gt;&gt; 1, p &lt; 0.05. (3) Sample size kecil (n=10) → estimasi noisy, susah deteksi efek. (4) Sample size besar (n=100) → bahkan efek kecil terdeteksi (statistical power tinggi). Pelajaran: <strong>p-value bergantung pada effect size DAN sample size</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- Animasi 2: F-Distribution & p-value -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--amber)"></div>
+      <span class="anim-title">Animasi 2 — F-Distribution &amp; Critical Region (p-value Visualisasi)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvSweep" height="340"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>α (significance level) — <span class="ctrl-val" id="v_rs">0.050</span></label>
+          <input type="range" id="sl_rs" min="0.001" max="0.1" step="0.001" value="0.05">
+        </div>
+        <div class="ctrl-group">
+          <label>F observed — <span class="ctrl-val" id="v_zs">3.50</span></label>
+          <input type="range" id="sl_zs" min="0.5" max="15" step="0.1" value="3.5">
+        </div>
+        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
+      </div>
+      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Kurva = <strong>F-distribution</strong> dengan parameter (\(df_b\), \(df_w\)). Area ungu = p-value (probabilitas F ≥ \(F_{\text{obs}}\) jika H₀ benar). Garis vertikal merah = \(F_{\text{critical}}\) untuk α tertentu. Kalau \(F_{\text{obs}}\) jatuh di kanan \(F_{\text{crit}}\) (area ≤ α), tolak H₀.<br>
+        <strong>Coba:</strong> (1) \(F_{\text{obs}}\) = 0.5 → di area "no effect", p &gt;&gt; α, gagal tolak H₀. (2) \(F_{\text{obs}}\) = 4 dengan α = 0.05 → di critical region, p &lt; α, tolak H₀. (3) Geser α dari 0.05 ke 0.01 → critical region menyempit (lebih konservatif). (4) \(F_{\text{obs}}\) = 9 → p &lt;&lt; 0.001, sangat signifikan. Pelajaran: <strong>F besar = bukti kuat efek faktor</strong>; pemilihan α harus a priori.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>ANOVA Core: Partisi Varians, F-Statistic &amp;amp; p-Value</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2843,6 +2896,33 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Implementasi statsmodels (workflow lengkap one-way ANOVA):</strong> <code>import pandas as pd; import statsmodels.api as sm; from statsmodels.formula.api import ols; from statsmodels.stats.multicomp import pairwise_tukeyhsd; df = pd.DataFrame({'arus': [100]*4 + [150]*4 + [200]*4, 'strength': [...]}); model = ols('strength ~ C(arus)', data=df).fit(); print(sm.stats.anova_lm(model, typ=2)); print(pairwise_tukeyhsd(df.strength, df.arus, alpha=0.05))</code>. Sangat ekspresif. Alternatif quick: <code>scipy.stats.f_oneway(g1, g2, g3) → (F, p)</code>. Untuk effect size langsung: <code>pingouin.anova(data=df, dv='strength', between='arus', detailed=True)</code>.
+  </div>
+
+  <!-- Animasi 3: Main Effect Plot vs Sample Size -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--violet)"></div>
+      <span class="anim-title">Animasi 3 — Main Effect Plot &amp; Statistical Power vs Sample Size</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvIso" height="320"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Effect Size (Cohen's f) — <span class="ctrl-val" id="v_ri">0.30</span></label>
+          <input type="range" id="sl_ri" min="0" max="1" step="0.02" value="0.3">
+        </div>
+        <div class="ctrl-group">
+          <label>Sample Size n per Level — <span class="ctrl-val" id="v_zi">15</span></label>
+          <input type="range" id="sl_zi" min="3" max="60" step="1" value="15">
+        </div>
+        <button class="btn-anim" id="btnIso" onclick="toggleIso()">⏸ PAUSE</button>
+      </div>
+      <div id="isoInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Kurva cyan = <strong>main effect plot</strong>, mean respons vs level faktor dengan error bar (95% CI). Kurva amber = <strong>statistical power</strong> kontra n. X-axis = level faktor (3–4 level diskrit); Y-axis = mean ± SE.<br>
+        <strong>Coba:</strong> (1) n = 5 → CI lebar, power rendah, sulit deteksi efek sedang. (2) n = 30 → CI sempit, power 0.80 untuk efek sedang (rule of thumb Cohen). (3) n = 100 → bahkan efek kecil terdeteksi tetapi mungkin tidak praktis. (4) Geser seed → variasi sample berbeda, perhatikan stabilitas CI. Pelajaran: <strong>power analysis sebelum eksperimen</strong> wajib, silakan gunakan <code>statsmodels.stats.power.FTestAnovaPower</code>.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>One-Way ANOVA Workflow: Dari Desain Eksperimen ke Pemilihan Level Optimum</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
@@ -2937,6 +3017,29 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
+  <!-- Animasi 4: Interaction Plot Two-Way ANOVA -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 4 — Interaction Plot: Garis Paralel vs Tidak Paralel (Two-Way ANOVA)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvHPB" height="380"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Interaction Strength (0=paralel, 1=crossed) — <span class="ctrl-val" id="v_rh">0.30</span></label>
+          <input type="range" id="sl_rh" min="0" max="1" step="0.02" value="0.3">
+        </div>
+        <button class="btn-anim" id="btnHPB" onclick="toggleHPB()">⏸ PAUSE</button>
+      </div>
+      <div id="hpbInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Atas = <em>interaction plot</em> dengan dua faktor (A: 3 level di X-axis; B: 2 level di line). Tiap titik = mean respons untuk kombinasi (\(A_i\), \(B_j\)). Bawah = tabel ANOVA dinamis menampilkan F &amp; p untuk main A, main B, dan interaksi A×B.<br>
+        <strong>Coba:</strong> (1) Interaction = 0 → garis B1 dan B2 paralel, tidak ada interaksi (\(F_{AB}\) tidak signifikan). (2) Interaction = 5 → garis menyilang sebagian, interaksi sedang. (3) Interaction = 10 → garis menyilang tajam, interaksi kuat (\(F_{AB}\) signifikan), efek A bergantung pada level B! Pelajaran: <strong>interaction plot WAJIB</strong> sebelum interpretasi main effect. Garis tidak paralel = main effect bisa misleading.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="3"><input type="checkbox" disabled aria-describedby="pm-status-3"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Two-Way ANOVA &amp;amp; Faktorial Design: Dua Faktor, Efek Utama &amp;amp; Interaksi</b>.</span><em class="pm-status" id="pm-status-3"></em></label>
 </div>
 
@@ -2990,152 +3093,10 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <label class="pm-centang" data-pm="4"><input type="checkbox" disabled aria-describedby="pm-status-4"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Analogi ANOVA di Lab, Pabrik &amp;amp; Sehari-hari</b>.</span><em class="pm-status" id="pm-status-4"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 06 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 06</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>Visualisasi Konsep ANOVA &amp; F-Distribution</h2>
-  <p class="section-desc reveal">Lima animasi yang memvisualisasikan <strong>konsep inti ANOVA</strong>: (1) partisi varians (between vs within) di scatter data 3 grup, tunjukkan bagaimana \(SS_b\) dan \(SS_w\) terhitung, (2) F-distribution dan critical region, visualisasi area p-value, (3) main effect plot &amp; pengaruh sample size pada power, (4) interaction plot two-way ANOVA, garis paralel vs tidak paralel sebagai tanda ada/tidak interaksi. Tujuannya: membangun intuisi visual sebelum implementasi <code>scipy.stats.f_oneway</code> &amp; <code>statsmodels.anova_lm</code>.</p>
-
-  <!-- Animasi 1: Variance Partition -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi \(1\;\text{---}\) Variance Partition: \(SS_{\text{between}} \text{ vs } SS_{\text{within}}\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvPhysics" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Effect Size, separasi mean grup (Δ) — <span class="ctrl-val" id="v_rp">1.50</span></label>
-          <input type="range" id="sl_rp" min="0" max="3" step="0.05" value="1.5">
-        </div>
-        <div class="ctrl-group">
-          <label>Within-group Noise (σ) — <span class="ctrl-val" id="v_zp">0.80</span></label>
-          <input type="range" id="sl_zp" min="0.05" max="2" step="0.05" value="0.8">
-        </div>
-        <button class="btn-anim" id="btnPhysics" onclick="togglePhysics()">⏸ PAUSE</button>
-      </div>
-      <div id="physicsInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Scatter = data 3 grup berbeda warna (level faktor 1, 2, 3). Garis horizontal terang = mean tiap grup; garis putus = grand mean. Jarak vertikal data ke mean grup-nya = \(SS_{\text{within}}\) (noise); jarak mean grup ke grand mean = \(SS_{\text{between}}\) (efek faktor).<br>
-        <strong>Coba:</strong> (1) Effect size kecil (0.05) → mean grup berdekatan, \(SS_b\) kecil, F kecil, p tidak signifikan. (2) Effect size besar (0.4) → mean grup terpisah jelas, \(SS_b\) besar, F &gt;&gt; 1, p &lt; 0.05. (3) Sample size kecil (n=10) → estimasi noisy, susah deteksi efek. (4) Sample size besar (n=100) → bahkan efek kecil terdeteksi (statistical power tinggi). Pelajaran: <strong>p-value bergantung pada effect size DAN sample size</strong>.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: F-Distribution & p-value -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--amber)"></div>
-      <span class="anim-title">Animasi 2 — F-Distribution &amp; Critical Region (p-value Visualisasi)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvSweep" height="340"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>α (significance level) — <span class="ctrl-val" id="v_rs">0.050</span></label>
-          <input type="range" id="sl_rs" min="0.001" max="0.1" step="0.001" value="0.05">
-        </div>
-        <div class="ctrl-group">
-          <label>F observed — <span class="ctrl-val" id="v_zs">3.50</span></label>
-          <input type="range" id="sl_zs" min="0.5" max="15" step="0.1" value="3.5">
-        </div>
-        <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
-      </div>
-      <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Kurva = <strong>F-distribution</strong> dengan parameter (\(df_b\), \(df_w\)). Area ungu = p-value (probabilitas F ≥ \(F_{\text{obs}}\) jika H₀ benar). Garis vertikal merah = \(F_{\text{critical}}\) untuk α tertentu. Kalau \(F_{\text{obs}}\) jatuh di kanan \(F_{\text{crit}}\) (area ≤ α), tolak H₀.<br>
-        <strong>Coba:</strong> (1) \(F_{\text{obs}}\) = 0.5 → di area "no effect", p &gt;&gt; α, gagal tolak H₀. (2) \(F_{\text{obs}}\) = 4 dengan α = 0.05 → di critical region, p &lt; α, tolak H₀. (3) Geser α dari 0.05 ke 0.01 → critical region menyempit (lebih konservatif). (4) \(F_{\text{obs}}\) = 9 → p &lt;&lt; 0.001, sangat signifikan. Pelajaran: <strong>F besar = bukti kuat efek faktor</strong>; pemilihan α harus a priori.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Main Effect Plot vs Sample Size -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--violet)"></div>
-      <span class="anim-title">Animasi 3 — Main Effect Plot &amp; Statistical Power vs Sample Size</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvIso" height="320"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Effect Size (Cohen's f) — <span class="ctrl-val" id="v_ri">0.30</span></label>
-          <input type="range" id="sl_ri" min="0" max="1" step="0.02" value="0.3">
-        </div>
-        <div class="ctrl-group">
-          <label>Sample Size n per Level — <span class="ctrl-val" id="v_zi">15</span></label>
-          <input type="range" id="sl_zi" min="3" max="60" step="1" value="15">
-        </div>
-        <button class="btn-anim" id="btnIso" onclick="toggleIso()">⏸ PAUSE</button>
-      </div>
-      <div id="isoInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Kurva cyan = <strong>main effect plot</strong>, mean respons vs level faktor dengan error bar (95% CI). Kurva amber = <strong>statistical power</strong> kontra n. X-axis = level faktor (3–4 level diskrit); Y-axis = mean ± SE.<br>
-        <strong>Coba:</strong> (1) n = 5 → CI lebar, power rendah, sulit deteksi efek sedang. (2) n = 30 → CI sempit, power 0.80 untuk efek sedang (rule of thumb Cohen). (3) n = 100 → bahkan efek kecil terdeteksi tetapi mungkin tidak praktis. (4) Geser seed → variasi sample berbeda, perhatikan stabilitas CI. Pelajaran: <strong>power analysis sebelum eksperimen</strong> wajib, silakan gunakan <code>statsmodels.stats.power.FTestAnovaPower</code>.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Interaction Plot Two-Way ANOVA -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 4 — Interaction Plot: Garis Paralel vs Tidak Paralel (Two-Way ANOVA)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvHPB" height="380"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Interaction Strength (0=paralel, 1=crossed) — <span class="ctrl-val" id="v_rh">0.30</span></label>
-          <input type="range" id="sl_rh" min="0" max="1" step="0.02" value="0.3">
-        </div>
-        <button class="btn-anim" id="btnHPB" onclick="toggleHPB()">⏸ PAUSE</button>
-      </div>
-      <div id="hpbInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Atas = <em>interaction plot</em> dengan dua faktor (A: 3 level di X-axis; B: 2 level di line). Tiap titik = mean respons untuk kombinasi (\(A_i\), \(B_j\)). Bawah = tabel ANOVA dinamis menampilkan F &amp; p untuk main A, main B, dan interaksi A×B.<br>
-        <strong>Coba:</strong> (1) Interaction = 0 → garis B1 dan B2 paralel, tidak ada interaksi (\(F_{AB}\) tidak signifikan). (2) Interaction = 5 → garis menyilang sebagian, interaksi sedang. (3) Interaction = 10 → garis menyilang tajam, interaksi kuat (\(F_{AB}\) signifikan), efek A bergantung pada level B! Pelajaran: <strong>interaction plot WAJIB</strong> sebelum interpretasi main effect. Garis tidak paralel = main effect bisa misleading.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 5: Animasi 5 — Empat Disain Eksperimen DOE (Dropdown) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:#a855f7"></div>
-      <span class="anim-title">Animasi 5 — Empat Disain Eksperimen DOE (Dropdown)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih (Dropdown):</label>
-          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
-            <option value="full">📊 Full Factorial, semua kombinasi</option>
-            <option value="fractional">📐 Fractional Factorial, subset hemat</option>
-            <option value="plackett">🎲 Plackett-Burman, screening main effects</option>
-            <option value="rsm">🌐 Response Surface, quadratic optimization</option>
-          </select>
-        </div>
-      </div>
-      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Pilih DOE, pemilihan tergantung jumlah faktor, budget eksperimen, tujuan.<br>
-        <strong>Insight:</strong> Full: 2<sup>k</sup> runs (mahal kalau k>5). Fractional: 2<sup>k-p</sup> saving. Plackett-Burman: untuk screening 7-15 faktor. RSM (CCD/Box-Behnken): optimasi response.
-      </div>
-    </div>
-  </div>
-
-
-  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif Visualisasi Konsep ANOVA &amp;amp; F-Distribution</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 07 — APLIKASI ANOVA DI TEKNIK MESIN ═══ -->
+<!-- ═══ BAGIAN 06 — APLIKASI ANOVA DI TEKNIK MESIN ═══ -->
 <hr class="divider">
 <div class="section" id="m-isolasi">
-  <div class="section-label reveal">Bagian 07</div>
+  <div class="section-label reveal">Bagian 06</div>
   <h2 class="section-title reveal">Aplikasi ANOVA di<br>Teknik Mesin &amp; Manufaktur</h2>
   <p class="section-desc reveal">Empat studi kasus engineering yang langsung menggunakan ANOVA &amp; DoE. Bukan teori; ini metode yang dipakai di lini produksi mobil (Toyota, Ford), QC di pabrik turbin (GE, Siemens), tuning machining (Sandvik, Mitsubishi), dan validasi material additive manufacturing (GE Aviation, Boeing). ANOVA mengisi celah ketika optimasi berbasis gradient/metaheuristik tidak feasible karena evaluasi mahal &amp; ber-noise, kita gantikan dengan eksperimen terdesain &amp; F-test. Gambar 5 mengilustrasikan gagasan ini.</p>
 <!-- ILUSTRASI-STATIS:5:START -->
@@ -3185,13 +3146,40 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi ANOVA di Teknik Mesin &amp;amp; Manufaktur</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
+  <!-- Animasi 5: Animasi 5 — Empat Disain Eksperimen DOE (Dropdown) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:#a855f7"></div>
+      <span class="anim-title">Animasi 5 — Empat Disain Eksperimen DOE (Dropdown)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="cvOA5" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih (Dropdown):</label>
+          <select id="sl_oa5" onchange="setOA5(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:480px;margin-top:6px;">
+            <option value="full">📊 Full Factorial, semua kombinasi</option>
+            <option value="fractional">📐 Fractional Factorial, subset hemat</option>
+            <option value="plackett">🎲 Plackett-Burman, screening main effects</option>
+            <option value="rsm">🌐 Response Surface, quadratic optimization</option>
+          </select>
+        </div>
+      </div>
+      <div id="oa5Info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#a855f7"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Pilih DOE, pemilihan tergantung jumlah faktor, budget eksperimen, tujuan.<br>
+        <strong>Insight:</strong> Full: 2<sup>k</sup> runs (mahal kalau k>5). Fractional: 2<sup>k-p</sup> saving. Plackett-Burman: untuk screening 7-15 faktor. RSM (CCD/Box-Behnken): optimasi response.
+      </div>
+    </div>
+  </div>
+
+  <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Aplikasi ANOVA di Teknik Mesin &amp;amp; Manufaktur</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 08 — PYTHON ANOVA ═══ -->
+<!-- ═══ BAGIAN 07 — PYTHON ANOVA ═══ -->
 <hr class="divider">
 <div class="section" id="m-jupyter">
-  <div class="section-label reveal">Bagian 08</div>
+  <div class="section-label reveal">Bagian 07</div>
   <h2 class="section-title reveal">Implementasi Python<br>ANOVA &amp; Faktorial Design di Jupyter Notebook</h2>
   <p class="section-desc reveal">Empat cell berikut menerapkan ANOVA pada eksperimen engineering: Cell 1 implementasi <strong>One-Way ANOVA dari scratch</strong> (manual \(SS_b\), \(SS_w\), F, p) + verifikasi dengan <code>scipy.stats.f_oneway</code> pada data CNC cutting speed → roughness. Cell 2 menggunakan <strong>statsmodels.formula.api</strong> untuk Two-Way ANOVA (arus × voltage welding) dengan tabel ANOVA lengkap + interaction plot. Cell 3 menjalankan <strong>Tukey HSD post-hoc</strong> + cek asumsi (Shapiro-Wilk normality, Levene homoscedasticity) di data injection molding. Cell 4 mendefinisikan <strong>fungsi <code>run_anova_workflow()</code></strong> reusable end-to-end: input data, output ANOVA table + post-hoc + effect size + visualisasi.</p>
 
@@ -3571,7 +3559,7 @@ result = <span class="fn">run_anova_workflow</span>(df_demo, <span class="st">'t
 <span class="fn">print</span>(<span class="st">f"   Expand ke two-way: ganti scipy.stats.f_oneway dengan statsmodels.formula.api.ols + anova_lm"</span>)</pre>
   </div>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python ANOVA &amp;amp; Faktorial Design di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
+  <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Implementasi Python ANOVA &amp;amp; Faktorial Design di Jupyter Notebook</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3704,7 +3692,7 @@ result = <span class="fn">run_anova_workflow</span>(df_demo, <span class="st">'t
     <div class="warn-icon">📓</div>
     <div>
       <h4>Petunjuk Pengerjaan Tugas 11</h4>
-      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
+      <p>Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">numpy</code>, <code style="font-family:'JetBrains Mono',monospace">pandas</code>, <code style="font-family:'JetBrains Mono',monospace">scipy</code>, <code style="font-family:'JetBrains Mono',monospace">statsmodels</code>, dan <code style="font-family:'JetBrains Mono',monospace">scikit-learn</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 07 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.</p>
     </div>
   </div>
 
@@ -4193,7 +4181,7 @@ F, p = stats.f_oneway(group1, group2, group3)
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 07) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

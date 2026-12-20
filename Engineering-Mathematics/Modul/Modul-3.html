@@ -2606,7 +2606,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
   <a href="#m-wronskian">Verifikasi</a>
   <a href="#m-ivp">Solusi Umum</a>
   <a href="#m-analogi">Analogi</a>
-  <a href="#m-animasi">Animasi</a>
   <a href="#m-aplikasi">Python</a>
   <a href="#m-pustaka">Referensi</a>
 </div>
@@ -2643,7 +2642,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="road-step"><span>03</span><strong>Terapkan</strong><small>Python, diskusi, dan tugas</small></div>
     </div>
     <div class="hero-stats">
-      <div class="stat"><div class="stat-num">10</div><div class="stat-lbl">Bagian Materi</div></div>
+      <div class="stat"><div class="stat-num">9</div><div class="stat-lbl">Bagian Materi</div></div>
       <div class="stat"><div class="stat-num">5</div><div class="stat-lbl">Contoh Soal</div></div>
       <div class="stat"><div class="stat-num">4</div><div class="stat-lbl">Cell Python</div></div>
       <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Poin Tugas</div></div>
@@ -2808,6 +2807,37 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Catatan penting:</strong> Kalau kamu bisa menulis PD dalam bentuk <code>dy/dx = F(y/x)</code>, fungsi yang hanya bergantung pada rasio <code>y/x</code>, maka PD itu pasti homogen. Ini kriteria yang sangat berguna untuk verifikasi cepat. Contoh: <code>dy/dx = (x+y)/(x-y)</code> bisa ditulis <code>= (1+y/x)/(1-y/x)</code> → homogen!
   </div>
 
+  <!-- Animasi 1: Detektor PD Homogen (M3-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--cyan)"></div>
+      <span class="anim-title">Animasi \(1\;\text{---}\) Detektor PD Homogen: Uji \(f(tx, ty) = tᵈ \cdot f(x, y)\)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m3cvDeg" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih fungsi f(x, y), preset push buttons:</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <button class="m3deg-pbtn" onclick="window.m3SetDeg('xy')" data-f="xy" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">\(f = x\)·y (d=2) ✓</button>
+            <button class="m3deg-pbtn" onclick="window.m3SetDeg('x2y2')" data-f="x2y2" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">\(f = x^2\)+\(y^2\) (d=2)</button>
+            <button class="m3deg-pbtn" onclick="window.m3SetDeg('xpy')" data-f="xpy" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">\(f = x\)+y (d=1)</button>
+            <button class="m3deg-pbtn" onclick="window.m3SetDeg('xy1')" data-f="xy1" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">\(f = x\)y + 1 (BUKAN homogen)</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <label>Faktor scaling <strong>t</strong> — <span class="ctrl-val" id="m3tv">2.0</span></label>
+          <input type="range" id="m3slT" min="0.5" max="3" step="0.05" value="2.0">
+        </div>
+        <button class="btn-anim" id="m3btnDeg" onclick="window.m3ToggleDeg()">⏸ PAUSE</button>
+      </div>
+      <div id="m3DegInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> PD homogen derajat d ⟺ f(\(t \cdot x\), \(t \cdot y)\) = tᵈ·f(x, y) untuk semua t. Canvas tampilkan dua titik test bergerak: P₁(x, y) dan P₂(\(t \cdot x\), \(t \cdot y)\), serta nilai f di kedua titik. Jika rasio f(P₂)/f(P₁) ≡ tᵈ konstan untuk semua titik, fungsi homogen. Bar di kanan tampilkan rasio observed vs prediksi tᵈ.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="1"><input type="checkbox" disabled aria-describedby="pm-status-1"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Identifikasi PD Homogen</b>.</span><em class="pm-status" id="pm-status-1"></em></label>
 </div>
 
@@ -2862,6 +2892,31 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Kapan pilih Cara 1 vs Cara 2?</strong> Pilih <code>y = ux</code> ketika koefisien <code>x</code> "lebih dominan", biasanya jika ada suku \(x^{n}\) tunggal yang tidak melibatkan <code>y</code> di salah satu koefisien. Pilih <code>x = vy</code> ketika sebaliknya, suku \(y^{n}\) dominan. Memilih yang salah masih bisa berhasil, tapi aljabarnya jadi lebih rumit. Lihat Contoh 3.1 (gunakan y=ux) vs Contoh 3.2 (gunakan x=vy) untuk perbandingan.
+  </div>
+
+  <!-- Animasi 2: Substitusi y = u·x Visualizer (M3-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi \(2\;\text{---}\) Substitusi \(y = u \cdot x:\) Transformasi PD Homogen \(\to\) Separable</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m3cvSub" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group">
+          <label>Posisi titik tracing <strong>x</strong> — <span class="ctrl-val" id="m3xv">1.5</span></label>
+          <input type="range" id="m3slX" min="0.3" max="3.0" step="0.05" value="1.5">
+        </div>
+        <div class="ctrl-group">
+          <label>Konstanta <strong>C</strong> integrasi — <span class="ctrl-val" id="m3cv2">1.0</span></label>
+          <input type="range" id="m3slC2" min="0.3" max="3.0" step="0.1" value="1.0">
+        </div>
+      </div>
+      <div id="m3SubInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Untuk PD homogen <code>dy/dx = (x+y)/(x−y)</code>, substitusi y = \(u \cdot x\) mengubahnya menjadi <em>variabel terpisah</em> di (x, u). Canvas split: <strong>kiri</strong> = solusi y(x) di koordinat asli (sebuah kurva spiral logarithmic), <strong>kanan</strong> = u(x) = y/x di koordinat baru (sebuah kurva separable yang integral-nya elementary). Bola putih bergerak bersamaan di kedua panel, titik di kiri adalah (x, \(u \cdot x)\), titik di kanan adalah (x, u).
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="2"><input type="checkbox" disabled aria-describedby="pm-status-2"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Cara 1: Substitusi y = \(u \cdot x\)</b>.</span><em class="pm-status" id="pm-status-2"></em></label>
@@ -3098,6 +3153,36 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     💡 <strong>Analogi:</strong> Bayangkan permukaan tanah berkontur (peta topografi). <code>F(x,y) = c</code> adalah garis kontur ketinggian. PD <code>M dx + N dy = 0</code> mengatakan: jika kamu bergerak <code>(dx, dy)</code> sehingga ekspresi ini = 0, kamu <em>tetap di kontur yang sama</em>. PD eksak membuat ini terjamin secara matematis dengan keberadaan fungsi potensial. Semua hukum konservasi di fisika punya struktur eksak.
   </div>
 
+  <!-- Animasi 3: Tes Eksaktness ∂M/∂y vs ∂N/∂x (Radio) — M3-specific -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--pink)"></div>
+      <span class="anim-title">Animasi 3 — Tes Eksaktness: Apakah ∂M/∂y = ∂N/∂x?</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m3cvExact" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <label>Pilih PD bentuk M(x,y)dx + N(x,y)dy = 0, uji eksaktness (radio):</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <input type="radio" name="m3_exact_radio" id="m3_e1" checked onchange="window.m3SetExact('p1')" style="display:none;">
+            <label for="m3_e1" class="m3-exact-lbl" data-c="p1" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">(2xy)dx + (\(x^2\))dy ✓</label>
+            <input type="radio" name="m3_exact_radio" id="m3_e2" onchange="window.m3SetExact('p2')" style="display:none;">
+            <label for="m3_e2" class="m3-exact-lbl" data-c="p2" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">(y)dx + (x)dy</label>
+            <input type="radio" name="m3_exact_radio" id="m3_e3" onchange="window.m3SetExact('p3')" style="display:none;">
+            <label for="m3_e3" class="m3-exact-lbl" data-c="p3" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">(y)dx + (2x)dy ✗</label>
+            <input type="radio" name="m3_exact_radio" id="m3_e4" onchange="window.m3SetExact('p4')" style="display:none;">
+            <label for="m3_e4" class="m3-exact-lbl" data-c="p4" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">(cos x + y)dx + (x)dy</label>
+          </div>
+        </div>
+      </div>
+      <div id="m3ExactInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> PD eksak ⟺ ada F(x, y) sehingga ∂F/∂x = M dan ∂F/∂y = N. Syarat perlu: <strong>∂M/∂y = ∂N/∂x</strong>. Canvas tampilkan dua heatmap berdampingan: kiri = ∂M/∂y, kanan = ∂N/∂x. Jika kedua heatmap <em>identik</em> (verdict ✓ green), PD eksak. Jika berbeda (verdict ✗ red), PD tidak eksak, perlu integrating factor.
+      </div>
+    </div>
+  </div>
+
   <label class="pm-centang" data-pm="5"><input type="checkbox" disabled aria-describedby="pm-status-5"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>PD Eksak — Diferensial Total</b>.</span><em class="pm-status" id="pm-status-5"></em></label>
 </div>
 
@@ -3151,6 +3236,34 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 
   <div class="tip-box reveal">
     💡 <strong>Jalur alternatif:</strong> Kamu bisa juga memulai dengan <code>F = ∫N dy + f(x)</code>, lalu menentukan <code>f(x)</code> dari syarat \(F_{x} = M\). Lihat Contoh 4.2 untuk demonstrasi jalur alternatif ini ketika integrasi <code>N</code> terhadap <code>y</code> ternyata lebih sederhana. Insight: pilih jalur yang menghasilkan integral lebih mudah, keduanya equivalent.
+  </div>
+
+  <!-- Animasi 4: Toggle Homogen ↔ Eksak (M3-specific) -->
+  <div class="anim-panel reveal">
+    <div class="anim-header">
+      <div class="anim-dot" style="background:var(--green)"></div>
+      <span class="anim-title">Animasi 4 — Metode Solusi: Homogen (substitusi) ↔ Eksak (potential function)</span>
+    </div>
+    <div class="anim-body">
+      <canvas id="m3cvMethod" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
+      <div class="ctrl-row">
+        <div class="ctrl-group" style="flex:1 1 100%;">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
+            Metode:
+            <button type="button" onclick="window.m3ToggleMethod()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
+              <span id="m3_method_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
+                <span id="m3_method_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
+              </span>
+              <span id="m3_method_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">HOMOGEN: substitusi \(y = u \cdot x\)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="m3MethodInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
+      <div class="tip-box" style="margin-top:16px">
+        <strong>📊 Cara Membaca:</strong> Dua metode klasik PD orde 1 nonseparable. <strong>HOMOGEN</strong> menggunakan substitusi y = \(u \cdot x\) untuk mengubah PD ke separable; visualisasi tampilkan trajectory di plane (x, y) dengan ray from origin (semua titik di ray sama y/x = u). <strong>EKSAK</strong> memanfaatkan fungsi potensial F(x, y) sehingga PD = dF; visualisasi tampilkan kontur F(x, y) = C sebagai level curves.
+      </div>
+    </div>
   </div>
 
   <label class="pm-centang" data-pm="6"><input type="checkbox" disabled aria-describedby="pm-status-6"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Rekonstruksi Fungsi Potensial F</b>.</span><em class="pm-status" id="pm-status-6"></em></label>
@@ -3312,130 +3425,6 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     Syarat eksaktness \(M_{y} = N_{x}\) adalah konsekuensi <em>continuity of mixed partials</em> (teorema Clairaut–Schwarz): bila <code>F</code> punya turunan parsial orde 2 yang kontinu, maka \(F_{xy} = F_{yx}\). Ini bukan trik, melainkan teorema dasar kalkulus multivariabel.
   </p>
 
-  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Tiga Contoh PD Eksak</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
-</div>
-
-<!-- ═══ BAGIAN 09 — ANIMASI INTERAKTIF ═══ -->
-<hr class="divider">
-<div class="section" id="m-animasi">
-  <div class="section-label reveal">Bagian 09</div>
-  <h2 class="section-title reveal">Animasi Interaktif<br>PD Homogen &amp; PD Eksak</h2>
-  <p class="section-desc reveal">Lima animasi spesifik untuk <strong>Pertemuan 3 — PD Homogen &amp; PD Eksak</strong>: (1) <strong>Detektor Homogen</strong> menguji f(tx, ty) = tᵈ·f(x,y), (2) <strong>Substitusi \(y = u \cdot x\) Visualizer</strong> dua panel (asli vs separable), (3) <strong>toggle Homogen ↔ Eksak</strong> bandingkan dua metode, (4) <strong>radio Tes Eksaktness</strong> ∂M/∂y vs ∂N/∂x, (5) <strong>dropdown aplikasi</strong> dengan signal trace 1000 samples.</p>
-
-  <!-- Animasi 1: Detektor PD Homogen (M3-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--cyan)"></div>
-      <span class="anim-title">Animasi \(1\;\text{---}\) Detektor PD Homogen: Uji \(f(tx, ty) = tᵈ \cdot f(x, y)\)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m3cvDeg" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih fungsi f(x, y), preset push buttons:</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <button class="m3deg-pbtn" onclick="window.m3SetDeg('xy')" data-f="xy" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--cyan);background:var(--cyan);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(8,191,232,.6);transform:scale(1.05);transition:all .15s;">\(f = x\)·y (d=2) ✓</button>
-            <button class="m3deg-pbtn" onclick="window.m3SetDeg('x2y2')" data-f="x2y2" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(255,179,0,.4);background:rgba(255,179,0,.10);color:var(--amber);">\(f = x^2\)+\(y^2\) (d=2)</button>
-            <button class="m3deg-pbtn" onclick="window.m3SetDeg('xpy')" data-f="xpy" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">\(f = x\)+y (d=1)</button>
-            <button class="m3deg-pbtn" onclick="window.m3SetDeg('xy1')" data-f="xy1" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">\(f = x\)y + 1 (BUKAN homogen)</button>
-          </div>
-        </div>
-        <div class="ctrl-group">
-          <label>Faktor scaling <strong>t</strong> — <span class="ctrl-val" id="m3tv">2.0</span></label>
-          <input type="range" id="m3slT" min="0.5" max="3" step="0.05" value="2.0">
-        </div>
-        <button class="btn-anim" id="m3btnDeg" onclick="window.m3ToggleDeg()">⏸ PAUSE</button>
-      </div>
-      <div id="m3DegInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> PD homogen derajat d ⟺ f(\(t \cdot x\), \(t \cdot y)\) = tᵈ·f(x, y) untuk semua t. Canvas tampilkan dua titik test bergerak: P₁(x, y) dan P₂(\(t \cdot x\), \(t \cdot y)\), serta nilai f di kedua titik. Jika rasio f(P₂)/f(P₁) ≡ tᵈ konstan untuk semua titik, fungsi homogen. Bar di kanan tampilkan rasio observed vs prediksi tᵈ.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 2: Substitusi y = u·x Visualizer (M3-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi \(2\;\text{---}\) Substitusi \(y = u \cdot x:\) Transformasi PD Homogen \(\to\) Separable</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m3cvSub" height="340" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group">
-          <label>Posisi titik tracing <strong>x</strong> — <span class="ctrl-val" id="m3xv">1.5</span></label>
-          <input type="range" id="m3slX" min="0.3" max="3.0" step="0.05" value="1.5">
-        </div>
-        <div class="ctrl-group">
-          <label>Konstanta <strong>C</strong> integrasi — <span class="ctrl-val" id="m3cv2">1.0</span></label>
-          <input type="range" id="m3slC2" min="0.3" max="3.0" step="0.1" value="1.0">
-        </div>
-      </div>
-      <div id="m3SubInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Untuk PD homogen <code>dy/dx = (x+y)/(x−y)</code>, substitusi y = \(u \cdot x\) mengubahnya menjadi <em>variabel terpisah</em> di (x, u). Canvas split: <strong>kiri</strong> = solusi y(x) di koordinat asli (sebuah kurva spiral logarithmic), <strong>kanan</strong> = u(x) = y/x di koordinat baru (sebuah kurva separable yang integral-nya elementary). Bola putih bergerak bersamaan di kedua panel, titik di kiri adalah (x, \(u \cdot x)\), titik di kanan adalah (x, u).
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 3: Toggle Homogen ↔ Eksak (M3-specific) -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--green)"></div>
-      <span class="anim-title">Animasi 3 — Metode Solusi: Homogen (substitusi) ↔ Eksak (potential function)</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m3cvMethod" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)">
-            Metode:
-            <button type="button" onclick="window.m3ToggleMethod()" style="background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;">
-              <span id="m3_method_view" style="display:inline-block;position:relative;width:54px;height:26px;background:rgba(0,224,158,.25);border:2px solid var(--green);border-radius:26px;transition:all .2s;">
-                <span id="m3_method_knob" style="position:absolute;left:2px;top:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .2s;transform:translateX(0px);"></span>
-              </span>
-              <span id="m3_method_label" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);font-weight:700;">HOMOGEN: substitusi \(y = u \cdot x\)</span>
-            </button>
-          </div>
-        </div>
-      </div>
-      <div id="m3MethodInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Dua metode klasik PD orde 1 nonseparable. <strong>HOMOGEN</strong> menggunakan substitusi y = \(u \cdot x\) untuk mengubah PD ke separable; visualisasi tampilkan trajectory di plane (x, y) dengan ray from origin (semua titik di ray sama y/x = u). <strong>EKSAK</strong> memanfaatkan fungsi potensial F(x, y) sehingga PD = dF; visualisasi tampilkan kontur F(x, y) = C sebagai level curves.
-      </div>
-    </div>
-  </div>
-
-  <!-- Animasi 4: Tes Eksaktness ∂M/∂y vs ∂N/∂x (Radio) — M3-specific -->
-  <div class="anim-panel reveal">
-    <div class="anim-header">
-      <div class="anim-dot" style="background:var(--pink)"></div>
-      <span class="anim-title">Animasi 4 — Tes Eksaktness: Apakah ∂M/∂y = ∂N/∂x?</span>
-    </div>
-    <div class="anim-body">
-      <canvas id="m3cvExact" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
-      <div class="ctrl-row">
-        <div class="ctrl-group" style="flex:1 1 100%;">
-          <label>Pilih PD bentuk M(x,y)dx + N(x,y)dy = 0, uji eksaktness (radio):</label>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
-            <input type="radio" name="m3_exact_radio" id="m3_e1" checked onchange="window.m3SetExact('p1')" style="display:none;">
-            <label for="m3_e1" class="m3-exact-lbl" data-c="p1" style="padding:6px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:2px solid var(--pink);background:rgba(255,255,255,.20);color:#fff;font-weight:700;box-shadow:0 0 12px rgba(255,107,179,.4);transform:scale(1.05);transition:all .15s;">(2xy)dx + (\(x^2\))dy ✓</label>
-            <input type="radio" name="m3_exact_radio" id="m3_e2" onchange="window.m3SetExact('p2')" style="display:none;">
-            <label for="m3_e2" class="m3-exact-lbl" data-c="p2" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(0,224,158,.4);background:rgba(0,224,158,.10);color:var(--green);">(y)dx + (x)dy</label>
-            <input type="radio" name="m3_exact_radio" id="m3_e3" onchange="window.m3SetExact('p3')" style="display:none;">
-            <label for="m3_e3" class="m3-exact-lbl" data-c="p3" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(14,165,233,.4);background:rgba(14,165,233,.10);color:#0ea5e9;">(y)dx + (2x)dy ✗</label>
-            <input type="radio" name="m3_exact_radio" id="m3_e4" onchange="window.m3SetExact('p4')" style="display:none;">
-            <label for="m3_e4" class="m3-exact-lbl" data-c="p4" style="padding:6px 14px;border-radius:6px;transition:all .15s;font-family:'JetBrains Mono',monospace;font-size:11px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;">(cos x + y)dx + (x)dy</label>
-          </div>
-        </div>
-      </div>
-      <div id="m3ExactInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)"></div>
-      <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> PD eksak ⟺ ada F(x, y) sehingga ∂F/∂x = M dan ∂F/∂y = N. Syarat perlu: <strong>∂M/∂y = ∂N/∂x</strong>. Canvas tampilkan dua heatmap berdampingan: kiri = ∂M/∂y, kanan = ∂N/∂x. Jika kedua heatmap <em>identik</em> (verdict ✓ green), PD eksak. Jika berbeda (verdict ✗ red), PD tidak eksak, perlu integrating factor.
-      </div>
-    </div>
-  </div>
-
   <!-- Animasi 5: Aplikasi PD Homogen & Eksak Dunia Nyata (Dropdown) -->
   <div class="anim-panel reveal">
     <div class="anim-header">
@@ -3463,14 +3452,13 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     </div>
   </div>
 
-
-  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Animasi Interaktif PD Homogen &amp;amp; PD Eksak</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
+  <label class="pm-centang" data-pm="7"><input type="checkbox" disabled aria-describedby="pm-status-7"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Tiga Contoh PD Eksak</b>.</span><em class="pm-status" id="pm-status-7"></em></label>
 </div>
 
-<!-- ═══ BAGIAN 10 — APLIKASI & KOMPUTASI PYTHON ═══ -->
+<!-- ═══ BAGIAN 09 — APLIKASI & KOMPUTASI PYTHON ═══ -->
 <hr class="divider">
 <div class="section" id="m-aplikasi">
-  <div class="section-label reveal">Bagian 10</div>
+  <div class="section-label reveal">Bagian 09</div>
   <h2 class="section-title reveal">Solusi Otomatis<br>dengan SymPy</h2>
   <p class="section-desc reveal">Python dengan library <strong>SymPy</strong> bisa menyelesaikan PD homogen dan PD eksak secara simbolik melalui <code>sympy.dsolve()</code>. Untuk PD eksak, kita juga bisa memverifikasi syarat \(M_{y} = N_{x}\) secara manual sebelum menyelesaikannya.</p>
 
@@ -3579,7 +3567,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
     Untuk replikasi Contoh 4.3 (IVP \((1 + ye^{xy}) dx + (xe^{xy} + 2y) dy = 0\) dengan <code>y(0) = 2</code> ⟹ \(x + e^{xy} + y^2 = 5\)): tambahkan cell baru dengan <code>M = 1 + y*sp.exp(x*y)</code> dan <code>N = x*sp.exp(x*y) + 2*y</code>, verifikasi <code>sp.diff(M, y) − sp.diff(N, x) == 0</code>, integrasi <code>sp.integrate(M, x)</code>, lalu solve <code>g'(y) = N − ∂/∂y(∫M dx)</code> dan terapkan <code>x = 0, y = 2</code> untuk mendapatkan <code>c = 5</code>.
   </p>
 
-  <label class="pm-centang" data-pm="9"><input type="checkbox" disabled aria-describedby="pm-status-9"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Solusi Otomatis dengan SymPy</b>.</span><em class="pm-status" id="pm-status-9"></em></label>
+  <label class="pm-centang" data-pm="8"><input type="checkbox" disabled aria-describedby="pm-status-8"><span class="pm-teks">Saya sudah mempelajari dan memahami bagian ini — <b>Solusi Otomatis dengan SymPy</b>.</span><em class="pm-status" id="pm-status-8"></em></label>
 </div>
 
 <!-- ═══ DAFTAR PUSTAKA ═══ -->
@@ -3695,7 +3683,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
   </div>
 
   <div class="warn-box">
-    📓 <strong>Petunjuk Pengerjaan Tugas 1:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 08 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
+    📓 <strong>Petunjuk Pengerjaan Tugas 1:</strong> Kerjakan semua soal di <strong>Jupyter Notebook (VS Code)</strong> dengan bantuan <code style="font-family:'JetBrains Mono',monospace">sympy</code> dan <code style="font-family:'JetBrains Mono',monospace">numpy</code>. Setelah selesai, <strong>paste kode dari Jupyter ke kolom yang tersedia</strong>, lalu klik <strong>▶ Run &amp; Validasi</strong>, poin diberikan jika kode berjalan tanpa error dan output numerik yang di-<code style="font-family:'JetBrains Mono',monospace">print()</code> sesuai nilai yang diharapkan. Di akhir, tempelkan link Google Drive berisi file <code style="font-family:'JetBrains Mono',monospace">.ipynb</code> yang memuat <strong>kode implementasi Python (Bagian 09 Modul)</strong> dan <strong>jawaban lengkap semua soal tugas</strong>.
   </div>
 
   <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.2);border-left:4px solid var(--cyan);border-radius:12px;padding:18px 24px;margin-bottom:32px;display:flex;align-items:flex-start;gap:14px">
@@ -4191,7 +4179,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
       <span style="font-size:22px">🔗</span>
       <div>
         <div style="font-weight:700;color:var(--green);font-size:15px">Link Google Drive — File Jawaban (.ipynb)</div>
-        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 08) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:2px">Tempel link Google Drive yang berisi file Jupyter Notebook (<code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">.ipynb</code>) yang mencakup <strong style="color:var(--text)">kode Python implementasi</strong> seperti yang dijelaskan di Modul (Bagian 09) dan <strong style="color:var(--text)">jawaban lengkap seluruh soal tugas</strong>. Pastikan aksesnya <em>Anyone with the link</em>.</div>
       </div>
     </div>
     <input

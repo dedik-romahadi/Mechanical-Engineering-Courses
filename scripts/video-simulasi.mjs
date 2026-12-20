@@ -1,5 +1,5 @@
 /**
- * Video penjelasan simulasi — memasang pemutar video di Bagian 07 (m-animasi) halaman modul TTL dan
+ * Video penjelasan simulasi — memasang pemutar video sebelum panel animasi pertama halaman modul TTL dan
  * menulis halaman tonton publik (tanpa login) untuk tombol Bagikan.
  *
  * PERMINTAAN DOSEN (21 Oktober 2026). Modul TTL diberi video penjelasan simulasi (rekaman halaman modul
@@ -11,7 +11,8 @@
  * YANG DIPASANG DI HALAMAN MODUL (bertanda, idempoten; jalan kedua melaporkan 0 berkas berubah):
  *   VIDEO-SIMULASI:CSS     <style id="video-simulasi-style"> di <head>
  *   VIDEO-SIMULASI:BLOK    kartu pemutar <video controls preload="none" poster> + tombol bab + tombol
- *                          Bagikan, tepat sebelum panel animasi pertama di #m-animasi
+ *                          Bagikan, tepat sebelum panel animasi pertama halaman (sejak 20 Des 2026 tidak ada
+ *                          lagi bagian #m-animasi: animasi berada di bagian topiknya masing-masing)
  *   VIDEO-SIMULASI:TAYANG  <script type="module" id="video-simulasi-tayang"> sebelum </body>: jumlah tayang
  *                          dari RTDB tayang/teknik_tenaga_listrik/modul-<N> (onValue), +1 per pemutaran
  *                          lewat runTransaction (pola sama dengan scripts/video-praktik.mjs; aturan RTDB
@@ -207,7 +208,7 @@ ${ATURAN}
   <h1>${v.judul}</h1>
   <p class="ringkas">${v.ringkas}</p>
 ${kartu(v, "", "  ", catatanTonton(v))}
-  <p class="lanjut">Mahasiswa: <a href="../Modul/Modul-${v.modul}.html#m-animasi">buka Modul ${v.modul}</a> untuk mencoba animasinya dan mengerjakan tugas.</p>
+  <p class="lanjut">Mahasiswa: <a href="../Modul/Modul-${v.modul}.html">buka Modul ${v.modul}</a> untuk mencoba animasinya dan mengerjakan tugas.</p>
   <footer>Dedik Romahadi · Teknik Mesin, Universitas Mercu Buana</footer>
 </main>
 ${BAGIKAN}
@@ -234,11 +235,10 @@ export function pasang(html, v) {
     out = out.slice(0, b) + tayang(v) + out.slice(b);
   }
   if (RX_BLOK.test(out)) return out.replace(RX_BLOK, () => blok(v));
-  const i = out.indexOf('id="m-animasi"');
-  if (i < 0) throw new Error(`modul ${v.modul}: #m-animasi tidak ditemukan`);
+  const i = out.indexOf('<div class="page active" id="page-modul">');
+  if (i < 0) throw new Error(`modul ${v.modul}: #page-modul tidak ditemukan`);
   const j = out.indexOf('<div class="anim-panel', i);
-  const k = out.indexOf('<div class="section" id="', i + 1);
-  if (j < 0 || (k >= 0 && j > k)) throw new Error(`modul ${v.modul}: panel animasi di #m-animasi tidak ditemukan`);
+  if (j < 0) throw new Error(`modul ${v.modul}: panel animasi tidak ditemukan`);
   const awalBaris = out.lastIndexOf("\n", j) + 1;
   return out.slice(0, awalBaris) + blok(v) + out.slice(awalBaris);
 }
