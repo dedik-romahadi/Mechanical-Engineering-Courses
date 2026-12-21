@@ -158,7 +158,7 @@ def gambar6():
         Y = 160 - (v - 42) / 7 * 120
         b += t(x0 - 8, Y + 4, f"{v} V", 11, AX, "end")
     b += f'<line x1="{x0}" y1="{160 - (46.56 - 42) / 7 * 120:.1f}" x2="{x1}" y2="{160 - (46.56 - 42) / 7 * 120:.1f}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 4"/>' + t(x1 - 6, 160 - (46.56 - 42) / 7 * 120 + 14, "batas −3% = 46,56 V", 11, "#f59e0b", "end")
-    b += t(345, 212, f"Beban {ind(I_KAB, 0)} A pada 48 V, {ind(L_KAB, 0)} m: kabel 6 mm² melampaui batas jatuh tegangan 3%, kabel 16 mm² memenuhinya", 12, AX)
+    b += t(345, 212, f"Beban {ind(I_KAB, 0)} A pada 48 V, {ind(L_KAB, 0)} m: kabel 6 mm² jauh di atas batas 3%, kabel 16 mm² sedikit di atasnya", 12, AX)
     return svg(660, 222, b, "Gambar 6 — Tegangan sepanjang kabel DC untuk dua penampang")
 
 
@@ -398,7 +398,7 @@ def materi():
                 isi, "SUMBER NYATA DAN TRANSFER DAYA")
 
     # 06 — kabel DC
-    isi = figure(6, "Tegangan sepanjang kabel DC untuk dua penampang", f"Beban {ind(I_KAB, 0)} A pada 48 V sejauh {ind(L_KAB, 0)} m: kabel 6 mm² menjatuhkan {ind(DV_KAB, 2)} V ({ind(DV_KAB / 48 * 100, 1)}%), melampaui batas 3%; kabel 16 mm² memenuhinya.", gambar6())
+    isi = figure(6, "Tegangan sepanjang kabel DC untuk dua penampang", f"Beban {ind(I_KAB, 0)} A pada 48 V sejauh {ind(L_KAB, 0)} m: kabel 6 mm² menjatuhkan {ind(DV_KAB, 2)} V ({ind(DV_KAB / 48 * 100, 1)}%), melampaui batas 3%; kabel 16 mm² menjatuhkan {ind(2 * RHO_CU * L_KAB * I_KAB / 16, 2)} V ({ind(2 * RHO_CU * L_KAB * I_KAB / 16 / 48 * 100, 1)}%), masih sedikit di atas batas, sehingga dipilih 25 mm².", gambar6())
     isi += formula(10, "Jatuh Tegangan dan Penampang Kabel DC", r"\Delta V = I\,\rho\,\dfrac{2L}{A} \qquad\Rightarrow\qquad A_{min} = \dfrac{2\,\rho\,L\,I}{\Delta V_{maks}}",
                    rf"Faktor 2 karena arus pergi dan pulang. Tembaga \(\rho = 0{{,}}0172\) Ω·mm²/m. Beban {ind(I_KAB, 0)} A, {ind(L_KAB, 0)} m, batas 3% dari 48 V (= 1,44 V): \(A_{{min}} = 2\times0{{,}}0172\times{ind(L_KAB, 0)}\times{ind(I_KAB, 0)}/1{{,}}44 \approx {ind(A_MIN, 1)}\) mm², jadi dipilih 25 mm² (ukuran standar di atasnya).",
                    "Dua syarat menentukan kabel: kemampuan hantar arus (agar tidak panas) dan jatuh tegangan (agar beban menerima tegangan cukup). Pada DC tegangan rendah dan jarak puluhan meter, jatuh tegangan hampir selalu yang menentukan, dan hasilnya sering jauh lebih tebal daripada yang diduga.",
