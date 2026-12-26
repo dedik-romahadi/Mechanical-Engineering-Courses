@@ -72,7 +72,9 @@ export const KALENDER = [
   { p: 11, tipe: "TMV", tgl: "2026-12-01", modul: 10 },
   { p: 12, tipe: "DARING", tgl: "2026-12-08", modul: 11 },
   { p: 13, tipe: "TMV", tgl: "2026-12-15", modul: 12 },
-  { p: 14, tipe: "DARING", tgl: "2026-12-22", modul: 13 },
+  // Pertemuan 14: pengerjaan di halaman modul diperpanjang sampai 1 Jan 2027, unggah FAST Learning tetap 28 Des
+  // karena terkait absensi (keputusan dosen 26 Des 2026).
+  { p: 14, tipe: "DARING", tgl: "2026-12-22", modul: 13, tenggatKerja: "2027-01-01" },
   { p: 15, tipe: "TMV", tgl: "2026-12-29", modul: 14 },
   { p: 16, tipe: "UAS", tgl: "2027-01-11", akhir: "2027-01-23" },
 ];
@@ -182,6 +184,10 @@ export function bannerPertemuan(k) {
   const tglTampil = k.aktual?.tgl ?? k.tgl;
   const jamTampil = k.aktual?.jam ?? JAM;
   const dl = deadlineIso(tglTampil);
+  const kuning = (iso) => `<strong style="color:#fcd34d;">${fmtPanjang(iso)}, 23:59 WIB</strong>`;
+  const teksTenggat = k.tenggatKerja
+    ? `Unggah Tugas &amp; Forum di FAST Learning (absensi): ${kuning(dl)}<br>&#9203; Pengerjaan di halaman modul: ${kuning(k.tenggatKerja)}`
+    : `Deadline Tugas &amp; Forum: ${kuning(dl)}`;
   const terbit = PUBLISHED.includes(m.n);
   const catatanPindah = k.aktual ? `<br>&#128204; Dipindah dari jadwal kalender <strong style="color:#fff;">${fmtPanjang(k.tgl)}</strong>` : "";
   // Forum 2 poin mulai Pertemuan 5 (scripts/forum-poin.mjs, batas CAD 12 Okt 2026): tugas diskalakan ke 48.
@@ -210,7 +216,7 @@ export function bannerPertemuan(k) {
   const slide = SLIDE_URL[k.p];
   const tombolSlide = slide ? btnAktif(slide.href, "&#128202;", `${slide.teks} &rarr;`, GAYA_SLIDE) : "";
   return `<!-- Banner Pertemuan ${k.p} / Modul ${m.n} Pemodelan CAD — LMS compatible, inline styles; dibuat oleh scripts/cad-banner.mjs -->
-${WRAP_OPEN}<table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation"><tr><td valign="top" style="padding-right:14px;"><div style="margin-bottom:7px;">${pill(`PERTEMUAN ${k.p}`, "#12304a", "#287da0", "#8ce8ff")}${pill(`SUB-CPMK ${m.sub}`, "#28184c", "#6336a5", "#d8b4fe", "margin-left:5px;")}${pill(t.label, t.bg, t.bd, t.fg, "margin-left:5px;")}</div><h2 style="margin:0 0 5px;color:#ffffff;font-size:20px;line-height:1.2;letter-spacing:-.3px;">${m.judul}</h2><p style="margin:0 0 7px;color:#c4d3ea;font-size:12.5px;line-height:1.5;">${m.desk}</p><div style="margin-bottom:5px;">${m.chips.map(chip).join("")}</div><div style="display:block;padding:5px 10px;border-radius:8px;background:#0b172a;border:1px solid #26395c;font-size:10.5px;line-height:1.5;color:#d6e2f5;">&#128197; <strong style="color:#fff;">${fmtPanjang(tglTampil)}</strong> &middot; ${jamTampil} &middot; ${t.nama}${catatanPindah}<br>&#9203; Deadline Tugas &amp; Forum: <strong style="color:#fcd34d;">${fmtPanjang(dl)}, 23:59 WIB</strong></div></td><td width="212" valign="top" style="text-align:center;"><div style="background:#0b172a;border:1px solid #26395c;border-radius:12px;padding:9px 11px;text-align:left;"><div style="font-size:10px;font-weight:800;color:#93c5fd;letter-spacing:1px;margin-bottom:5px;">ALUR PEMBELAJARAN</div><div style="font-size:10.5px;line-height:1.5;color:#d6e2f5;">${alur}</div><div style="height:1px;background:#26395c;margin:7px 0;"></div><div style="font-size:9.5px;line-height:1.5;color:#f8c77b;"><strong>&#9200; Aturan terlambat:</strong><br>Setelah deadline, poin setiap soal dipotong <strong>35%</strong>.</div></div>${tombolModul}${tombolKedua}${tombolSlide}</td></tr></table></div>${FOOTER()}
+${WRAP_OPEN}<table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation"><tr><td valign="top" style="padding-right:14px;"><div style="margin-bottom:7px;">${pill(`PERTEMUAN ${k.p}`, "#12304a", "#287da0", "#8ce8ff")}${pill(`SUB-CPMK ${m.sub}`, "#28184c", "#6336a5", "#d8b4fe", "margin-left:5px;")}${pill(t.label, t.bg, t.bd, t.fg, "margin-left:5px;")}</div><h2 style="margin:0 0 5px;color:#ffffff;font-size:20px;line-height:1.2;letter-spacing:-.3px;">${m.judul}</h2><p style="margin:0 0 7px;color:#c4d3ea;font-size:12.5px;line-height:1.5;">${m.desk}</p><div style="margin-bottom:5px;">${m.chips.map(chip).join("")}</div><div style="display:block;padding:5px 10px;border-radius:8px;background:#0b172a;border:1px solid #26395c;font-size:10.5px;line-height:1.5;color:#d6e2f5;">&#128197; <strong style="color:#fff;">${fmtPanjang(tglTampil)}</strong> &middot; ${jamTampil} &middot; ${t.nama}${catatanPindah}<br>&#9203; ${teksTenggat}</div></td><td width="212" valign="top" style="text-align:center;"><div style="background:#0b172a;border:1px solid #26395c;border-radius:12px;padding:9px 11px;text-align:left;"><div style="font-size:10px;font-weight:800;color:#93c5fd;letter-spacing:1px;margin-bottom:5px;">ALUR PEMBELAJARAN</div><div style="font-size:10.5px;line-height:1.5;color:#d6e2f5;">${alur}</div><div style="height:1px;background:#26395c;margin:7px 0;"></div><div style="font-size:9.5px;line-height:1.5;color:#f8c77b;"><strong>&#9200; Aturan terlambat:</strong><br>Setelah deadline, poin setiap soal dipotong <strong>35%</strong>.</div></div>${tombolModul}${tombolKedua}${tombolSlide}</td></tr></table></div>${FOOTER()}
 `;
 }
 
