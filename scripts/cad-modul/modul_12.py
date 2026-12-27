@@ -12,6 +12,7 @@ sys.path.insert(0, str(SCR))
 from pustaka import (AX, GRID, TX, anim_panel, arrow, bagian, box, cards, chip, figure, formula, fq, ind, kode, kotak,  # noqa: E402
                      mc_block, pm_ref, svg, t, tabel, teks2, rumus_mentah)
 from pustaka import BG  # noqa: E402
+from foto import Foto, pelat  # noqa: E402
 from tugas_gambar import AM, CY, GN, GR, PK, RD, VI, _panah, dim_h, dim_v, ext, iso  # noqa: E402
 
 NOMOR = 12
@@ -149,9 +150,7 @@ def gambar3():
     ax0, ay0, aw, ah = 34, 96, 112, 76
     bw, ov = 96, 13
     bx0 = ax0 + aw - ov
-    b += _kotak(ax0, ay0, aw, ah, "rgba(34,211,238,.12)", "#22d3ee", 1.6)
-    b += _kotak(bx0, ay0, bw, ah, "rgba(245,158,11,.12)", "#f59e0b", 1.6)
-    b += _kotak(bx0, ay0, ov, ah, "rgba(239,68,68,.40)", "#ef4444", 1.4)
+    b += Foto(12, "tabrak").di(ax0, ay0 + ah, 1).svg()
     b += t(ax0 + 42, ay0 - 14, "Komponen A", 10.5, "#22d3ee", "middle", "600")
     b += t(bx0 + bw - 38, ay0 - 14, "Komponen B", 10.5, "#f59e0b", "middle", "600")
     b += t(bx0 + ov / 2, ay0 - 34, "δ", 12, "#ef4444", "middle", "700")
@@ -161,17 +160,14 @@ def gambar3():
     b += arrow(bx0, ay0 + ah + 40, bx0 + bw, ay0 + ah + 40, "#f59e0b", 1.1)
     b += t(bx0 + bw / 2, ay0 + ah + 56, "a₂", 11, "#f59e0b", "middle", "600")
     b += t(ax0 - 8, ay0 + ah / 2 + 4, "b", 11, "#f59e0b", "end", "600")
-    b += _garis(bx0 + ov / 2, ay0 + ah, 232, 192, "#ef4444", 0.9, "3 2")
+    b += _garis(bx0 + ov / 2, ay0 + ah + 2, 232, 192, "#ef4444", 0.9, "3 2")
     b += t(236, 196, "irisan A ∩ B", 10.5, "#ef4444", "start", "600")
     # inset: irisan sebagai slab δ × b × h
     b += t(352, 74, "Part → Boolean → Common", 10.5, "#ef4444", "middle", "600")
-    sx, sy = 300, 104
-    b += _poli([(sx, sy + 70), (sx + 26, sy + 46), (sx + 26, sy), (sx, sy + 24)], "rgba(239,68,68,.30)", "#ef4444", 1.3)
-    b += _poli([(sx, sy + 24), (sx + 26, sy), (sx + 96, sy), (sx + 70, sy + 24)], "rgba(239,68,68,.45)", "#ef4444", 1.3)
-    b += _poli([(sx, sy + 24), (sx + 70, sy + 24), (sx + 70, sy + 70), (sx, sy + 70)], "rgba(239,68,68,.20)", "#ef4444", 1.3)
-    b += t(sx + 35, sy + 88, "δ", 11, "#ef4444", "middle", "700")
-    b += t(sx + 104, sy + 16, "b", 11, "#ef4444", "start", "700")
-    b += t(sx - 8, sy + 50, "h", 11, "#ef4444", "end", "700")
+    f = Foto(12, "irisan").di(334, 184, 1)
+    b += f.svg()
+    (x1, y1), (x2, y2), (x3, y3) = f.p(7, 0, 0), f.p(0, 33, 0), f.p(0, 66, 22)
+    b += t(x1 - 3, y1 + 17, "δ", 11, "#ef4444", "middle", "700") + t(x2 - 5, y2 + 13, "b", 11, "#ef4444", "end", "700") + t(x3 - 7, y3 + 4, "h", 11, "#ef4444", "end", "700")
     b += t(352, 218, "V = δ · b · h", 11, TX, "middle", "600")
     b += t(448, 62, "Uji tabrakan dua komponen", 10.5, TX, "start", "600")
     for i, s_ in enumerate([f"contoh δ = {ind(DELTA_I, 1)} · b = {B_I} · h = {H_I}",
@@ -189,27 +185,28 @@ def gambar3():
 def gambar4():
     b = ""
     # Panel A — bahu tajam vs fillet
+    F4 = lambda nama, x, y: Foto(12, nama).di(x, y, 1).svg()  # noqa: E731
+    b += F4("tajam", 40, 182) + F4("fillet", 140, 182) + F4("tipis", 256, 182) + F4("tebal", 356, 182) + F4("tepi", 466, 176)
     b += t(124, 34, "Bahu tajam → fillet", 11, "#22d3ee", "middle", "600")
-    b += _poli([(40, 182), (112, 182), (112, 162), (62, 162), (62, 106), (40, 106)], "rgba(239,68,68,.14)", "#ef4444", 1.6)
+    b += _poli([(40, 182), (112, 182), (112, 162), (62, 162), (62, 106), (40, 106)], "none", "#ef4444", 1.6)
     b += _ling(62, 162, 7, "none", "#ef4444", 1.4)
     b += t(62, 196, f"K<sub>t</sub> = {ind(KT_SEBELUM, 2)}", 10, "#ef4444", "middle", "700")
-    b += f'<path d="M 140 182 L 212 182 L 212 162 L 176 162 A 14 14 0 0 1 162 148 L 162 106 L 140 106 Z" fill="rgba(0,224,158,.14)" stroke="#00e09e" stroke-width="1.6"/>'
+    b += f'<path d="M 140 182 L 212 182 L 212 162 L 176 162 A 14 14 0 0 1 162 148 L 162 106 L 140 106 Z" fill="none" stroke="#00e09e" stroke-width="1.6"/>'
     b += _ling(176, 148, 7, "none", "#00e09e", 1.4)
     b += t(178, 196, f"K<sub>t</sub> = {ind(KT_SESUDAH, 2)}  (r)", 10, "#00e09e", "middle", "700")
     b += teks2(124, 216, "Fillet pada bahu menurunkan konsentrasi tegangan; σ<sub>maks</sub>\u00a0=\u00a0K<sub>t</sub>\u00a0·\u00a0σ<sub>nom</sub> ikut turun", 9.5, AX, maks=32, jarak=13)
     # Panel B — dinding tipis vs tebal + rusuk
     b += t(340, 34, "Dinding tipis → tebal + rusuk", 11, "#f59e0b", "middle", "600")
-    b += _poli([(256, 106), (264, 106), (264, 174), (316, 174), (316, 106), (324, 106), (324, 182), (256, 182)], "rgba(239,68,68,.14)", "#ef4444", 1.5)
+    b += _poli([(256, 106), (264, 106), (264, 174), (316, 174), (316, 106), (324, 106), (324, 182), (256, 182)], "none", "#ef4444", 1.5)
     b += t(290, 196, f"w = {ind(W_TIPIS, 1)} mm", 10, "#ef4444", "middle", "700")
-    b += _poli([(356, 106), (372, 106), (372, 174), (408, 174), (408, 106), (424, 106), (424, 182), (356, 182)], "rgba(0,224,158,.14)", "#00e09e", 1.5)
-    b += _poli([(372, 174), (396, 174), (372, 142)], "rgba(0,224,158,.30)", "#00e09e", 1.2)
+    b += _poli([(356, 106), (372, 106), (372, 174), (408, 174), (408, 106), (424, 106), (424, 182), (356, 182)], "none", "#00e09e", 1.5)
+    b += _garis(396, 174, 372, 142, "#00e09e", 1.2)
     b += t(390, 196, f"w = {ind(W_H, 1)} mm + rusuk", 10, "#00e09e", "middle", "700")
     b += teks2(340, 216, "Dinding di bawah batas proses retak atau melengkung; tebalkan atau tambah rusuk", 9.5, AX, maks=32, jarak=13)
     # Panel C — lubang terlalu dekat tepi
     b += t(556, 34, "Lubang terlalu dekat tepi", 11, "#a855f7", "middle", "600")
-    b += _kotak(466, 112, 180, 64, "rgba(148,163,184,.10)", AX, 1.4)
-    b += _ling(486, 144, 13, "#0a101f", "#ef4444", 1.6)
-    b += _ling(586, 144, 13, "#0a101f", "#00e09e", 1.6)
+    b += _ling(486, 144, 13, "none", "#ef4444", 1.8)
+    b += _ling(586, 144, 13, "none", "#00e09e", 1.8)
     b += _garis(466, 183, 473, 183, "#ef4444", 1.2)
     b += t(480, 196, "e kecil → sobek", 10, "#ef4444", "middle", "700")
     b += t(600, 196, "e ≥ 1,5 · t", 10, "#00e09e", "middle", "700")
@@ -222,25 +219,23 @@ def gambar5():
     b = ""
     pusat = [95, 265, 435, 600]
     b += t(pusat[0], 34, "Tebal dinding", 11, "#22d3ee", "middle", "600")
-    b += _poli([(48, 96), (58, 96), (58, 156), (132, 156), (132, 96), (142, 96), (142, 166), (48, 166)], "rgba(34,211,238,.16)", "#22d3ee", 1.5)
+    F5 = lambda nama, x, y: Foto(12, nama).di(x, y, 1).svg()  # noqa: E731
+    b += F5("dinding", 48, 166) + F5("tirus", 212, 166) + F5("undercut", 378, 166) + F5("lubang", 528, 160)
     b += arrow(48, 82, 58, 82, "#00e09e", 1.1)
     b += t(70, 78, "w ≥ w<sub>min</sub>", 10, "#00e09e", "start", "700")
     b += teks2(pusat[0], 190, "Tiap proses punya tebal dinding minimum; di bawahnya cacat isi atau retak", 9.5, AX, maks=26, jarak=13)
     b += t(pusat[1], 34, "Sudut tirus (draft)", 11, "#f59e0b", "middle", "600")
-    b += _poli([(212, 166), (318, 166), (302, 96), (228, 96)], "rgba(245,158,11,.16)", "#f59e0b", 1.5)
-    b += _garis(228, 96, 224, 166, AX, 0.9, "4 3")
+    b += _garis(228, 96, 228, 166, BG, 1.1, "4 3")
     b += t(238, 88, "α ≈ 1°–3°", 10, "#f59e0b", "middle", "700")
     b += arrow(318, 122, 342, 108, "#00e09e", 1.1)
     b += t(338, 102, "lepas cetakan", 9.5, "#00e09e", "middle")
     b += teks2(pusat[1], 190, "Dinding sedikit miring agar benda lepas dari cetakan tanpa merusak muka", 9.5, AX, maks=26, jarak=13)
     b += t(pusat[2], 34, "Undercut", 11, "#ef4444", "middle", "600")
-    b += _poli([(378, 166), (492, 166), (492, 96), (462, 96), (462, 124), (408, 124), (408, 96), (378, 96)], "rgba(239,68,68,.14)", "#ef4444", 1.5)
+    b += _poli([(378, 166), (492, 166), (492, 96), (462, 96), (462, 124), (408, 124), (408, 96), (378, 96)], "none", "#ef4444", 1.5)
     b += _kotak(418, 128, 34, 14, "rgba(148,163,184,.25)", AX, 1.1)
-    b += t(435, 152, "alat tak masuk", 9.5, "#ef4444", "middle", "700")
+    b += pelat(435, 156, "alat tak masuk", "#ef4444", 9.5, 84)
     b += teks2(pusat[2], 190, "Takik tersembunyi menuntut alat khusus atau cetakan bergeser; hindari bila bisa", 9.5, AX, maks=26, jarak=13)
     b += t(pusat[3], 34, "Lubang & jarak tepi", 11, "#a855f7", "middle", "600")
-    b += _kotak(528, 108, 144, 52, "rgba(168,85,247,.12)", "#a855f7", 1.5)
-    b += _ling(576, 134, 14, "#0a101f", "#a855f7", 1.5)
     b += arrow(528, 176, 562, 176, "#00e09e", 1.1)
     b += t(556, 192, "e", 10.5, "#00e09e", "middle", "700")
     b += t(624, 100, "⌀d standar", 9.5, "#a855f7", "middle")
@@ -253,17 +248,13 @@ def gambar6():
     b = ""
     ox, oy = 150, 150
     b += _ling(ox, oy, R_SUDUT, "none", "#ec4899", 1.1, "5 4")
-    b += _kotak(ox + W_DIND, 54, 12, 182, "rgba(148,163,184,.22)", AX, 1.2)
-    for k in range(9):
-        yy = 60 + k * 20
-        b += _garis(ox + W_DIND, yy + 10, ox + W_DIND + 12, yy - 2, AX, 0.6)
+    b += Foto(12, "lengan").di(ox, oy, 1).svg()
     th = math.radians(-TH_KRITIS)
     rot = lambda x, y: (ox + x * math.cos(th) - y * math.sin(th), oy - (x * math.sin(th) + y * math.cos(th)))  # noqa: E731
-    b += _poli([rot(0, -W_L / 2), rot(R_L, -W_L / 2), rot(R_L, W_L / 2), rot(0, W_L / 2)], "rgba(34,211,238,.20)", "#22d3ee", 1.8)
-    b += _ling(ox, oy, 4, TX, "none", 1)
+    b += _ling(ox, oy, 4, TX, BG, 1)
     b += _ling(ox + R_SUDUT, oy, 3.5, "#ec4899", "none", 1)
     b += t(ox - 10, oy + 18, "sumbu putar", 9.5, AX, "end")
-    b += t(ox + W_DIND + 6, 46, "dinding", 9.5, AX, "middle")
+    b += t(ox + W_DIND + 6, 50, "dinding", 9.5, AX, "middle")
     b += arrow(ox + R_SUDUT, oy - 26, ox + W_DIND, oy - 26, "#00e09e", 1.1)
     b += _garis(ox + R_SUDUT, oy - 20, ox + R_SUDUT, oy - 4, "#00e09e", 0.8, "3 2")
     b += t(ox + W_DIND - 4, oy - 36, "c<sub>min</sub>", 10, "#00e09e", "end", "700")
@@ -373,10 +364,8 @@ def gambar7():
     Z = lambda z: Y0 - z * s  # noqa: E731
     xb = A1_I - DELTA_I
     b += _judul(12, 22, 1, "Tabrakan A–B (langkah 1–3)", CY)
-    b += f'<rect x="{X(0):.1f}" y="{Z(H_I):.1f}" width="{A1_I * s:.1f}" height="{H_I * s:.1f}" fill="{CY}" fill-opacity=".14" stroke="{CY}" stroke-width="1.5"/>'
-    b += f'<rect x="{X(xb):.1f}" y="{Z(H_I):.1f}" width="{A2_I * s:.1f}" height="{H_I * s:.1f}" fill="{AM}" fill-opacity=".10" stroke="{AM}" stroke-width="1.5"/>'
-    b += f'<rect x="{X(xb):.1f}" y="{Z(H_I):.1f}" width="{DELTA_I * s:.1f}" height="{H_I * s:.1f}" fill="{RD}" fill-opacity=".55" stroke="{RD}" stroke-width="1"/>'
-    b += t(X(A1_I / 2), Z(H_I / 2) + 4, "A", 12, CY, "middle", "700") + t(X(xb + A2_I / 2), Z(H_I / 2) + 4, "B", 12, AM, "middle", "700")
+    b += Foto(12, "tabrak-depan").di(X(0), Z(0), s).svg()
+    b += pelat(X(A1_I / 2), Z(H_I / 2) + 4, "A", CY, 12, 16) + pelat(X(xb + A2_I / 2), Z(H_I / 2) + 4, "B", AM, 12, 16)
     yt = Z(H_I) - 14
     b += ext(X(0), Z(H_I) - 3, X(0), yt - 6) + ext(X(xb), Z(H_I) - 3, X(xb), yt - 6) + ext(X(xb + A2_I), Z(H_I) - 3, X(xb + A2_I), yt - 6)
     b += dim_h(X(0), X(xb), yt, f"x = {ind(xb, 1)}") + dim_h(X(xb), X(xb + A2_I), yt, f"{A2_I}")
@@ -398,10 +387,10 @@ def gambar7():
     yc0 = yp1 - H_CINCIN * s4                          # cincin Pad 10 dari bidang XY, sama dengan pangkal poros
     yc1 = yc0 + H_CINCIN * s4
     rp, rh, ro = 17, 20, 34                            # px: celah dibesar-besarkan; ⌀ luar cincin tidak ditetapkan langkah
-    b += f'<rect x="{cxp - rp:.1f}" y="{yp0:.1f}" width="{2 * rp:.1f}" height="{yp1 - yp0:.1f}" fill="{AM}" fill-opacity=".22" stroke="{AM}" stroke-width="1.5"/>'
+    b += Foto(12, "poros").di(cxp, yp1, 1).svg()
     for x0_ in (cxp - ro, cxp + rh):
         b += _arsir(x0_, yc0, ro - rh, yc1 - yc0, VI, 5)
-    b += _lurus(cxp, yp0 - 6, cxp, yp1 + 6, RD, 0.8, "8 3 2 3", 0.8)
+    b += _lurus(cxp, yp0 - 6, cxp, yp1 + 6, BG, 0.9, "8 3 2 3")
     b += ext(cxp - rp, yp0 - 3, cxp - rp, yp0 - 13) + ext(cxp + rp, yp0 - 3, cxp + rp, yp0 - 13)
     b += _dim_h_lega(cxp - rp, cxp + rp, yp0 - 10, f"⌀{ind(POR_MIN, 4)} poros min")
     b += _lurus(cxp + rh + 4, yc0 + 3, cxp + rh + 22, yc0 - 16, VI, 0.9) + _lurus(cxp + rh + 22, yc0 - 16, cxp + rh + 28, yc0 - 16, VI, 0.9)
@@ -420,15 +409,7 @@ def gambar7():
     si, ci, di = 1.15, 494, 162
     P = lambda x, y, z: iso(x, y, z, ci, di, si)  # noqa: E731
     a, bb, h, w, p = A_H, B_H, H_H, W_H, P_H
-    b += _bidang([P(a, 0, 0), P(a, bb, 0), P(a, bb, h), P(a, 0, h)], CY, 0.08, 0.9)
-    b += _bidang([P(0, bb, 0), P(a, bb, 0), P(a, bb, h), P(0, bb, h)], CY, 0.08, 0.9)
-    b += _bidang([P(w, w, h - p), P(a - w, w, h - p), P(a - w, bb - w, h - p), P(w, bb - w, h - p)], VI, 0.22, 1)
-    b += _bidang([P(a - w, w, h - p), P(a - w, bb - w, h - p), P(a - w, bb - w, h), P(a - w, w, h)], VI, 0.10, 0.9)
-    b += _bidang([P(w, bb - w, h - p), P(a - w, bb - w, h - p), P(a - w, bb - w, h), P(w, bb - w, h)], VI, 0.10, 0.9)
-    b += _bidang([P(0, 0, 0), P(a, 0, 0), P(a, 0, h), P(0, 0, h)], CY, 0.12, 1.2)
-    b += _bidang([P(0, 0, 0), P(0, bb, 0), P(0, bb, h), P(0, 0, h)], CY, 0.12, 1.2)
-    for (x0_, y0_, x1_, y1_) in [(0, 0, a, w), (0, bb - w, a, bb), (0, w, w, bb - w), (a - w, w, a, bb - w)]:
-        b += _bidang([P(x0_, y0_, h), P(x1_, y0_, h), P(x1_, y1_, h), P(x0_, y1_, h)], CY, 0.26, 1.1)
+    b += Foto(12, "rumah").di(ci, di, si).svg()
     b += ext(*P(0, -1, 0), *P(0, -12, 0)) + ext(*P(a, -1, 0), *P(a, -12, 0))
     b += _dim_miring(P(0, -9, 0), P(a, -9, 0), f"{a}", geser=(8, 15))
     b += ext(*P(-1, 0, 0), *P(-12, 0, 0)) + ext(*P(-1, bb, 0), *P(-12, bb, 0))
@@ -450,11 +431,9 @@ def gambar7():
     X6 = lambda x: c6x + x * s6  # noqa: E731
     Y6 = lambda y: c6y - y * s6  # noqa: E731
     A, B_, Ls, ws = A_S, B_S, LS_S, WS_S
-    b += f'<rect x="{X6(-A / 2):.1f}" y="{Y6(B_ / 2):.1f}" width="{A * s6:.1f}" height="{B_ * s6:.1f}" fill="{CY}" fill-opacity=".14" stroke="{CY}" stroke-width="1.6"/>'
+    b += Foto(12, "slot").di(c6x, c6y, s6).svg()
     r6 = ws / 2 * s6
     xa, xb_ = X6(-Ls / 2), X6(Ls / 2)
-    b += (f'<path d="M {xa:.1f} {c6y - r6:.1f} H {xb_:.1f} A {r6:.1f} {r6:.1f} 0 0 1 {xb_:.1f} {c6y + r6:.1f} H {xa:.1f} A {r6:.1f} {r6:.1f} 0 0 1 {xa:.1f} {c6y - r6:.1f} Z" '
-          f'fill="{BG}" stroke="{VI}" stroke-width="1.6"/>')
     # sumbu mendatar diputus di sekitar nilai lebar slot agar angka tidak tertimpa garis
     b += _lurus(X6(-A / 2) - 8, c6y, c6x - 30, c6y, RD, 0.7, "8 3 2 3", 0.8) + _lurus(c6x - 4, c6y, X6(A / 2) + 8, c6y, RD, 0.7, "8 3 2 3", 0.8)
     b += _lurus(c6x, Y6(B_ / 2) - 6, c6x, Y6(-B_ / 2) + 6, RD, 0.7, "8 3 2 3", 0.8)
@@ -483,11 +462,10 @@ def gambar7():
     thr = math.radians(TH_KRITIS)
     rot = lambda x, y: (Ox + (x * math.cos(thr) - y * math.sin(thr)) * s7, Oy - (x * math.sin(thr) + y * math.cos(thr)) * s7)  # noqa: E731
     xw = Ox + W_DIND * s7
-    b += _arsir(xw, 256, 14, 108, AX, 7)
+    b += Foto(12, "lengan-7").di(Ox, Oy, s7).svg()
     b += t(xw + 7, 250, "dinding", 10, AX, "middle")
-    b += _bidang([rot(0, -W_L / 2), rot(R_L, -W_L / 2), rot(R_L, W_L / 2), rot(0, W_L / 2)], CY, 0.20, 1.6)
     b += _lurus(Ox - 12, Oy, xw, Oy, RD, 0.7, "8 3 2 3", 0.8)
-    b += _lurus(*rot(-4, 0), *rot(R_L + 6, 0), CY, 0.7, "8 3 2 3", 0.8)
+    b += _lurus(*rot(-4, 0), *rot(R_L + 6, 0), BG, 0.9, "8 3 2 3")
     b += _titik(Ox, Oy, 3, TX)
     kx, ky = rot(R_L, -W_L / 2)                        # sudut lengan terjauh, tepat pada sumbu X saat θ = θ*
     b += _titik(kx, ky, 3.2, GR)
@@ -1080,46 +1058,37 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W; const H = cv.height;
+  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W;
+  const sempit = W < 620, H = cv.height = sempit ? 420 : 236;
   if (W < 120) return;   // tab tersembunyi: digambar ulang saat resize/tab dibuka
-  const ctx = (typeof _ttlRumusKtx === 'function' ? _ttlRumusKtx : c => c)(cv.getContext('2d'));  // notasi <sub>/<sup> (animasi/dasar.js)
+  const g2 = cv.getContext('2d'), ctx = (typeof _ttlRumusKtx === 'function' ? _ttlRumusKtx : c => c)(g2);  // notasi <sub>/<sup> (animasi/dasar.js)
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#1a0a12');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const s = Math.min(W / 700, H / 180);
-  const X = x => W * 0.5 + (x - 350) * s, Y = y => H * 0.5 + (y - 90) * s;
-  const garis = (x1, y1, x2, y2, w, lw) => { ctx.strokeStyle = w; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2)); ctx.stroke(); };
-  const ling = (x, y, r, isi, garisW) => { ctx.beginPath(); ctx.arc(X(x), Y(y), Math.max(0.1, r * s), 0, Math.PI * 2); if (isi) { ctx.fillStyle = isi; ctx.fill(); } if (garisW) { ctx.strokeStyle = garisW; ctx.lineWidth = 1.2; ctx.stroke(); } };
-  const kotak = (x, y, w, h, isi, gr) => { ctx.fillStyle = isi; ctx.fillRect(X(x), Y(y), w * s, h * s); ctx.strokeStyle = gr; ctx.lineWidth = 1.3; ctx.strokeRect(X(x), Y(y), w * s, h * s); };
-  // rumah gearbox dan tutup yang menumpang rusuk
-  kotak(40, 44, 210, 110, 'rgba(34,211,238,.10)', 'rgba(34,211,238,.7)');
-  kotak(40, 44, 210, 10, 'rgba(34,211,238,.18)', 'rgba(34,211,238,.5)');
-  kotak(232, 30, 120, 26, 'rgba(245,158,11,.14)', '#f59e0b');
-  kotak(232, 30, 18, 26, 'rgba(239,68,68,.45)', '#ef4444');
-  // pinion pada bus (fit longgar)
-  ling(120, 104, 34, 'rgba(148,163,184,.10)', 'rgba(148,163,184,.6)');
-  ling(120, 104, 22, 'rgba(34,211,238,.14)', '#22d3ee');
-  ling(120, 104, 15, 'rgba(245,158,11,.30)', '#f59e0b');
-  ling(120, 104, 3, '#e2e8f0');
-  for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; garis(120 + 22 * Math.cos(a), 104 + 22 * Math.sin(a), 120 + 28 * Math.cos(a), 104 + 28 * Math.sin(a), 'rgba(34,211,238,.55)', 1.2); }
-  // tuas selektor dekat dinding kanan
-  const th = -0.17, R = 74;
-  ctx.save(); ctx.translate(X(392), Y(118)); ctx.rotate(th); ctx.scale(s, s);
-  ctx.fillStyle = 'rgba(0,224,158,.18)'; ctx.strokeStyle = '#00e09e'; ctx.lineWidth = 1.6;
-  ctx.fillRect(0, -10, R, 20); ctx.strokeRect(0, -10, R, 20); ctx.restore();
-  ctx.setLineDash([4, 3]); ling(392, 118, Math.hypot(R, 10), null, 'rgba(236,72,153,.55)'); ctx.setLineDash([]);
-  ling(392, 118, 3.5, '#e2e8f0');
-  kotak(494, 50, 10, 136, 'rgba(148,163,184,.22)', 'rgba(148,163,184,.6)');
-  garis(392, 118, 494, 118, 'rgba(245,158,11,.5)', 1);
+  const kotak = (x0, y0, a, b, z0, z1, m, atas) => _lgPrisma(_lgKotak(x0, y0, a, b), z0, z1, m).map(q => ({ ...q, atas: (atas || 0) * 1e3 }));
+  const n = sempit ? 2 : 4, lb = (W - 16) / n, y0 = sempit ? 66 : 34, tg = sempit ? 118 : 146;
+  const sel = (i, muka, az, el) => { const x = 8 + (i % n) * lb, y = y0 + Math.floor(i / n) * (tg + 60), P = _lgMuat(muka, az, el, x + 12, y, x + lb - 12, y + tg, 3); P.x = x + lb / 2; P.y = y + tg; return P; };
+  const putus = (P, a, w) => { ctx.setLineDash([4, 3]); ctx.strokeStyle = w; ctx.lineWidth = 1.2; ctx.beginPath(); a.map(P).forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.stroke(); ctx.setLineDash([]); };
+  const teks = (P, baris) => { ctx.fillStyle = 'rgba(226,232,240,.92)'; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'center'; baris.forEach((t, i) => ctx.fillText(t, P.x, P.y + 20 + i * 14)); };
+  // pinion pada bus (fit longgar): celah di sekeliling poros terlihat
+  const gigi = []; for (let i = 0; i < 18; i++) for (const [d, r] of [[-0.3, 27], [-0.16, 34], [0.16, 34], [0.3, 27]]) { const t = (i + d) * Math.PI / 9; gigi.push([r * Math.cos(t), r * Math.sin(t)]); }
+  const roda = _lgPrisma(gigi, 0, 16, 'baja'), poros = _lgPrisma(_lgLingkar(-2, 0, 10, 40), 0, 44, 'kuning'), P1 = sel(0, [...roda, ...poros], 24, 38);
+  _lgBenda(g2, P1, roda); _lgLubang(g2, P1, 0, 0, 15, 16); _lgBenda(g2, P1, poros);
+  teks(P1, ['pinion ⌀12 pada bus —', 'fit terlalu longgar']);
+  // rumah gearbox dan tutup yang menumpang bibirnya sedalam δ (bagian merah)
+  const rumah = [...kotak(0, 0, 110, 64, 0, 44, 'baja', 0), ...kotak(-3, -3, 116, 70, 44, 51, 'merah', 1), ...kotak(-3, -3, 116, 70, 51, 60, 'kuning', 2)], P2 = sel(1, rumah, 26, 24);
+  _lgBenda(g2, P2, rumah); teks(P2, ['tutup menumpang δ']);
+  // tuas selektor dekat dinding kanan dengan lintasan sudut ujungnya
+  const R = 74, th = -0.17, putar = ([x, y]) => [x * Math.cos(th) - y * Math.sin(th), x * Math.sin(th) + y * Math.cos(th)];
+  const dinding = kotak(92, -44, 10, 88, 0, 26, 'gelap', 0), tuas = _lgPrisma([[0, -10], [R, -10], [R, 10], [0, 10]].map(putar), 0, 8, 'kuning'), pena = _lgPrisma(_lgLingkar(0, 0, 4, 28), 8, 14, 'gelap').map(q => ({ ...q, atas: 2e3 }));
+  const P3 = sel(2, [...dinding, ...tuas, ...kotak(-14, -44, 1, 88, 0, 1, 'baja', 0)], 0, 58), r = Math.hypot(R, 10);
+  putus(P3, Array.from({ length: 33 }, (_, i) => { const t = (i / 32 - 0.5) * 1.25; return [r * Math.cos(t), r * Math.sin(t), 8]; }), 'rgba(226,232,240,.75)');
+  _lgBenda(g2, P3, dinding); _lgBenda(g2, P3, [...tuas, ...pena]); putus(P3, [[r, 0, 8], [92, 0, 8]], '#f59e0b');
+  teks(P3, ['tuas selektor —', 'c<sub>min</sub> ke dinding']);
   // flens berlubang baut dengan jarak tepi kecil
-  kotak(540, 74, 116, 46, 'rgba(168,85,247,.12)', '#a855f7');
-  ling(556, 97, 9, '#0a101f', '#ef4444'); ling(640, 97, 9, '#0a101f', '#ef4444');
-  ctx.fillStyle = 'rgba(226,232,240,.92)'; ctx.font = '9px JetBrains Mono'; ctx.textAlign = 'center';
-  ctx.fillText('pinion ⌀12 pada bus — fit terlalu longgar', X(120), Y(164));
-  ctx.fillText('tutup menumpang δ', X(300), Y(22));
-  ctx.fillText('tuas selektor — c<sub>min</sub> ke dinding', X(410), Y(168));
-  ctx.fillText('flens: jarak tepi kecil', X(598), Y(136));
-  ctx.fillStyle = 'rgba(239,68,68,.95)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'left';
-  ctx.fillText('■ empat temuan QA: c<sub>maks</sub> salah kelas · V<sub>int</sub> > 0 · c<sub>min</sub> < 15 mm · dinding & jarak tepi di bawah batas', 14, 16);
+  const flens = _lgPrisma(_lgKotak(0, 0, 116, 52, 3), 0, 12, 'baja'), P4 = sel(3, flens, 24, 44);
+  _lgBenda(g2, P4, flens); [16, 100].forEach(x => _lgLubang(g2, P4, x, 26, 11, 12)); teks(P4, ['flens: jarak tepi kecil']);
+  ctx.fillStyle = 'rgba(239,68,68,.95)'; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'left';
+  (sempit ? ['■ empat temuan QA: c<sub>maks</sub> salah kelas ·', 'V<sub>int</sub> > 0 · c<sub>min</sub> < 15 mm ·', 'dinding & jarak tepi di bawah batas'] : ['■ empat temuan QA: c<sub>maks</sub> salah kelas · V<sub>int</sub> > 0 · c<sub>min</sub> < 15 mm · dinding & jarak tepi di bawah batas']).forEach((t, i) => ctx.fillText(t, i ? 26 : 14, 16 + i * 15));
 }
 // Resize handler — gambar ulang kanvas forum; animasi materi mengurus dirinya sendiri.
 window.addEventListener('resize', () => {
