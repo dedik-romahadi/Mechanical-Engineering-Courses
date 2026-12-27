@@ -2683,6 +2683,38 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
     <figcaption><strong>Gambar 2</strong> — Zona kelayakan menurut ISO 10816. Nilai getaran dipetakan ke empat zona, dari mesin baru sampai kondisi yang menuntut penghentian segera.</figcaption>
   </figure>
 <!-- ILUSTRASI-STATIS:2:END -->
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <style>
+  .model-3d{margin:0 0 24px;border:1px solid #2a2a2e;border-radius:20px;overflow:hidden;background:#0f0f10}
+  .model-3d .m3-kepala{padding:15px 22px;font-weight:700;font-size:15px;color:#f5f5f5;border-bottom:1px solid #2a2a2e}
+  .model-3d .m3-diam{position:relative;background:#141416}
+  .model-3d .m3-diam img{display:block;width:100%;height:clamp(320px,56vw,500px);object-fit:contain}
+  .model-3d .m3-diam p{margin:0;padding:12px 22px;font-size:13px;color:#d6d6da}
+  .model-3d figcaption{padding:14px 22px 18px;font-size:14px;line-height:1.6;color:#d6d6da;border-top:1px solid #2a2a2e;text-align:left}
+  .model-3d [hidden]{display:none}
+  @media print{.model-3d{display:none}}
+  </style>
+  <figure class="model-3d" id="model-3d-opt-11-pompa">
+    <div class="m3-kepala">Model 3D Interaktif — Pompa 50 kW dan Zona ISO 10816</div>
+    <div class="m3-diam"><img src="../../Model-3D/opt-11-pompa.webp" alt="Motor listrik dan pompa sentrifugal di satu landasan, akselerometer kuning, serta layar tren berpita zona" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Geser bulan operasi: RMS getaran pompa pada contoh melewati zona A, B, C, lalu D.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-opt-11-pompa'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Gambar 2.'; }
+    function muat() {
+      import('../../Model-3D/opt-11.js?v=9815f12aff').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'pompa'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 
   <div class="formula-block reveal">
     <div class="label">Enam Konsep Inti Threshold &amp; Zone Classification</div>
