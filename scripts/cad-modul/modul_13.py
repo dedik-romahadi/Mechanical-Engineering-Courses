@@ -11,8 +11,9 @@ import sys
 SCR = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SCR))
 from pustaka import Kode  # noqa: E402  (teks SVG berupa kode yang diketik)
-from pustaka import (AX, BG, TX, anim_panel, arrow, bagian, box, cards, figure, formula, fq, ind, kode, kotak,  # noqa: E402
+from pustaka import (AX, TX, anim_panel, arrow, bagian, box, cards, figure, formula, fq, ind, kode, kotak,  # noqa: E402
                      mc_block, pm_ref, svg, t, tabel, teks2)
+from foto import Foto, pelat  # noqa: E402
 from tugas_gambar import AM, BL, CY, GN, GR, PK, RD, _panah, dim_h, dim_v, ext, iso  # noqa: E402
 
 NOMOR = 13
@@ -153,10 +154,11 @@ def gambar2():
     b += t(20, 206, "penampang", 10, AX, "start")
     b += t(20, 222, "b × h<sub>i</sub>", 10, AX, "start")
     sc = 1.5
+    b += Foto(13, "balok").di(138 - B_BM * sc / 2, 250, sc).svg()   # ujung kelima balok; jarak antarbalok 118 satuan
     for i, (nama, E, rho, ee, f, c) in enumerate(MAT):
         cx = 138 + i * 118
         hh = H_BM_I[i] * sc
-        b += f'<rect x="{cx - B_BM * sc / 2:.1f}" y="{250 - hh:.1f}" width="{B_BM * sc:.1f}" height="{hh:.1f}" fill="rgba(148,163,184,.10)" stroke="{c}" stroke-width="1.4"/>'
+        b += f'<rect x="{cx - B_BM * sc / 2:.1f}" y="{250 - hh:.1f}" width="{B_BM * sc:.1f}" height="{hh:.1f}" fill="none" stroke="{c}" stroke-width="1.4"/>'
         b += t(cx, 266, f"{nama.split()[0][:4]} {ind(H_BM_I[i], 1)}", 9.5, c, "middle")
     b += teks2(340, 292, "Pada kekakuan lentur sama, tinggi penampang naik seperti E<sup>−1/3</sup> tetapi massa mengikuti ρ/E<sup>1/3</sup>", 11, AX, maks=76)
     return svg(680, 316, b, "Gambar 2 — Massa balok berkekakuan sama untuk lima material dan indeks E<sup>1/3</sup>/ρ")
@@ -167,16 +169,13 @@ def gambar3():
     ox, oy, s = 52, 216, 1.65
     X = lambda x: ox + x * s          # noqa: E731
     Y = lambda z: oy - z * s          # noqa: E731
-    b += f'<rect x="{X(0)}" y="{Y(C_BI)}" width="{A_BI * s:.1f}" height="{C_BI * s:.1f}" fill="rgba(148,163,184,.05)" stroke="{AX}" stroke-width="1.2" stroke-dasharray="6 4"/>'
-    for k in range(18):
-        xh = X(T_BI) + k * 11
-        if xh < X(A_BI):
-            b += _garis(xh, Y(T_BI), min(xh + 26, X(A_BI)), max(Y(T_BI) - 26, Y(C_BI)), "rgba(239,68,68,.35)", 1)
+    b += Foto(13, "billet").di(X(0), Y(0), s).svg()
+    b += f'<rect x="{X(0)}" y="{Y(C_BI)}" width="{A_BI * s:.1f}" height="{C_BI * s:.1f}" fill="none" stroke="{AX}" stroke-width="1.2" stroke-dasharray="6 4"/>'
     b += _poli([(X(x), Y(z)) for x, z in [(0, 0), (A_BI, 0), (A_BI, T_BI), (T_BI, T_BI), (T_BI, C_BI), (0, C_BI)]],
-               "rgba(34,211,238,.20)", "#22d3ee", 1.8)
-    b += t(178, 126, "serpihan = (100 − U) %", 10.5, "#ef4444", "middle", "600")
-    b += t(X(A_BI / 2), Y(T_BI / 2) + 4, "t", 11, "#22d3ee", "middle", "700")
-    b += t(X(T_BI / 2), Y(C_BI * 0.7), "t", 11, "#22d3ee", "middle", "700")
+               "none", "#22d3ee", 1.4)
+    b += pelat(171, 130, "serpihan = (100 − U) %", "#ef4444", 10.5)
+    b += pelat(X(A_BI / 2), Y(T_BI / 2) + 4, "t", "#22d3ee")
+    b += pelat(X(T_BI / 2), Y(C_BI * 0.7), "t", "#22d3ee")
     b += arrow(X(0), 238, X(A_BI), 238, "#f59e0b", 1.2) + arrow(X(A_BI), 238, X(0), 238, "#f59e0b", 1.2)
     b += t(X(A_BI / 2), 233, "a", 11, "#f59e0b", "middle", "600")
     b += arrow(268, Y(0), 268, Y(C_BI), "#f59e0b", 1.2) + arrow(268, Y(C_BI), 268, Y(0), "#f59e0b", 1.2)
@@ -196,26 +195,26 @@ def gambar3():
 def gambar4():
     b = t(170, 26, "Dirancang untuk dibongkar (DfD)", 11.5, "#00e09e", "middle", "600")
     b += t(510, 26, "Sulit dibongkar", 11.5, "#ef4444", "middle", "600")
-    b += f'<rect x="90" y="60" width="160" height="26" rx="3" fill="rgba(34,211,238,.16)" stroke="#22d3ee" stroke-width="1.5"/>'
-    b += f'<rect x="90" y="96" width="160" height="26" rx="3" fill="rgba(34,211,238,.16)" stroke="#22d3ee" stroke-width="1.5"/>'
-    for x in (122, 218):
-        b += _garis(x, 52, x, 130, "#f59e0b", 2)
-        b += f'<circle cx="{x}" cy="50" r="5" fill="none" stroke="#f59e0b" stroke-width="1.6"/>'
-    b += t(170, 77, "Baja S235", 9.5, TX, "middle")
-    b += t(170, 113, "Baja S235", 9.5, TX, "middle")
+    kiri, kanan = Foto(13, "baut").di(96, 196, 1.2), Foto(13, "lem").di(434, 178, 1.2)
+    b += kiri.svg() + kanan.svg()
+    e = 55                                                             # sejauh ini baut dan pelat dilepas pada foto
+    x, y = kiri.p(120, 0, 29 + 0.4 * e)
+    b += t(x + 8, y + 6, "Baja S235", 9.5, TX, "start")
+    x, y = kiri.p(120, 0, 5)
+    b += t(x + 8, y + 6, "Baja S235", 9.5, TX, "start")
+    x, y = kiri.p(96, 30, 40 + 0.8 * e)
+    b += t(x + 14, y - 4, "baut M8", 9.5, "#f59e0b", "start")
     for i, s_ in enumerate(["baut M8 — dapat dilepas kembali", "satu jenis material (mono-material)", "ditandai untuk pemilahan"]):
-        b += t(170, 150 + i * 17, s_, 10, AX, "middle")
-    b += f'<rect x="430" y="60" width="160" height="26" rx="3" fill="rgba(34,211,238,.16)" stroke="#22d3ee" stroke-width="1.5"/>'
-    b += f'<rect x="430" y="88" width="160" height="10" fill="rgba(239,68,68,.25)" stroke="#ef4444" stroke-width="1.2"/>'
-    b += f'<rect x="430" y="100" width="160" height="26" rx="3" fill="rgba(168,85,247,.16)" stroke="#a855f7" stroke-width="1.5"/>'
-    b += f'<circle cx="510" cy="113" r="7" fill="rgba(245,158,11,.35)" stroke="#f59e0b" stroke-width="1.4"/>'
-    b += t(510, 77, "Baja", 9.5, TX, "middle")
-    b += t(605, 95, "lem", 9.5, "#ef4444", "start")
-    b += t(430, 139, "plastik + insert logam", 9.5, "#a855f7", "start")
+        b += t(170, 226 + i * 17, s_, 10, AX, "middle")
+    for teks, z, w in [("Baja", 38, TX), ("lem", 20, "#ef4444"), ("plastik", 4, "#a855f7")]:
+        x, y = kanan.p(120, 0, z)
+        b += t(x + 8, y + 4, teks, 9.5, w, "start")
+    x, y = kanan.p(60, 0, 10)
+    b += _garis(x, y, x - 6, y + 26, "#a855f7", 0.9, "3 2") + pelat(x - 6, y + 37, "insert logam", "#a855f7", 9.5)
     for i, s_ in enumerate(["dilem dan diberi insert tertanam", "tiga material tercampur", "nilai daur ulang rendah"]):
-        b += t(510, 158 + i * 17, s_, 10, AX, "middle")
-    b += teks2(340, 214, "Jumlah jenis material dan cara menyambung menentukan biaya pemilahan di akhir hayat, bukan kekuatan rakitan saja", 11, AX, maks=76)
-    return svg(680, 238, b, "Gambar 4 — Rakitan mono-material berbaut dibandingkan rakitan multi-material yang dilekatkan")
+        b += t(510, 226 + i * 17, s_, 10, AX, "middle")
+    b += teks2(340, 284, "Jumlah jenis material dan cara menyambung menentukan biaya pemilahan di akhir hayat, bukan kekuatan rakitan saja", 11, AX, maks=76)
+    return svg(680, 308, b, "Gambar 4 — Rakitan mono-material berbaut dibandingkan rakitan multi-material yang dilekatkan")
 
 
 def gambar5():
@@ -238,11 +237,12 @@ def gambar6():
     s = 0.95
     aw, hh, tw = A_CG * s, H_CG * s, T_CG * s
     x1, x2, yb = 40, 300, 190
-    b += f'<rect x="{x1}" y="{yb - hh:.1f}" width="{aw:.1f}" height="{hh:.1f}" fill="rgba(34,211,238,.22)" stroke="#22d3ee" stroke-width="1.8"/>'
-    b += t(x1 + aw / 2, yb - hh / 2 + 4, "pejal", 11, TX, "middle", "600")
+    b += Foto(13, "pejal").di(x1, yb, s).svg() + Foto(13, "cangkang").di(x2, yb, s).svg()
+    b += f'<rect x="{x1}" y="{yb - hh:.1f}" width="{aw:.1f}" height="{hh:.1f}" fill="none" stroke="#22d3ee" stroke-width="1.2"/>'
+    b += pelat(x1 + aw / 2, yb - hh / 2 + 4, "pejal")
     b += _poli([(x2, yb - hh), (x2 + tw, yb - hh), (x2 + tw, yb - tw), (x2 + aw - tw, yb - tw), (x2 + aw - tw, yb - hh),
-                (x2 + aw, yb - hh), (x2 + aw, yb), (x2, yb)], "rgba(0,224,158,.22)", "#00e09e", 1.8)
-    b += t(x2 + aw / 2, yb - hh + 22, "muka atas dibuang", 10, "#00e09e", "middle")
+                (x2 + aw, yb - hh), (x2 + aw, yb), (x2, yb)], "none", "#00e09e", 1.2)
+    b += t(x2 + aw / 2, yb - hh - 8, "muka atas dibuang", 10, "#00e09e", "middle")
     b += arrow(200, 150, 290, 150, "#f59e0b", 1.4)
     b += t(245, 140, "Thickness t", 10, "#f59e0b", "middle", "600")
     b += arrow(x1, 212, x1 + aw, 212, "#f59e0b", 1.1) + arrow(x1 + aw, 212, x1, 212, "#f59e0b", 1.1)
@@ -264,14 +264,6 @@ def gambar6():
 
 # Gambar 7 — gambar kerja praktik terbimbing (Bagian 09): isometrik benda jadi, penampang
 # tengah, dan catatan besaran. Semua angka berasal dari konstanta yang juga dipakai teks langkah.
-def _campur(warna, p):
-    """Warna hex pekat = latar BG dicampur warna dengan porsi p. Dipakai untuk bidang yang harus menutupi
-    garis di belakangnya: rgba() tidak dikenal MuPDF (tercetak hitam) dan bidang tembus pandang tidak menutupi."""
-    a = [int(BG[k:k + 2], 16) for k in (1, 3, 5)]
-    c = [int(warna[k:k + 2], 16) for k in (1, 3, 5)]
-    return "#" + "".join(f"{round(x + p * (y - x)):02x}" for x, y in zip(a, c))
-
-
 def _dim_miring(p1, p2, warna=AM):
     """Garis dimensi sejajar tepi miring pada pandangan isometrik, berpanah di kedua ujung."""
     mx, my = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
@@ -294,19 +286,9 @@ def gambar7():
     def P(x, y, z):
         return iso(x, y, z, cx, cy, s)
 
-    def cincin(z, d=0):
-        return [P(d, d, z), P(a - d, d, z), P(a - d, b_ - d, z), P(d, b_ - d, z)]
-
     out = t(20, 24, "Isometrik — housing setelah Thickness", 11, TX, "start", "600")
     out += t(664, 24, "Satuan: mm", 10.5, AX, "end")
-    # dinding dalam yang tampak lewat bukaan (sisi x = a − t dan y = b − t) digambar lebih dulu,
-    # lalu bibir atas dan muka luar depan menutupi bagian yang tersembunyi
-    out += _poli([P(a - tw, tw, tw), P(a - tw, b_ - tw, tw), P(a - tw, b_ - tw, h), P(a - tw, tw, h)], _campur(CY, .06), CY, .8)
-    out += _poli([P(tw, b_ - tw, tw), P(a - tw, b_ - tw, tw), P(a - tw, b_ - tw, h), P(tw, b_ - tw, h)], _campur(CY, .10), CY, .8)
-    d = " ".join("M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in r) + " Z" for r in (cincin(h), cincin(h, tw)))
-    out += f'<path d="{d}" fill="{_campur(CY, .42)}" fill-rule="evenodd" stroke="{CY}" stroke-width="1.4"/>'
-    out += _poli([P(0, 0, 0), P(a, 0, 0), P(a, 0, h), P(0, 0, h)], _campur(CY, .25), CY, 1.8)
-    out += _poli([P(0, 0, 0), P(0, b_, 0), P(0, b_, h), P(0, 0, h)], _campur(CY, .16), CY, 1.8)
+    out += Foto(13, "housing").di(cx, cy, s).svg()
     # titik asal = sudut kiri-bawah sketsa XY (langkah 1)
     o = P(0, 0, 0)
     out += f'<circle cx="{o[0]:.1f}" cy="{o[1]:.1f}" r="3" fill="{TX}"/>'
@@ -335,10 +317,10 @@ def gambar7():
 
     out += t(X(a / 2), 42, "Penampang tengah, sejajar bidang XZ", 11, TX, "middle", "600")
     u = [(0, h), (tw, h), (tw, tw), (a - tw, tw), (a - tw, h), (a, h), (a, 0), (0, 0)]
-    out += _poli([(X(x), Z(z)) for x, z in u], _campur(GR, .24), GR, 1.6)
+    out += Foto(13, "cangkang").di(X(0), Z(0), s2).svg() + _poli([(X(x), Z(z)) for x, z in u], "none", GR, 1.2)
     out += _garis(X(tw), Z(h), X(a - tw), Z(h), AX, .8, "5 4")
     out += t(X(a / 2), Z(h) - 7, "muka atas dibuang", 10, GR, "middle", "600")
-    out += t(X(a / 2), Z(h / 2) + 4, "dinding dan dasar = t<sub>dinding</sub>", 10, GR, "middle")
+    out += pelat(X(a / 2), Z(h / 2) + 4, "dinding dan dasar = t<sub>dinding</sub>", GR, 10)
     # a dan h
     out += ext(X(0), Z(0) + 3, X(0), Z(0) + 31) + ext(X(a), Z(0) + 3, X(a), Z(0) + 31) + dim_h(X(0), X(a), Z(0) + 25, f"{a}")
     out += ext(X(a) + 3, Z(h), X(a) + 29, Z(h)) + ext(X(a) + 3, Z(0), X(a) + 29, Z(0)) + dim_v(X(a) + 23, Z(h), Z(0), f"{h}", kiri=False)
@@ -350,7 +332,7 @@ def gambar7():
     # tebal dasar
     xf = X(a * 0.86)
     out += _panah(xf, Z(tw) - 24, xf, Z(tw), AM) + _panah(xf, Z(0) + 15, xf, Z(0), AM)
-    out += t(xf - 5, Z(tw) - 12, f"{tw}", 11, AM, "end", "600")
+    out += pelat(xf - 14, Z(tw) - 12, f"{tw}", AM)
 
     # ── catatan: besaran yang diketik pada langkah, persis seperti teks langkah ──
     y0 = 234
@@ -928,33 +910,44 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W; const H = cv.height;
+  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W;
+  const sempit = W < 620, baris = sempit ? 2 : 1, H = cv.height = sempit ? 440 : 250;   // ponsel: 2 × 2 komponen
   if (W < 120) return;   // tab tersembunyi: digambar ulang saat resize/tab dibuka
   const ctx = cv.getContext('2d');
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const kolom = W / 4;
+  const kolom = W / (4 / baris), tb = (H - 26) / baris;
   const nama = ['Tiang tabung Al (4×)', 'Papan baja (5×)', 'Braket L billet (8×)', 'Baut baja (32×)'];
   // massa (kg) dan faktor emisi tiap kelompok komponen — angka ilustrasi skenario
   const massa = [4 * 0.83, 5 * 4.24, 8 * 0.29, 32 * 0.012];
   const fem = [12.0, 2.0, 12.0, 2.0];
   const co2 = massa.map((m, i) => m * fem[i]);
-  const maks = Math.max.apply(null, co2);
+  const maks = Math.max.apply(null, co2), alum = [206, 209, 213];
+  const rebah = (m) => m.map(q => ({ ...q, p: q.p.map(v => [v[2], v[0], v[1]]), n: [q.n[2], q.n[0], q.n[1]] }));     // sumbu Z benda putar direbahkan ke X
+  const benda = [
+    () => [[], rebah(_lgPutar([[16, 0], [20, 0], [20, 150], [16, 150]], 360, alum))],
+    () => [[], _lgPrisma(_lgKotak(0, 0, 160, 80), 0, 5, 'baja')],
+    () => [[], _lgPrisma([[0, 0], [60, 0], [60, 14], [14, 14], [14, 46], [0, 46]], -36, 0, alum, p => [p[0], -p[2], p[1]])],
+    () => [rebah(_lgPutar([[0, 0], [4, 0], [4, 34], [0, 34]], 360, 'baja')), rebah(_lgPrisma(_lgLingkar(0, 0, 7.5, 6), -5.5, 0, 'baja'))],
+  ];
   for (let k = 0; k < 4; k++) {
-    const cx = kolom * (k + 0.5), dasar = H - 34;
-    const tinggi = Math.max(4, (co2[k] / maks) * (H - 86));
+    const cx = kolom * (k % (4 / baris) + 0.5), atas = 26 + tb * Math.floor(k * baris / 4), dasar = atas + tb - 36;
+    const [a, b] = benda[k](), P = _lgMuat(a.concat(b), 35, 28, cx - Math.min(62, kolom / 2 - 10), atas + 6, cx + Math.min(62, kolom / 2 - 10), atas + 70);
+    _lgBenda(ctx, P, b); if (a.length) _lgBenda(ctx, P, a);
+    const tinggi = Math.max(4, (co2[k] / maks) * (tb - 36 - 96));
     const warna = fem[k] > 6 ? 'rgba(245,158,11,.75)' : 'rgba(34,211,238,.75)';
     ctx.fillStyle = warna.replace('.75', '.22'); ctx.fillRect(cx - 26, dasar - tinggi, 52, tinggi);
     ctx.strokeStyle = warna; ctx.lineWidth = 1.4; ctx.strokeRect(cx - 26, dasar - tinggi, 52, tinggi);
     ctx.fillStyle = 'rgba(0,224,158,.95)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'center';
-    ctx.fillText(co2[k].toFixed(1) + ' kg', cx, dasar - tinggi - 6);
-    ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.font = '9px JetBrains Mono';
-    ctx.fillText(nama[k], cx, H - 18);
-    ctx.fillStyle = 'rgba(148,163,184,.8)';
-    ctx.fillText('m = ' + massa[k].toFixed(2) + ' kg · f = ' + fem[k].toFixed(1), cx, H - 6);
+    ctx.fillText(co2[k].toFixed(1).replace('.', ',') + ' kg', cx, dasar - tinggi - 6);
+    ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.font = '10px JetBrains Mono';
+    ctx.fillText(nama[k], cx, dasar + 15);
+    ctx.fillStyle = 'rgba(148,163,184,.8)'; ctx.font = '9px JetBrains Mono';
+    ctx.fillText('m = ' + massa[k].toFixed(2).replace('.', ',') + ' kg · f = ' + fem[k].toFixed(1).replace('.', ','), cx, dasar + 28);
   }
+  const total = co2.reduce((a, b) => a + b, 0).toFixed(1).replace('.', ',');
   ctx.fillStyle = 'rgba(0,224,158,.95)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'left';
-  ctx.fillText('■ jejak tiap kelompok = f × ρ × Shape.Volume; total per unit rak = ' + co2.reduce((a, b) => a + b, 0).toFixed(1) + ' kg CO2', 14, 16);
+  ctx.fillText(sempit ? '■ total per unit rak = ' + total + ' kg CO₂' : '■ jejak tiap kelompok = f × ρ × Shape.Volume; total per unit rak = ' + total + ' kg CO₂', 14, 16);
 }
 // Resize handler — gambar ulang kanvas forum; animasi materi mengurus dirinya sendiri.
 window.addEventListener('resize', () => {
