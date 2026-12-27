@@ -32,7 +32,7 @@ function massa(host, opsi) {
       ...roda.map(([a, y], i) => ({ id: `r${i}`, nama: 'Roda', info: '', mesh: [mesh(gabung([keY(silinder(8, -3.5, 7, 0.8)), keY(silinder(3.4, -4.6, 9.2))]), karet())], pose: (p, pos, q) => { pos.set(L(p) + a, y, 21); q.setFromAxisAngle(new T.Vector3(0, 1, 0), x(p) * SK / 8); } }))],
     susun(p) { const l = Math.round(L(p) * 10) / 10; ganti(pg, l, () => pegas(12, 3, 9, l - 4)); ganti(badan, p.m, () => kotak(8 * p.m)); },
     arah: { iso: [0.32, -1, 0.42] }, batas: () => ({ min: [-14, -64, 0], max: [400, 48, 100 + tepi(host, 190)] }), batasTetap: true,
-    garis(p, G) { const a = [L(p) + 74, 0, 24 + 11 + 4 * p.m]; G.panah([a[0] + 6, 0, a[2]], [a[0] + 46, 0, a[2]], [0, 0, 1], 'm', 8); },
+    garis(p, G) { const a = [L(p) + 74, 0, 24 + 11 + 4 * p.m]; G.panah([a[0] + 6, 0, a[2]], [a[0] + 46, 0, a[2]], [0, 0, 1], 'p', 8); },
     ukuran: (p) => (x(p) * SK > 8 ? [[[X0, -46, 8], [L(p), -46, 8], [0, -16, 0], `x = ${koma(x(p), 2)} m`, { dy: 18 }]] : []),
     label: (p) => [{ t: `F = ${F} N`, p: [L(p) + 122, 0, 40], dx: 8, dy: -16 }, { t: 'Pegas k', p: [70, -22, ZS + 6], dy: 34 }, { t: 'Peredam b', p: [90, 22, ZS + 18], dy: -16 }, { t: `m = ${rapi(p.m)} kg`, k: 'u', p: [L(p) + 37, 0, 46 + 8 * p.m], dy: -16 }],
     nilai: (p) => ringkasNilai(host, [['ω<sub>n</sub> = √(k/m)', `${koma(w(p), 2)} rad/s`], ['ζ = b/(2√(km))', koma(z(p), 2)], ['Pole', z(p) < 1 ? `−${koma(z(p) * w(p), 2)} ± j${koma(w(p) * Math.sqrt(1 - z(p) ** 2), 2)}` : 'Dua Pole Nyata'], ['x(∞) = F/k', `${koma(F / p.k, 2)} m`]]),

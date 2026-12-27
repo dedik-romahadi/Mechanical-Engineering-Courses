@@ -25,11 +25,11 @@ function pemanas(host, opsi) {
       { id: 'elemen', nama: 'Elemen Pemanas', info: (p) => `q<sub>in</sub> = ${Math.round(p.q)} W`, mesh: [...elemen, kabel] }, { id: 'probe', nama: 'Termokopel', info: (p) => `keluaran T = ${koma(suhu(p), 1)} °C`, mesh: [probe, kawat] }],
     susun(p) { warnaSuhu(warna, (suhu(p) - TA) / 120); blok.material.color.copy(warna); for (const m of elemen) m.material.emissiveIntensity = p.q / 60 * 0.8; },
     arah: { iso: [0.55, -1, 0.45] }, batas: () => ({ min: [-96, -108, 0], max: [98, 56, 138 + tepi(host, 60)] }), batasTetap: true,
-    garis(p, G) { const L = 4 + 30 * Math.min(1, (suhu(p) - TA) * p.h / 60); for (const z of [36, 56]) { G.panah([-63, 0, z], [-63 - L, 0, z], [0, 0, 1], 'm'); G.panah([63, 0, z], [63 + L, 0, z], [0, 0, 1], 'm'); } for (const x of [-42, 42]) G.panah([x, 0, 73], [x, 0, 73 + L], [1, 0, 0], 'm'); },
+    garis(p, G) { const L = 4 + 30 * Math.min(1, (suhu(p) - TA) * p.h / 60); for (const z of [36, 56]) { G.panah([-63, 0, z], [-63 - L, 0, z], [0, 0, 1], 'p'); G.panah([63, 0, z], [63 + L, 0, z], [0, 0, 1], 'p'); } for (const x of [-42, 42]) G.panah([x, 0, 73], [x, 0, 73 + L], [1, 0, 0], 'p'); },
     label: (p) => [{ t: `T = ${koma(suhu(p), 1)} °C`, k: 'u', p: [0, 0, 118], dy: -20 }, { t: 'q<sub>in</sub>', p: [-32, -48, 45], dx: -26, dy: 16 }, { t: 'h(T − T<sub>amb</sub>)', p: [66, 0, 46], dx: 74, dy: 6 }],
     nilai: (p) => [['K = 1/h', `${koma(K(p), 2)} °C/W`], ['τ = C/h', `${koma(tau(p), 1)} menit`], ['Kalor Terbuang', `${koma((suhu(p) - TA) * p.h, 1)} W`], ['Suhu Akhir', `${koma(akhir(p), 1)} °C`]],
     jalan: { nama: 'Panaskan', detik(p, dt) { p.t += dt * 6; if (p.t >= TM) p.t = 0; } }, bawah: gr.html, perbarui: gr.perbarui,
-    ket: 'Panah merah = kalor yang terbuang, h(T − T<sub>amb</sub>). Suhu berhenti naik ketika kalor terbuang sama dengan q<sub>in</sub>. Titik merah pada grafik menandai t = τ, saat 63,2 % kenaikan tercapai. Ubah h: gain K dan konstanta waktu τ berubah bersama; ubah C: hanya τ yang berubah.',
+    ket: 'Panah putih = kalor yang terbuang, h(T − T<sub>amb</sub>). Suhu berhenti naik ketika kalor terbuang sama dengan q<sub>in</sub>. Titik merah pada grafik menandai t = τ, saat 63,2 % kenaikan tercapai. Ubah h: gain K dan konstanta waktu τ berubah bersama; ubah C: hanya τ yang berubah.',
   });
 }
 
