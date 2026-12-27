@@ -62,7 +62,9 @@ def cari_chrome():
 
 def ukur_modul(N, chrome, tmp, lebar, bingkai, jeda, gambar):
     K = importlib.import_module(f"modul_{N}")
-    js = (SCR / "animasi" / "dasar.js").read_text(encoding="utf-8") + "\n" + (SCR / "animasi" / f"modul-{N}.js").read_text(encoding="utf-8")
+    sys.path.insert(0, str(SCR))
+    from pustaka import animasi_js
+    js = animasi_js(N)
     uji = UKUR_JS.read_text(encoding="utf-8")
     atur = (f"window.UJI_LEBAR={json.dumps(lebar)}; window.UJI_BINGKAI={bingkai}; window.UJI_JEDA={json.dumps(jeda)}; "
             f"window.UJI_GAMBAR={json.dumps(GAMBAR if gambar else [])};")

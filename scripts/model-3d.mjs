@@ -21,74 +21,25 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const periksa = process.argv.includes("--periksa");
 
 const M11 = "Pemodelan-Computer-Aided-Design/Modul/Modul-11.html";
-const gambar = (n) => [`<strong>Gambar ${n}</strong> — `, "</figure>\n"], persamaan = (n) => [`<strong>📐 Persamaan (${n})</strong>`, "\n  </div>\n"];
 /**
- * Satu entri = satu peraga di halaman. sesudah: [penanda unik, penutup] → blok dipasang tepat sesudah penutup pertama
- * yang mengikuti penanda. id (bawaan: nama) harus unik per halaman; opsi diteruskan ke pasang() model.
+ * Daftar peraga per modul: scripts/model-3d/daftar/<kursus>-NN.mjs, export default { halaman, model, tugas }.
+ *   model  [{nama, id, opsi, judul, alt, cadangan, sesudah, keterangan}]; id (bawaan: nama) unik per halaman dan menjadi nama
+ *          gambar diam Model-3D/<id>.webp; opsi diteruskan ke pasang() model; sesudah: lihat model-3d/jangkar.mjs.
+ *   tugas  [[nama, opsi] | null, …] tombol "Lihat 3D" di bawah gambar acuan tugas 1, 2, …: hanya huruf, tanpa angka;
+ *          dimuat setelah diklik. jangkarTugas (bawaan: komentar "Pertanyaan Diskusi") = tempat skripnya.
  */
-const MODEL = [
-  {
-    halaman: M11, nama: "joint-rakitan", judul: "Model 3D Interaktif — Enam Jenis Joint",
-    alt: "Rakitan tiga dimensi untuk enam jenis joint: Fixed, Revolute, Cylindrical, Slider, Ball, dan Distance",
-    cadangan: "Pakai Gambar 2.", sesudah: gambar(2),
-    keterangan: "Pilih jenis joint, lalu tarik komponen kuning. Komponen hanya bergerak ke arah yang masih bebas; enam kotak derajat kebebasan menunjukkan arah mana yang tersisa.",
-  },
-  {
-    halaman: M11, nama: "engkol-peluncur", judul: "Model 3D Interaktif — Rakitan Engkol-Peluncur",
-    alt: "Rakitan engkol-peluncur tiga dimensi: dasar beralur, engkol, batang, dan peluncur pada sudut engkol 60°",
-    cadangan: "Pakai Gambar 3 dan Gambar 7.",
-    // Sesudah tabel posisi khusus x(θ) di Bagian 04.
-    sesudah: ["<td>Jarak tempuh peluncur per putaran</td>", "\n  </div>\n"],
-    keterangan: "Ukurannya sama dengan Gambar 7 (r = 25, l = 90, satuan mm). Coba tarik peluncur dari titik mati luar ke titik mati dalam dan baca x: 115 menjadi 65 mm, yaitu langkah 2r = 50 mm. Lalu atur θ = 60° dan cocokkan x = 99,857 mm dengan Persamaan (2).",
-  },
-  {
-    halaman: M11, nama: "kelonggaran", judul: "Model 3D Interaktif — Kelonggaran Poros di dalam Bus",
-    alt: "Poros di dalam bus tiga dimensi yang dipotong seperempat sehingga celah radialnya terlihat",
-    cadangan: "Pakai Gambar 4.", sesudah: gambar(4),
-    keterangan: "Geser diameter poros d dari kelonggaran sampai interferensi dan amati celahnya. Celah digambar lebih besar daripada ukuran sebenarnya agar terlihat; angka c yang tampil tetap nilai sebenarnya, c = (D − d)/2.",
-  },
-  {
-    halaman: M11, nama: "balon-bom", judul: "Model 3D Interaktif — Balloon dan Daftar Komponen",
-    alt: "Rakitan pelat, dua pin, dan boss tiga dimensi dengan balloon bernomor 1 sampai 3",
-    cadangan: "Pakai Gambar 5.", sesudah: gambar(5),
-    keterangan: "Klik balloon, komponen, atau baris daftar: ketiganya memakai nomor yang sama. Urai rakitan untuk melihat bahwa dua pin memakai satu nomor dengan jumlah 2.",
-  },
-  {
-    halaman: M11, nama: "pusat-massa", judul: "Model 3D Interaktif — Pusat Massa Gabungan",
-    alt: "Pelat dan boss tiga dimensi tembus pandang dengan titik pusat massa G₁, G₂, dan G gabungan",
-    cadangan: "Pakai Gambar 6.", sesudah: persamaan(4),
-    keterangan: "Tarik boss di atas pelat atau ubah tingginya. Titik G selalu berada pada garis G₁–G₂ dan lebih dekat ke komponen yang volumenya lebih besar, sesuai Persamaan (4).",
-  },
-  {
-    halaman: M11, nama: "sabuk-puli", judul: "Model 3D Interaktif — Transmisi Sabuk Dua Puli",
-    alt: "Transmisi sabuk tiga dimensi: puli kecil abu-abu, puli besar kuning, dan sabuk karet hitam",
-    cadangan: "Pakai Gambar 6.", sesudah: persamaan(5),
-    keterangan: "Tarik salah satu puli untuk memutarnya: puli besar berputar lebih lambat sebesar rasio i. Ubah D₂ dan C, lalu bandingkan panjang sabuk L dengan Persamaan (5).",
-  },
-  {
-    halaman: M11, id: "engkol-peluncur-urai", nama: "engkol-peluncur", opsi: { awal: "urai" }, judul: "Model 3D Interaktif — Komponen dan Urutan Rakitan",
-    alt: "Rakitan engkol-peluncur tiga dimensi yang terurai menjadi dasar, engkol, batang, dan peluncur",
-    cadangan: "Pakai Gambar 7.", sesudah: gambar(7),
-    keterangan: "Rakitan dibuka terurai supaya keempat Body dan letak lubangnya terlihat. Rapatkan kembali dengan penggeser Urai, lalu cocokkan susunannya dengan langkah 2–4.",
-  },
-  {
-    halaman: M11, nama: "pendorong-kotak", judul: "Model 3D Interaktif — Modul Pendorong Kotak",
-    alt: "Modul pendorong kotak tiga dimensi: puli motor, sabuk, puli engkol, engkol-peluncur, dan konveyor",
-    cadangan: "Pakai gambar di atasnya.", sesudah: ["Modul pendorong: puli motor → sabuk → puli engkol", "</p>\n"],
-    keterangan: "Putar puli atau tarik peluncur dan ikuti geraknya dari motor sampai kotak. Perhatikan pasangan mana yang memakai Revolute dan mana yang memakai Slider sebelum menjawab pertanyaan diskusi.",
-  },
-];
-
-/** Tombol "Lihat 3D" di bawah gambar acuan tugas: hanya huruf, tanpa angka; dimuat setelah diklik. */
-const TUGAS = [
-  { halaman: M11, jangkar: "\n  <!-- Pertanyaan Diskusi -->\n", soal: [["pusat-massa", { varian: "pin" }], ["kelonggaran"], ["pusat-massa"], ["engkol-peluncur"], ["sabuk-puli"]] },
-];
+const DAFTAR = path.join(root, "scripts/model-3d/daftar"), MODEL = [], TUGAS = [];
+for (const f of fs.readdirSync(DAFTAR).filter((n) => n.endsWith(".mjs")).sort()) {
+  const { default: d } = await import(pathToFileURL(path.join(DAFTAR, f)).href);
+  MODEL.push(...(d.model || []).map((m) => ({ halaman: d.halaman, ...m })));
+  if (d.tugas) TUGAS.push({ halaman: d.halaman, jangkar: d.jangkarTugas || "\n  <!-- Pertanyaan Diskusi -->\n", soal: d.tugas });
+}
 
 /** Sampul 3D: hiasan di belakang judul cover tab Modul; roda gigi Tema Premium menjadi cadangannya. */
 const SAMPUL = [
@@ -184,7 +135,7 @@ ${pertama ? GAYA : ""}  <figure class="model-3d" id="model-3d-${id}">
 
 const BLOK_TUGAS = /<!-- TUGAS-3D:BLOK BEGIN v\d+ -->\n[\s\S]*?<!-- TUGAS-3D:BLOK END v\d+ -->\n/g;
 function blokTugas(m) {
-  const daftar = m.soal.map(([nama, opsi]) => [`${nama}.js?v=${versi(nama)}`, { ...opsi, simbol: true }]);
+  const daftar = m.soal.map((x) => x && [`${x[0]}.js?v=${versi(x[0])}`, { ...x[1], simbol: true }]);
   return `<!-- TUGAS-3D:BLOK BEGIN v1 -->
 <style>
 .t3d-tombol{display:block;margin:8px auto 0;min-height:40px;padding:8px 18px;border:1px solid #ffd60a;border-radius:999px;background:transparent;color:#ffd60a;font:600 13px/1.3 inherit;font-family:inherit;cursor:pointer}
@@ -198,7 +149,7 @@ function blokTugas(m) {
 // Gambar acuan tugas dalam bentuk 3D: hanya huruf, tanpa angka mahasiswa; tidak menyentuh isian dan penilaian.
 (function () {
   ${js(daftar)}.forEach(function (d, i) {
-    var g = document.getElementById('gambar-c' + (i + 1)); if (!g) return;
+    var g = d && document.getElementById('gambar-c' + (i + 1)); if (!g) return;
     var b = document.createElement('button'), w = document.createElement('div'), sudah = false;
     b.type = 'button'; b.className = 't3d-tombol'; b.textContent = 'Lihat 3D'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'Lihat 3D gambar acuan Tugas ' + (i + 1));
     w.className = 't3d-wadah'; w.hidden = true; g.after(b, w);
@@ -245,5 +196,5 @@ for (const halaman of new Set([...MODEL, ...SAMPUL, ...TUGAS].map((m) => m.halam
   if (periksa) console.log(`belum: ${halaman}`);
   else fs.writeFileSync(berkas, hasil);
 }
-console.log(`${MODEL.length} model 3D, ${SAMPUL.length} sampul 3D, ${TUGAS.reduce((n, m) => n + m.soal.length, 0)} tombol 3D tugas; ${basi} halaman ${periksa ? "perlu diperbarui" : "diperbarui"}.`);
+console.log(`${MODEL.length} model 3D, ${SAMPUL.length} sampul 3D, ${TUGAS.reduce((n, m) => n + m.soal.filter(Boolean).length, 0)} tombol 3D tugas; ${basi} halaman ${periksa ? "perlu diperbarui" : "diperbarui"}.`);
 if (periksa && basi) process.exit(1);

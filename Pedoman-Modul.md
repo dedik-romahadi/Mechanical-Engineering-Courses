@@ -1093,12 +1093,15 @@ diganti dengan kata dari keluarga yang sama:
 
 ### 6.10 Model 3D interaktif (Three.js)
 
-Percontohan: Pemodelan CAD Modul 11. Tujuh model mendampingi Gambar 2–7 dan Persamaan (4)–(5), satu model di tab Forum, dan tombol "Lihat 3D" di gambar acuan Tugas 1–5. Model melengkapi gambar 2D, tidak menggantikannya: gambar bernomor tetap ada untuk PDF/Word dan perangkat tanpa WebGL.
+Pola lengkap: Pemodelan CAD Modul 5 (satu berkas model per modul) dan Modul 11 (percontohan pertama). Di Modul 11 tujuh model mendampingi Gambar 2–7 dan Persamaan (4)–(5), satu model di tab Forum, dan tombol "Lihat 3D" di gambar acuan Tugas 1–5. Model melengkapi gambar 2D, tidak menggantikannya: gambar bernomor tetap ada untuk PDF/Word dan perangkat tanpa WebGL.
 
 - **Berkas:** `Model-3D/<nama>.js` (model), `Model-3D/mesin.js` (mesin bersama: bahan, cahaya studio, garis ukur, tarik komponen, tombol; model baru cukup memanggil `pasangPeraga(host, opsi, spek)`), `Model-3D/<id>.webp` (gambar diam, dibuat `node scripts/model-3d/gambar-diam.mjs [id]`), `Model-3D/three-<versi>.min.js` (pustaka, lisensi MIT di `LICENSE-three.txt`). Pustaka disimpan di situs, bukan CDN.
-- **Pemasang:** `node scripts/model-3d.mjs` (idempoten, penanda `MODEL-3D:BLOK`, daftar di `MODEL`, boleh beberapa entri per halaman, `id` unik). Jalankan sesudah regenerasi halaman dan **sebelum** `terapkan.py --semua`; `--periksa` dijalankan CI. Setiap kali isi `<nama>.js` berubah, pemasang dijalankan ulang karena versi berkas (termasuk yang diimpornya) ada di halaman.
+- **Pemasang:** `node scripts/model-3d.mjs` (idempoten, penanda `MODEL-3D:BLOK`; daftar per modul di `scripts/model-3d/daftar/<kursus>-NN.mjs`, boleh beberapa entri per halaman, `id` unik). Jalankan sesudah regenerasi halaman dan **sebelum** `terapkan.py --semua`; `--periksa` dijalankan CI. Setiap kali isi `<nama>.js` berubah, pemasang dijalankan ulang karena versi berkas (termasuk yang diimpornya) ada di halaman.
+- **Modul baru:** satu berkas `Model-3D/<kursus>-NN.js` berisi beberapa jenis benda, dipilih lewat `opsi.jenis`; bentuk umum (kotak membulat, benda putar, siku pipa, loft, potongan, garis ukur) diambil dari `Model-3D/benda.js`.
+- **Yang diberi model:** gambar dan tugas yang menampilkan benda nyata. Grafik, rumus, diagram alur, dan tampilan perangkat lunak tetap 2D.
+- **Arti warna:** abu-abu logam = benda, kuning = sketsa, bagian yang dibahas, atau yang bergerak, merah tembus pandang = bahan yang dibuang.
 - **Satu perender:** semua model berbasis `mesin.js` memakai satu konteks WebGL; peramban membatasi jumlahnya. Jangan membuat perender per model.
-- **Tugas:** tombol "Lihat 3D" (daftar `TUGAS`) memakai `opsi.simbol`: hanya huruf, tanpa angka contoh. Dimuat setelah diklik dan tidak menyentuh isian atau penilaian.
+- **Tugas:** tombol "Lihat 3D" (`tugas` di daftar modul) memakai `opsi.simbol`: hanya huruf, tanpa angka contoh. Dimuat setelah diklik dan tidak menyentuh isian atau penilaian.
 - **Tidak boleh menembus:** pada semua posisi penggeser dan tarikan, tidak ada komponen yang memotong komponen lain, kecuali peraga interferensi.
 - **Muat malas:** model dan pustaka (±160 KB terkompresi) baru diunduh saat blok hampir terlihat. Bila gagal, blok menampilkan gambar diam dan menunjuk gambar 2D.
 - **Ukuran:** geometri dan posisi mengikuti gambar kerja modul. Angka yang tampil harus sama dengan tabel dan persamaan di halaman.
@@ -1107,13 +1110,15 @@ Percontohan: Pemodelan CAD Modul 11. Tujuh model mendampingi Gambar 2–7 dan Pe
 
 #### Gambar 2D berbasis foto render
 
-Gambar 1–7, gambar acuan tugas, animasi, dan gambar forum CAD Modul 11 memakai foto render komponen yang sama dengan model 3D.
+Gambar benda, gambar acuan tugas, animasi, dan gambar forum memakai foto render komponen yang sama dengan model 3D (pola: CAD Modul 5 dan 11).
 
 - **Berkas:** `Pemodelan-Computer-Aided-Design/Gambar/Modul-N/<nama>.webp` dan `ukuran.json` (skala px/mm dan letak titik asal). Jangan menggambar ukuran di dalam foto.
-- **Membuat foto (3 langkah, folder kerja di luar repo):** `node scripts/model-3d/ekspor.mjs <kerja>` → `blender -b --factory-startup -t 6 -P scripts/model-3d/render_gambar.py -- <kerja> 0.75` → `python scripts/model-3d/pasang_foto.py <kerja>`. Render memakai CPU.
+- **Membuat foto (3 langkah, folder kerja di luar repo):** `node scripts/model-3d/ekspor.mjs <kerja> <modul>` → `blender -b --factory-startup -t 6 -P scripts/model-3d/render_gambar.py -- <kerja>/<modul> 0.75` → `python scripts/model-3d/pasang_foto.py <kerja>/<modul>`. Daftar foto per modul: `scripts/model-3d/foto/<modul>.mjs`. Render memakai CPU.
+- **Arah kamera** `ISO35` (`scripts/model-3d/kamera.mjs`) sama dengan proyeksi `_iso`/`iso` generator gambar CAD, jadi `Foto(N, nama).di(cx, cy, s)` langsung pas dengan garis ukur yang sudah ada.
+- **Memasang gambar CAD:** `python scripts/cad-modul/pasang_gambar.py N` mengganti gambar, gambar tugas, animasi, dan kanvas forum dari sumbernya tanpa menyentuh teks lain; lalu `model-3d.mjs`, lalu `terapkan.py --semua`.
 - **Garis, huruf, dan ukuran tetap vektor** di atas foto lewat kelas `Foto` (`scripts/cad-modul/foto.py`): `p(x, y, z)` mengubah titik model (mm) menjadi titik gambar, jadi garis ukur selalu tepat pada komponennya.
 - **Label di atas foto** diberi `<rect class="pelat">` tepat sebelum teksnya; `periksa_gambar_chrome.py` memeriksa label muat di pelat dan pelat tidak menutup teks lain.
-- **Animasi:** foto komponen digambar di kanvas; selama foto belum termuat, animasi memakai gambar garis.
+- **Animasi dan forum:** benda yang ukurannya bisa diubah diarsir sebagai logam oleh `scripts/cad-modul/animasi/logam.js` (`_lgPrisma`, `_lgPutar`, `_lgPipa`, `_lgLubang`, `_lgBenda`, `_lgMuat`); disisipkan otomatis bila dipakai. Benda berukuran tetap boleh memakai foto; selama foto belum termuat, animasi memakai gambar garis.
 - **Sumber:** pantulan studio berasal dari `studio_small_01` (Poly Haven, CC0) yang disertakan Blender; bentuk komponen dibuat sendiri.
 
 ### 6.11 Sampul 3D (percontohan)

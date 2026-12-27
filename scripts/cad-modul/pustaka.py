@@ -571,3 +571,13 @@ def koma_katex(html):
         i = akhir
     out.append(_KOMA_SEG.sub(_koma_segmen, html[i:]))
     return "".join(out)
+
+
+def animasi_js(N, dasar=True):
+    """Skrip animasi modul N: dasar.js, logam.js (hanya bila animasi atau forum modul memakainya), lalu modul-N.js."""
+    import pathlib
+    scr = pathlib.Path(__file__).resolve().parent
+    baca = lambda f: (scr / f).read_text(encoding="utf-8")  # noqa: E731
+    js = baca(f"animasi/modul-{N}.js")
+    pakai = "_lg" in js + baca(f"modul_{N}.py")
+    return (baca("animasi/dasar.js") + "\n" if dasar else "") + (baca("animasi/logam.js").strip() + "\n// AKHIR LOGAM KANVAS\n" if pakai else "") + js

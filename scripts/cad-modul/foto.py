@@ -3,8 +3,19 @@
 # dan arah kamera), dibuat scripts/model-3d/render_gambar.py dari geometri Model-3D/*.js yang sama.
 import json
 import pathlib
+import re
+
+from pustaka import TX, t
 
 AKAR = pathlib.Path(__file__).resolve().parents[2] / "Pemodelan-Computer-Aided-Design" / "Gambar"
+
+
+
+def pelat(x, y, s, warna=TX, uk=11, lebar=None, rata="middle"):
+    """Teks di atas pelat gelap, supaya terbaca di atas foto; (x, y) = garis dasar teks, x menurut `rata` (start/middle/end)."""
+    w = lebar or (len(re.sub(r"<[^>]*>", "", s)) * uk * 0.56 + 8)
+    xt = {"start": x + w / 2, "middle": x, "end": x - w / 2}[rata]
+    return f'<rect class="pelat" x="{xt - w / 2:.1f}" y="{y - uk:.1f}" width="{w:.1f}" height="{uk + 4.5:.1f}" rx="3.5" fill="#0a101f"/>' + t(xt, y, s, uk, warna, "middle", "700")
 
 
 class Foto:

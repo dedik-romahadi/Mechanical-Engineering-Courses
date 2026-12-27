@@ -86,7 +86,7 @@ def sumbu3d(cx, cy, s, L=40):
     out = ""
     for v, c, n in [((L, 0, 0), RD, "X"), ((0, L, 0), GN, "Y"), ((0, 0, L), BL, "Z")]:
         p = iso(*v, cx, cy, s)
-        out += _panah(o[0], o[1], p[0], p[1], c, 1.2) + t(p[0] + 4, p[1] - 3, n, 9, c, "start", "700")
+        out += _panah(o[0], o[1], p[0], p[1], c, 1.2) + (t(p[0] - 5, p[1] - 1, n, 9, c, "end", "700") if n == "Y" and L < 25 else t(p[0] + 4, p[1] - 3, n, 9, c, "start", "700"))
     return out
 
 
@@ -382,6 +382,7 @@ def _m4():
 
 # ═══════════════════════════ Modul 5 ═══════════════════════════
 def _m5():
+    from foto import Foto, pelat
     out = []
 
     def geser(bag, teks, dx, dy):
@@ -390,59 +391,40 @@ def _m5():
                       lambda m: f'<text x="{float(m.group(1)) + dx:.1f}" y="{float(m.group(2)) + dy:.1f}"{m.group(3)}>{teks}</text>', bag, count=1)
 
     # T1 balok Pad
-    cx, cy, s = 150, 180, 1.1
-    a, b, h = 120, 80, 60
+    cx, cy, s = 128, 196, 1.85
+    a, b, h = 80, 50, 36
     dasar = [iso(x, y, 0, cx, cy, s) for x, y in [(0, 0), (a, 0), (a, b), (0, b)]]
     atas = [iso(x, y, h, cx, cy, s) for x, y in [(0, 0), (a, 0), (a, b), (0, b)]]
-    body = geser(geser(sumbu3d(cx, cy, s, 50), "X", -2, -2), "Z", 0, 10)  # label sumbu lepas dari rusuk balok
-    for i, j in [(0, 1), (1, 2), (2, 3), (3, 0)]:
-        body += poli([dasar[i], dasar[j], atas[j], atas[i]], "rgba(34,211,238,.10)", "rgba(34,211,238,.6)", 1.1)
-    body += poli(atas, "rgba(34,211,238,.22)", CY, 1.8)
-    body += poli(dasar, "rgba(245,158,11,.14)", AM, 1.4, "5 3")
+    body = Foto(5, "tugas-1").di(cx, cy, s).svg() + sumbu3d(34, 214, s, 13)
+    body += poli(dasar, "none", AM, 1.3, "5 3")
     p = iso(a / 2, -6, 0, cx, cy, s)
-    body += t(p[0] + 4, p[1] + 18, "Sketch XY: a × b", 10, AM, "middle", "600")  # di bawah panah sumbu X
+    body += pelat(p[0] + 26, p[1] + 14, "Sketch XY: a × b", AM, 10)
     p = iso(a, 0, h / 2, cx, cy, s)
     body += t(p[0] + 8, p[1] + 4, "Pad h", 11, CY, "start", "600")
     p = iso(a / 2, 0, 0, cx, cy, s)
     q = iso(a, b / 2, 0, cx, cy, s)
-    body += t(q[0] + 12, q[1] + 4, "b", 11, AM, "start", "600")
+    body += pelat(q[0] + 14, q[1] + 8, "b", AM)
     body += catatan(["Body → Sketch (XY) persegi panjang", "  a × b, fully constrained,", "  sudut di (0, 0)", "Pad: Length h", "baca: Body.Shape.Volume = a·b·h"], 316, 40)
     out.append(gambar_tugas(body, "Tugas 1 — balok Pad a × b × h"))
     # T2 bus Revolution
-    cx, cy, s = 140, 185, 1.15
-    ri, ro, h = 30, 60, 90
-    n = 40
+    cx, cy, s = 140, 185, 2.875
+    ri, ro, h = 12, 24, 36
     body = ""
-    for i in range(n):
-        t0, t1 = i / n * 2 * math.pi, (i + 1) / n * 2 * math.pi
-        body += poli([iso(ro * math.cos(t0), ro * math.sin(t0), 0, cx, cy, s), iso(ro * math.cos(t1), ro * math.sin(t1), 0, cx, cy, s), iso(ro * math.cos(t1), ro * math.sin(t1), h, cx, cy, s), iso(ro * math.cos(t0), ro * math.sin(t0), h, cx, cy, s)], "rgba(34,211,238,.07)", "rgba(34,211,238,.25)", 0.6)
-    body += poli(lingkar3d(0, 0, h, ro, cx, cy, s), "rgba(34,211,238,.2)", CY, 1.4) + poli(lingkar3d(0, 0, h, ri, cx, cy, s), "#0a101f", CY, 1.2)
-    prof = [iso(x, 0, z, cx, cy, s) for x, z in [(ri, 0), (ro, 0), (ro, h), (ri, h)]]
-    body += poli(prof, "rgba(245,158,11,.35)", AM, 2)
-    z0, z1 = iso(0, 0, -10, cx, cy, s), iso(0, 0, h + 34, cx, cy, s)  # ujung sumbu di atas bibir atas bus
+    body += Foto(5, "tugas-2").di(cx, cy, s).svg()
+    z0, z1 = iso(0, 0, -4, cx, cy, s), iso(0, 0, h + 13.6, cx, cy, s)  # ujung sumbu di atas bibir atas bus
     body += f'<line x1="{z0[0]:.1f}" y1="{z0[1]:.1f}" x2="{z1[0]:.1f}" y2="{z1[1]:.1f}" stroke="{RD}" stroke-width="1.2" stroke-dasharray="8 3 2 3"/>' + t(z1[0] + 6, z1[1], "sumbu Z", 9.5, RD, "start")
-    p = iso(ro + 4, 0, h / 2, cx, cy, s)
+    p = iso(ro + 1.6, 0, h / 2, cx, cy, s)
     body += t(p[0] + 10, p[1] - 16, "profil XZ", 10, AM, "start", "600")
     p = iso(ri, 0, 0, cx, cy, s); q = iso(ro, 0, 0, cx, cy, s)
-    body += t(p[0] - 2, p[1] + 16, "rᵢ", 10.5, AM, "middle", "600") + t(q[0] + 18, q[1] + 16, "rₒ", 10.5, AM, "middle", "600")
+    body += pelat(p[0] + 4, p[1] + 14, "rᵢ", AM, 10.5) + t(q[0] + 18, q[1] + 16, "rₒ", 10.5, AM, "middle", "600")
     p = iso(ro, 0, h, cx, cy, s); q = iso(ro, 0, 0, cx, cy, s)
-    body += t((iso(ri, 0, h / 2, cx, cy, s)[0] + iso(ro, 0, h / 2, cx, cy, s)[0]) / 2 - 6, (p[1] + q[1]) / 2 - 4, "h", 11, TX, "middle", "700")
+    body += pelat((iso(ri, 0, h / 2, cx, cy, s)[0] + iso(ro, 0, h / 2, cx, cy, s)[0]) / 2 + 4, (p[1] + q[1]) / 2 + 2, "h")
     body += catatan(["Body → Sketch (XZ): persegi panjang", "  rᵢ…rₒ × h (tidak memotong sumbu)", "Revolution 360° terhadap sumbu Z", "baca: Volume = π(rₒ² − rᵢ²)·h"], 316, 40)
     out.append(gambar_tugas(body, "Tugas 2 — bus berongga dari Revolution"))
     # T3 siku pipa
-    cx, cy, s = 150, 200, 1.3
-    R, r = 90, 14
-    n = 16
-    body = ""
-    for i in range(n):
-        t0 = i / n * math.pi / 2
-        ring = []
-        for k in range(14):
-            ph = k / 14 * 2 * math.pi
-            ring.append(iso(R * math.cos(t0) + r * math.cos(ph) * math.cos(t0), r * math.sin(ph), R * math.sin(t0) + r * math.cos(ph) * math.sin(t0), cx, cy, s))
-        body += poli(ring, "rgba(34,211,238,.10)", "rgba(34,211,238,.4)", 0.8)
-    ujung = [iso(R + r * math.cos(k / 24 * 2 * math.pi), r * math.sin(k / 24 * 2 * math.pi), 0, cx, cy, s) for k in range(24)]
-    body += poli(ujung, "rgba(245,158,11,.35)", AM, 1.8)
+    cx, cy, s = 150, 200, 2.8
+    R, r = 40, 7
+    body = Foto(5, "tugas-3").di(cx, cy, s).svg()
     jalur = [iso(R * math.cos(k / 40 * math.pi / 2), 0, R * math.sin(k / 40 * math.pi / 2), cx, cy, s) for k in range(41)]
     body += f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in jalur)}" fill="none" stroke="{PK}" stroke-width="1.6" stroke-dasharray="6 4"/>'
     o = iso(0, 0, 0, cx, cy, s); e1 = iso(R, 0, 0, cx, cy, s)
@@ -454,47 +436,22 @@ def _m5():
     body += catatan(["Sketch lintasan (XZ): busur ¼", "  lingkaran radius R, pusat (0,0),", "  dari (R,0) ke (0,R)", "Sketch profil (XY): Circle r di (R, 0)", "Additive Pipe", "  (profil sepanjang busur)", "baca: Volume = πr² × (πR/2)"], 330, 40)
     out.append(gambar_tugas(body, "Tugas 3 — siku pipa dari Additive Pipe", h=240))
     # T4 balok berlubang + fillet
-    cx, cy, s = 150, 185, 1.05
-    a, b, h, d, f = 140, 90, 50, 30, 18
-    def kont(z):
-        pts = []
-        for (px, py, sx, sy, a0) in [(f, 0, 1, 1, math.pi * 1.5), (a - f, f, 1, 1, 0), (a - f, b - f, 1, 1, math.pi * 0.5), (f, b - f, 1, 1, math.pi)]:
-            pass
-        # kontur persegi panjang dengan sudut dibulatkan radius f
-        segs = [(a - f, f, -math.pi / 2, 0), (a - f, b - f, 0, math.pi / 2), (f, b - f, math.pi / 2, math.pi), (f, f, math.pi, 1.5 * math.pi)]
-        for (ccx, ccy, a0, a1) in segs:
-            for k in range(7):
-                ang = a0 + (a1 - a0) * k / 6
-                pts.append(iso(ccx + f * math.cos(ang), ccy + f * math.sin(ang), z, cx, cy, s))
-        return pts
-    bawah, atas = kont(0), kont(h)
-    body = geser(geser(sumbu3d(cx, cy, s, 46), "Z", -6, -12), "X", -2, -2)  # label sumbu lepas dari rusuk fillet
-    for i in range(len(bawah)):
-        j = (i + 1) % len(bawah)
-        body += poli([bawah[i], bawah[j], atas[j], atas[i]], "rgba(34,211,238,.08)", "rgba(34,211,238,.45)", 0.7)
-    body += poli(atas, "rgba(34,211,238,.22)", CY, 1.6)
-    body += poli(lingkar3d(a / 2, b / 2, h, d / 2, cx, cy, s), "#0a101f", VI, 1.4)
+    cx, cy, s = 145, 188, 1.5
+    a, b, h, d, f = 100, 60, 30, 22, 14
+    body = Foto(5, "tugas-4").di(cx, cy, s).svg() + sumbu3d(34, 218, s, 15)
     p = iso(a / 2, b / 2, h, cx, cy, s)
     body += f'<line x1="{p[0]:.1f}" y1="{p[1]:.1f}" x2="{p[0] - 40:.1f}" y2="52" stroke="{VI}" stroke-width=".8" stroke-dasharray="3 2"/>' + t(p[0] - 44, 56, "Pocket ⌀d", 10, VI, "end", "600")
     p = iso(a, 0, h / 2, cx, cy, s)
-    body += t(p[0] + 10, p[1] + 20, "Fillet f (rusuk vertikal)", 10, GR, "start", "600")  # di bawah kolom catatan
+    body += t(p[0] + 16, p[1] + 26, "Fillet f (rusuk vertikal)", 10, GR, "start", "600")  # di bawah kolom catatan
     p = iso(a / 2, -4, 0, cx, cy, s)
-    body += t(p[0] + 4, p[1] + 26, "Sketch XY: a × b → Pad h", 10, AM, "middle", "600")  # di bawah panah sumbu X
+    body += pelat(p[0] + 36, p[1] + 18, "Sketch XY: a × b → Pad h", AM, 10)
     body += catatan(["Sketch (XY) a × b → Pad h", "Sketch di muka atas: Circle ⌀d", "  di (a/2, b/2) → Pocket Through all", "Fillet radius f pada 4 rusuk VERTIKAL", "baca: Body.Shape.Volume"], 318, 40)  # pita x 270..330 kosong
     out.append(gambar_tugas(body, "Tugas 4 — balok berlubang dengan fillet rusuk vertikal", h=236))
     # T5 poros bertingkat + chamfer
-    cx, cy, s = 130, 205, 1.0
-    R1, R2, L1, L2, c = 24, 40, 60, 90, 8
-    body = ""
-    for (rr, z0, z1) in [(R1, 0, L1), (R2, L1, L1 + L2 - c)]:
-        for i in range(40):
-            t0, t1 = i / 40 * 2 * math.pi, (i + 1) / 40 * 2 * math.pi
-            body += poli([iso(rr * math.cos(t0), rr * math.sin(t0), z0, cx, cy, s), iso(rr * math.cos(t1), rr * math.sin(t1), z0, cx, cy, s), iso(rr * math.cos(t1), rr * math.sin(t1), z1, cx, cy, s), iso(rr * math.cos(t0), rr * math.sin(t0), z1, cx, cy, s)], "rgba(34,211,238,.07)", "rgba(34,211,238,.25)", 0.6)
-        body += poli(lingkar3d(0, 0, z1, rr, cx, cy, s), "rgba(34,211,238,.18)", CY, 1.2)
-    body += poli(lingkar3d(0, 0, L1 + L2, R2 - c, cx, cy, s), "rgba(34,211,238,.25)", PK, 1.6)
-    prof = [iso(x, 0, z, cx, cy, s) for x, z in [(0, 0), (R1, 0), (R1, L1), (R2, L1), (R2, L1 + L2 - c), (R2 - c, L1 + L2), (0, L1 + L2)]]
-    body += poli(prof, "rgba(245,158,11,.30)", AM, 2)
-    z0, z1 = iso(0, 0, -10, cx, cy, s), iso(0, 0, L1 + L2 + 20, cx, cy, s)
+    cx, cy, s = 130, 205, 2.05
+    R1, R2, L1, L2, c = 12, 18, 30, 45, 4
+    body = Foto(5, "tugas-5").di(cx, cy, s).svg()
+    z0, z1 = iso(0, 0, -4, cx, cy, s), iso(0, 0, L1 + L2 + 9, cx, cy, s)
     body += f'<line x1="{z0[0]:.1f}" y1="{z0[1]:.1f}" x2="{z1[0]:.1f}" y2="{z1[1]:.1f}" stroke="{RD}" stroke-width="1.2" stroke-dasharray="8 3 2 3"/>' + t(z1[0] - 6, z1[1], "sumbu Z", 9.5, RD, "end")
     p = iso(R2 + 2, 0, L1 + L2 - c / 2, cx, cy, s)
     body += t(p[0] + 8, p[1] - 4, "Chamfer c × 45°", 10, PK, "start", "600")

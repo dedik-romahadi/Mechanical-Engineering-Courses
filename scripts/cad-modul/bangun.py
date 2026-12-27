@@ -143,6 +143,7 @@ j = s.index('\n\n<div class="section">', i)
 s = s[:i] + K.TUGAS_HERO + s[j:]
 # gambar acuan tiap kartu tugas (simbolik; angka dimuat per NIM) diganti milik modul ini
 from tugas_gambar import tugas_gambar_html  # noqa: E402
+from pustaka import animasi_js  # noqa: E402
 for k_, g_ in enumerate(tugas_gambar_html(N), 1):
     ganti_re(rf'<div class="tugas-gambar" id="gambar-c{k_}">[\s\S]*?<div class="tugas-gambar-ket">[^<]*</div>\s*</div>', lambda m, g_=g_: g_)
 i = s.index("  <!-- ─── PILIHAN GANDA ─── -->")
@@ -192,7 +193,7 @@ ganti_re(r"const compHardDefs = \[\n.*?\n    \];", lambda m: hd)
 # ── 6. Animasi materi ──
 i = s.index('<script id="cad-modul-1-animations">')
 j = s.index("</script>", i) + len("</script>")
-js = (SCR / "animasi" / "dasar.js").read_text(encoding="utf-8") + "\n" + (SCR / "animasi" / f"modul-{N}.js").read_text(encoding="utf-8")
+js = animasi_js(N)
 s = s[:i] + f'<script id="cad-modul-{N}-animations">\n' + js + "</script>" + s[j:]
 
 # ── 7. Tab Setup FreeCAD dan Setup Python dibuang (hanya Modul 1) ──

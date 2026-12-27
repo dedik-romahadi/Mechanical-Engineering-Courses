@@ -175,13 +175,12 @@ function drawPad(){
     sk=1; for(let i=0;i<3;i++){Ls=panjang(sk); kb=kotak(Ls); ({sk,cx,cy}=_cad5Muat(kb,18,30+14*nJ,W-24,ty-24));}
   }
   _cad5SumbuGaris(ctx,az,el,sk,cx,cy,Ls);
-  const ka=[[0,0,0],[a,0,0],[a,b,0],[0,b,0]], atas=ka.map(p=>[p[0],p[1],h]);
-  // sisi samping
-  [[0,1],[1,2],[2,3],[3,0]].forEach(([i,j])=>_cad5Poli3(ctx,[ka[i],ka[j],atas[j],atas[i]],az,el,sk,cx,cy,'rgba(34,211,238,.10)','rgba(34,211,238,.7)',1.2));
-  _cad5Poli3(ctx,atas,az,el,sk,cx,cy,'rgba(34,211,238,.22)','#22d3ee',1.8);
-  // lubang (pocket) pada muka atas dan bawah
-  const ling=(z)=>{const p=[]; for(let i=0;i<40;i++){const t=i/40*2*Math.PI; p.push([a/2+d/2*Math.cos(t),b/2+d/2*Math.sin(t),z]);} return p;};
-  _cad5Poli3(ctx,ling(h),az,el,sk,cx,cy,'#0a101f','#f59e0b',1.4);
+  const P=_lgProyeksi(az,el,sk,cx,cy), alas=_lgKotak(0,0,a,b);
+  _lgBayang(ctx,P,alas.map(p=>[p[0],p[1],0])); _lgBenda(ctx,P,_lgPrisma(alas,0,h,'baja'));
+  _lgLubang(ctx,P,a/2,b/2,d/2,h);
+  // sketsa: persegi a × b pada bidang XY dan lingkaran Pocket pada muka atas
+  _cad5Poli3(ctx,alas.map(p=>[p[0],p[1],0]),az,el,sk,cx,cy,null,'#f59e0b',1.6);
+  _cad5Poli3(ctx,_lgLingkar(a/2,b/2,d/2).map(p=>[p[0],p[1],h]),az,el,sk,cx,cy,null,'#f59e0b',1.6);
   // label sumbu sesudah balok: X di kanan-bawah ujungnya, Y di kiri-bawah, Z di kanan (semuanya di luar balok)
   _cad5SumbuLabel(ctx,az,el,sk,cx,cy,Ls,[[4,8,'left'],[-4,8,'right'],[5,4,'left']]);
   ctx.fillStyle='rgba(226,232,240,.92)'; ctx.font="11px 'JetBrains Mono',monospace"; ctx.textAlign='left';
@@ -236,16 +235,11 @@ function drawRevolve(){
     sk=1; for(let i=0;i<3;i++){Ls=panjang(sk); kb=kotak(Ls); ({sk,cx,cy}=_cad5Muat(kb,18,30+14*nJ,W-24,ty-24));}
   }
   _cad5SumbuGaris(ctx,az,el,sk,cx,cy,Ls);
-  // profil pada bidang XZ
-  const prof=[[ri,0,0],[ro,0,0],[ro,0,h],[ri,0,h]];
-  const n=Math.max(2,Math.round(phi/6));
-  const rot=(p,t)=>[p[0]*Math.cos(t),p[0]*Math.sin(t),p[2]];
-  for(let i=0;i<n;i++){const t0=i/n*phi*Math.PI/180, t1=(i+1)/n*phi*Math.PI/180;
-    _cad5Poli3(ctx,[rot(prof[1],t0),rot(prof[1],t1),rot(prof[2],t1),rot(prof[2],t0)],az,el,sk,cx,cy,'rgba(34,211,238,.10)','rgba(34,211,238,.35)',0.8);
-    _cad5Poli3(ctx,[rot(prof[2],t0),rot(prof[2],t1),rot(prof[3],t1),rot(prof[3],t0)],az,el,sk,cx,cy,'rgba(34,211,238,.18)','rgba(34,211,238,.35)',0.8);
-  }
-  _cad5Poli3(ctx,prof,az,el,sk,cx,cy,'rgba(245,158,11,.25)','#f59e0b',2);
-  const tEnd=phi*Math.PI/180; _cad5Poli3(ctx,prof.map(p=>rot(p,tEnd)),az,el,sk,cx,cy,'rgba(245,158,11,.15)','#f59e0b',1.4);
+  // profil pada bidang XZ (kuning) menyapu logam sampai sudut phi
+  const prof=[[ri,0],[ro,0],[ro,h],[ri,h]], P=_lgProyeksi(az,el,sk,cx,cy);
+  _lgBayang(ctx,P,Array.from({length:49},(_,i)=>{const t=i/48*phi*Math.PI/180; return [ro*Math.cos(t),ro*Math.sin(t),0];}));
+  _lgBenda(ctx,P,_lgPutar(prof,Math.max(phi,2),'baja'));
+  _cad5Poli3(ctx,prof.map(p=>[p[0],0,p[1]]),az,el,sk,cx,cy,phi<360?null:'rgba(245,158,11,.22)','#f59e0b',2);
   // label sumbu sesudah benda: X di kanan ujungnya, Y di kiri, Z di kanan (semuanya di luar siluet)
   _cad5SumbuLabel(ctx,az,el,sk,cx,cy,Ls,[[5,4,'left'],[-5,4,'right'],[5,4,'left']]);
   ctx.fillStyle='rgba(226,232,240,.92)'; ctx.font="11px 'JetBrains Mono',monospace"; ctx.textAlign='left';
@@ -300,12 +294,12 @@ function drawFillet(){
   const X=x=>ox+x*sk, Y=y=>oy-y*sk;
   // penampang asli (putus)
   ctx.strokeStyle='rgba(148,163,184,.4)'; ctx.setLineDash([5,4]); ctx.lineWidth=1; ctx.strokeRect(X(0),Y(b),a*sk,b*sk); ctx.setLineDash([]);
-  ctx.fillStyle='rgba(34,211,238,.16)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2; ctx.beginPath();
+  {const g=ctx.createLinearGradient(X(0),Y(b),X(a),Y(0)); g.addColorStop(0,'#c3c8cf'); g.addColorStop(.5,'#9aa0a8'); g.addColorStop(1,'#787d85'); ctx.fillStyle=g;} ctx.strokeStyle='#d7dbe0'; ctx.lineWidth=1.4; ctx.beginPath();
   if(mode===0){ctx.moveTo(X(f),Y(0)); ctx.lineTo(X(a-f),Y(0)); ctx.arc(X(a-f),Y(f),f*sk,Math.PI/2,0,true); ctx.lineTo(X(a),Y(b-f)); ctx.arc(X(a-f),Y(b-f),f*sk,0,-Math.PI/2,true); ctx.lineTo(X(f),Y(b)); ctx.arc(X(f),Y(b-f),f*sk,-Math.PI/2,-Math.PI,true); ctx.lineTo(X(0),Y(f)); ctx.arc(X(f),Y(f),f*sk,Math.PI,Math.PI/2,true);}
   else {[[f,0],[a-f,0],[a,f],[a,b-f],[a-f,b],[f,b],[0,b-f],[0,f]].forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));}
   ctx.closePath(); ctx.fill(); ctx.stroke();
   // sudut yang hilang disorot
-  ctx.fillStyle='rgba(239,68,68,.35)';
+  ctx.fillStyle='rgba(239,68,68,.5)';
   // Tiap sudut: pojok → titik singgung di tepi mendatar → busur fillet (seperempat lingkaran yang
   // menghadap pojok) → titik singgung di tepi tegak. Dulu keempat sudut memakai sudut busur yang
   // sama, sehingga hanya sudut kanan bawah yang benar dan sudut lain tergambar sebagai bulatan.
