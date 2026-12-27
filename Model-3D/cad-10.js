@@ -2,7 +2,9 @@
  * Peraga 3D Pemodelan CAD Modul 10: bahu berfillet, pelat berusuk, pelat tiga lubang, kantilever tinggi minimum, substitusi material,
  * profil I dan persegi panjang ber-I sama, serta braket L iteratif. Ukuran mengikuti Gambar 2–7 (mm). opsi.simbol = gambar acuan tugas (hanya huruf).
  */
-import { T, PUTAR, koma, ribuan, ekstrusi, persegi, poligon, kuning, baja, kaca, mesh, ganti, gabung, buangTutup, peraga, pilihan } from './benda.js';
+import { T, PUTAR, koma as komaD, ribuan as ribuanD, ekstrusi, persegi, poligon, kuning, baja, kaca, mesh, ganti, gabung, buangTutup, peraga, pilihan } from './benda.js';
+// nilai yang memang bulat ditulis tanpa desimal nol; hasil pembulatan (mis. 119,0) tetap berdesimal
+const utuh = (v, d) => (Math.abs(v - Math.round(v)) < 1e-6 ? 0 : d), koma = (v, d) => komaD(v, utuh(v, d)), ribuan = (v, d = 0) => ribuanD(v, utuh(v, d));
 
 const mm = (v) => `${Math.round(v)} mm`, singkat = (v, d = 1) => koma(v, d).replace(/,0+$/, ''), setengah = (v) => `${singkat(v)} mm`, MPa = (v) => `${koma(v, 1)} MPa`, gram = (v) => `${ribuan(v, 1)} g`;
 const newton = (v) => `${ribuan(v, 0)} N`, mm4 = (v) => `${ribuan(v, 0)} mm⁴`, RHO = 7.85e-3, E = 210000, IZIN = 125;

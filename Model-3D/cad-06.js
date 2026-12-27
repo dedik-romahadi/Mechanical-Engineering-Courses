@@ -4,8 +4,10 @@
  * Ukuran mengikuti Gambar 1–7 (mm). opsi.simbol = gambar acuan tugas (hanya huruf).
  */
 import {
-  T, RAD, PUTAR, koma, ribuan, ekstrusi, persegi, poligon, kuning, baja, kaca, bola, putaran, mesh, ganti, gabung, buangTutup, jalur, peraga, pilihan,
+  T, RAD, PUTAR, koma as komaD, ribuan as ribuanD, ekstrusi, persegi, poligon, kuning, baja, kaca, bola, putaran, mesh, ganti, gabung, buangTutup, jalur, peraga, pilihan,
 } from './benda.js';
+// nilai yang memang bulat ditulis tanpa desimal nol; hasil pembulatan (mis. 119,0) tetap berdesimal
+const utuh = (v, d) => (Math.abs(v - Math.round(v)) < 1e-6 ? 0 : d), koma = (v, d) => komaD(v, utuh(v, d)), ribuan = (v, d = 0) => ribuanD(v, utuh(v, d));
 
 const mm = (v) => `${Math.round(v)} mm`, der = (v) => `${Math.round(v)}°`, mm2 = (v, d = 0) => `${ribuan(v, d)} mm²`, X1 = new T.Vector3(1, 0, 0), Y1 = new T.Vector3(0, 1, 0), Z1 = new T.Vector3(0, 0, 1);
 /** Profil di bidang XZ yang di-Pad sejauh b searah +Y. */

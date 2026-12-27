@@ -3,8 +3,10 @@
  * pelat dengan boss dan Clone berskala, serta braket flens praktik. Ukuran mengikuti Gambar 2–7 (mm). opsi.simbol = gambar acuan tugas (hanya huruf).
  */
 import {
-  T, RAD, PUTAR, koma, ribuan, ekstrusi, persegi, poligon, cakram, kuning, baja, bajaPutar, kaca, mesh, ganti, gabung, bidangBanyak, loft, silinder, jalur, peraga, pilihan,
+  T, RAD, PUTAR, koma as komaD, ribuan as ribuanD, ekstrusi, persegi, poligon, cakram, kuning, baja, bajaPutar, kaca, mesh, ganti, gabung, bidangBanyak, loft, silinder, jalur, peraga, pilihan,
 } from './benda.js';
+// nilai yang memang bulat ditulis tanpa desimal nol; hasil pembulatan (mis. 119,0) tetap berdesimal
+const utuh = (v, d) => (Math.abs(v - Math.round(v)) < 1e-6 ? 0 : d), koma = (v, d) => komaD(v, utuh(v, d)), ribuan = (v, d = 0) => ribuanD(v, utuh(v, d));
 
 const mm = (v) => `${Math.round(v)} mm`, mm3 = (v, d = 1) => `${ribuan(v, d)} mm³`, massa = (v) => `${ribuan(v * 7.85e-3, 1)} g`, setengah = (v) => `${koma(v, 1).replace(',0', '')} mm`;
 const X1 = new T.Vector3(1, 0, 0);
@@ -160,7 +162,7 @@ function blok(host, opsi, simbol) {
   const d = (v) => koma(v, 1).replace(',0', '');
   return peraga(host, opsi, {
     aria: 'Peraga 3D pelat dengan boss induk dan Draft Clone berskala k', p: simbol ? { a: 140, b: 80, t: 12, dB: 24, hB: 20, k: 1.4, u: 0 } : { a: 80, b: 45, t: 6, dB: 14, hB: 10, k: 1.5, u: 0 }, lantai: 0, simbolDiam: true,
-    geseran: simbol ? [] : [{ n: 'k', label: 'Scale k', min: 0.5, max: 2, langkah: 0.05, teks: (v) => koma(v, 2).replace(/,?0+$/, '') }, { n: 'dB', label: 'Boss ⌀', min: 8, max: 16, langkah: 1, teks: mm }, { n: 'hB', label: 'Tinggi Boss', min: 5, max: 16, langkah: 1, teks: mm }, { n: 'u', label: 'Angkat Blok', min: 0, max: 30, langkah: 1, teks: mm }],
+    geseran: simbol ? [] : [{ n: 'k', label: 'Scale k', min: 0.5, max: 2, langkah: 0.05, teks: (v) => koma(v, 2).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '') }, { n: 'dB', label: 'Boss ⌀', min: 8, max: 16, langkah: 1, teks: mm }, { n: 'hB', label: 'Tinggi Boss', min: 5, max: 16, langkah: 1, teks: mm }, { n: 'u', label: 'Angkat Blok', min: 0, max: 30, langkah: 1, teks: mm }],
     benda: [
       { id: 'pelat', nama: 'Body Pelat', info: (p) => `${p.a} × ${p.b} × ${p.t} mm`, mesh: [pelat] },
       { id: 'boss', nama: 'Body Boss (Induk)', info: (p) => `⌀${d(p.dB)} × ${d(p.hB)} mm di (a/4, b/2, t)`, mesh: [boss], dof: ['u'], pose: (p, pos) => pos.set(p.a / 4, p.b / 2, p.t + p.u) },
@@ -170,7 +172,7 @@ function blok(host, opsi, simbol) {
     arah: { iso: [0.6, -1, 0.8] }, batas: () => (simbol ? { min: [-8, -18, 0], max: [156, 84, 46] } : { min: [-6, -14, 0], max: [92, 48, 44] }), batasTetap: true,
     garis(p, G) { for (const [x, h] of [[p.a / 4, p.hB], [3 * p.a / 4, p.k * p.hB]]) { if (p.u > 1) G.putus([x, p.b / 2, p.t], [x, p.b / 2, p.t + p.u + h + 4], 'a', 14); if (p.u > 1) lingkaran(G, x, p.b / 2, p.t + 0.2, (x < p.a / 2 ? 1 : p.k) * p.dB / 2, 'u', true); } },
     ukuran: (p) => [[[0, 0, 0], [p.a, 0, 0], [0, -9, 0], simbol ? 'a' : `a = ${p.a}`, { dy: 12 }], [[p.a, 0, 0], [p.a, p.b, 0], [9, 0, 0], simbol ? 'b' : `b = ${p.b}`, { dx: simbol ? 12 : 20, dy: 8 }], [[0, 0, 0], [0, 0, p.t], [-6, 0, 0], simbol ? 't' : `t = ${p.t}`, { dx: simbol ? -10 : -22 }]],
-    label: (p) => [{ t: 'Boss Induk', k: 'u', p: [p.a / 4, p.b / 2, p.t + p.u + p.hB], dy: -24 }, { t: simbol ? 'Clone Skala k' : `Clone k = ${koma(p.k, 2).replace(/,?0+$/, '')}`, p: [3 * p.a / 4, p.b / 2, p.t + p.u + p.k * p.hB], dy: -24 }],
+    label: (p) => [{ t: 'Boss Induk', k: 'u', p: [p.a / 4, p.b / 2, p.t + p.u + p.hB], dy: -24 }, { t: simbol ? 'Clone Skala k' : `Clone k = ${koma(p.k, 2).replace(/(,\d*?)0+$/, '$1').replace(/,$/, '')}`, p: [3 * p.a / 4, p.b / 2, p.t + p.u + p.k * p.hB], dy: -24 }],
     nilai: (p) => [['V Boss', mm3(VB(p))], ['V Clone = k³·V Boss', mm3(p.k ** 3 * VB(p))], ['V Union', mm3(VP(p) + VB(p) * (1 + p.k ** 3))]],
     ket: simbol ? `Boss kuning dibuat sekali; Clone memakai geometri yang sama dengan Scale k ke tiga arah. ${HURUF}`
       : 'Geser k menjadi 2: ukuran Clone dua kali lipat, tetapi volumenya delapan kali. Ubah ⌀ atau tinggi boss kuning dan Clone langsung ikut karena mengikuti objek asalnya.',
