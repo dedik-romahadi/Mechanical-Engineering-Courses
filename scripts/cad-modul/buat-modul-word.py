@@ -790,6 +790,8 @@ def bangun(n, tmpdir):
         for el in B["el"]:
             tag = el.tag if isinstance(el.tag, str) else ""
             kelas = el.get("class", "") or ""
+            if "model-3d" in kelas:
+                continue  # model 3D interaktif (scripts/model-3d.mjs) hanya untuk layar dan bukan gambar bernomor
             if tag == "figure":
                 svg = M["svgs"][n_gambar] if n_gambar < len(M["svgs"]) else None
                 n_gambar += 1
