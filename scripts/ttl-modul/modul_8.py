@@ -124,7 +124,7 @@ def gambar4():
     dy = 34
     b += Foto(8, "rentengan").di(x0, ytop + 1, dy / 29.2).svg() + t(x0, ytop - 21, "lengan menara (0 V)", 10, AX)
     for i in range(N_PIRING):
-        idx = N_PIRING - 1 - i
+        idx = i                                                   # piring 1 di lengan menara, piring terakhir memegang konduktor (Persamaan 3)
         y = ytop + dy * (i + 0.66)
         b += t(x0 + 36, y + 4, f"piring {idx + 1}: {ind(V_ISO[idx] / sum(V_ISO) * V_FASA_150, 2)} kV ({ind(V_ISO[idx] / sum(V_ISO) * 100, 1)} %)", 10, TX, "start", "600")
     b += t(x0 + 36, ytop + dy * N_PIRING + 25, f"konduktor 150 kV ({ind(V_FASA_150, 1)} kV fasa)", 10, "#f59e0b", "start", "600")
@@ -353,7 +353,7 @@ def materi():
     isi += anim_panel(1, "amber", r"Distribusi Tegangan pada Rentengan Isolator \(V_{m+1} = (1+k)V_m + k\sum V_j\)", "cvIsolator",
                       [("sl_is_n", "v_is_n", "Jumlah piring n", 3, 12, 1, 5, "5"), ("sl_is_k", "v_is_k", "Rasio kapasitansi k", 0.02, 0.3, 0.01, 0.11, "0.11"), ("sl_is_v", "v_is_v", "Tegangan saluran (kV)", 70, 500, 5, 150, "150")],
                       "btnIsolator", "toggleIsolator", "isolatorInfo",
-                      "<strong>📊 Cara Membaca Animasi 1:</strong> Kiri: rentengan dari lengan menara (atas) ke konduktor (bawah), warna makin merah makin terbebani; kanan: tegangan tiap piring dengan piring 1 terdekat konduktor (merah) dan garis rata-rata hijau.<br>Amati: (1) <strong style=\"color:var(--amber)\">Menaikkan k memperburuk ketidakrataan</strong>: piring bawah menanggung makin banyak. (2) Menambah piring menurunkan efisiensi rentengan bila k tetap. (3) k → 0 (cincin perata) membuat semua batang sama. Soal C5, C6, dan C13.")
+                      "<strong>📊 Cara Membaca Animasi 1:</strong> Kiri: rentengan dari lengan menara (atas) ke konduktor (bawah), warna makin merah makin terbebani; kanan: tegangan tiap piring; piring 1 terdekat lengan menara dan piring terakhir terdekat konduktor (merah) dan garis rata-rata hijau.<br>Amati: (1) <strong style=\"color:var(--amber)\">Menaikkan k memperburuk ketidakrataan</strong>: piring bawah menanggung makin banyak. (2) Menambah piring menurunkan efisiensi rentengan bila k tetap. (3) k → 0 (cincin perata) membuat semua batang sama. Soal C5, C6, dan C13.")
     m += bagian(3, "m-isolator", "Menara, Kawat Tanah,<br>dan Isolator",
                 "Menara menahan konduktor di ketinggian yang aman, kawat tanah melindunginya dari petir, dan rentengan isolator memisahkan tegangan ratusan kilovolt dari baja yang ditanahkan. Isolator tampak sederhana tetapi menyimpan persoalan medan listrik yang rapi: tegangannya tidak terbagi rata, seperti dirumuskan Persamaan (3) dan diperlihatkan Gambar 4.",
                 isi, "MENARA DAN ISOLATOR")
@@ -382,7 +382,7 @@ def materi():
     isi += anim_panel(2, "green", r"Andongan, Gaya Tarik, Suhu, dan Jarak Bebas \(S = wL^2/8T\)", "cvAndongan",
                       [("sl_an_l", "v_an_l", "Gawang L (m)", 100, 800, 10, 350, "350"), ("sl_an_w", "v_an_w", "Berat konduktor w (N/m)", 3, 30, 0.5, 9, "9.0"), ("sl_an_t", "v_an_t", "Gaya tarik T pada 30 °C (kN)", 5, 80, 0.5, 25, "25.0"), ("sl_an_h", "v_an_h", "Tinggi titik gantung H (m)", 15, 70, 1, 30, "30"), ("sl_an_suhu", "v_an_suhu", "Suhu konduktor (°C)", 10, 90, 1, 30, "30")],
                       "btnAndongan", "toggleAndongan", "andonganInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Konduktor kuning menggantung antara dua menara; garis biru andongan S, garis hijau jarak bebas ke tanah (merah bila di bawah 8 m). Suhu di atas 30 °C menurunkan tarikan (pendekatan 0,4 kN/°C) dan menambah andongan.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan gawang melipatempatkan andongan</strong>. (2) Menaikkan suhu ke 75–90 °C (arus penuh) memakan jarak bebas 1–2 m. (3) Menaikkan T memperkecil S tetapi dibatasi kekuatan konduktor dan menara. Soal C7 dan C15.")
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Konduktor kuning menggantung antara dua menara; garis biru andongan S, garis hijau jarak bebas ke tanah (merah bila di bawah 8 m). Suhu di atas 30 °C menurunkan tarikan (pendekatan 4 kN tiap 45 °C, sesuai tabel) dan menambah andongan.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan gawang melipatempatkan andongan</strong>. (2) Menaikkan suhu ke 75–90 °C (arus penuh) memakan jarak bebas 1–2 m. (3) Menaikkan T memperkecil S tetapi dibatasi kekuatan konduktor dan menara. Soal C7 dan C15.")
     m += bagian(4, "m-andongan", "Andongan, Gaya Tarik,<br>dan Jarak Bebas",
                 "Konduktor yang digantung antara dua menara melengkung di bawah beratnya sendiri; seberapa jauh ia melengkung menentukan tinggi menara, jarak bebas ke tanah, dan gaya yang harus ditahan menara serta klem. Persamaan (4) memberi hubungan andongan–gaya tarik dengan pendekatan parabola, dan Gambar 5 memperlihatkan bagaimana suhu mengubahnya.",
                 isi, "ANDONGAN")

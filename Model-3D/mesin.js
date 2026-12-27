@@ -314,7 +314,7 @@ export function pasangPeraga(host, opsi, spek) {
   Object.assign(lampu.shadow.camera, { left: -jangkau, right: jangkau, top: jangkau, bottom: -jangkau, near: 1, far: jangkau * 3.2 });
   adegan.add(lampu, lampu.target);
   const lantai = alas(jangkau * 24); lantai.position.set(pusat.x, pusat.y, dasar - 0.3); lantai.receiveShadow = true; adegan.add(lantai);
-  adegan.fog = new T.Fog(0x141416, 1, 2);                // hanya lantai yang memudar ke latar, supaya tepinya tidak terlihat sebagai garis
+  adegan.fog = { isFog: true, name: '', color: new T.Color(0x141416), near: 1, far: 2 };   // T.Fog tidak ada di berkas three ringkas; hanya lantai yang memudar ke latar, supaya tepinya tidak terlihat sebagai garis
 
   /* Benda: bahan disalin per benda supaya sorotan tidak menular */
   const benda = spek.benda.map((b) => {

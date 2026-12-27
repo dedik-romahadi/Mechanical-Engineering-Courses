@@ -91,17 +91,17 @@ function drawIsolator(){
   _lgAsli(ctx,()=>{const g=ctx.createLinearGradient(0,yTop-4,0,yTop+4); g.addColorStop(0,'#dfe2e6'); g.addColorStop(1,'#6f747b'); ctx.fillStyle=g; ctx.fillRect(x0-40,yTop-4,80,8); ctx.strokeStyle='#8c9198'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x0,yTop+4); ctx.lineTo(x0,yTop+tinggi); ctx.stroke();});
   _t8Kawat(ctx,[[x0-24,yTop+tinggi+2],[x0+24,yTop+tinggi+2]],6);
   for(let i=0;i<n;i++){
-    const y=yTop+dy*(i+0.5), idx=n-1-i, rel=volt[idx]/vmax, q=rel*rel*(0.8+0.2*fase*rel);      // makin merah = makin terbebani
+    const y=yTop+dy*(i+0.5), idx=i, rel=volt[idx]/vmax, q=rel*rel*(0.8+0.2*fase*rel);      // makin merah = makin terbebani
     _t8Piring(ctx,x0,y-80*kp,kp,[196+34*q,194-126*q,188-130*q]);
     _t8Teks(ctx,'piring '+(idx+1)+': '+_t8N(volt[idx],2)+' kV ('+_t8N(volt[idx]/Vfasa*100,1)+' %)',x0+40,y+4,'#e2e8f0',_T8_T10);
   }
   _t8Teks(ctx,'konduktor '+VL+' kV'+(s?'':' (fasa '+_t8N(Vfasa,1)+' kV)'),x0+(s?40:34),yTop+tinggi+(s?10:14),'rgba(255,179,0,.95)',_T8_F10);
   // batang distribusi di kanan (ponsel: di bawah)
   const bx=s?14:Math.max(x0+290,W*0.52), bw2=W-bx-14, by=s?372:58, bh=(s?H-26:H-26)-by, wb=bw2/n*0.7, d=bw2/n<34?0:1;
-  if(s){_t8Teks(ctx,'Tegangan tiap piring (kV)',14,by-48,'rgba(148,163,184,.85)',_T8_T10); _t8Teks(ctx,'piring 1 = terdekat konduktor',14,by-34,'rgba(148,163,184,.85)',_T8_F10);}
-  else _t8Teks(ctx,(W<760?'kV':'Tegangan')+' tiap piring'+(W<760?'':' (kV)')+' · piring 1 = terdekat konduktor',W<760?W-8:bx+bw2/2,16,'rgba(148,163,184,.85)',W<760?_T8_T10:_T8_T11,W<760?'right':'center');
+  if(s){_t8Teks(ctx,'Tegangan tiap piring (kV)',14,by-48,'rgba(148,163,184,.85)',_T8_T10); _t8Teks(ctx,'piring 1 = terdekat menara',14,by-34,'rgba(148,163,184,.85)',_T8_F10);}
+  else _t8Teks(ctx,(W<760?'kV':'Tegangan')+' tiap piring'+(W<760?'':' (kV)')+' · piring 1 = terdekat menara',W<760?W-8:bx+bw2/2,16,'rgba(148,163,184,.85)',W<760?_T8_T10:_T8_T11,W<760?'right':'center');
   const yr=by+bh-Vfasa/n/vmax*bh;
-  for(let i=0;i<n;i++){const idx=n-1-i, hh=volt[idx]/vmax*bh, x=bx+bw2/n*(i+0.5)-wb/2; ctx.fillStyle=idx===n-1?'rgba(239,68,68,.85)':'rgba(0,229,255,.8)'; ctx.fillRect(x,by+bh-hh,wb,hh);
+  for(let i=0;i<n;i++){const idx=i, hh=volt[idx]/vmax*bh, x=bx+bw2/n*(i+0.5)-wb/2; ctx.fillStyle=idx===n-1?'rgba(239,68,68,.85)':'rgba(0,229,255,.8)'; ctx.fillRect(x,by+bh-hh,wb,hh);
     const yt=by+bh-hh-4; _t8Teks(ctx,_t8N(volt[idx],d),x+wb/2,Math.abs(yt-3-yr)<9?yr-5:yt,'#e2e8f0',_T8_F10,'center'); _t8Teks(ctx,'#'+(idx+1),x+wb/2,by+bh+13,'rgba(148,163,184,.85)',_T8_F10,'center');}
   _ttlGaris(ctx,bx,yr,bx+bw2,yr,'rgba(0,224,158,.9)',1.4,[5,4]);
   const xl=s?14:bx+bw2/2-72, yl=by-(s?20:26); _ttlGaris(ctx,xl,yl-4,xl+22,yl-4,'rgba(0,224,158,.9)',1.4,[5,4]); _t8Teks(ctx,'rata-rata '+_t8N(Vfasa/n,2)+' kV',xl+28,yl,'rgba(0,224,158,.95)');
@@ -117,8 +117,8 @@ function drawAndongan(){
   const k=_t8Kanvas('cvAndongan',300); if(!k) return; const {ctx,W,H,s}=k;
   const L=_ttlNilai('sl_an_l',350), w=_ttlNilai('sl_an_w',9), T=_ttlNilai('sl_an_t',25), Hm=_ttlNilai('sl_an_h',30), Tk=_ttlNilai('sl_an_suhu',30);
   _ttlTulis('v_an_l',_t8N(L)); _ttlTulis('v_an_w',_t8N(w,1)); _ttlTulis('v_an_t',_t8N(T,1)); _ttlTulis('v_an_h',_t8N(Hm)); _ttlTulis('v_an_suhu',_t8N(Tk));
-  // pendekatan: tarik turun ±0,4 kN per °C di atas 30 °C (pemuaian), tidak kurang dari 30 % T
-  const Tef=Math.max(T*0.3,T-0.4*(Tk-30));
+  // pendekatan: tarik turun 4 kN dari 30 ke 75 °C (25 → 21 kN, sama dengan tabel dan Gambar 5), tidak kurang dari 30 % T
+  const Tef=Math.max(T*0.3,T-4/45*(Tk-30));
   const S=w*L*L/(8*Tef*1000), bebas=Hm-S;
   const padL=s?30:46,padR=padL,padT=s?44:30,padB=24,plotW=W-padL-padR,plotH=H-padT-padB;
   const skY=plotH/Math.max(Hm+10.7,Math.min(S,Hm)+10.7);
