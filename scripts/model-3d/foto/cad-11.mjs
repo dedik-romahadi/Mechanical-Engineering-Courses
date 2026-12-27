@@ -1,0 +1,36 @@
+/** Foto render Gambar 1-7, gambar acuan tugas, animasi, dan forum Pemodelan CAD Modul 11 (lihat ekspor.mjs). */
+import { ISO, ATAS, DEPAN } from "../kamera.mjs";
+
+export default {
+  keluaran: "Pemodelan-Computer-Aided-Design/Gambar/Modul-11",
+  foto: {
+    "langkah-pelat": { model: "balon-bom", opsi: {}, aksi: "a.p.urai=62", ambil: ".", arah: ISO, px: 620, lantai: 1, tepi: 12, hanya: '^pelat$', rasio: 1.2 },
+    "langkah-urai": { model: "balon-bom", opsi: {}, aksi: "a.p.urai=62", ambil: ".", arah: ISO, px: 620, lantai: 1, tepi: 12, rasio: 1.2 },
+    "bom": { model: "balon-bom", opsi: {}, aksi: "", ambil: ".", arah: ISO, px: 1300, lantai: 1, tepi: 14, rasio: 1.87 },
+    "joint-0": { model: "joint-rakitan", opsi: {}, aksi: "a.p.joint=0;", ambil: ".", arah: ISO, px: 640, lantai: 1, tepi: 12, rasio: 1.2 },
+    "joint-1": { model: "joint-rakitan", opsi: {}, aksi: "a.p.joint=1;a.p.rv=-35", ambil: ".", arah: ISO, px: 640, lantai: 1, tepi: 12, rasio: 1.2 },
+    "joint-2": { model: "joint-rakitan", opsi: {}, aksi: "a.p.joint=2;", ambil: ".", arah: ISO, px: 640, lantai: 1, tepi: 12, rasio: 1.2 },
+    "joint-3": { model: "joint-rakitan", opsi: {}, aksi: "a.p.joint=3;", ambil: ".", arah: ISO, px: 640, lantai: 1, tepi: 12, rasio: 1.2 },
+    "joint-4": { model: "joint-rakitan", opsi: {}, aksi: "a.p.joint=4;", ambil: ".", arah: ISO, px: 640, lantai: 1, tepi: 12, rasio: 1.2 },
+    "joint-5": { model: "joint-rakitan", opsi: {}, aksi: "a.p.joint=5;a.p.da=0", ambil: ".", arah: ISO, px: 640, lantai: 1, tepi: 12, rasio: 1.2 },
+    "engkol-atas": { model: "engkol-peluncur", opsi: {}, aksi: "", ambil: ".", arah: ATAS, px: 1400, lantai: 1, tepi: 24 },
+    "bagian-dasar": { model: "engkol-peluncur", opsi: {}, aksi: "a.sudutKe(0)", ambil: "^dasar$", arah: ATAS, px: 1000, lantai: 0, tepi: 1 },
+    "bagian-engkol": { model: "engkol-peluncur", opsi: {}, aksi: "a.sudutKe(0)", ambil: "^engkol$", arah: ATAS, px: 500, lantai: 0, tepi: 1 },
+    "bagian-batang": { model: "engkol-peluncur", opsi: {}, aksi: "a.sudutKe(0)", ambil: "^batang$", arah: ATAS, px: 900, lantai: 0, tepi: 1 },
+    "bagian-peluncur": { model: "engkol-peluncur", opsi: {}, aksi: "a.sudutKe(0)", ambil: "^peluncur$", arah: ATAS, px: 420, lantai: 0, tepi: 1 },
+    "bus-longgar": { model: "kelonggaran", opsi: {}, aksi: "a.p.potong=0;a.p.d=24.94", ambil: ".", arah: DEPAN, px: 760, lantai: 0, tepi: 1 },
+    "bus-sesak": { model: "kelonggaran", opsi: {}, aksi: "a.p.potong=0;a.p.d=25.06", ambil: "^(utuh|poros)$", arah: DEPAN, px: 760, lantai: 0, tepi: 1 },
+    "bus-saja": { model: "kelonggaran", opsi: {}, aksi: "a.p.potong=0", ambil: "^utuh$", arah: DEPAN, px: 700, lantai: 0, tepi: 1 },
+    "poros-muka": { model: "kelonggaran", opsi: {}, aksi: "a.p.potong=0;a.p.d=25", ambil: "^poros$", arah: DEPAN, px: 520, lantai: 0, tepi: 1 },
+    "pelat-boss": { model: "pusat-massa", opsi: {}, aksi: "", ambil: "^(pelat|boss)$", arah: DEPAN, px: 1000, lantai: 2, tepi: 20 },
+    "massa-pelat-atas": { model: "pusat-massa", opsi: {}, aksi: "", ambil: "^pelat$", arah: ATAS, px: 800, lantai: 0, tepi: 1 },
+    "massa-pelat-depan": { model: "pusat-massa", opsi: {}, aksi: "", ambil: "^pelat$", arah: DEPAN, px: 800, lantai: 0, tepi: 1 },
+    "massa-boss-atas": { model: "pusat-massa", opsi: {}, aksi: "", ambil: "^boss$", arah: ATAS, px: 300, lantai: 0, tepi: 1 },
+    "massa-boss-depan": { model: "pusat-massa", opsi: {}, aksi: "", ambil: "^boss$", arah: DEPAN, px: 360, lantai: 0, tepi: 1 },
+    "pelat-pin": { model: "pusat-massa", opsi: {varian: "pin"}, aksi: "", ambil: "^(pelat|boss)$", arah: ISO, px: 900, lantai: 1, tepi: 30 },
+    "sabuk": { model: "sabuk-puli", opsi: {}, aksi: "", ambil: ".", arah: ATAS, px: 1300, lantai: 1, tepi: 26 },
+    "puli-1": { model: "sabuk-puli", opsi: {}, aksi: "a.p.th=0", ambil: "^p1$", arah: ATAS, px: 420, lantai: 0, tepi: 1 },
+    "puli-2": { model: "sabuk-puli", opsi: {}, aksi: "a.p.th=0", ambil: "^p2$", arah: ATAS, px: 700, lantai: 0, tepi: 1 },
+    "pendorong": { model: "pendorong-kotak", opsi: {}, aksi: "a.p.th=308", ambil: ".", arah: DEPAN, px: 1500, lantai: 0, tepi: 2 },
+  },
+};
