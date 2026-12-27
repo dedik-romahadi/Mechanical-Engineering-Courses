@@ -3918,7 +3918,7 @@ function _akFader(ctx,cx,cy,s,d){
           <label>Pilih aplikasi (semua dimodelkan PD orde 4):</label>
           <select id="m7slAppN" onchange="window.m7SetAppN(this.value)" style="padding:8px 14px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-size:13px;cursor:pointer;border:1px solid rgba(168,85,247,.4);background:rgba(168,85,247,.10);color:#a855f7;width:100%;max-width:520px;margin-top:6px;">
             <option value="simply">📐 Balok Simply Supported: EI·y'''' = w (deflection sinusoidal mode)</option>
-            <option value="cantilever">🏗️ Balok Cantilever: EI·y'''' = 0, ujung kanan free</option>
+            <option value="cantilever">🏗️ Balok Cantilever: EI·y'''' = 0, gaya P di ujung bebas</option>
             <option value="plate">🪟 Vibrasi Pelat Persegi: orde 4 di 2D (∇⁴u)</option>
             <option value="buckling">📏 Euler Buckling Column: y'''' + (P/EI)·y'' = 0</option>
             <option value="taperedB">🪜 Balok Tirus EI(x) = E·I₀·x²: Euler-Cauchy orde 4</option>
@@ -14576,14 +14576,14 @@ function _createForumParticleBurst(event) {
   const M7_APPS = {
     simply:     { label: 'Balok Simply Supported: y(x) = sin(πx/L) (mode 1)',
                   shape: x => Math.sin(Math.PI*x), color: '#0ea5e9', icon: 'simply' },
-    cantilever: { label: 'Cantilever: w(x) = (qL⁴/24EI)(1−x/L)²(2+x/L)·x²/L²',
-                  shape: x => (1-x)*(1-x)*(2+x)*x*x*0.6, color: '#00e09e', icon: 'cantilever' },
+    cantilever: { label: 'Cantilever, Gaya P di Ujung: w(x) = (PL³/6EI)·(x/L)²·(3 − x/L)',
+                  shape: x => x*x*(3-x)/2, color: '#00e09e', icon: 'cantilever' },   // dinormalkan: 1 di ujung bebas
     plate:      { label: 'Vibrasi Pelat 2D: u = sin(πx/a)·sin(πy/b)',
                   shape: x => Math.sin(Math.PI*x), color: '#ff6bb3', icon: 'plate' },
     buckling:   { label: 'Euler Buckling: y = sin(πx/L) [P<sub>critical</sub> = π²EI/L²]',
                   shape: x => Math.sin(Math.PI*x), color: '#ffb300', icon: 'buckling' },
-    taperedB:   { label: 'Balok Tirus EI(x)=EI₀x²: solusi Euler-Cauchy orde 4',
-                  shape: x => Math.pow(x, 2.5) - x*x, color: '#a855f7', icon: 'tapered' }
+    taperedB:   { label: 'Balok Tirus EI(x) = EI₀x²: y = x·ln x − x + 1',
+                  shape: x => x > 0 ? x*Math.log(x) - x + 1 : 1, color: '#a855f7', icon: 'tapered' }   // jepit di x = 1, gaya di ujung tipis
   };
 
   window.m7SetAppN = function(key){
@@ -14603,17 +14603,17 @@ function _createForumParticleBurst(event) {
 
     m7AppN.t += 0.012;
     const t = m7AppN.t;
-    const amp = Math.sin(t * 1.5) * 0.7;
+    const amp = obj.icon === 'cantilever' ? -0.35*(1 - Math.cos(t * 1.5)) : Math.sin(t * 1.5) * 0.7;   // kantilever: selalu searah gaya P (ke bawah)
 
     // ── LEFT: structural visualization ──
     if (obj.icon === 'simply'){
       const s = Math.min(1.7, splitX/235), cx = splitX/2, cy = H/2, P = _akP(cx, cy, s, 14, 13);
       [-86, 86].forEach(x => _akTumpuan(ctx, P, x, -7));
-      _akBalok(ctx, P, -94, 94, u => { const x = (u*188 - 8)/172; return 24*amp*Math.sin(Math.PI*Math.max(-0.05, Math.min(1.05, x))); }, () => 14, 'kuning');
+      _akBalok(ctx, P, -94, 94, u => { const x = (u*188 - 8)/172; return -24*amp*Math.sin(Math.PI*Math.max(-0.05, Math.min(1.05, x))); }, () => 14, 'kuning');
     } else if (obj.icon === 'cantilever'){
       const s = Math.min(1.7, splitX/235), cx = splitX/2, cy = H/2, P = _akP(cx, cy, s, 14, 13);
-      _akJepit(ctx, P, -80); _akBalok(ctx, P, -80, 88, u => 30*amp*obj.shape(u), () => 13, 'kuning');
-      const q = P([85, 0, 7 - 30*amp*obj.shape(1)]); _akPanah(ctx, [q[0], q[1] - 40*s], [q[0], q[1] - 2*s], '#e0483e', 2.6);
+      _akJepit(ctx, P, -80); _akBalok(ctx, P, -80, 88, u => -30*amp*obj.shape(u), () => 13, 'kuning');
+      const q = P([85, 0, 7 + 30*amp*obj.shape(1)]); _akPanah(ctx, [q[0], q[1] - 40*s], [q[0], q[1] - 2*s], '#e0483e', 2.6);
     } else if (obj.icon === 'plate'){
       const s = Math.min(1.35, splitX/215);
       _akPelat(ctx, splitX/2, H/2 + 4, s, amp);
@@ -14622,7 +14622,7 @@ function _createForumParticleBurst(event) {
       _akKolom(ctx, splitX/2, H/2 + 8, s, amp*24);
     } else if (obj.icon === 'tapered'){
       const s = Math.min(1.7, splitX/235), cx = splitX/2, cy = H/2, P = _akP(cx, cy, s, 14, 13);
-      _akJepit(ctx, P, 88); _akBalok(ctx, P, -86, 72, u => 18*amp*obj.shape(u), u => 7 + 34*u*u, 'kuning');
+      _akJepit(ctx, P, 88); _akBalok(ctx, P, -86, 72, u => -18*amp*obj.shape(u), u => 7 + 34*u*u, 'kuning');
     }
 
     // ── RIGHT: mode shape y(x) ──
@@ -14658,7 +14658,7 @@ function _createForumParticleBurst(event) {
     ctx.fillText('y(x)', sx0 - 35, sy0 + 12);
 
     ctx.fillStyle = obj.color; ctx.font = 'bold 11px JetBrains Mono, monospace';
-    ctx.fillText(obj.label, sx0 + 6, sy0 + 14);
+    if (ctx.measureText(obj.label).width < sx1 - sx0 - 12) ctx.fillText(obj.label, sx0 + 6, sy0 + 14);   // ponsel: cukup di baris keterangan
 
     const infoEl = document.getElementById('m7AppNInfo');
     if (infoEl){

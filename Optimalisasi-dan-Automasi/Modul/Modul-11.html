@@ -2496,9 +2496,9 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
 <!-- ─── SUBNAV (only visible when Modul tab is active) ─── -->
 <div id="modulSubnav" class="subnav-bar show">
   <a href="#m-persamaan">Mengapa Monitoring</a>
-  <a href="#m-solusi">Sensor &amp; DAQ</a>
-  <a href="#m-dmf">ISO 10816 Zones</a>
-  <a href="#m-resonashi">Threshold &amp; Hysteresis</a>
+  <a href="#m-solusi">ISO 10816 Zones</a>
+  <a href="#m-dmf">Hysteresis</a>
+  <a href="#m-resonashi">Sensor &amp; DAQ</a>
   <a href="#m-analogi">Analogi</a>
   <a href="#m-isolasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
@@ -2636,7 +2636,7 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
     <div class="card">
       <div class="card-icon">🔍</div>
       <h3>Transparan &amp; Auditable</h3>
-      <p>Setiap keputusan alert bisa dijelaskan: "<em>karena rms = 8.2 mm/s &gt; threshold 7.1 mm/s, status = DANGER</em>". Auditor ISO/API hanya butuh review tabel rule. Bandingkan ML black-box (random forest, neural network) yang butuh SHAP/LIME untuk explainability. Untuk industri regulated (nuclear, aviation, medical), rule-based wajib karena <strong style="color:var(--cyan)">root-cause traceability</strong> 100% tanpa ambiguitas.</p>
+      <p>Setiap keputusan alert bisa dijelaskan: "<em>karena rms = 5.2 mm/s &gt; threshold 4.5 mm/s, status = DANGER</em>". Auditor ISO/API hanya butuh review tabel rule. Bandingkan ML black-box (random forest, neural network) yang butuh SHAP/LIME untuk explainability. Untuk industri regulated (nuclear, aviation, medical), rule-based wajib karena <strong style="color:var(--cyan)">root-cause traceability</strong> 100% tanpa ambiguitas.</p>
       <div class="formula">\(\text{IF condition THEN action}\)</div>
     </div>
     <div class="card">
@@ -2654,7 +2654,7 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
     <div class="card">
       <div class="card-icon">📜</div>
       <h3>Compliance-Ready (ISO/API)</h3>
-      <p>Standar industri sudah <em>menetapkan</em> threshold:<br>• <strong>ISO 10816-3</strong>: vibrasi 4 zona (A: good ≤ 1.4 mm/s, B: acceptable, C: unsatisfactory, D: danger ≥ 7.1 mm/s) untuk mesin 15–300 kW.<br>• <strong>API 670</strong>: turbomachinery vibrasi alert 6.4 mm/s, danger 12.7 mm/s.<br>• <strong>ISO 13373-3</strong>: bearing severity (kurtosis, crest factor) thresholds. Compliance audit hanya butuh tunjukkan implementation match standard.</p>
+      <p>Standar industri sudah <em>menetapkan</em> threshold:<br>• <strong>ISO 10816-3</strong>: vibrasi 4 zona (A: good ≤ 1.4 mm/s, B: acceptable, C: unsatisfactory, D: danger &gt; 4.5 mm/s) untuk mesin 15–300 kW di pondasi rigid.<br>• <strong>API 670</strong>: turbomachinery vibrasi alert 6.4 mm/s, danger 12.7 mm/s.<br>• <strong>ISO 13373-3</strong>: bearing severity (kurtosis, crest factor) thresholds. Compliance audit hanya butuh tunjukkan implementation match standard.</p>
       <div class="formula">\(\text{ISO 10816-3 zone A} | B | C | D\)</div>
     </div>
   </div>
@@ -2718,12 +2718,12 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
 
   <div class="formula-block reveal">
     <div class="label">Enam Konsep Inti Threshold &amp; Zone Classification</div>
-    Threshold absolut  \(\cdot\) ISO \(10816-3\) Zona \(A/B/C/D \cdot\) Class I–IV (mesin)  \(\cdot\) Rigid vs Flexible foundation  \(\cdot\) RMS velocity \(10 \text{ Hz}\;\text{--}\;1\) kHz  \(\cdot\) Multi-feature threshold (RMS \(+\) peak \(+\) kurtosis)
+    Threshold absolut  \(\cdot\) ISO \(10816-3\) Zona \(A/B/C/D \cdot\) Group 1 &amp; 2 (kelompok mesin)  \(\cdot\) Rigid vs Flexible foundation  \(\cdot\) RMS velocity \(10 \text{ Hz}\;\text{--}\;1\) kHz  \(\cdot\) Multi-feature threshold (RMS \(+\) peak \(+\) kurtosis)
   <span class="formula-number">(2)</span></div>
 <!-- PERSAMAAN-STATIS:2:START -->
   <div class="tip-box reveal rumus-jelas">
     <strong>📐 Persamaan (2)</strong> — Enam gagasan penetapan ambang dan zona: batas mutlak, pembagian zona menurut ISO 10816-3, penggolongan mesin, pengaruh jenis pondasi, pita pengukuran yang dipakai, dan penggabungan beberapa fitur sekaligus.
-    <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(\text{Threshold}\)</span><span>Nilai ambang pemicu peringatan</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(\text{Zona A/B/C/D}\)</span><span>Penggolongan kondisi dari baru sampai berbahaya</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(\text{Class I--IV}\)</span><span>Penggolongan mesin menurut ukuran dan daya</span></span><span class="anim-var nw3"><span class="rumus-notasi">\(\text{RMS velocity}\)</span><span>Kecepatan getaran efektif pada pita 10 Hz sampai 1 kHz</span></span></div>
+    <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(\text{Threshold}\)</span><span>Nilai ambang pemicu peringatan</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(\text{Zona A/B/C/D}\)</span><span>Penggolongan kondisi dari baru sampai berbahaya</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(\text{Group 1, 2}\)</span><span>Penggolongan mesin menurut daya</span></span><span class="anim-var nw3"><span class="rumus-notasi">\(\text{RMS velocity}\)</span><span>Kecepatan getaran efektif pada pita 10 Hz sampai 1 kHz</span></span></div>
   </div>
 <!-- PERSAMAAN-STATIS:2:END -->
 
@@ -2742,14 +2742,14 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
     </div>
     <div class="card">
       <div class="card-icon">🔧</div>
-      <h3>Class I–IV (Group Mesin)</h3>
-      <p>Threshold ISO 10816-3 berbeda per kelas: <em>Class I</em> (small &lt; 15 kW: motor pump kecil), <em>Class II</em> (medium 15–75 kW: blower, kompresor kecil), <em>Class III</em> (large machines on rigid foundations: turbin uap), <em>Class IV</em> (large machines on flexible foundations: paper machine, large compressor). Mesin yang sama bisa "OK" di Class IV (toleransi besar) tetapi "DANGER" di Class I (toleransi ketat). <strong style="color:var(--cyan)">Selalu cek kelas mesin sebelum pilih threshold</strong>.</p>
-      <div class="formula">\(\text{Class } I (\text{small}) \to IV (\text{large flex})\)</div>
+      <h3>Group 1 dan Group 2 (Kelompok Mesin)</h3>
+      <p>ISO 10816-3 membagi mesin menurut daya: <em>Group 2</em> (menengah, 15–300 kW: pompa, blower, kompresor) dan <em>Group 1</em> (besar, di atas 300 kW sampai 50 MW). Pada pondasi rigid, batas A/B, B/C, dan C/D adalah 1.4 / 2.8 / 4.5 mm/s untuk Group 2 dan 2.3 / 4.5 / 7.1 mm/s untuk Group 1. Jadi RMS 4.0 mm/s termasuk Zone C pada pompa 50 kW, tetapi Zone B pada motor 3 MW. <strong style="color:var(--cyan)">Selalu cek kelompok mesin sebelum pilih threshold</strong>. Class I–IV adalah penggolongan ISO 10816-1 dengan batas yang berbeda, jangan dicampur dengan tabel ini.</p>
+      <div class="formula">Group 2: 15–300 kW<br>Group 1: &gt; 300 kW</div>
     </div>
     <div class="card">
       <div class="card-icon">🏗️</div>
       <h3>Rigid vs Flexible Foundation</h3>
-      <p>Foundation = pondasi mesin. <strong>Rigid</strong> (concrete masif, baseplate steel tebal): vibrasi yang ditransmit kecil → threshold lebih ketat. <strong>Flexible</strong> (skid mounting, isolator karet, struktural baja): foundation menyerap vibrasi → threshold lebih longgar. ISO 10816 punya tabel terpisah untuk keduanya. <em>Rule of thumb</em>: kalau natural frequency foundation &gt; 25% frequency mesin, considered rigid; kalau di bawah, flexible.</p>
+      <p>Foundation = pondasi mesin. <strong>Rigid</strong> (concrete masif, baseplate steel tebal): vibrasi yang ditransmit kecil → threshold lebih ketat. <strong>Flexible</strong> (skid mounting, isolator karet, struktural baja): foundation menyerap vibrasi → threshold lebih longgar. ISO 10816 punya tabel terpisah untuk keduanya. <em>Rule of thumb</em>: kalau natural frequency terendah mesin beserta pondasinya minimal 25% di atas frekuensi eksitasi utama (biasanya putaran mesin), considered rigid; selain itu flexible.</p>
       <div class="formula">\(f_{n,\text{found}} \text{ vs } f_{\text{machine}}\)</div>
     </div>
     <div class="card">
@@ -2779,7 +2779,7 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
   </div>
 
   <div class="info-box reveal">
-    <strong>Contoh Konkret, Pump Sentrifugal 50 kW (Class II, rigid):</strong><br>
+    <strong>Contoh Konkret, Pump Sentrifugal 50 kW (Group 2, rigid):</strong><br>
     Pump baru commissioning: RMS velocity di bearing housing = 0.9 mm/s → <strong>Zone A (Good)</strong>. Setelah 6 bulan operasi, RMS naik perlahan ke 2.1 mm/s → <strong>Zone B (Acceptable)</strong>, masih OK tetapi perlu plan inspection. Setelah 8 bulan: 3.4 mm/s → <strong>Zone C (Unsatisfactory)</strong>, lalu schedule preventive maintenance dalam 2 minggu. Bulan ke-9, suddenly jump ke 5.2 mm/s → <strong>Zone D (Danger)</strong>, silakan shutdown immediately. Investigasi ketemu bearing inner race spalling. Tanpa rule-based ISO 10816, mungkin baru ketahuan saat catastrophic failure.
   </div>
 
@@ -2807,15 +2807,15 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
           <input type="range" id="sl_rs" min="0" max="15" step="0.1" value="2.5">
         </div>
         <div class="ctrl-group">
-          <label>Machine Class (1=small … 4=large) — <span class="ctrl-val" id="v_zs">2</span></label>
-          <input type="range" id="sl_zs" min="1" max="4" step="1" value="2">
+          <label>Kelompok Mesin dan Pondasi — <span class="ctrl-val" id="v_zs">Group 2, Rigid</span></label>
+          <input type="range" id="sl_zs" min="1" max="4" step="1" value="1">
         </div>
         <button class="btn-anim" id="btnSweep" onclick="toggleSweep()">⏸ PAUSE</button>
       </div>
       <div id="sweepInfo" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
       <div class="tip-box" style="margin-top:16px">
-        <strong>📊 Cara Membaca:</strong> Y-axis = RMS velocity (mm/s) dengan zone bands warna (A hijau, B cyan, C amber, D pink). Trace = simulasi RMS yang berkembang sepanjang waktu. Indicator ke kanan = current zone. Counter di top = jumlah hari di tiap zone.<br>
-        <strong>Coba:</strong> (1) RMS = 1.0 → Zone A (Good), no alert. (2) RMS = 2.5 → Zone B (Acceptable), warning email. (3) RMS = 4.0 → Zone C (Unsatisfactory), schedule maintenance. (4) RMS = 6.0 → Zone D (Danger), shutdown. (5) Slope tinggi → cepat naik zone, simulasi degradasi cepat. Pelajaran: <strong>monitoring trend</strong> selain absolute value.
+        <strong>📊 Cara Membaca:</strong> Pita mendatar = RMS velocity (mm/s) yang dibagi menjadi empat zona: A hijau, B kuning, C oranye, D merah. Angka tepat di bawah pita = batas zona ISO 10816-3 untuk kelompok mesin dan pondasi yang dipilih. Penunjuk segitiga = RMS mesin; baris di bawahnya menuliskan zona dan tindakannya.<br>
+        <strong>Coba</strong> (Group 2, rigid): (1) RMS = 1.0 → Zone A (Good), no alert. (2) RMS = 2.5 → Zone B (Acceptable), warning email. (3) RMS = 4.0 → Zone C (Unsatisfactory), schedule maintenance. (4) RMS = 6.0 → Zone D (Danger), shutdown. (5) Kembali ke RMS = 4.0, lalu geser kelompok mesin ke Group 1, rigid → menjadi Zone B, karena batasnya 2.3 / 4.5 / 7.1. Pelajaran: <strong>tentukan kelompok mesin dan jenis pondasi dulu</strong>, baru baca zonanya.
       </div>
     </div>
   </div>
@@ -2900,7 +2900,7 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
 
   <div class="info-box reveal">
     <strong>Contoh Konkret, Hysteresis Mencegah Chattering:</strong><br>
-    Mesin dengan RMS = 2.79 mm/s (di sekitar \(T_{\text{warn}}\) = 2.8). Tanpa hysteresis: noise ±0.05 mm/s membuat status flicker Zone A ↔ B setiap 100 ms, yakni 600 alert/menit, operator gila. Dengan hysteresis (\(T_{\text{warn}}\)_on = 2.8, \(T_{\text{warn}}\)_off = 2.6): status pindah ke "warning" hanya jika RMS &gt; 2.8, dan kembali ke "normal" hanya jika RMS turun &lt; 2.6. Margin 0.2 mm/s &gt;&gt; noise 0.05 → tidak ada chattering. Hasil: alert hanya pada transition genuine, bukan noise.
+    Mesin dengan RMS = 2.79 mm/s (di sekitar \(T_{\text{alert}}\) = 2.8). Tanpa hysteresis: noise ±0.05 mm/s membuat status flicker Zone B ↔ C setiap 100 ms, yakni 600 alert/menit, operator gila. Dengan hysteresis (\(T_{\text{on}}\) = 2.8, \(T_{\text{off}}\) = 2.6): status pindah ke "alert" hanya jika RMS &gt; 2.8, dan kembali ke "warning" hanya jika RMS turun &lt; 2.6. Margin 0.2 mm/s &gt;&gt; noise 0.05 → tidak ada chattering. Hasil: alert hanya pada transition genuine, bukan noise.
   </div>
 
   <div class="tip-box reveal">
@@ -3249,7 +3249,7 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 2 �
 np.random.<span class="fn">seed</span>(<span class="nm">42</span>)
 
 <span class="cm"># ═══════════════════════════════════════════════════════════════════</span>
-<span class="cm"># SCENARIO: Pump sentrifugal 50 kW (Class II, rigid foundation)</span>
+<span class="cm"># SCENARIO: Pump sentrifugal 50 kW (Group 2, rigid foundation)</span>
 <span class="cm">#   Pakai ISO 10816-3 Group 2 thresholds:</span>
 <span class="cm">#     A (Good)        : RMS ≤ 1.4 mm/s</span>
 <span class="cm">#     B (Acceptable)  : 1.4 < RMS ≤ 2.8 mm/s</span>
@@ -4385,7 +4385,7 @@ import pandas as pd
   <div class="hero-content">
     <div class="hero-eyebrow"><div class="pulse-dot"></div>Forum Diskusi · Pertemuan 12 · Sensor &amp; ISO 10816</div>
     <h1 class="hero-title" style="font-size:clamp(36px,5vw,60px)">Setup Monitoring Hot Strip Mill —<br><em>Sensor Selection &amp; ISO 10816 di PT Krakatau Steel</em></h1>
-    <p class="hero-sub">Studi kasus <strong>PT Krakatau Steel, Hot Strip Mill (HSM) Cilegon</strong>: pabrik baja terbesar di Indonesia. Hot Strip Mill memproduksi 2.4 juta ton/tahun coil baja, dengan 6 main bearing positions di rolling stand kritis. Tim reliability harus install sistem online vibration monitoring greenfield: <em>pilih sensor, set sampling rate, definisikan threshold ISO 10816, configure hysteresis</em> sebelum production go-live. Diskusi: tantangan <strong>sensor selection</strong> (IEPE accelerometer vs MEMS), <strong>sampling rate Nyquist</strong> sesuai frekuensi mesin (mill stand 1500 RPM = 25 Hz fundamental), <strong>ISO 10816 group classification</strong> (Group 3 large rigid foundation atau Group 2?), dan <strong>hysteresis margin tuning</strong> di environment industrial yang noisy. Tier alarm escalation, FSM, dan ANSI/ISA 18.2 alarm management dibahas terpisah di Forum Pertemuan 13.</p>
+    <p class="hero-sub">Studi kasus <strong>PT Krakatau Steel, Hot Strip Mill (HSM) Cilegon</strong>: pabrik baja terbesar di Indonesia. Hot Strip Mill memproduksi 2.4 juta ton/tahun coil baja, dengan 6 main bearing positions di rolling stand kritis. Tim reliability harus install sistem online vibration monitoring greenfield: <em>pilih sensor, set sampling rate, definisikan threshold ISO 10816, configure hysteresis</em> sebelum production go-live. Diskusi: tantangan <strong>sensor selection</strong> (IEPE accelerometer vs MEMS), <strong>sampling rate Nyquist</strong> sesuai frekuensi mesin (mill stand 1500 RPM = 25 Hz fundamental), <strong>ISO 10816 group classification</strong> (Group 1 atau Group 2, rigid atau flexible?), dan <strong>hysteresis margin tuning</strong> di environment industrial yang noisy. Tier alarm escalation, FSM, dan ANSI/ISA 18.2 alarm management dibahas terpisah di Forum Pertemuan 13.</p>
   </div>
 </div>
 
@@ -4408,7 +4408,7 @@ import pandas as pd
       <div style="background:rgba(14,165,233,.05);border:1px solid rgba(14,165,233,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)">Anggaran: Rp 500 juta/24 sensor</div>
       <div style="background:rgba(0,224,158,.05);border:1px solid rgba(0,224,158,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)">Target: 24/7 monitoring + alert</div>
     </div>
-    <p style="margin-top:14px;font-size:14px;color:var(--muted)">Setup awal: <strong>install 24 sensor</strong> dengan budget ~Rp 20 juta/sensor (termasuk wiring + DAQ). <strong>Sampling rate 5 kHz</strong> (cover 2 kHz signal dengan margin Nyquist). <strong>ISO 10816-3 Group 3 (large machines on rigid foundation)</strong>: A ≤ 1.8 mm/s, B ≤ 4.5 mm/s, C ≤ 7.1 mm/s, D &gt; 7.1 mm/s. <strong>Hysteresis margin 0.3 mm/s</strong> (margin = 2× std noise lab measurement). Pertanyaan kritis untuk diskusi: (a) <em>Sensor selection</em>, IEPE (Rp 15jt/sensor, accuracy ±2%) vs MEMS (Rp 200K/sensor, accuracy ±5%), lalu pilih mana untuk environment harsh + budget terbatas? (b) <em>Sampling rate</em>, apakah 5 kHz cukup, atau perlu lebih tinggi untuk capture bearing fault frequency (BPFO ~120 Hz, harmonic sampai 1 kHz)? (c) <em>ISO 10816 zone classification</em>, Group 2 (15–300 kW) atau Group 3 (50 MW)? Mill motor 3 MW di "borderline", bagaimana decide? (d) <em>Hysteresis tuning</em>, margin 0.3 mm/s aman dari noise harian, tetapi miss subtle degradation. Trade-off vs persistence timer (P13)?</p>
+    <p style="margin-top:14px;font-size:14px;color:var(--muted)">Setup awal: <strong>install 24 sensor</strong> dengan budget ~Rp 20 juta/sensor (termasuk wiring + DAQ). <strong>Sampling rate 5 kHz</strong> (cover 2 kHz signal dengan margin Nyquist). <strong>ISO 10816-3 Group 1 (mesin besar di atas 300 kW, rigid foundation)</strong>: A ≤ 2.3 mm/s, B ≤ 4.5 mm/s, C ≤ 7.1 mm/s, D &gt; 7.1 mm/s. <strong>Hysteresis margin 0.3 mm/s</strong> (margin = 2× std noise lab measurement). Pertanyaan kritis untuk diskusi: (a) <em>Sensor selection</em>, IEPE (Rp 15jt/sensor, accuracy ±2%) vs MEMS (Rp 200K/sensor, accuracy ±5%), lalu pilih mana untuk environment harsh + budget terbatas? (b) <em>Sampling rate</em>, apakah 5 kHz cukup, atau perlu lebih tinggi untuk capture bearing fault frequency (BPFO ~120 Hz, harmonic sampai 1 kHz)? (c) <em>ISO 10816 zone classification</em>, Group 1 (di atas 300 kW sampai 50 MW) atau Group 2 (15–300 kW)? Untuk mill motor 3 MW, apa dasar memilihnya? (d) <em>Hysteresis tuning</em>, margin 0.3 mm/s aman dari noise harian, tetapi miss subtle degradation. Trade-off vs persistence timer (P13)?</p>
   </div>
 
   <!-- Canvas Animasi Forum -->
@@ -4439,7 +4439,7 @@ import pandas as pd
           <div class="poll-q">QUICK CHECK — Strategi sensor selection paling tepat untuk kasus ini?</div>
           <div class="poll-opts" id="fp1">
             <div class="p-opt" onclick="voteForum(1,this,0)"><div class="p-circle"></div>Pilih MEMS semua (24 × Rp 200K = Rp 5 jt), hemat budget besar untuk feature lain</div>
-            <div class="p-opt" onclick="voteForum(1,this,1)"><div class="p-circle"></div><span class="opsi-teks"><strong>IEPE untuk semua 24 sensor</strong>. Alasan: (a) Mill bearing fault frequency BPFO/BPFI bisa sampai 1–2 kHz (harmonic), MEMS DC–1 kHz miss high freq. (b) Environment harsh (60°C, debu, EMI dari motor 3 MW) butuh sensor robust + shielded, IEPE industrial-grade designed untuk ini. (c) Accuracy ±2% vs ±5% = beda krusial untuk classify ISO 10816 zone yang punya boundary 1.4/2.8/4.5 mm/s. (d) Lifetime IEPE 15+ tahun vs MEMS 2–5 tahun, TCO IEPE lebih rendah. Budget tepat fit Rp 20 jt/sensor</span></div>
+            <div class="p-opt" onclick="voteForum(1,this,1)"><div class="p-circle"></div><span class="opsi-teks"><strong>IEPE untuk semua 24 sensor</strong>. Alasan: (a) Mill bearing fault frequency BPFO/BPFI bisa sampai 1–2 kHz (harmonic), MEMS DC–1 kHz miss high freq. (b) Environment harsh (60°C, debu, EMI dari motor 3 MW) butuh sensor robust + shielded, IEPE industrial-grade designed untuk ini. (c) Accuracy ±2% vs ±5% = beda krusial untuk classify ISO 10816 zone yang punya boundary 2.3/4.5/7.1 mm/s. (d) Lifetime IEPE 15+ tahun vs MEMS 2–5 tahun, TCO IEPE lebih rendah. Budget tepat fit Rp 20 jt/sensor</span></div>
             <div class="p-opt" onclick="voteForum(1,this,2)"><div class="p-circle"></div>Hybrid: IEPE 6 sensor (1 per stand) + MEMS 18 sensor (3 per stand), coverage maksimal</div>
             <div class="p-opt" onclick="voteForum(1,this,3)"><div class="p-circle"></div>Pakai vibration meter portable (manual round), tidak online, tetapi murah</div>
           </div>
@@ -4494,7 +4494,7 @@ import pandas as pd
     </div>
     <div class="fq-body">
       <div class="fq-inner">
-        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Lab measurement noise std 0.15 mm/s baseline (sensor IEPE + EMI dari motor 3 MW + vibrasi background dari mill stand sebelahnya). Untuk transition Zone B → C dengan T = 4.5 mm/s (ISO 10816 Group 3): margin terlalu kecil = chattering saat sinyal di sekitar 4.5 ± noise. Margin terlalu besar = miss subtle degradation, response lambat. Pertanyaan: bagaimana set hysteresis margin yang ideal?</p>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Lab measurement noise std 0.15 mm/s baseline (sensor IEPE + EMI dari motor 3 MW + vibrasi background dari mill stand sebelahnya). Untuk transition Zone B → C dengan T = 4.5 mm/s (ISO 10816-3 Group 1, rigid): margin terlalu kecil = chattering saat sinyal di sekitar 4.5 ± noise. Margin terlalu besar = miss subtle degradation, response lambat. Pertanyaan: bagaimana set hysteresis margin yang ideal?</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(0,224,158,.07);border:1px solid rgba(0,224,158,.18);color:var(--green);padding:6px 12px;border-radius:8px;">Noise std: 0.15 mm/s</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(0,224,158,.07);border:1px solid rgba(0,224,158,.18);color:var(--green);padding:6px 12px;border-radius:8px;">Threshold: 4.5 mm/s (B→C)</span>
@@ -6895,29 +6895,29 @@ function drawSweep(){
   bg.addColorStop(0,'#050a16'); bg.addColorStop(1,'#0a1424');
   ctx.fillStyle = bg; ctx.fillRect(0,0,W,H);
 
-  // Read sliders: vibration RMS (mm/s) & machine class (1..4)
+  // Read sliders: vibration RMS (mm/s) & kelompok mesin (1..4)
   const rms = parseFloat(document.getElementById('sl_rs').value);
   const cls = Math.round(parseFloat(document.getElementById('sl_zs').value));
 
-  // ISO 10816 zone boundaries (mm/s) per machine class (Class I..IV)
-  // Format: [A/B, B/C, C/D]
+  // Batas zona ISO 10816-3 (mm/s): Group 2 = 15-300 kW, Group 1 = di atas 300 kW sampai 50 MW
+  // Format: [nama, A/B, B/C, C/D]
   const zones = {
-    1: [0.71, 1.80, 4.50],   // small <15 kW
-    2: [1.12, 2.80, 7.10],   // medium 15-75 kW rigid
-    3: [1.80, 4.50, 11.20],  // large 300 kW rigid
-    4: [2.80, 7.10, 18.00]   // very large flexible
+    1: ['Group 2, Rigid', 1.4, 2.8, 4.5],
+    2: ['Group 2, Flexible', 2.3, 4.5, 7.1],
+    3: ['Group 1, Rigid', 2.3, 4.5, 7.1],
+    4: ['Group 1, Flexible', 3.5, 7.1, 11.0]
   };
-  const b = zones[cls] || zones[2];
-  const xMax = 15;
+  const [nama, ...b] = zones[cls] || zones[1];
+  const xMax = 15, sempit = W < 560;
 
-  const padL = 60, padR = 28, padT = 30, padB = 70;
+  const padL = sempit ? 16 : 60, padR = sempit ? 18 : 28, padT = 30, padB = 70;
   const wPx = W - padL - padR;
   const barY = padT + 30, barH = 70;
   const PX = (v) => padL + (Math.min(v,xMax)/xMax)*wPx;
 
   // Title
   ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px JetBrains Mono';
-  ctx.fillText('ISO 10816  ·  Machine Class '+cls+'  ·  Velocity RMS (mm/s)', padL, padT-8);
+  ctx.fillText(sempit ? nama+'  ·  RMS (mm/s)' : 'ISO 10816-3  ·  '+nama+'  ·  Velocity RMS (mm/s)', padL, padT-8);
 
   // Zone color bands
   const colors = ['rgba(34,197,94,.85)','rgba(251,191,36,.85)','rgba(249,115,22,.85)','rgba(239,68,68,.85)'];
@@ -6929,12 +6929,12 @@ function drawSweep(){
     ctx.fillRect(x0, barY, x1-x0, barH);
     ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 1; ctx.strokeRect(x0, barY, x1-x0, barH);
     ctx.fillStyle = '#0b1220'; ctx.font = 'bold 11px JetBrains Mono';
-    if (x1-x0 > 64) ctx.fillText(labels[i], x0+8, barY+barH/2+4);
+    if (x1-x0 > ctx.measureText(labels[i]).width+16) ctx.fillText(labels[i], x0+8, barY+barH/2+4);
     else ctx.fillText(labels[i].split(' ')[0], x0+6, barY+barH/2+4);
     // boundary value labels (under bar)
     if (i < 3){
-      ctx.fillStyle = '#94a3b8'; ctx.font = '10px JetBrains Mono';
-      ctx.fillText(b[i].toFixed(2), x1-14, barY+barH+14);
+      ctx.fillStyle = '#94a3b8'; ctx.font = (sempit ? 9 : 10)+'px JetBrains Mono';
+      ctx.fillText(b[i].toFixed(1), x1-ctx.measureText(b[i].toFixed(1)).width/2, barY+barH+14);
     }
   }
   // axis ticks
@@ -6946,9 +6946,9 @@ function drawSweep(){
 
   // Determine current zone
   let zIdx = 0;
-  if (rms >= b[2]) zIdx = 3;
-  else if (rms >= b[1]) zIdx = 2;
-  else if (rms >= b[0]) zIdx = 1;
+  if (rms > b[2]) zIdx = 3;
+  else if (rms > b[1]) zIdx = 2;
+  else if (rms > b[0]) zIdx = 1;
   const zoneLetter = ['A','B','C','D'][zIdx];
   const action = ['Continue operation','Inspect, schedule check','Reduce, limited time','SHUTDOWN, danger'][zIdx];
 
@@ -6971,15 +6971,15 @@ function drawSweep(){
   ctx.fillStyle = colors[zIdx]; ctx.fillRect(padL, vbY, 24, 22);
   ctx.fillStyle = '#0b1220'; ctx.font = 'bold 16px JetBrains Mono';
   ctx.fillText(zoneLetter, padL+6, vbY+17);
-  ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px JetBrains Mono';
+  ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold '+(sempit ? 10 : 12)+'px JetBrains Mono';
   ctx.fillText('Zone '+zoneLetter+'  →  '+action, padL+34, vbY+16);
 
   document.getElementById('v_rs').textContent = rms.toFixed(2);
-  document.getElementById('v_zs').textContent = cls;
+  document.getElementById('v_zs').textContent = nama;
 
   const info = document.getElementById('sweepInfo');
   if (info){
-    info.innerHTML = `RMS = <strong>${rms.toFixed(2)} mm/s</strong> · Class ${cls} → boundaries A|B=${b[0]}, B|C=${b[1]}, C|D=${b[2]} · Zone <strong>${zoneLetter}</strong> · Action: <strong>${action}</strong>`;
+    info.innerHTML = `RMS = <strong>${rms.toFixed(2)} mm/s</strong> · ${nama} → boundaries A|B=${b[0]}, B|C=${b[1]}, C|D=${b[2]} · Zone <strong>${zoneLetter}</strong> · Action: <strong>${action}</strong>`;
   }
 }
 
