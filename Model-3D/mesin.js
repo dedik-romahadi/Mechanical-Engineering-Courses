@@ -299,6 +299,7 @@ export function pasangPeraga(host, opsi, spek) {
   const akar = $('.akar'), pentas = $('.pentas'), simbol = !!opsi.simbol;
   const tenang = matchMedia('(prefers-reduced-motion: reduce)').matches, layarSentuh = matchMedia('(pointer: coarse)').matches;
   const kanvas = document.createElement('canvas'), ctx = kanvas.getContext('2d');
+  kanvas.__tpMode = 'asli';   // garisnya sudah memakai palet tema; tanpa ini Tema Premium mengubah merah menjadi kuning
   kanvas.setAttribute('role', 'img'); kanvas.setAttribute('aria-label', spek.aria); pentas.prepend(kanvas);
 
   /* Adegan */
