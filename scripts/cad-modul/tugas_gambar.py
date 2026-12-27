@@ -56,6 +56,16 @@ def sumbu2d(ox, oy, lx=44, ly=44):
             + f'<circle cx="{ox}" cy="{oy}" r="2.5" fill="{TX}"/>' + t(ox - 4, oy + 14, "(0, 0)", 9, AX, "end"))
 
 
+def alas(*titik, w=4.6):
+    """Garis gelap di bawah garis sumbu atau garis ukur supaya tetap terbaca di atas foto logam terang."""
+    return f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in titik)}" fill="none" stroke="#0a101f" stroke-opacity=".78" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
+
+
+def sumbu2d_foto(ox, oy, lx=44, ly=44):
+    """sumbu2d() yang digambar di atas foto."""
+    return alas((ox, oy - ly), (ox, oy), (ox + lx, oy)) + sumbu2d(ox, oy, lx, ly)
+
+
 def catatan(baris, x=330, y0=40, warna=TX):
     return "".join(t(x, y0 + i * 18, s, 11, warna if i == 0 else AX, "start", "600" if i == 0 else "") for i, s in enumerate(baris))
 
@@ -96,12 +106,13 @@ def lingkar3d(cx0, cy0, z, r, cx, cy, s, n=36):
 
 # ═══════════════════════════ Modul 1 ═══════════════════════════
 def _m1():
+    from foto import Foto, pelat
     out = []
     # T1 persegi panjang
     ox, oy = 70, 180
     a, b = 200, 100
-    body = sumbu2d(ox, oy)
-    body += f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="rgba(34,211,238,.16)" stroke="{CY}" stroke-width="2"/>'
+    body = Foto(1, "tugas-1").di(ox, oy, a / 120).svg()
+    body += f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="none" stroke="{CY}" stroke-width="1.2"/>' + sumbu2d_foto(ox, oy)
     body += ext(ox, oy - b, ox, oy - b - 22) + ext(ox + a, oy - b, ox + a, oy - b - 22) + dim_h(ox, ox + a, oy - b - 14, "a")
     body += ext(ox + a, oy, ox + a + 24, oy) + ext(ox + a, oy - b, ox + a + 24, oy - b) + dim_v(ox + a + 16, oy - b, oy, "b", kiri=False)
     body += catatan(["Draft Rectangle (Top/XY)", "sudut kiri-bawah di (0, 0)", "Make Face = true", "baca: properti Area"], 330)
@@ -112,53 +123,54 @@ def _m1():
     body = sumbu2d(cx0, cy0, 60, 60)
     body += f'<circle cx="{cx0}" cy="{cy0}" r="{r}" fill="none" stroke="rgba(148,163,184,.3)" stroke-width="1" stroke-dasharray="4 4"/>'
     ex, ey = cx0 + r * math.cos(math.radians(th)), cy0 - r * math.sin(math.radians(th))
-    body += f'<path d="M {cx0 + r} {cy0} A {r} {r} 0 0 0 {ex:.1f} {ey:.1f}" fill="none" stroke="{CY}" stroke-width="2.6"/>'
+    body += Foto(1, "tugas-2").di(cx0, cy0, r / 40).svg()
+    body += f'<path d="M {cx0 + r} {cy0} A {r} {r} 0 0 0 {ex:.1f} {ey:.1f}" fill="none" stroke="{AM}" stroke-width="1.4"/>'
     body += f'<line x1="{cx0}" y1="{cy0}" x2="{cx0 + r}" y2="{cy0}" stroke="{AM}" stroke-width="1"/>'
     body += f'<line x1="{cx0}" y1="{cy0}" x2="{ex:.1f}" y2="{ey:.1f}" stroke="{AM}" stroke-width="1" stroke-dasharray="4 3"/>'
     body += t(cx0 + r / 2 + 6, cy0 + 14, "r", 11, AM, "middle", "600")
     body += f'<path d="M {cx0 + 34} {cy0} A 34 34 0 0 0 {cx0 + 34 * math.cos(math.radians(th)):.1f} {cy0 - 34 * math.sin(math.radians(th)):.1f}" fill="none" stroke="{PK}" stroke-width="1.2"/>'
     body += t(cx0 + 30, cy0 - 30, "θ", 12, PK, "middle", "700")
-    body += t(cx0 + r + 4, cy0 - 6, "0°", 9.5, AX, "start") + t(ex - 6, ey - 8, "θ", 9.5, AX, "end")
+    body += t(cx0 + r + 12, cy0 - 6, "0°", 9.5, AX, "start") + t(ex - 10, ey - 8, "θ", 9.5, AX, "end")
     body += catatan(["Draft Arc, pusat (0, 0)", "radius r, dari 0° ke θ", "berlawanan arah jarum jam", "baca: Shape.Length (busur)"], 330)
     out.append(gambar_tugas(body, "Tugas 2 — busur lingkaran r, sudut 0°…θ"))
     # T3 poligon
     cx0, cy0, R, n = 150, 125, 90, 7
     body = f'<circle cx="{cx0}" cy="{cy0}" r="{R}" fill="none" stroke="rgba(245,158,11,.5)" stroke-width="1" stroke-dasharray="4 3"/>'
     pts = [(cx0 + R * math.cos(math.pi / 2 + k * 2 * math.pi / n), cy0 - R * math.sin(math.pi / 2 + k * 2 * math.pi / n)) for k in range(n)]
-    body += poli(pts, "rgba(34,211,238,.16)", CY, 2)
-    body += f'<line x1="{cx0}" y1="{cy0}" x2="{pts[0][0]:.1f}" y2="{pts[0][1]:.1f}" stroke="{AM}" stroke-width="1"/>'
-    body += t(cx0 + 8, cy0 - R / 2, "R", 11, AM, "start", "600")
-    body += f'<circle cx="{cx0}" cy="{cy0}" r="2.5" fill="{TX}"/>' + t(cx0 + 5, cy0 + 14, "(0, 0)", 9, AX, "start")
+    body += Foto(1, "tugas-3").di(cx0, cy0, R / 40).svg() + poli(pts, "none", CY, 1.2)
+    body += alas((cx0, cy0), pts[0]) + f'<line x1="{cx0}" y1="{cy0}" x2="{pts[0][0]:.1f}" y2="{pts[0][1]:.1f}" stroke="{AM}" stroke-width="1.4"/>'
+    body += pelat(cx0 + 15, cy0 - R / 2, "R", AM)
+    body += f'<circle cx="{cx0}" cy="{cy0}" r="3" fill="{TX}" stroke="#0a101f" stroke-width="1.4"/>' + pelat(cx0 + 24, cy0 + 17, "(0, 0)", TX, 9)
     for k, (px, py) in enumerate(pts):
         body += f'<circle cx="{px:.1f}" cy="{py:.1f}" r="3" fill="{AM}"/>'
     body += catatan(["Draft Polygon, pusat (0, 0)", "n sisi (sesuai soal), radius R", "DrawMode Inscribed (bawaan):", "  sudut tepat pada lingkaran R", "baca: properti Area"], 330)
     out.append(gambar_tugas(body, "Tugas 3 — poligon beraturan n sisi, radius R"))
     # T4 pelat berlubang
     ox, oy, a, b, d = 60, 170, 240, 110, 30
-    body = sumbu2d(ox, oy, 36, 36)
-    body += f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="rgba(34,211,238,.16)" stroke="{CY}" stroke-width="2"/>'
+    body = Foto(1, "tugas-4").di(ox, oy, a / 120).svg()
+    body += f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="none" stroke="{CY}" stroke-width="1.2"/>' + sumbu2d_foto(ox, oy, 36, 36)
+    body += "".join(alas((ox + fx * a, oy - b / 2 - d), (ox + fx * a, oy - b / 2 + d), w=3.6) for fx in (0.25, 0.75)) + alas((ox + a * 0.25 - d, oy - b / 2), (ox + a * 0.75 + d, oy - b / 2), w=3.6)
     for fx in (0.25, 0.75):
-        body += f'<circle cx="{ox + fx * a:.1f}" cy="{oy - b / 2:.1f}" r="{d / 2}" fill="#0a101f" stroke="{CY}" stroke-width="2"/>'
+        body += f'<circle cx="{ox + fx * a:.1f}" cy="{oy - b / 2:.1f}" r="{d / 2}" fill="none" stroke="{CY}" stroke-width="1.2"/>'
         body += f'<line x1="{ox + fx * a:.1f}" y1="{oy - b / 2 - d:.1f}" x2="{ox + fx * a:.1f}" y2="{oy - b / 2 + d:.1f}" stroke="{RD}" stroke-width=".7" stroke-dasharray="6 2 2 2"/>'
     body += f'<line x1="{ox + a * 0.25 - d}" y1="{oy - b / 2}" x2="{ox + a * 0.75 + d}" y2="{oy - b / 2}" stroke="{RD}" stroke-width=".7" stroke-dasharray="6 2 2 2"/>'
     body += dim_h(ox, ox + a, oy - b - 14, "a") + ext(ox, oy - b, ox, oy - b - 22) + ext(ox + a, oy - b, ox + a, oy - b - 22)
     body += dim_h(ox, ox + a / 4, oy + 20, "a/4", atas=False) + dim_h(ox, ox + 3 * a / 4, oy + 42, "3a/4", atas=False)
     body += dim_v(ox + a + 16, oy - b, oy, "b", kiri=False) + dim_v(ox - 14, oy - b, oy - b / 2, "b/2")
-    body += t(ox + a * 0.75 + d / 2 + 6, oy - b / 2 - d / 2 - 4, "⌀d", 11, VI, "start", "600")
+    body += pelat(ox + a * 0.75 + d / 2 + 14, oy - b / 2 - d / 2 - 2, "⌀d", VI)
     body += catatan(["Rectangle a × b + 2 Circle ⌀d", "pusat (a/4, b/2) & (3a/4, b/2)", "Part → Boolean → Cut", "baca: Area face hasil Cut"], 340, 40)
     out.append(gambar_tugas(body, "Tugas 4 — pelat a × b dengan dua lubang ⌀d", h=236))
     # T5 profil L
     ox, oy, W, H, tt = 70, 190, 200, 140, 40
     pts = [(ox, oy), (ox + W, oy), (ox + W, oy - tt), (ox + tt, oy - tt), (ox + tt, oy - H), (ox, oy - H)]
-    body = sumbu2d(ox, oy, 30, 30)
-    body += poli(pts, "rgba(34,211,238,.16)", CY, 2)
+    body = Foto(1, "tugas-5").di(ox, oy, W / 100).svg() + poli(pts, "none", CY, 1.2) + sumbu2d_foto(ox, oy, 30, 30)
     body += dim_h(ox, ox + W, oy + 18, "W", atas=False) + dim_v(ox - 14, oy - H, oy, "H")
     body += dim_v(ox + W + 14, oy - tt, oy, "t", kiri=False) + dim_h(ox, ox + tt, oy - H - 12, "t")
     gx, gy = ox + 73, oy - 43
-    body += f'<circle cx="{gx}" cy="{gy}" r="4.5" fill="{GR}" stroke="#fff" stroke-width="1"/>' + t(gx + 8, gy - 6, "G (x̄, ȳ)", 10.5, GR, "start", "600")
+    body += f'<circle cx="{gx}" cy="{gy}" r="4.5" fill="{GR}" stroke="#fff" stroke-width="1"/>' + t(gx + 8, gy - 8, "G (x̄, ȳ)", 10.5, GR, "start", "600")
     for (px, py), lab in zip(pts, ["(0, 0)", "(W, 0)", "(W, t)", "(t, t)", "(t, H)", "(0, H)"]):
         if lab == "(t, t)":
-            body += t(px + 6, py + 14, lab, 8.5, AX, "start")
+            body += pelat(px + 22, py + 17, lab, AX, 8.5)
         elif lab != "(0, 0)":
             body += t(px + (6 if px > ox + 10 else -6), py + (-6 if py < oy - 10 else 14), lab, 8.5, AX, "start" if px > ox + 10 else "end")
     body += catatan(["Draft Wire tertutup, Make Face", "6 titik searah jarum jam", "baca: Shape.CenterOfMass.x", "(koordinat x titik berat)"], 340, 40)

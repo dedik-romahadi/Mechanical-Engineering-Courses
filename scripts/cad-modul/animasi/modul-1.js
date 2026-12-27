@@ -119,7 +119,7 @@ function _cad1Tata(ctx,label,terpakai,batas,ruas){
     }
     ctx.fillStyle=L.warna; ctx.textAlign=pilih.al;
     ctx.save(); ctx.translate(pilih.x,pilih.y); if(pilih.ang) ctx.rotate(pilih.ang);
-    if(skorMin%1000>0) _ttlLabel(ctx,L.s,0,0,{pad:2}); else ctx.fillText(L.s,0,0);
+    if(L.pelat||skorMin%1000>0) _ttlLabel(ctx,L.s,0,0,{pad:2}); else ctx.fillText(L.s,0,0);
     ctx.restore();
     terpakai.push(pilih.k);
   });
@@ -193,10 +193,11 @@ function drawNavigasi(){
   _cadSumbu(ctx,az,el,sk,cx,cy,70,batas);
   const {titik,rusuk}=_cadBraket(100,80,15,12);
   const P=titik.map(p=>_cadProyeksi([p[0]-50,p[1]-40,p[2]],az,el,sk,cx,cy));
-  // Bidang atas diarsir tipis agar bentuknya terbaca
-  ctx.fillStyle='rgba(34,211,238,.10)'; ctx.beginPath(); for(let i=6;i<12;i++){const q=P[i]; i===6?ctx.moveTo(q[0],q[1]):ctx.lineTo(q[0],q[1]);} ctx.closePath(); ctx.fill();
-  rusuk.forEach(([a,b])=>_cadGarisTiga(ctx,P,a,b,'rgba(34,211,238,.95)',1.6));
-  rek.selesai();
+  // Braket baja; rusuknya dicatat agar label sumbu tidak menimpanya
+  const Pl=_lgProyeksi(az,el,sk,cx,cy), alas=titik.slice(0,6).map(p=>[p[0]-50,p[1]-40]);
+  if(el>3) _lgBayang(ctx,Pl,alas.map(p=>[p[0],p[1],0]));
+  _lgBenda(ctx,Pl,_lgPrisma(alas,0,12,'baja'));
+  rek.selesai(); rusuk.forEach(([a,b])=>rek.ruas.push([P[a][0],P[a][1],P[b][0],P[b][1],1.6]));
   // Label sumbu ditulis SESUDAH rusuk braket: calon pertama di luar ujung panah (searah sumbu), lalu posisi
   // terjepit/di sekitar ujung; bila rusuk model atau sumbu lain tetap melintasinya, label ditulis berpelat.
   ctx.font=fontTeks;
@@ -278,8 +279,10 @@ function drawBidang(){
   _cadSumbu(ctx,az,el,sk,cx,cy,150,{x0:4,y0:atas,x1:W-4,y1:H-4,kumpul:lblSumbu});
   // Persegi panjang a × b pada bidang terpilih, sudut di titik asal
   const R=[[0,0],[a,0],[a,b],[0,b]].map(([x,y])=>_cadProyeksi(geser(peta[pil](x,y)),az,el,sk,cx,cy));
-  ctx.fillStyle='rgba(0,224,158,.35)'; ctx.strokeStyle='#00e09e'; ctx.lineWidth=2;
-  ctx.beginPath(); R.forEach((q,j)=>j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.fill(); ctx.stroke();
+  // pelat tipis di sisi bidang yang menghadap pembaca (tebal hanya untuk tampilan)
+  const pel=[(x,y,z)=>[x,y,z],(x,y,z)=>[x,-z,y],(x,y,z)=>[-z,x,y]][pil];
+  _lgBenda(ctx,_lgProyeksi(az,el,sk,cx,cy),_lgPrisma([[0,0],[a,0],[a,b],[0,b]],0,4,'baja',p=>geser(pel(p[0],p[1],p[2]))));
+  ctx.strokeStyle='#00e09e'; ctx.lineWidth=1.6; ctx.beginPath(); R.forEach((q,j)=>j?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.stroke();
   rek.selesai();
   // Semua label (sumbu, sudut persegi, lalu nama bidang) ditaruh berurutan, masing-masing dengan beberapa calon
   // posisi, agar tidak saling menimpa: dulu nama bidang terpilih menimpa label sudut (a, b) saat a dan b besar,
@@ -298,7 +301,7 @@ function drawBidang(){
     const luar=[dx>=0?q[0]+5:q[0]-5-w, Math.abs(dy)<Math.abs(dx)*0.5?q[1]+4:dy>0?q[1]+12:q[1]-4];
     // Calon: kanan-atas titiknya (semula), arah luar persegi, kuadran lain, lalu cincin 8 arah pada jarak 12 dan 22 px.
     const cincin=[]; [12,22,34].forEach(r=>{for(let i=0;i<8;i++){const u=Math.cos(i*Math.PI/4), v=Math.sin(i*Math.PI/4); cincin.push([q[0]+u*r-w/2+u*w/2,q[1]+v*r+4+v*5]);}});
-    lbl.push({s:t,warna:'#e2e8f0',font:F10,calon:[[q[0]+5,q[1]-4],luar,[q[0]+5,q[1]+12],[q[0]-5-w,q[1]-4],[q[0]-5-w,q[1]+12],[q[0]+5,q[1]-16],[q[0]-5-w,q[1]-16],[q[0]+5,q[1]+24],[q[0]-5-w,q[1]+24],[q[0]-w/2,q[1]-10],[q[0]-w/2,q[1]+18],[q[0]+9,q[1]+4],[q[0]-9-w,q[1]+4],...cincin]});
+    lbl.push({s:t,warna:'#e2e8f0',font:F10,pelat:true,calon:[[q[0]+5,q[1]-4],luar,[q[0]+5,q[1]+12],[q[0]-5-w,q[1]-4],[q[0]-5-w,q[1]+12],[q[0]+5,q[1]-16],[q[0]-5-w,q[1]-16],[q[0]+5,q[1]+24],[q[0]-5-w,q[1]+24],[q[0]-w/2,q[1]-10],[q[0]-w/2,q[1]+18],[q[0]+9,q[1]+4],[q[0]-9-w,q[1]+4],...cincin]});
   });
   bidang.forEach((bd,i)=>{const P=Pb[i], w=lebarF(F10,bd.n);
     const pusat=[P.reduce((t,q)=>t+q[0],0)/4,P.reduce((t,q)=>t+q[1],0)/4];
@@ -420,11 +423,12 @@ function drawParametrik(){
   const X=x=>ox+x*sk, Y=y=>oy-y*sk;
   const rek=_cad1Rekam(ctx);
   // Pelat
-  ctx.fillStyle='rgba(34,211,238,.16)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.rect(X(0),Y(b),a*sk,b*sk); ctx.fill(); ctx.stroke();
+  const Pa=_lgProyeksi(0,90,sk,X(0),Y(0));          // tampak atas: logam di bidang Top (XY)
+  _lgBayang(ctx,Pa,_lgKotak(0,0,a,b).map(p=>[p[0],p[1],0])); _lgBenda(ctx,Pa,_lgPrisma(_lgKotak(0,0,a,b),0,6,'baja'));
+  ctx.strokeStyle='#22d3ee'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.rect(X(0),Y(b),a*sk,b*sk); ctx.stroke();
   // Lubang di a/4 dan 3a/4 (mengikuti a secara parametrik)
   const lubang=[[a/4,b/2],[3*a/4,b/2]];
-  lubang.forEach(([x,y])=>{ctx.fillStyle='#0a101f'; ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(X(x),Y(y),d/2*sk,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  lubang.forEach(([x,y])=>{_lgLubang(ctx,Pa,x,y,d/2,6); ctx.fillStyle='#0a101f'; ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(X(x),Y(y),d/2*sk,0,Math.PI*2); ctx.fill(); ctx.stroke();
     ctx.strokeStyle='rgba(245,158,11,.5)'; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(X(x)-10,Y(y)); ctx.lineTo(X(x)+10,Y(y)); ctx.moveTo(X(x),Y(y)-10); ctx.lineTo(X(x),Y(y)+10); ctx.stroke(); ctx.setLineDash([]);});
   rek.selesai();
   // Dimensi; kotak tintanya dicatat agar label ⌀ tidak menimpanya.
@@ -443,7 +447,7 @@ function drawParametrik(){
   // Label ⌀ di bawah lubang kiri seperti semula, tetapi di luar tanda silang pusat (±10 px) yang dulu
   // melintasinya pada lubang kecil; bila menimpa label lain, dipakai calon di atas, kanan, atau kiri lubang.
   ctx.font="10px 'JetBrains Mono',monospace"; const tD='⌀'+d, wD=ctx.measureText(tD).width, rL=d/2*sk, rS=Math.max(rL,10);
-  _cad1Tata(ctx,[{s:tD,warna:'#f59e0b',calon:[[X(a/4)-wD/2,Y(b/2)+rS+12],[X(a/4)-wD/2,Y(b/2)-rS-5],[X(a/4)+rS+4,Y(b/2)+4],[X(a/4)-rS-4-wD,Y(b/2)+4],[X(a/4)+rL+4,Y(b/2)+rL+11],[X(a/2)-wD/2,Y(b/2)+4]]}],tetap,[4,4,W-4,H-4],rek.ruas);
+  _cad1Tata(ctx,[{s:tD,warna:'#f59e0b',pelat:true,calon:[[X(a/4)-wD/2,Y(b/2)+rS+12],[X(a/4)-wD/2,Y(b/2)-rS-5],[X(a/4)+rS+4,Y(b/2)+4],[X(a/4)-rS-4-wD,Y(b/2)+4],[X(a/4)+rL+4,Y(b/2)+rL+11],[X(a/2)-wD/2,Y(b/2)+4]]}],tetap,[4,4,W-4,H-4],rek.ruas);
   // Pohon dokumen mini dengan sorotan bergilir
   ctx.fillStyle='rgba(14,22,40,.92)'; ctx.strokeStyle='rgba(148,163,184,.25)'; ctx.lineWidth=1; ctx.beginPath(); ctx.rect(px,py,pohonW,pohonH); ctx.fill(); ctx.stroke();
   const sorot=1+Math.floor((_pmFrame/45)%5);
