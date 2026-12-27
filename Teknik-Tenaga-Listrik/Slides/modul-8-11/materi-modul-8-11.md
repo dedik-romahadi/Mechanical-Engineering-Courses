@@ -108,7 +108,7 @@ $V_c=21{,}1\cdot m\cdot\delta\cdot r\cdot\ln\dfrac{D}{r}$
 
 <div class="ket">
 
-Bandingkan $V_c$ dengan tegangan fasa $V_L/\sqrt{3}$. Kawat berkas menaikkan $V_c$, karena itu SUTET selalu memakai berkas.
+Bandingkan $V_c$ dengan tegangan fasa $V_L/\sqrt{3}$. Kawat berkas membagi muatan, sehingga $V_c$ naik.
 
 </div>
 
@@ -142,7 +142,7 @@ class: qz
   q="Mengapa SUTET 275 kV dan 500 kV memakai kawat berkas, bukan satu kawat besar?"
   :options="['Agar kawat lebih ringan dipasang', 'Agar tegangan kritis korona naik dan korona hilang', 'Agar resistansi kawat naik', 'Agar andongan nol']"
   :answer="1"
-  explain="Berkas memperbesar jari-jari efektif kawat, sehingga <b>tegangan kritis korona V<sub>c</sub> naik</b>. Contoh modul: tunggal 118,8 kV berkorona pada 275 kV, berkas 2 naik menjadi 672,8 kV."
+  explain="Berkas membagi muatan ke beberapa kawat, sehingga <b>tegangan kritis korona V<sub>c</sub> naik</b>. Contoh modul pada 275 kV (158,8 kV fasa): tunggal 118,8 kV berkorona, berkas 2 menjadi 159,2 kV."
 />
 </div>
 

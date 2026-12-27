@@ -1,5 +1,5 @@
 <!-- Korona.vue — Modul 8, Persamaan 5: r = 1,05 cm, D = 500 cm, m = 0,87, δ = 1.
-     Vc tunggal 118,8 kV; berkas 2 (s = 40 cm) 672,8 kV. Dibandingkan dengan tegangan fasa, bukan tegangan saluran. -->
+     Vc tunggal 118,8 kV; berkas 2 (s = 40 cm) 159,2 kV. Dibandingkan dengan tegangan fasa, bukan tegangan saluran. -->
 <template>
   <div class="dua">
     <div>
@@ -9,7 +9,7 @@
     <div class="sisi">
       <Angka label="tegangan fasa <i class='m'>V<sub>L</sub></i> / √3" :nilai="fx(D[k].vf, 1)" satuan="kV" />
       <Angka label="tegangan kritis <i class='m'>V<sub>c</sub></i>" :nilai="fx(D[k].vc, 1)" satuan="kV" />
-      <div class="vonis" :class="D[k].kor ? 'gagal' : 'ok'">{{ D[k].kor ? 'Berkorona: rugi 13,2 kW tiap km tiap fasa' : 'Aman, tanpa korona' }}</div>
+      <div class="vonis" :class="D[k].kor ? 'gagal' : 'ok'">{{ D[k].kor ? 'Berkorona: rugi 13,2 kW tiap km tiap fasa' : D[k].n === 2 ? 'Aman, tetapi tepat di ambang' : 'Aman, tanpa korona' }}</div>
     </div>
   </div>
 </template>
@@ -19,7 +19,7 @@ import { ref } from 'vue'
 import { useKanvas, fx, KUNING, ABU, MERAH, HIJAU, PUTIH } from '../lib/kanvas'
 import { tulisK, simbol } from '../lib/listrik'
 const PIL = ['150 kV, tunggal', '275 kV, tunggal', '275 kV, berkas 2']
-const D = [{ vf: 86.6, vc: 118.8, kor: false, n: 1 }, { vf: 158.8, vc: 118.8, kor: true, n: 1 }, { vf: 158.8, vc: 672.8, kor: false, n: 2 }]
+const D = [{ vf: 86.6, vc: 118.8, kor: false, n: 1 }, { vf: 158.8, vc: 118.8, kor: true, n: 1 }, { vf: 158.8, vc: 159.2, kor: false, n: 2 }]
 const k = ref(0)
 let pisah = 0, nyala = 0
 
@@ -59,8 +59,6 @@ const el = useKanvas(590, 290, (c, t, dt) => {
   c.strokeStyle = KUNING; c.lineWidth = 3; c.beginPath(); c.moveTo(xc, y - 16); c.lineTo(xc, y + 16); c.stroke()
   simbol(c, 'V', 'c', xc, y - 22, 16, KUNING)
   tulisK(c, '0', x0, y + 28, 12, ABU)
-  // Bila Vc melewati ujung mistar, nilai ditulis menggantikan label 200 kV agar tidak bertumpuk.
-  if (d.vc > 200) tulisK(c, '672,8 kV, di luar mistar →', x1, y + 28, 12.5, KUNING, 'right', 700)
-  else tulisK(c, '200 kV', x1 - 30, y + 28, 12, ABU)
+  tulisK(c, '200 kV', x1 - 30, y + 28, 12, ABU)
 })
 </script>

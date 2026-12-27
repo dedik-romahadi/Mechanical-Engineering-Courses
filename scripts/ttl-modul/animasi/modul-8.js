@@ -147,9 +147,9 @@ function drawKorona(){
   const k=_t8Kanvas('cvKorona',380); if(!k) return; const {ctx,W,H,s}=k;
   const r=_ttlNilai('sl_ko_r',1.05), D=_ttlNilai('sl_ko_d',500), m=_ttlNilai('sl_ko_m',0.87), VL=_ttlNilai('sl_ko_v',150), nb=Math.round(_ttlNilai('sl_ko_n',1));
   _ttlTulis('v_ko_r',_t8N(r,2)); _ttlTulis('v_ko_d',_t8N(D)); _ttlTulis('v_ko_m',_t8N(m,2)); _ttlTulis('v_ko_v',_t8N(VL)); _ttlTulis('v_ko_n',_t8N(nb));
-  // konduktor berkas: jari-jari efektif r_eq = (n·r·s^(n-1))^(1/n), s = 40 cm
-  const jarak=40, req=nb===1?r:Math.pow(nb*r*Math.pow(jarak,nb-1),1/nb);
-  const Vc=21.1*m*req*Math.log(D/req), Vf=VL/_SQ3_8;
+  // konduktor berkas: r_eq = (n·r·a^(n-1))^(1/n), a = s/(2·sin(π/n)), s = 40 cm; V_c dari gradien permukaan terbesar
+  const lingkar=nb===1?1:40/(2*Math.sin(Math.PI/nb)), req=nb===1?r:Math.pow(nb*r*Math.pow(lingkar,nb-1),1/nb), pusat=1+(nb-1)*r/lingkar;
+  const Vc=21.1*m*nb*r*Math.log(D/req)/pusat, Vf=VL/_SQ3_8;
   const rugi=V=>V>Vc?241*75*Math.sqrt(req/D)*(V-Vc)*(V-Vc)*1e-5:0;   // kW/km/fasa
   const padL=s?46:84,padR=s?20:170,padT=s?116:26,padB=34,plotW=W-padL-padR,plotH=H-padT-padB;
   const Vmax=Math.max(Vf*1.3,Vc*1.4,100), X=v=>padL+v/Vmax*plotW, Pm=Math.max(rugi(Vmax),1), Y=p=>padT+plotH-p/Pm*plotH, tik=s?(Vmax<1000?3:2):5;
@@ -175,7 +175,7 @@ function drawKorona(){
   });
   if(s){_t8Teks(ctx,'berkas '+nb+'×',cx+56,cy-2,'rgba(148,163,184,.9)'); _t8Teks(ctx,'r<sub>eq</sub> = '+_t8N(req,2)+' cm',cx+56,cy+14,'rgba(148,163,184,.9)');}
   else{_t8Teks(ctx,'berkas '+nb+'×',cx,cy+62,'rgba(148,163,184,.9)',_T8_F10,'center'); _t8Teks(ctx,'r<sub>eq</sub> = '+_t8N(req,2)+' cm',cx,cy+77,'rgba(148,163,184,.9)',_T8_F10,'center');}
-  _ttlTulis('koronaInfo','r<sub>eq</sub> = '+_t8N(req,3)+' cm ('+nb+' sub-konduktor); V<sub>c</sub> = 21,1·m·δ·r<sub>eq</sub>·ln(D/r<sub>eq</sub>) = '+_t8N(Vc,2)+' kV fasa = '+_t8N(Vc*_SQ3_8,1)+' kV antar-saluran   |   V<sub>fasa</sub> '+_t8N(Vf,2)+' kV → '+(lewat?'rugi korona ≈ '+_t8N(rugi(Vf),3)+' kW/km/fasa (Peek, cuaca cerah; hujan bisa ×5–10)':'di bawah V<sub>c</sub>: tanpa korona (cuaca cerah)')+'   |   gradien permukaan ≈ '+_t8N(Vf/(req*Math.log(D/req)),2)+' kV/cm rms (kritis ≈ 21,1·m)');
+  _ttlTulis('koronaInfo','r<sub>eq</sub> = '+_t8N(req,3)+' cm ('+nb+' sub-konduktor); V<sub>c</sub> = '+(nb===1?'21,1·m·δ·r·ln(D/r)':'21,1·m·δ·n·r·ln(D/r<sub>eq</sub>)/(1 + (n − 1)·r/a)')+' = '+_t8N(Vc,2)+' kV fasa = '+_t8N(Vc*_SQ3_8,1)+' kV antar-saluran   |   V<sub>fasa</sub> '+_t8N(Vf,2)+' kV → '+(lewat?'rugi korona ≈ '+_t8N(rugi(Vf),3)+' kW/km/fasa (Peek, cuaca cerah; hujan bisa ×5–10)':'di bawah V<sub>c</sub>: tanpa korona (cuaca cerah)')+'   |   gradien permukaan ≈ '+_t8N(Vf*pusat/(nb*r*Math.log(D/req)),2)+' kV/cm rms (kritis ≈ 21,1·m)');
   if(_ttlJalan('korona')){_koFrame++; requestAnimationFrame(drawKorona);}
 }
 
