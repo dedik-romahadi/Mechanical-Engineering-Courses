@@ -1102,6 +1102,15 @@ Percontohan: Pemodelan CAD Modul 11 Bagian 04, rakitan engkol-peluncur. Model me
 - **Interaksi:** tahan komponen lalu geser = mekanisme bergerak; tarik area kosong = putar pandangan. Mode Lepas memindahkan atau memutar satu komponen. Di layar sentuh model aktif setelah diketuk supaya halaman tetap bisa digulir.
 - **Tampilan:** Tema Premium (§6.9) di dalam shadow DOM; teks minimal 12 px; gambar ulang hanya saat ada perubahan.
 
+### 6.11 Sampul 3D (percontohan)
+
+Percontohan: cover tab Modul di Pemodelan CAD Modul 11. Komponen lepas melayang di kiri, rakitan bekerja di kanan, bagian tengah kosong untuk judul.
+
+- **Berkas dan pemasang:** `Model-3D/sampul-<nama>.js`, daftar halaman di `SAMPUL` pada `scripts/model-3d.mjs` (penanda `SAMPUL-3D:BLOK`). Geometri dan pustaka dipakai bersama model §6.10.
+- **Hiasan saja:** tidak menerima klik, `aria-hidden`, teks cover tidak berubah. Layar tanpa ruang samping (< ±1.120 px) menampilkan rakitan redup di belakang teks.
+- **Hemat:** baru dimuat setelah layar login ditutup dan cover terlihat; ±30 gambar per detik; berhenti saat cover tidak terlihat.
+- **Gambar diam** untuk pengguna yang meminta kurangi gerakan, memori ≤ 2 GB, atau perangkat yang terukur lambat. Tanpa WebGL, pustaka gagal, atau mode hemat data: roda gigi Tema Premium tetap tampil.
+
 ---
 
 ## 7. Struktur dan penilaian exam

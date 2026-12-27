@@ -38,6 +38,50 @@ const MODEL = [
   },
 ];
 
+/** Sampul 3D: hiasan di belakang judul cover tab Modul; roda gigi Tema Premium menjadi cadangannya. */
+const SAMPUL = [
+  { halaman: "Pemodelan-Computer-Aided-Design/Modul/Modul-11.html", nama: "sampul-engkol-peluncur", jangkar: "\n<!-- COUNTDOWN -->\n" },
+];
+const BLOK_SAMPUL = /<!-- SAMPUL-3D:BLOK BEGIN v\d+ -->\n[\s\S]*?<!-- SAMPUL-3D:BLOK END v\d+ -->\n/g;
+const versiBerkas = (...daftar) => {
+  const h = crypto.createHash("sha256");
+  for (const f of daftar) h.update(fs.readFileSync(path.join(root, "Model-3D", f), "utf8").replace(/\r\n/g, "\n"));
+  return h.digest("hex").slice(0, 10);
+};
+
+function blokSampul(m) {
+  return `<!-- SAMPUL-3D:BLOK BEGIN v1 -->
+<style>
+.sampul-3d{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s ease}
+.sampul-3d canvas{display:block;width:100%;height:100%;background:transparent!important}
+.sampul-3d-siap>.sampul-3d{opacity:1}
+#page-modul .hero.academic-hero.sampul-3d-siap>.hero-waves{display:none!important}
+@media print{.sampul-3d{display:none}}
+</style>
+<script>
+(function () {
+  var hero = document.querySelector('#page-modul .hero.academic-hero');
+  if (!hero || !('IntersectionObserver' in window) || (navigator.connection && navigator.connection.saveData)) return;
+  function terbuka() {                      // jangan memuat apa pun selama layar login menutupi cover
+    var r = hero.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, Math.min(innerHeight - 5, Math.max(5, r.bottom - 40)));
+    return r.width > 0 && r.bottom > 60 && r.top < innerHeight && !!e && hero.contains(e);
+  }
+  var jam = setInterval(function () {
+    if (document.hidden || !terbuka()) return;
+    clearInterval(jam);
+    var w = document.createElement('div'); w.className = 'sampul-3d'; w.setAttribute('aria-hidden', 'true');
+    hero.insertBefore(w, hero.firstChild);
+    function batal() { hero.classList.remove('sampul-3d-siap'); w.remove(); }
+    import('../../Model-3D/${m.nama}.js?v=${versiBerkas(`${m.nama}.js`, "engkol-peluncur.js")}').then(function (mod) {
+      w.sampul = mod.pasang(w, { gagal: batal }); hero.classList.add('sampul-3d-siap');
+    }).catch(function (e) { console.warn('[Sampul 3D]', e); batal(); });
+  }, 700);
+})();
+</script>
+<!-- SAMPUL-3D:BLOK END v1 -->
+`;
+}
+
 const BLOK = /<!-- MODEL-3D:BLOK BEGIN v\d+ -->\n[\s\S]*?<!-- MODEL-3D:BLOK END v\d+ -->\n/g;
 
 function blok(m) {
@@ -78,18 +122,24 @@ function blok(m) {
 }
 
 let basi = 0;
-for (const m of MODEL) {
-  const berkas = path.join(root, m.halaman);
+/** Memasang satu blok di jangkarnya; mengembalikan isi baru halaman. */
+function pasangBlok(m, awal, pola, isi, sesudah) {
+  const bersih = awal.replace(pola, "");
+  if (bersih.split(m.jangkar).length !== 2) throw new Error(`${m.halaman}: jangkar ${m.nama} harus ada tepat satu kali`);
+  if (/https?:\/\//i.test(isi)) throw new Error(`${m.nama}: blok tidak boleh memuat host luar`);
+  return bersih.replace(m.jangkar, () => (sesudah ? m.jangkar + isi : "\n" + isi + m.jangkar.slice(1)));
+}
+const perluAda = (f) => { if (!fs.existsSync(path.join(root, "Model-3D", f))) throw new Error(`Model-3D/${f} tidak ada`); };
+for (const halaman of new Set([...MODEL, ...SAMPUL].map((m) => m.halaman))) {
+  const berkas = path.join(root, halaman);
   const awal = fs.readFileSync(berkas, "utf8");
-  for (const f of [`${m.nama}.js`, `${m.nama}.webp`]) if (!fs.existsSync(path.join(root, "Model-3D", f))) throw new Error(`Model-3D/${f} tidak ada`);
-  const bersih = awal.replace(BLOK, "");
-  if (bersih.split(m.jangkar).length !== 2) throw new Error(`${m.halaman}: jangkar model ${m.nama} harus ada tepat satu kali`);
-  const hasil = bersih.replace(m.jangkar, () => m.jangkar + blok(m));
-  if (/https?:\/\//i.test(blok(m))) throw new Error(`${m.nama}: blok tidak boleh memuat host luar`);
+  let hasil = awal;
+  for (const m of MODEL.filter((x) => x.halaman === halaman)) { perluAda(`${m.nama}.js`); perluAda(`${m.nama}.webp`); hasil = pasangBlok(m, hasil, BLOK, blok(m), true); }
+  for (const m of SAMPUL.filter((x) => x.halaman === halaman)) { perluAda(`${m.nama}.js`); hasil = pasangBlok(m, hasil, BLOK_SAMPUL, blokSampul(m), false); }
   if (hasil === awal) continue;
   basi += 1;
-  if (periksa) console.log(`belum: ${m.halaman} (${m.nama})`);
+  if (periksa) console.log(`belum: ${halaman}`);
   else fs.writeFileSync(berkas, hasil);
 }
-console.log(`${MODEL.length} model 3D; ${basi} ${periksa ? "perlu diperbarui" : "diperbarui"}.`);
+console.log(`${MODEL.length} model 3D, ${SAMPUL.length} sampul 3D; ${basi} halaman ${periksa ? "perlu diperbarui" : "diperbarui"}.`);
 if (periksa && basi) process.exit(1);

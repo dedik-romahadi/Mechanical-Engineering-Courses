@@ -80,6 +80,34 @@ function teksturGerinda() {
   return t;
 }
 
+/** Bahan dan geometri keempat komponen (dipakai model interaktif dan sampul modul). */
+export function bahanDanBentuk(tinggiPeluncur = 20) {
+  const gerinda = teksturGerinda();
+  const logam = (o) => new T.MeshStandardMaterial({ metalness: 0.88, roughness: 0.52, roughnessMap: gerinda, ...o });
+  const bahan = {
+    dasar: logam({ color: 0x6f757c }),
+    engkol: new T.MeshPhysicalMaterial({ color: 0xffbf00, metalness: 0, roughness: 0.75, envMapIntensity: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.35 }),
+    // Ujung batang dan peluncur berpuncak sebidang (z = 22) menurut gambar kerja; batang digambar 0,05 mm
+    // lebih tinggi (lihat dudukan) supaya kedua muka tidak berebut piksel.
+    batang: logam({ color: 0xcfd2d6, roughness: 0.5 }),
+    peluncur: logam({ color: 0x8f949b, roughness: 0.6 }),
+  };
+  const bentukDasar = () => {
+    const u = new T.Shape();       // lapisan atas berbentuk U: alur terbuka di x = 190
+    u.moveTo(-10, -30); u.lineTo(190, -30); u.lineTo(190, -10); u.lineTo(40, -10); u.lineTo(40, 10); u.lineTo(190, 10); u.lineTo(190, 30); u.lineTo(-10, 30); u.closePath();
+    const h = new T.Path(); h.absarc(0, 0, LUBANG, 0, PUTAR, true); u.holes.push(h);
+    const atas = tebalkan(u, 8, 0); atas.translate(0, 0, 2);
+    return [lempeng(-10, -30, 200, 60, [[0, 0]], 2, 0), atas];
+  };
+  const geometri = {
+    dasar: bentukDasar(),
+    engkol: [lempeng(-10, -8, 45, 16, [[0, 0], [R, 0]], 6, 0.5)],
+    batang: [lempeng(-10, -8, 110, 16, [[0, 0], [L, 0]], 6, 0.5)],
+    peluncur: [lempeng(-15, -10, 30, 20, [[0, 0]], tinggiPeluncur, 0.6)],
+  };
+  return { bahan, geometri };
+}
+
 const GAYA = `
 :host{display:block;color:#f5f5f5;font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;font-size:14px;line-height:1.5}
 *{box-sizing:border-box}
@@ -194,29 +222,7 @@ export function pasang(host, opsi = {}) {
   const kisi = new T.GridHelper(600, 30, 0x34343a, 0x242428); kisi.rotation.x = Math.PI / 2; kisi.position.set(80, 0, -0.35); adegan.add(kisi);
 
   /* Komponen */
-  const gerinda = teksturGerinda();
-  const logam = (o) => new T.MeshStandardMaterial({ metalness: 0.88, roughness: 0.52, roughnessMap: gerinda, ...o });
-  const bahan = {
-    dasar: logam({ color: 0x6f757c }),
-    engkol: new T.MeshPhysicalMaterial({ color: 0xffbf00, metalness: 0, roughness: 0.75, envMapIntensity: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.35 }),
-    // Ujung batang dan peluncur berpuncak sebidang (z = 22) menurut gambar kerja; batang digambar 0,05 mm
-    // lebih tinggi (lihat dudukan) supaya kedua muka tidak berebut piksel.
-    batang: logam({ color: 0xcfd2d6, roughness: 0.5 }),
-    peluncur: logam({ color: 0x8f949b, roughness: 0.6 }),
-  };
-  const bentukDasar = () => {
-    const u = new T.Shape();       // lapisan atas berbentuk U: alur terbuka di x = 190
-    u.moveTo(-10, -30); u.lineTo(190, -30); u.lineTo(190, -10); u.lineTo(40, -10); u.lineTo(40, 10); u.lineTo(190, 10); u.lineTo(190, 30); u.lineTo(-10, 30); u.closePath();
-    const h = new T.Path(); h.absarc(0, 0, LUBANG, 0, PUTAR, true); u.holes.push(h);
-    const atas = tebalkan(u, 8, 0); atas.translate(0, 0, 2);
-    return [lempeng(-10, -30, 200, 60, [[0, 0]], 2, 0), atas];
-  };
-  const geometri = {
-    dasar: bentukDasar(),
-    engkol: [lempeng(-10, -8, 45, 16, [[0, 0], [R, 0]], 6, 0.5)],
-    batang: [lempeng(-10, -8, 110, 16, [[0, 0], [L, 0]], 6, 0.5)],
-    peluncur: [lempeng(-15, -10, 30, 20, [[0, 0]], 20, 0.6)],
-  };
+  const { bahan, geometri } = bahanDanBentuk();
   const bagian = KOMPONEN.map((k) => {
     const g = new T.Group(); g.name = k.id;
     const pusat = new T.Vector3(...k.pusat);
