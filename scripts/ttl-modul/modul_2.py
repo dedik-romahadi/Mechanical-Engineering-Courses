@@ -5,6 +5,7 @@ import math
 
 from pustaka import (SQ3, AX, BOX, GRID, TX, anim_panel, arrow, bagian, box, cards, chip, figure, formula, teks2,
                      fq, ind, kode, kotak, mc_block, notasi, pm_ref, svg, t, tabel)
+from foto import Foto, pelat
 
 NOMOR = 2
 PERTEMUAN = 2
@@ -39,41 +40,39 @@ def gambar1():
     b = ""
     rantai = [("G", "generator", "#f97316"), ("Trafo penaik", "13,8 → 150 kV", "#a855f7"), ("PMT", "pemutus tenaga", "#ef4444"),
               ("Rel 150 kV", "busbar GI", "#22d3ee"), ("Saluran", "SUTT/SUTET", "#0ea5e9")]
-    w, h, x = 112, 46, 16
+    foto = iter([Foto(2, n) for n in ("generator", "penaik", "pmt", "rel", "saluran", "beban", "distribusi", "penyulang", "kubikel", "penurun")])
+    w, h, f, x = 112, 46, 78, 16                                  # f = tinggi bidang foto di atas tulisan
+
+    def kotak_foto(x, y, a, s, c):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h + f}" rx="10" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>'
+                + next(foto).pas(x + 7, y + 7, w - 14, f - 6).svg() + t(x + w / 2, y + f + 19, a, 12, TX, "middle", "700") + t(x + w / 2, y + f + 35, s, 10.5, AX))
     for i, (a, s, c) in enumerate(rantai):
-        b += box(x, 24, w, h, [a, s], c, 12)
+        b += kotak_foto(x, 16, a, s, c)
         if i < len(rantai) - 1:
-            b += arrow(x + w, 47, x + w + 16, 47)
+            b += arrow(x + w, 78, x + w + 16, 78)
         x += w + 16
-    b += arrow(x - 16 - w / 2, 70, x - 16 - w / 2, 104)
+    b += arrow(x - 16 - w / 2, 140, x - 16 - w / 2, 168)
     bawah = [("Beban", "motor, pemanas", "#00e09e"), ("Trafo distribusi", "20 kV → 400 V", "#a855f7"), ("Penyulang", "JTM 20 kV", "#22d3ee"),
              ("Rel 20 kV", "busbar + PMT", "#ef4444"), ("Trafo penurun", "150 → 20 kV", "#a855f7")]
     x = 16
     for i, (a, s, c) in enumerate(bawah):
-        b += box(x, 104, w, h, [a, s], c, 12)
+        b += kotak_foto(x, 168, a, s, c)
         if i < len(bawah) - 1:
-            b += arrow(x + w + 16, 127, x + w, 127)
+            b += arrow(x + w + 16, 230, x + w, 230)
         x += w + 16
-    b += t(330, 176, "Setiap kotak punya papan nama (nameplate): rating daya, tegangan, arus, dan impedansi", 12, AX)
-    return svg(660, 186, b, "Gambar 1 — Komponen utama dari pembangkit ke beban")
+    b += t(330, 316, "Setiap kotak punya papan nama (nameplate): rating daya, tegangan, arus, dan impedansi", 12, AX)
+    return svg(660, 328, b, "Gambar 1 — Komponen utama dari pembangkit ke beban")
 
 
 def gambar2():
     b = ""
-    cx, cy = 200, 118
-    b += f'<circle cx="{cx}" cy="{cy}" r="96" fill="{BOX}" stroke="#94a3b8" stroke-width="10"/>'
-    for i in range(12):
-        a = i * math.pi / 6
-        b += f'<rect x="{cx + 86 * math.cos(a) - 5:.1f}" y="{cy + 86 * math.sin(a) - 5:.1f}" width="10" height="10" fill="#f59e0b" transform="rotate({i * 30} {cx + 86 * math.cos(a):.1f} {cy + 86 * math.sin(a):.1f})"/>'
-    b += f'<circle cx="{cx}" cy="{cy}" r="58" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>'
-    for i, (warna, lab) in enumerate([("#ef4444", "U"), ("#3b82f6", "S"), ("#ef4444", "U"), ("#3b82f6", "S")]):
-        a0, a1 = i * math.pi / 2 - 0.55, i * math.pi / 2 + 0.55
-        p0 = (cx + 58 * math.cos(a0), cy + 58 * math.sin(a0))
-        p1 = (cx + 58 * math.cos(a1), cy + 58 * math.sin(a1))
-        b += f'<path d="M{cx},{cy} L{p0[0]:.1f},{p0[1]:.1f} A58,58 0 0 1 {p1[0]:.1f},{p1[1]:.1f} Z" fill="{warna}" fill-opacity="0.85"/>'
-        b += t(cx + 40 * math.cos(i * math.pi / 2), cy + 40 * math.sin(i * math.pi / 2) + 4, lab, 12, "#fff", weight="700")
-    b += f'<circle cx="{cx}" cy="{cy}" r="10" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>'
-    b += teks2(cx, 238, "stator (kumparan jangkar) dan rotor 4 kutub (kumparan medan)", 11.5, AX, maks=36)
+    cx, cy = 190, 116
+    f = Foto(2, "muka").di(cx, cy, 0.98)                           # rotor pada sudut 0: kutub U tegak lurus ke atas
+    b += f.svg()
+    for i, lab in enumerate(["U", "S", "U", "S"]):
+        x, y = f.p(51 * math.sin(i * math.pi / 2), -60, 51 * math.cos(i * math.pi / 2))
+        b += pelat(x, y + 4, lab, "#f59e0b" if lab == "U" else TX, 12, 16)
+    b += teks2(cx, 256, "stator (kumparan jangkar) dan rotor 4 kutub (kumparan medan)", 11.5, AX, maks=36)
     for i, (judul, isi, c) in enumerate([("Stator", "kumparan tiga fasa, tempat tegangan diinduksi", "#f59e0b"),
                                           ("Rotor", "kutub magnet yang diputar penggerak mula", "#ef4444"),
                                           ("Sistem eksitasi", "arus DC ke kumparan medan mengatur tegangan (AVR)", "#22d3ee"),
@@ -83,7 +82,7 @@ def gambar2():
         b += f'<rect x="352" y="{y}" width="290" height="34" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.4"/>'
         b += t(362, y + 15, judul, 12, TX, "start", "600")
         b += t(362, y + 28, isi, 10.5, AX, "start")
-    return svg(660, 262, b, "Gambar 2 — Bagian utama generator sinkron")
+    return svg(660, 280, b, "Gambar 2 — Bagian utama generator sinkron")
 
 
 def gambar3():

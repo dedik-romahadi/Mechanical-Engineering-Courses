@@ -14,29 +14,33 @@ function drawRasio(){
   _ttlTulis('v_rs_n1',String(N1)); _ttlTulis('v_rs_n2',String(N2)); _ttlTulis('v_rs_s',S.toFixed(0));
   const V1=20000, a=N1/N2, V2=V1/a, I1=S*1e3/V1, I2=S*1e3/V2;
   const cx=W/2, top=36, bot=H-40, inti=Math.min(70,W*0.09);
-  // inti besi
-  ctx.fillStyle='rgba(148,163,184,.18)'; ctx.strokeStyle='rgba(148,163,184,.6)'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.roundRect(cx-inti*1.6,top,inti*3.2,bot-top,10); ctx.stroke();
-  ctx.beginPath(); ctx.roundRect(cx-inti*0.8,top+34,inti*1.6,bot-top-68,8); ctx.fillStyle='#020812'; ctx.fill(); ctx.stroke();
+  // inti besi berlaminasi, diarsir dengan animasi/logam.js milik CAD (awalan _lg)
+  const t0=26, tI=bot-top, P=_lgProyeksi(0,14,1,cx,bot), D=inti*0.45, B=(x0,x1,z0,z1)=>_lgPrisma([[x0,-D],[x1,-D],[x1,D],[x0,D]],z0,z1,'baja');
+  _lgBayang(ctx,P,[[-inti*1.6,-D,0],[inti*1.6,-D,0],[inti*1.6,D,0],[-inti*1.6,D,0]]);
+  const zA=tI/Math.cos(14*Math.PI/180)-D*0.5;
+  _lgBenda(ctx,P,[].concat(B(-inti*0.8,inti*0.8,0,t0),B(-inti*1.6,-inti*0.8,0,zA),B(inti*0.8,inti*1.6,0,zA),B(-inti*0.8,inti*0.8,zA-t0,zA)));
   // lilitan: jumlah garis sebanding dengan N (dibatasi agar terbaca)
   const gambarLilitan=(x,n,warna,kiri)=>{
     const jumlah=Math.max(3,Math.min(28,Math.round(n/60)));
     const h=bot-top-80, dy=h/jumlah;
-    ctx.strokeStyle=warna; ctx.lineWidth=2.2;
-    for(let i=0;i<jumlah;i++){
-      const y=top+40+i*dy+dy/2;
-      ctx.beginPath(); ctx.ellipse(x,y,inti*0.34,dy*0.42,0,kiri?Math.PI/2:-Math.PI/2,kiri?3*Math.PI/2:Math.PI/2); ctx.stroke();
-    }
+    _lgAsli(ctx,()=>{                                            // sisi depan tiap lilitan: gelap, badan, lalu kilap
+      const rx=inti*0.47, tebal=Math.min(6,Math.max(1.6,dy*0.62));
+      ctx.lineCap='round';
+      for(let i=0;i<jumlah;i++){
+        const y=top+40+i*dy+dy/2;
+        [['rgba(10,8,6,.75)',tebal+1.4,0.6],[warna[0],tebal,0],[warna[1],tebal*0.34,-tebal*0.2]].forEach(([c,l,d])=>{ctx.strokeStyle=c; ctx.lineWidth=l; ctx.beginPath(); ctx.ellipse(x,y+d-3,rx,6,0,0.05,Math.PI-0.05); ctx.stroke();});
+      }
+    });
   };
-  gambarLilitan(cx-inti*1.2,N1,'rgba(34,211,238,.95)',true);
-  gambarLilitan(cx+inti*1.2,N2,'rgba(249,115,22,.95)',false);
+  gambarLilitan(cx-inti*1.2,N1,['#b9683c','#f0b48c'],true);
+  gambarLilitan(cx+inti*1.2,N2,['#f2a900','#ffe08a'],false);
   // label
   ctx.font="600 12px 'JetBrains Mono',monospace"; ctx.textAlign='center';
-  ctx.fillStyle='rgba(34,211,238,.95)'; ctx.fillText('N₁ = '+N1,cx-inti*1.2,top-14);
-  ctx.fillStyle='rgba(249,115,22,.95)'; ctx.fillText('N₂ = '+N2,cx+inti*1.2,top-14);
+  ctx.fillStyle='rgba(34,211,238,.95)'; ctx.fillText('N₁ = '+N1,cx-inti*1.2-(W<560?16:0),top-14);
+  ctx.fillStyle='rgba(249,115,22,.95)'; ctx.fillText('N₂ = '+N2,cx+inti*1.2+(W<560?16:0),top-14);
   ctx.font="11px 'JetBrains Mono',monospace"; ctx.fillStyle='rgba(226,232,240,.9)';
-  ctx.textAlign='right'; ctx.fillText('V₁ = '+(V1/1000).toFixed(1)+' kV',cx-inti*1.75,H/2-8); ctx.fillText('I₁ = '+I1.toFixed(2)+' A',cx-inti*1.75,H/2+10);
-  ctx.textAlign='left'; ctx.fillStyle='rgba(249,115,22,.95)'; ctx.fillText('V₂ = '+V2.toFixed(1)+' V',cx+inti*1.75,H/2-8); ctx.fillText('I₂ = '+I2.toFixed(1)+' A',cx+inti*1.75,H/2+10);
+  ctx.textAlign='right'; ctx.fillText('V₁ = '+(V1/1000).toFixed(1)+' kV',cx-inti*1.75-4,H/2-8); ctx.fillText('I₁ = '+I1.toFixed(2)+' A',cx-inti*1.75-4,H/2+10);
+  ctx.textAlign='left'; ctx.fillStyle='rgba(249,115,22,.95)'; ctx.fillText('V₂ = '+V2.toFixed(1)+' V',cx+inti*1.75+4,H/2-8); ctx.fillText('I₂ = '+I2.toFixed(1)+' A',cx+inti*1.75+4,H/2+10);
   // partikel: laju sebanding arus
   const lajuA=1+I1/50, lajuB=1+I2/500;
   for(let p=0;p<4;p++){
@@ -45,7 +49,7 @@ function drawRasio(){
     const f2=((_rsFrame*0.004*lajuB)+p/4)%1, y2=top+40+f2*(bot-top-80);
     ctx.beginPath(); ctx.arc(cx+inti*1.2+inti*0.34,y2,2.2+Math.min(3,I2/400),0,Math.PI*2); ctx.fill();
   }
-  ctx.textAlign='center'; ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText('fluks bersama Φ di inti',cx,bot+16);
+  ctx.textAlign='center'; ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText('fluks bersama Φ di inti',cx,bot+30);
   ctx.textAlign='left';
   _ttlTulis('rasioInfo','a = N₁/N₂ = '+a.toFixed(3)+'   |   V₂ = V₁/a = '+V2.toFixed(2)+' V   |   S = '+S.toFixed(0)+' kVA → I₁ = '+I1.toFixed(3)+' A, I₂ = '+I2.toFixed(2)+' A   |   V₁I₁ = V₂I₂ = '+(V1*I1/1000).toFixed(1)+' kVA');
   if(_ttlJalan('rasio')){_rsFrame++; requestAnimationFrame(drawRasio);}
