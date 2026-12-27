@@ -362,7 +362,7 @@ export function pasangPeraga(host, opsi, spek) {
       const t = g.teks ? g.teks(p[g.n]) : String(Math.round(p[g.n])); if (g.out.textContent !== t) { g.out.textContent = t; g.input.setAttribute('aria-valuetext', t); }
     }
     spek.perbarui?.(p, $);
-    const kt = typeof spek.ket === 'function' ? spek.ket(p) : spek.ket; if ($ket.textContent !== kt) $ket.textContent = kt;
+    const kt = typeof spek.ket === 'function' ? spek.ket(p) : spek.ket; if ($ket.dataset.t !== kt) { $ket.dataset.t = kt; $ket.innerHTML = kt; }
   }
   const $nilai = $('.nilai'), $ket = $('.ket'), $info = $('.info');
 

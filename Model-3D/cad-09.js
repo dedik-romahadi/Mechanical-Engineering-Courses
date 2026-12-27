@@ -32,7 +32,7 @@ function kantilever(host, opsi, simbol) {
     atas: simbol ? LEGENDA : pilih.atas + LEGENDA, siap: pilih.siap, perbarui(p, $) { pilih.perbarui(p, $); setelLegenda($, 'von Mises', '0', simbol ? 'σ Maks' : p.w ? '250 MPa' : mpa(sig(p))); },
     jalan: simbol ? undefined : { nama: 'Naikkan Beban', detik(p, dt) { p.F += dt * 300; if (p.F > FM) p.F = 0; } },
     ket: simbol ? 'Lendutan digambar diperbesar. Warna merah menandai tegangan terbesar di serat terluar jepitan. Huruf pada gambar sama dengan simbol di teks tugas; nilainya mengikuti soal Anda.'
-      : (p) => (p.w ? 'Skala tetap 0 sampai σy: warna langsung menunjukkan seberapa dekat bahan ke titik luluh. Naikkan F sampai bagian di jepitan menjadi merah, lalu baca SF-nya.' : 'Skala otomatis: bagian merah selalu ada walaupun tegangannya kecil. Baca angka maksimumnya, jangan hanya warnanya, lalu bandingkan dengan skala tetap.'),
+      : (p) => (p.w ? 'Skala tetap 0 sampai σ<sub>y</sub>: warna langsung menunjukkan seberapa dekat bahan ke titik luluh. Naikkan F sampai bagian di jepitan menjadi merah, lalu baca SF-nya.' : 'Skala otomatis: bagian merah selalu ada walaupun tegangannya kecil. Baca angka maksimumnya, jangan hanya warnanya, lalu bandingkan dengan skala tetap.'),
   });
 }
 
@@ -107,10 +107,10 @@ function pelat(host, opsi, simbol) {
     },
     ukuran: (p) => [[[28, 0, t + 0.5], [28, p.W, t + 0.5], [0, 0, 0], 'W'], ...(simbol ? [[[L, 0, 0], [L, 0, t], [10, -8, 0], 't', { dx: 13 }]] : [[[0, 0, 0], [L, 0, 0], [0, -16, 0], `${L}`, { dy: 13 }]])].slice(simbol ? 0 : 1),
     label: (p) => [...(simbol ? [{ t: '⌀d', k: 'u', p: [L / 2, p.W / 2 + p.d / 2, t], dx: 14, dy: -20 }] : [{ t: `σ Maks = ${mpa(maks(p))}`, k: 'u', p: [L / 2, p.W / 2 + p.d / 2, t + 36], dy: -14 }]), { t: simbol ? 'F' : `F = ${newton(p.F)}`, k: 'u', p: [L + 26, p.W / 2, t], dy: 22 }],
-    nilai: (p) => [['d/W', koma(p.d / p.W, 3)], ['Kt', koma(kt(p.d / p.W), 3)], ['σnom = F/((W − d)t)', mpa(nom(p), 2)], ['σ Maks = Kt·σnom', mpa(maks(p), 2), maks(p) >= SY ? 'awas' : ''], ['SF = 250/σ Maks', sf(SY / maks(p)), maks(p) >= SY ? 'awas' : '']],
+    nilai: (p) => [['d/W', koma(p.d / p.W, 3)], ['K<sub>t</sub>', koma(kt(p.d / p.W), 3)], ['σ<sub>nom</sub> = F/((W − d)t)', mpa(nom(p), 2)], ['σ Maks = K<sub>t</sub>·σ<sub>nom</sub>', mpa(maks(p), 2), maks(p) >= SY ? 'awas' : ''], ['SF = 250/σ Maks', sf(SY / maks(p)), maks(p) >= SY ? 'awas' : '']],
     atas: simbol ? LEGENDA : pilih.atas + LEGENDA, siap: pilih.siap, perbarui(p, $) { pilih.perbarui(p, $); setelLegenda($, 'von Mises', '0', simbol ? 'σ Maks' : p.w ? '250 MPa' : mpa(maks(p))); },
     ket: simbol ? 'Tegangan memuncak di tepi lubang yang tegak lurus arah tarik. Pola warnanya dari solusi Kirsch untuk pelat lebar. Huruf pada gambar sama dengan simbol di teks tugas; nilainya mengikuti soal Anda.'
-      : 'Perbesar lubang: Kt turun, tetapi σnom naik lebih cepat sehingga σ maks tetap membesar. Pagar kuning adalah sebaran σ pada penampang bersih. Pola warna memakai solusi Kirsch yang puncaknya disamakan dengan Kt·σnom.',
+      : 'Perbesar lubang: K<sub>t</sub> turun, tetapi σ<sub>nom</sub> naik lebih cepat sehingga σ maks tetap membesar. Pagar kuning adalah sebaran σ pada penampang bersih. Pola warna memakai solusi Kirsch yang puncaknya disamakan dengan K<sub>t</sub>·σ<sub>nom</sub>.',
   });
 }
 
@@ -123,7 +123,7 @@ function konvergensi(host, opsi) {
     benda: [{ id: 'balok', nama: 'Mesh Pelat', info: (p) => `ukuran elemen ${KONV[p.i][0]} mm`, mesh: balok.mesh }],
     susun(p) { const h = KONV[p.i][0], M = kasar(L, W, r, t, h), k = sKonv(h) / S_ANA; balok.atur({ muka: M, nilai: ([x, y]) => k * kirsch(x - L / 2, y - W / 2, r), jaring: true, acak: opsi.L ? 0 : 0.1, lebar: [0.45, 0.32, 0.2, 0.11][p.i], kunci: p.i }); },
     arah: { iso: [0.35, -1, 1.5] }, batas: () => ({ min: [0, 0, 0], max: [L, W + 14, t + 24] }), batasTetap: true,
-    label: () => [], nilai(p) { const [h, n] = KONV[p.i], s = sKonv(h), u = p.i ? (s / sKonv(KONV[p.i - 1][0]) - 1) * 100 : null; return [['Jumlah Elemen', `± ${ribuan(n)}`], ['σ Maks', mpa(s)], ['Perubahan', u === null ? '—' : `${koma(u, 1)} %`, u === null || u >= 5 ? 'awas' : ''], ['Analitis Kt·σnom', mpa(S_ANA, 2)]]; },
+    label: () => [], nilai(p) { const [h, n] = KONV[p.i], s = sKonv(h), u = p.i ? (s / sKonv(KONV[p.i - 1][0]) - 1) * 100 : null; return [['Jumlah Elemen', `± ${ribuan(n)}`], ['σ Maks', mpa(s)], ['Perubahan', u === null ? '—' : `${koma(u, 1)} %`, u === null || u >= 5 ? 'awas' : ''], ['Analitis K<sub>t</sub>·σ<sub>nom</sub>', mpa(S_ANA, 2)]]; },
     atas: pilih.atas + LEGENDA, siap: pilih.siap, perbarui(p, $) { pilih.perbarui(p, $); setelLegenda($, 'von Mises', '0', mpa(S_ANA, 1)); },
     ket: (p) => ['Lubang hanya diwakili beberapa ruas lurus sehingga puncak tegangannya terpotong. Satu mesh saja belum membuktikan apa pun.', 'σ maks naik cukup jauh dari mesh 8 mm, jadi hasilnya masih bergantung pada mesh.', 'Perubahannya sudah di bawah 5 %: hasil mulai konvergen.', 'Elemen bertambah sekitar tujuh kali lipat, tetapi σ maks hampir tidak berubah. Mesh 2 mm sudah cukup.'][p.i],
   });
@@ -141,15 +141,15 @@ function kolom(host, opsi, simbol) {
       { id: 'panah', nama: 'Beban P', info: (p) => newton(p.P), mesh: [panah], tampil: (p) => p.P > 0, dof: ['P'], pose: (p, q) => q.set(0, 0, p.L * Z + 18.6) }],
     skala: { P: 0.002 },
     susun(p) { const a = tekuk(p), H = p.L * Z; balok.atur({ muka: mukaBalok(H, b, p.h, 60, 4, 2), peta: ([x, y, z]) => [p.h / 2 - z + a * Math.sin(Math.PI * x / H), y - b / 2, x], nilai: ([x]) => a / 26 * Math.sin(Math.PI * x / H), jaring: mukaBalok(H, b, p.h, 40, 4, 2), acak: 0, lebar: 0.25, kunci: [p.L, p.h, a] }); },
-    arah: { iso: [0.55, -1, 0.3] }, batas: () => ({ min: [-44, -26, -18], max: [52, 26, 376] }), batasTetap: true,
+    arah: { iso: [0.55, -1, simbol ? 0.5 : 0.3] }, batas: () => ({ min: [-44, -26, -18], max: [52, 26, 376] }), batasTetap: true,
     garis(p, G) { if (tekuk(p)) G.putus([0, 0, 0], [0, 0, p.L * Z], 'p', 26); },
     ukuran: (p) => [[[0, -b / 2, 0], [0, -b / 2, p.L * Z], [-36, 0, 0], simbol ? 'L' : `L = ${Math.round(p.L)}`, { dx: simbol ? -12 : -38 }]],
     label: (p) => [...(p.P ? [{ t: simbol ? 'P' : `P = ${newton(p.P)}`, k: 'u', p: [0, 0, p.L * Z + 58], dy: -14 }] : []), ...(tekuk(p) ? [{ t: 'Sumbu Lemah', p: [tekuk(p) + p.h / 2, 0, p.L * Z / 2], dx: 56 }] : [])],
-    nilai: (p) => [['Pcr = π²EI/L²', `${ribuan(Pcr(p))} N`], ['SF Tekuk = Pcr/P', sf(Pcr(p) / p.P), p.P >= Pcr(p) ? 'awas' : ''], ['σ = P/A', mpa(p.P / (b * p.h))]],
+    nilai: (p) => [['P<sub>cr</sub> = π²EI/L²', `${ribuan(Pcr(p))} N`], ['SF Tekuk = P<sub>cr</sub>/P', sf(Pcr(p) / p.P), p.P >= Pcr(p) ? 'awas' : ''], ['σ = P/A', mpa(p.P / (b * p.h))]],
     atas: LEGENDA, perbarui: (p, $) => setelLegenda($, 'Simpangan', '0', 'Terbesar'),
     jalan: simbol ? undefined : { nama: 'Naikkan Beban', detik(p, dt) { p.P += dt * 5000; if (p.P > 25000) p.P = 0; } },
     ket: simbol ? 'Kolom menekuk ke arah tebal h, yaitu sumbu lemahnya. Panjangnya digambar 0,4 kali dan simpangannya hanya ilustrasi. Huruf pada gambar sama dengan simbol di teks tugas; nilainya mengikuti soal Anda.'
-      : 'Naikkan P: kolom tetap lurus sampai Pcr, lalu menekuk mendadak walaupun σ masih di bawah 250 MPa. Panjang digambar 0,4 kali; simpangan sesudah tekuk hanya ilustrasi karena rumus Euler hanya memberi Pcr.',
+      : 'Naikkan P: kolom tetap lurus sampai P<sub>cr</sub>, lalu menekuk mendadak walaupun σ masih di bawah 250 MPa. Panjang digambar 0,4 kali; simpangan sesudah tekuk hanya ilustrasi karena rumus Euler hanya memberi P<sub>cr</sub>.',
   });
 }
 
@@ -158,7 +158,7 @@ function praktik(host, opsi) {
   const L = 180, W = 60, r = 7.5, t = 5, TAHAP = ['Pad', 'Pocket', 'Fixed dan Force', 'Mesh 4 mm', 'von Mises', 'Konvergensi'], pilih = pilihTombol('i', TAHAP, 'Langkah praktik'), balok = balokFem();
   const dinding = mesh(jepitan(W, -16, 22, 16, 10), bajaGelap()), panah = mesh(panahPadat(44, 6, true), kuning());
   const NILAI = [[['Shape.Volume', '54.000 mm³']], [['Shape.Volume', '53.116,43 mm³']], [['Fixed', 'muka x = 0'], ['Force', '5.000 N, arah +X']], [['Simpul', '11.972'], ['Elemen Orde 2', '5.843']],
-    [['σ Maks CalculiX', '50,5 MPa'], ['Kt·σnom', '53,83 MPa'], ['Displacement Maks', '0,015 mm']], [['Maximum Size', '1,5 mm'], ['Elemen', '84.696'], ['σ Maks CalculiX', '54,35 MPa'], ['Kesalahan e', '0,97 %'], ['SF = 250/54,35', '4,60']]];
+    [['σ Maks CalculiX', '50,5 MPa'], ['K<sub>t</sub>·σ<sub>nom</sub>', '53,83 MPa'], ['Displacement Maks', '0,015 mm']], [['Maximum Size', '1,5 mm'], ['Elemen', '84.696'], ['σ Maks CalculiX', '54,35 MPa'], ['Kesalahan e', '0,97 %'], ['SF = 250/54,35', '4,60']]];
   return peraga(host, opsi, {
     aria: 'Peraga 3D tahap praktik pelat berlubang dari Pad sampai konvergensi', p: { i: 4 }, geseran: [{ n: 'i', min: 0, max: 5, langkah: 1 }], lantai: -16,
     benda: [{ id: 'balok', nama: 'Body', info: `${L} × ${W} × ${t} mm`, mesh: balok.mesh }, { id: 'dinding', nama: 'ConstraintFixed', info: 'muka x = 0', mesh: [dinding], tampil: (p) => p.i >= 2 }, { id: 'panah', nama: 'ConstraintForce', info: '5.000 N arah +X', mesh: [panah], tampil: (p) => p.i >= 2, pose: (p, q) => q.set(L + 44.4, W / 2, t / 2) }],

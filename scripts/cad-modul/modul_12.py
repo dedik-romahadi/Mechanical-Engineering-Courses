@@ -208,7 +208,7 @@ def gambar4():
     b += _ling(486, 144, 13, "none", "#ef4444", 1.8)
     b += _ling(586, 144, 13, "none", "#00e09e", 1.8)
     b += _garis(466, 183, 473, 183, "#ef4444", 1.2)
-    b += t(480, 196, "e kecil → sobek", 10, "#ef4444", "middle", "700")
+    b += t(496, 196, "e kecil → sobek", 10, "#ef4444", "middle", "700")
     b += t(600, 196, "e ≥ 1,5 · t", 10, "#00e09e", "middle", "700")
     b += teks2(556, 216, "Jarak tepi diukur dari tepi lubang ke tepi pelat, bukan dari pusat lubang", 9.5, AX, maks=32, jarak=13)
     b += teks2(340, 264, "Tiga kelemahan struktur yang paling sering muncul pada rakitan prototipe, dan perbaikan yang metriknya dapat diukur ulang di model", 11, AX, maks=76)
