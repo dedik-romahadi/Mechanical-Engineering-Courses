@@ -50,8 +50,17 @@ SAG_PANAS = W_KOND * SPAN ** 2 / (8 * (T_TARIK - 4000))
 R_KOR, D_KOR, M_KOR = 1.05, 500.0, 0.87
 VC_KOR = 21.1 * M_KOR * R_KOR * math.log(D_KOR / R_KOR)
 VF_150, VF_275 = 150 / SQ3, 275 / SQ3
-R_EQ2 = math.sqrt(2 * R_KOR * 40)                                 # berkas 2, jarak 40 cm
-VC_BERKAS = 21.1 * M_KOR * R_EQ2 * math.log(D_KOR / R_EQ2)
+def r_efektif(n, r, s):
+    """Jari-jari efektif berkas (cm); a = jari-jari lingkaran tempat n sub-konduktor berjarak s tersusun."""
+    return r if n == 1 else (n * r * (s / (2 * math.sin(math.pi / n))) ** (n - 1)) ** (1 / n)
+def vc_peek(n, r, s, D, m):
+    """Tegangan kritis Peek (kV rms fasa-netral) dari gradien permukaan terbesar berkas n sub-konduktor."""
+    pusat = 1 if n == 1 else 1 + (n - 1) * r * 2 * math.sin(math.pi / n) / s
+    return 21.1 * m * n * r * math.log(D / r_efektif(n, r, s)) / pusat
+R_EQ2 = r_efektif(2, R_KOR, 40)                                   # berkas 2, jarak 40 cm
+VC_BERKAS = vc_peek(2, R_KOR, 40, D_KOR, M_KOR)
+VC_2X400 = vc_peek(2, 1.43, 40, D_KOR, M_KOR)
+VC_1X400 = vc_peek(1, 1.43, 0, D_KOR, M_KOR)
 RUGI_KOR = 241 * 75 * math.sqrt(R_KOR / D_KOR) * (VF_275 - VC_KOR) ** 2 * 1e-5
 
 
@@ -109,7 +118,7 @@ def gambar3():
     b += t(400, 136, "kerapatan arus AC", 9.5, AX) + t(400, 149, "memusat di kulit", 9.5, AX) + t(400, 162, "R<sub>ac</sub>/R<sub>dc</sub> ≈ 1,02–1,05 (50 Hz)", 9.5, AX)
     f = Foto(8, "berkas").pas(496, 27, 128, 99)
     b += f.svg()
-    r_eq = 3 * (4 * R_KOR * 45 ** 3) ** 0.25                      # berkas 4, jarak 45 cm; foto berskala 3 satuan/cm
+    r_eq = 3 * r_efektif(4, R_KOR, 45)                      # berkas 4, jarak 45 cm; foto berskala 3 satuan/cm
     lingkar = " ".join("{:.1f},{:.1f}".format(*f.p(r_eq * math.cos(a * math.pi / 24), -150, r_eq * math.sin(a * math.pi / 24))) for a in range(48))
     b += f'<polygon points="{lingkar}" fill="none" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="4 3"/>'
     b += t(560, 136, "berkas 4 × ACSR", 9.5, AX) + t(560, 149, "(SUTET 500 kV)", 9.5, AX) + t(560, 162, "r<sub>eq</sub> besar: korona & X<sub>L</sub> turun", 9.5, AX)
@@ -168,6 +177,7 @@ def gambar6():
     b = ""
     x0, x1, y0, y1 = 64, 630, 196, 26
     vmax = 220.0
+    TENGAH = 104
     X = lambda v: x0 + v / vmax * (x1 - x0)
     pmax = 241 * 75 * math.sqrt(R_KOR / D_KOR) * (vmax - VC_KOR) ** 2 * 1e-5
     Y = lambda p: y0 - p / (pmax * 1.1) * (y0 - y1)
@@ -177,18 +187,20 @@ def gambar6():
         req = R_KOR if Vc == VC_KOR else R_EQ2
         pts = " ".join(f"{X(v):.1f},{Y(241 * 75 * math.sqrt(req / D_KOR) * max(0, v - Vc) ** 2 * 1e-5):.1f}" for v in [i * 2 for i in range(0, 111)])
         b += f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="2.2"/>'
-        if Vc <= vmax:
-            b += f'<line x1="{X(Vc):.1f}" y1="{y1}" x2="{X(Vc):.1f}" y2="{y0}" stroke="{c}" stroke-width="1" stroke-dasharray="5 4"/>'
-            kepala, ekor = lab.split(": ")
-            b += t(X(Vc) + 4, y1 + 12, kepala + ":", 9.5, c, "start", "600") + t(X(Vc) + 4, y1 + 25, ekor, 9.5, c, "start", "600")
-        else:   # V_c di luar sumbu: kurvanya nol sepanjang grafik, jadi cukup dicatat
-            b += t(x0 + 6, y1 + 12, f"berkas 2 (r<sub>eq</sub> {ind(R_EQ2, 2)} cm):", 9.5, c, "start", "600") + t(x0 + 6, y1 + 25, f"V<sub>c</sub> = {ind(Vc, 1)} kV, di luar sumbu", 9.5, c, "start", "600")
+        # V_c berkas dan V_fasa 275 kV hampir berimpit: garis V_c berkas di paruh atas, V_fasa di paruh bawah
+        b += f'<line x1="{X(Vc):.1f}" y1="{y1}" x2="{X(Vc):.1f}" y2="{y0 if Vc == VC_KOR else TENGAH}" stroke="{c}" stroke-width="1" stroke-dasharray="5 4"/>'
+        kepala, ekor = lab.split(": ")
+        b += t(X(Vc) + 4, y1 + 12, kepala + ":", 9.5, c, "start", "600") + t(X(Vc) + 4, y1 + 25, ekor, 9.5, c, "start", "600")
     for Vf, lab, c in [(VF_150, "150 kV", "#22d3ee"), (VF_275, "275 kV", "#f59e0b")]:
         kiri = Vf < VC_KOR
-        b += f'<line x1="{X(Vf):.1f}" y1="{y1}" x2="{X(Vf):.1f}" y2="{y0}" stroke="{c}" stroke-width="1.6"/>' + t(X(Vf) - 4 if kiri else X(Vf) + 4, y0 - 8, f"V<sub>fasa</sub> {lab} = {ind(Vf, 1)} kV", 9.5, c, "end" if kiri else "start", "600")
+        b += f'<line x1="{X(Vf):.1f}" y1="{y1 if kiri else TENGAH + 6}" x2="{X(Vf):.1f}" y2="{y0}" stroke="{c}" stroke-width="1.6"/>'
+        if kiri:
+            b += t(X(Vf) - 4, y0 - 8, f"V<sub>fasa</sub> {lab} = {ind(Vf, 1)} kV", 9.5, c, "end", "600")
+        else:   # dua baris di kiri garis, di atas kurva konduktor tunggal
+            b += t(X(Vf) - 4, TENGAH + 15, f"V<sub>fasa</sub> {lab}", 9.5, c, "end", "600") + t(X(Vf) - 4, TENGAH + 28, f"= {ind(Vf, 1)} kV", 9.5, c, "end", "600")
     b += t(28, 112, "kW/km", 10, AX)
     b += t(330, 234, f"Rugi korona Peek (cuaca cerah) terhadap tegangan fasa: konduktor tunggal aman di 150 kV", 11, AX)
-    b += t(330, 248, f"tetapi berkorona di 275 kV ({ind(RUGI_KOR, 2)} kW/km/fasa); berkas 2 menaikkan V<sub>c</sub> di atasnya", 11, AX)
+    b += t(330, 248, f"tetapi berkorona di 275 kV ({ind(RUGI_KOR, 2)} kW/km/fasa); berkas 2 menaikkan V<sub>c</sub> tepat di atasnya", 11, AX)
     return svg(660, 262, b, "Gambar 6 — Tegangan kritis korona dan rugi korona: konduktor tunggal vs berkas")
 
 
@@ -315,7 +327,7 @@ def materi():
         ("🪶", "AAAC dan ACCC", "AAAC (paduan Al) tanpa baja: lebih tahan korosi, dipakai di pesisir. ACCC (inti komposit karbon): andongan rendah, ampacity dua kali; untuk penguatan jalur lama (reconductoring).", None),
         ("🌡️", "Ampacity", "Ditentukan keseimbangan panas: pemanasan I²R + matahari = pendinginan konveksi + radiasi. Angin 0,6 m/s dan 40 °C sekitar memberi ACSR 240 sekitar 600 A; dynamic line rating memanfaatkan angin nyata.", r"\(I^2R + q_s = q_c + q_r\)"),
         ("🔁", "Efek Kulit", "Pada 50 Hz kedalaman kulit Al ≈ 12 mm; konduktor berdiameter 20–30 mm mengalami R<sub>ac</sub>/R<sub>dc</sub> 1,02–1,08. Pada arus DC efeknya nol, satu lagi keunggulan HVDC.", None),
-        ("🔗", "Konduktor Berkas", "2–4 sub-konduktor berjarak 40–45 cm per fasa: jari-jari efektif besar → gradien permukaan (korona) dan X<sub>L</sub> turun, ampacity naik. Baku untuk ≥ 275 kV.", r"\(r_{eq} = \sqrt[n]{n\,r\,s^{\,n-1}}\)"),
+        ("🔗", "Konduktor Berkas", "2–4 sub-konduktor berjarak 40–45 cm per fasa: jari-jari efektif besar → gradien permukaan (korona) dan X<sub>L</sub> turun, ampacity naik. Baku untuk ≥ 275 kV.", r"\(r_{eq} = \sqrt{r\,s}\ \ (n = 2)\)"),
         ("🛠️", "Sambungan dan Klem", "Sambungan tekan (compression joint) dan klem gantung/tarik harus berkonduktivitas dan berkekuatan sama dengan konduktor; titik panas di sambungan adalah penyebab putus yang paling sering.", None),
     ])
     isi += tabel(["Konduktor ACSR", "Al/baja (mm²)", "Diameter (mm)", "R<sub>dc</sub> 20 °C (Ω/km)", "R<sub>ac</sub> 75 °C (Ω/km)", "Ampacity ±(A)", "Berat (kg/m)"], [
@@ -388,11 +400,11 @@ def materi():
                 isi, "ANDONGAN")
 
     # 05 — korona
-    isi = figure(6, "Tegangan kritis korona dan rugi korona: konduktor tunggal vs berkas", f"Konduktor tunggal r = {ind(R_KOR, 2)} cm berkorona di atas {ind(VC_KOR, 0)} kV fasa: aman pada 150 kV, tetapi pada 275 kV membuang {ind(RUGI_KOR, 1)} kW/km/fasa. Berkas dua sub-konduktor menaikkan tegangan kritis ke {ind(VC_BERKAS, 0)} kV.", gambar6())
-    isi += formula(5, "Tegangan Kritis Korona (Peek)", r"V_c = 21{,}1\,m\,\delta\,r\,\ln\dfrac{D}{r}\ \text{kV (rms, fasa–netral)}, \qquad \delta = \dfrac{3{,}92\,p}{273 + t}, \qquad r_{eq} = \sqrt[n]{n\,r\,s^{\,n-1}}",
-                   rf"Konduktor tunggal r = {ind(R_KOR, 2)} cm, D = {ind(D_KOR, 0)} cm, m = {ind(M_KOR, 2)}, δ = 1: \(V_c = 21{{,}}1\times{ind(M_KOR, 2)}\times{ind(R_KOR, 2)}\times\ln({ind(D_KOR, 0)}/{ind(R_KOR, 2)}) = {ind(VC_KOR, 1)}\) kV. Tegangan fasa 150 kV = {ind(VF_150, 1)} kV (aman), 275 kV = {ind(VF_275, 1)} kV (korona). Berkas 2 × r dengan jarak 40 cm: \(r_{{eq}} = \sqrt{{2\times{ind(R_KOR, 2)}\times40}} = {ind(R_EQ2, 2)}\) cm → \(V_c = {ind(VC_BERKAS, 1)}\) kV.",
-                   "Korona terjadi ketika gradien medan di permukaan konduktor melampaui kekuatan dielektrik udara (≈ 30 kV/cm puncak, 21,1 kV/cm rms pada kondisi standar); udara di sekitar konduktor terionisasi, memancarkan cahaya ungu, desis, ozon, dan gangguan radio. Faktor m (0,8–0,9 untuk konduktor berurat, 1 untuk halus) dan kerapatan udara δ (lebih rendah di dataran tinggi dan saat panas) menurunkan V<sub>c</sub>; hujan dan embun menurunkannya lagi.",
-                   [("m", "Faktor kondisi permukaan (0,8–1,0)"), ("\\delta", "Kerapatan udara relatif (p cmHg, t °C)"), ("r, D", "Jari-jari konduktor dan jarak antar-fasa (cm)"), ("r_{eq}", "Jari-jari efektif berkas n sub-konduktor berjarak s")])
+    isi = figure(6, "Tegangan kritis korona dan rugi korona: konduktor tunggal vs berkas", f"Konduktor tunggal aman pada 150 kV, tetapi pada 275 kV membuang {ind(RUGI_KOR, 1)} kW/km/fasa. Berkas dua menaikkan tegangan kritis ke {ind(VC_BERKAS, 1)} kV, tepat di atas tegangan fasa 275 kV.", gambar6())
+    isi += formula(5, "Tegangan Kritis Korona (Peek)", r"V_c = 21{,}1\,m\,\delta\,r\,\ln\dfrac{D}{r}\ \text{kV (rms, fasa–netral)}, \qquad \delta = \dfrac{3{,}92\,p}{273 + t}, \qquad {r_{eq} = \sqrt[n]{n\,r\,a^{\,n-1}}}, \qquad {a = \dfrac{s}{2\sin(\pi/n)}}, \qquad V_{c,\mathrm{berkas}} = 21{,}1\,m\,\delta\,\allowbreak\dfrac{n\,r}{1 + (n-1)\,r/a}\,\ln\dfrac{D}{r_{eq}}",
+                   rf"Konduktor tunggal r = {ind(R_KOR, 2)} cm, D = {ind(D_KOR, 0)} cm, m = {ind(M_KOR, 2)}, δ = 1: \(V_c = 21{{,}}1\times{ind(M_KOR, 2)}\times{ind(R_KOR, 2)}\times\ln({ind(D_KOR, 0)}/{ind(R_KOR, 2)}) = {ind(VC_KOR, 1)}\) kV. Tegangan fasa 150 kV = {ind(VF_150, 1)} kV (aman), 275 kV = {ind(VF_275, 1)} kV (korona). Berkas 2 × r dengan jarak s = 40 cm (a = 20 cm): \(r_{{eq}} = \sqrt{{r\,s}} = \sqrt{{{ind(R_KOR, 2)}\times40}} = {ind(R_EQ2, 2)}\) cm → \(V_{{c,\mathrm{{berkas}}}} = 21{{,}}1\times{ind(M_KOR, 2)}\times2\times{ind(R_KOR, 2)}\times\ln({ind(D_KOR, 0)}/{ind(R_EQ2, 2)})/{ind(1 + R_KOR / 20, 4)} = {ind(VC_BERKAS, 1)}\) kV, hanya sedikit di atas tegangan fasa 275 kV; dengan 2 × ACSR 400 menjadi {ind(VC_2X400, 1)} kV.",
+                   "Korona terjadi ketika gradien medan di permukaan konduktor melampaui kekuatan dielektrik udara (≈ 30 kV/cm puncak, 21,1 kV/cm rms pada kondisi standar); udara di sekitar konduktor terionisasi, memancarkan cahaya ungu, desis, ozon, dan gangguan radio. Faktor m (0,8–0,9 untuk konduktor berurat, 1 untuk halus) dan kerapatan udara δ (lebih rendah di dataran tinggi dan saat panas) menurunkan V<sub>c</sub>; hujan dan embun menurunkannya lagi. Pada berkas, muatan terbagi ke n sub-konduktor; penyebut 1 + (n − 1)r/a memperhitungkan sisi luar sub-konduktor yang gradiennya paling besar.",
+                   [("m", "Faktor kondisi permukaan (0,8–1,0)"), ("\\delta", "Kerapatan udara relatif (p cmHg, t °C)"), ("r, D", "Jari-jari konduktor dan jarak antar-fasa (cm)"), ("r_{eq}", "Jari-jari efektif berkas n sub-konduktor (cm)"), ("s, a", "Jarak antar sub-konduktor bersebelahan dan jari-jari lingkaran tempatnya tersusun (cm)")])
     isi += formula(6, "Rugi Korona (Peek)", r"P_{korona} = \dfrac{241}{\delta}\,(f + 25)\sqrt{\dfrac{r}{D}}\,(V - V_c)^2\times10^{-5}\ \text{kW/km/fasa}",
                    rf"Konduktor tunggal pada 275 kV: \((V - V_c) = {ind(VF_275, 1)} - {ind(VC_KOR, 1)} = {ind(VF_275 - VC_KOR, 1)}\) kV; \(P = 241\times75\times\sqrt{{{ind(R_KOR, 2)}/{ind(D_KOR, 0)}}}\times{ind(VF_275 - VC_KOR, 1)}^2\times10^{{-5}} = {ind(RUGI_KOR, 2)}\) kW/km/fasa, atau \({ind(RUGI_KOR * 3 * 200, 0)}\) kW untuk 3 fasa × 200 km: kecil dibanding rugi tembaga, tetapi saat hujan bisa 5–10 kali dan gangguan radionya yang tidak dapat diterima.",
                    "Rumus Peek adalah pendekatan empiris untuk cuaca cerah; rancangan modern memakai batas gradien permukaan (≈ 16–17 kV/cm rms untuk SUTET) dan kriteria gangguan radio/audio. Cara menekan korona: perbesar jari-jari efektif (berkas), permukaan halus, cincin korona pada perangkat keras, dan hindari ujung tajam. Korona juga sengaja dimanfaatkan pada presipitator elektrostatik PLTU.",
@@ -400,7 +412,7 @@ def materi():
     isi += cards([
         ("💜", "Tanda-Tandanya", "Cahaya ungu redup di malam hari, desis atau derak, bau ozon, dan gangguan penerimaan radio AM di dekat saluran; semuanya bertambah saat hujan dan kabut.", None),
         ("📻", "Gangguan Radio dan Audio", "Kriteria rancangan SUTET sering ditentukan bukan oleh rugi, melainkan oleh radio interference (RI) dan audible noise (AN) di tepi ruang bebas; hujan menaikkan AN 10–20 dB.", None),
-        ("🔗", "Berkas: Solusi Utama", "2 × 275 kV, 4 × 500 kV, 6–8 × 765 kV: jari-jari efektif besar menurunkan gradien permukaan dan sekaligus reaktansi seri (Modul 6, 9).", r"\(E_s \propto \dfrac{V}{r_{eq}\ln(D/r_{eq})}\)"),
+        ("🔗", "Berkas: Solusi Utama", "2 × 275 kV, 4 × 500 kV, 6–8 × 765 kV: muatan terbagi ke n sub-konduktor sehingga gradien permukaan turun, dan jari-jari efektif yang besar menurunkan reaktansi seri (Modul 6, 9).", r"\(E_s \approx \dfrac{V}{n\,r\,\ln(D/r_{eq})}\)"),
         ("🏔️", "Ketinggian", "Kerapatan udara δ turun ±10 % per 1000 m; saluran di dataran tinggi berkorona pada tegangan lebih rendah, alasan V<sub>c</sub> dikoreksi dengan δ.", None),
         ("🔩", "Perangkat Keras", "Klem, spacer, dan ujung rentengan diberi cincin korona; tetesan air di permukaan konduktor adalah sumber korona hujan yang tidak bisa dihilangkan, hanya dikurangi.", None),
         ("🧲", "Manfaat Korona", "Presipitator elektrostatik PLTU dan pembersih udara memakai korona untuk mengionkan partikel; pengecas listrik statis di mesin cetak juga.", None),
@@ -408,14 +420,15 @@ def materi():
     isi += tabel(["Konfigurasi (D = 5 m, m = 0,87)", "r<sub>eq</sub> (cm)", "V<sub>c</sub> (kV fasa)", "V<sub>c</sub> (kV saluran)", "Aman untuk"], [
         [f"1 × ACSR 240 (r {ind(R_KOR, 2)} cm)", ind(R_KOR, 2), ind(VC_KOR, 1), ind(VC_KOR * SQ3, 0), "150 kV"],
         ["1 × ACSR 400 (r 1,43 cm)", "1,43", ind(21.1 * M_KOR * 1.43 * math.log(D_KOR / 1.43), 1), ind(21.1 * M_KOR * 1.43 * math.log(D_KOR / 1.43) * SQ3, 0), "150–220 kV"],
-        [f"2 × ACSR 240, s = 40 cm", ind(R_EQ2, 2), ind(VC_BERKAS, 1), ind(VC_BERKAS * SQ3, 0), "275 kV"],
-        ["4 × ACSR 400, s = 45 cm (D = 11 m)", ind((4 * 1.43 * 45 ** 3) ** 0.25, 2), ind(21.1 * M_KOR * (4 * 1.43 * 45 ** 3) ** 0.25 * math.log(1100 / (4 * 1.43 * 45 ** 3) ** 0.25), 1), ind(21.1 * M_KOR * (4 * 1.43 * 45 ** 3) ** 0.25 * math.log(1100 / (4 * 1.43 * 45 ** 3) ** 0.25) * SQ3, 0), "500 kV"],
+        [f"2 × ACSR 240, s = 40 cm", ind(R_EQ2, 2), ind(VC_BERKAS, 1), ind(VC_BERKAS * SQ3, 0), "275 kV, tepat di ambang"],
+        ["2 × ACSR 400, s = 40 cm", ind(r_efektif(2, 1.43, 40), 2), ind(VC_2X400, 1), ind(VC_2X400 * SQ3, 0), "275 kV"],
+        ["4 × ACSR 400, s = 45 cm (D = 11 m)", ind(r_efektif(4, 1.43, 45), 2), ind(vc_peek(4, 1.43, 45, 1100, M_KOR), 1), ind(vc_peek(4, 1.43, 45, 1100, M_KOR) * SQ3, 0), "500 kV"],
     ])
-    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> menggandakan penampang konduktor tunggal hanya menaikkan V<sub>c</sub> sedikit, sedangkan membaginya menjadi berkas dua menaikkannya hampir dua kali: jari-jari efektif berkas tumbuh dengan akar jarak sub-konduktor, bukan dengan luas. Soal C8 dan C14 memakai Persamaan (5)–(6).")
+    isi += kotak("tip-box", f"💡 <strong>Membaca Tabel di Atas:</strong> konduktor tunggal ACSR 400 pun baru mencapai {ind(VC_1X400, 1)} kV, masih di bawah tegangan fasa 275 kV ({ind(VF_275, 1)} kV). Berkas dua ACSR 240 naik ke {ind(VC_BERKAS, 1)} kV, tepat di ambang tanpa cadangan untuk hujan, sedangkan berkas dua ACSR 400 mencapai {ind(VC_2X400, 1)} kV. Berkas bekerja karena muatan terbagi ke beberapa permukaan, tetapi jari-jari tiap sub-konduktor tetap menentukan. Soal C8 dan C14 memakai Persamaan (5)–(6).")
     isi += anim_panel(3, "pink", r"Korona: Tegangan Kritis Peek, Konduktor Berkas, dan Rugi", "cvKorona",
                       [("sl_ko_r", "v_ko_r", "Jari-jari sub-konduktor r (cm)", 0.5, 2.5, 0.05, 1.05, "1.05"), ("sl_ko_d", "v_ko_d", "Jarak antar-fasa D (cm)", 200, 1200, 10, 500, "500"), ("sl_ko_m", "v_ko_m", "Faktor permukaan m", 0.7, 1.0, 0.01, 0.87, "0.87"), ("sl_ko_v", "v_ko_v", "Tegangan saluran (kV)", 70, 500, 5, 150, "150"), ("sl_ko_n", "v_ko_n", "Sub-konduktor per berkas", 1, 4, 1, 1, "1")],
                       "btnKorona", "toggleKorona", "koronaInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kurva merah muda adalah rugi korona Peek terhadap tegangan fasa; garis kuning tegangan kritis V<sub>c</sub>, garis hijau/merah tegangan fasa operasi (berkedip merah bila berkorona). Ikon kanan memperlihatkan berkas.<br>Amati: (1) <strong style=\"color:var(--pink)\">Naikkan tegangan ke 275 kV dengan satu konduktor</strong>: berkorona; ubah berkas ke 2, V<sub>c</sub> melompat di atasnya. (2) Permukaan kasar (m kecil) dan jarak fasa rapat menurunkan V<sub>c</sub>. (3) Readout memberi gradien permukaan yang dipakai standar modern. Soal C8 dan C14.")
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Kurva merah muda adalah rugi korona Peek terhadap tegangan fasa; garis kuning tegangan kritis V<sub>c</sub>, garis hijau/merah tegangan fasa operasi (berkedip merah bila berkorona). Ikon kanan memperlihatkan berkas.<br>Amati: (1) <strong style=\"color:var(--pink)\">Naikkan tegangan ke 275 kV dengan satu konduktor</strong>: berkorona; ubah berkas ke 2, V<sub>c</sub> naik tepat di atasnya; besarkan r untuk memberi cadangan. (2) Permukaan kasar (m kecil) dan jarak fasa rapat menurunkan V<sub>c</sub>. (3) Readout memberi gradien permukaan yang dipakai standar modern. Soal C8 dan C14.")
     m += bagian(5, "m-korona", "Korona:<br>Tegangan Kritis dan Rugi",
                 "Di atas tegangan tertentu udara di sekeliling konduktor mulai terionisasi: konduktor berpendar ungu, berdesis, membuang daya, dan mengganggu radio. Persamaan (5) memberi tegangan kritis menurut Peek beserta pengaruh permukaan, ketinggian, dan konduktor berkas, dan Persamaan (6) menaksir rugi dayanya; Gambar 6 memperlihatkan mengapa SUTET selalu memakai berkas.",
                 isi, "KORONA")
@@ -504,10 +517,14 @@ plt.axhline(8, ls=':', color='r', label='jarak bebas min 8 m'); plt.ylim(0, H + 
 plt.xlabel('x (m)'); plt.ylabel('tinggi (m)'); plt.legend(); plt.grid(True); plt.title('Andongan konduktor'); plt.show()''')
     isi += kode("Cell 4 — Korona: Tegangan Kritis Peek, Berkas, dan Rugi", f'''import numpy as np
 
-def V_kritis(r, D, m=0.87, delta=1.0):                   # Persamaan 5, kV rms fasa-netral
-    return 21.1*m*delta*r*np.log(D/r)
-def r_eq(n, r, s=40.0):                                  # jari-jari efektif berkas
-    return r if n == 1 else (n*r*s**(n-1))**(1/n)
+def lingkar(n, s=40.0):                                  # a: jari-jari lingkaran berkas (cm)
+    return np.inf if n == 1 else s/(2*np.sin(np.pi/n))
+def r_eq(n, r, s=40.0):                                  # jari-jari efektif berkas (cm)
+    return r if n == 1 else (n*r*lingkar(n, s)**(n-1))**(1/n)
+def gradien(V, n, r, D, s=40.0):                         # gradien permukaan terbesar, kV/cm rms
+    return V*(1 + (n-1)*r/lingkar(n, s))/(n*r*np.log(D/r_eq(n, r, s)))
+def V_kritis(n, r, D, m=0.87, delta=1.0):                # Persamaan 5, kV rms fasa-netral
+    return 21.1*m*delta/gradien(1.0, n, r, D)
 def rugi_peek(V, Vc, r, D, f=50, delta=1.0):             # Persamaan 6, kW/km/fasa
     return 0.0 if V <= Vc else 241/delta*(f + 25)*np.sqrt(r/D)*(V - Vc)**2*1e-5
 
@@ -515,11 +532,11 @@ r, D = {py(R_KOR, 2)}, {py(D_KOR, 0)}.0
 for VL in [150, 275]:
     Vf = VL/np.sqrt(3)
     for n in [1, 2]:
-        re = r_eq(n, r); Vc = V_kritis(re, D)
+        re = r_eq(n, r); Vc = V_kritis(n, r, D)
         print(f"{{VL}} kV, berkas {{n}}: r_eq = {{re:.3f}} cm, V_c = {{Vc:6.2f}} kV, V_fasa = {{Vf:6.2f}} kV -> {{'KORONA' if Vf > Vc else 'aman'}}, rugi = {{rugi_peek(Vf, Vc, re, D):.3f}} kW/km/fasa")
 # gradien permukaan (kriteria modern, kV/cm rms)
-Vf = 275/np.sqrt(3); re = r_eq(2, r)
-print(f"gradien permukaan 275 kV berkas 2 ≈ {{Vf/(re*np.log(D/re)):.2f}} kV/cm (batas praktis ±16–17)")''')
+for rs in [r, 1.43]:
+    print(f"gradien permukaan 275 kV, berkas 2 × r {{rs}} cm ≈ {{gradien(275/np.sqrt(3), 2, rs, D):.2f}} kV/cm (batas praktis ±16–17)")''')
     isi += kotak("tip-box", f"💡 <strong>Sebelum Mengerjakan Tugas:</strong> jalankan keempat cell dan cocokkan dengan Bagian 02–05: rugi 150 kV {ind(HASIL[150.0][1], 1)} MW, R₇₅ = {ind(R75, 4)} Ω/km, efisiensi rentengan {ind(EFF_ISO, 1)} %, S = {ind(SAG, 2)} m, dan V<sub>c</sub> = {ind(VC_KOR, 1)} kV. Cell 1–4 memuat pola penyelesaian soal Hard C11–C15; ubah angkanya sesuai soal Anda, jangan hanya menyalin.")
     m += bagian(7, "m-jupyter", "Implementasi Python<br>di Jupyter Notebook",
                 "Empat cell berikut mengerjakan seluruh contoh modul ini: rugi terhadap tegangan dan resistansi konduktor, distribusi tegangan isolator, andongan dengan pengaruh suhu, dan korona dengan konduktor berkas. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
@@ -632,8 +649,8 @@ ETA150, ETA150_2, ETA275 = (PF_F / (PF_F + x) * 100 for x in (LOSS150, LOSS150_2
 RK_F, DK_F, MK_F = 1.08, 600.0, 0.85
 VC_F = 21.1 * MK_F * RK_F * math.log(DK_F / RK_F)
 VF275 = 275 / SQ3
-REQ_F = math.sqrt(2 * RK_F * 40)
-VC_F2 = 21.1 * MK_F * REQ_F * math.log(DK_F / REQ_F)
+REQ_F = r_efektif(2, RK_F, 40)
+VC_F2 = vc_peek(2, RK_F, 40, DK_F, MK_F)
 W_F, SPAN_F, T_F = 9.0, 400.0, 30000.0
 SAG_F = W_F * SPAN_F ** 2 / (8 * T_F)
 H_JALAN = 15.0
@@ -661,12 +678,12 @@ def forum_page():
             "❌ Rugi bergantung pada arus tiap konduktor: pada tegangan sama, dua sirkit membagi arus dua dan rugi total dua (bukan sama), sedangkan tegangan lebih tinggi menurunkan arus dan rugi kuadratis. Hitung I dan periksa terhadap ampacity untuk tiap pilihan.",
             "Petunjuk: (1) Hitung I, rugi, η untuk tiga pilihan. (2) Periksa ampacity dan rumus V ekonomis. (3) Bandingkan harga yang harus dibayar 275 kV.")
     q2 = fq(2, "249,115,22", "amber", FQ_JUDUL[1],
-            f"Bila dipilih 275 kV, konsultan awalnya menggambar satu ACSR 240 per fasa (r = {ind(RK_F, 2)} cm) dengan jarak antar-fasa {ind(DK_F / 100, 0)} m, permukaan berurat m = {ind(MK_F, 2)}, δ = 1. Hitung tegangan kritis korona menurut Peek (Persamaan 5) dan bandingkan dengan tegangan fasa {ind(VF275, 1)} kV; bila berkorona, taksir rugi korona per km per fasa dan totalnya untuk {ind(LF, 0)} km (Persamaan 6). Lalu ulangi dengan berkas dua sub-konduktor berjarak 40 cm (r<sub>eq</sub> = √(2·r·s)) dan simpulkan konfigurasi konduktor yang harus dipakai. Bahas pula gangguan radio dan keadaan hujan.",
-            ["V<sub>c</sub> = 21,1·m·δ·r·ln(D/r)", "r<sub>eq</sub> = √(2·r·s)", "P = 241(f+25)√(r/D)(V−V<sub>c</sub>)²·10⁻⁵"],
+            f"Bila dipilih 275 kV, konsultan awalnya menggambar satu ACSR 240 per fasa (r = {ind(RK_F, 2)} cm) dengan jarak antar-fasa {ind(DK_F / 100, 0)} m, permukaan berurat m = {ind(MK_F, 2)}, δ = 1. Hitung tegangan kritis korona menurut Peek (Persamaan 5) dan bandingkan dengan tegangan fasa {ind(VF275, 1)} kV; bila berkorona, taksir rugi korona per km per fasa dan totalnya untuk {ind(LF, 0)} km (Persamaan 6). Lalu ulangi dengan berkas dua sub-konduktor berjarak 40 cm (r<sub>eq</sub> = √(r·s), lalu V<sub>c</sub> berkas pada Persamaan 5) dan simpulkan konfigurasi konduktor yang harus dipakai. Bahas pula gangguan radio dan keadaan hujan.",
+            ["V<sub>c</sub> = 21,1·m·δ·r·ln(D/r)", "r<sub>eq</sub> = √(r·s)", "P = 241(f+25)√(r/D)(V−V<sub>c</sub>)²·10⁻⁵"],
             f"Untuk satu ACSR 240 pada 275 kV, tegangan kritis korona dan kesimpulannya adalah...",
-            [f"V<sub>c</sub> ≈ {ind(VC_F, 0)} kV fasa < V<sub>fasa</sub> {ind(VF275, 1)} kV: berkorona; berkas 2 menaikkan V<sub>c</sub> ke ≈ {ind(VC_F2, 0)} kV, di atas tegangan operasi", f"V<sub>c</sub> ≈ {ind(VC_F * SQ3, 0)} kV fasa > {ind(VF275, 1)} kV: aman tanpa berkas", f"V<sub>c</sub> ≈ {ind(VC_F, 0)} kV, tetapi korona tidak bergantung jumlah sub-konduktor", f"Korona tidak mungkin pada 275 kV karena D = {ind(DK_F / 100, 0)} m"],
-            f"✅ Tepat! \\(V_c = 21{{,}}1\\times{ind(MK_F, 2)}\\times{ind(RK_F, 2)}\\times\\ln({ind(DK_F, 0)}/{ind(RK_F, 2)}) = {ind(VC_F, 1)}\\) kV < {ind(VF275, 1)} kV: berkorona, rugi ≈ \\({ind(241 * 75 * math.sqrt(RK_F / DK_F) * (VF275 - VC_F) ** 2 * 1e-5, 2)}\\) kW/km/fasa (≈ {ind(241 * 75 * math.sqrt(RK_F / DK_F) * (VF275 - VC_F) ** 2 * 1e-5 * 3 * LF, 0)} kW total, cuaca cerah). Berkas 2: \\(r_{{eq}} = \\sqrt{{2\\times{ind(RK_F, 2)}\\times40}} = {ind(REQ_F, 2)}\\) cm → \\(V_c = {ind(VC_F2, 1)}\\) kV: aman; itulah sebabnya SUTET selalu berkas.",
-            "❌ V<sub>c</sub> Peek adalah tegangan fasa–netral (bandingkan dengan 275/√3), dan jumlah sub-konduktor mengubah jari-jari efektif sehingga V<sub>c</sub> ikut naik. Hitung ln(D/r) dengan r dan D dalam cm, lalu ulangi dengan r<sub>eq</sub> berkas.",
+            [f"V<sub>c</sub> ≈ {ind(VC_F, 0)} kV fasa < V<sub>fasa</sub> {ind(VF275, 1)} kV: berkorona; berkas 2 menaikkan V<sub>c</sub> ke ≈ {ind(VC_F2, 0)} kV, sedikit di atas tegangan operasi", f"V<sub>c</sub> ≈ {ind(VC_F * SQ3, 0)} kV fasa > {ind(VF275, 1)} kV: aman tanpa berkas", f"V<sub>c</sub> ≈ {ind(VC_F, 0)} kV, tetapi korona tidak bergantung jumlah sub-konduktor", f"Korona tidak mungkin pada 275 kV karena D = {ind(DK_F / 100, 0)} m"],
+            f"✅ Tepat! \\(V_c = 21{{,}}1\\times{ind(MK_F, 2)}\\times{ind(RK_F, 2)}\\times\\ln({ind(DK_F, 0)}/{ind(RK_F, 2)}) = {ind(VC_F, 1)}\\) kV < {ind(VF275, 1)} kV: berkorona, rugi ≈ \\({ind(241 * 75 * math.sqrt(RK_F / DK_F) * (VF275 - VC_F) ** 2 * 1e-5, 2)}\\) kW/km/fasa (≈ {ind(241 * 75 * math.sqrt(RK_F / DK_F) * (VF275 - VC_F) ** 2 * 1e-5 * 3 * LF, 0)} kW total, cuaca cerah). Berkas 2: \\(r_{{eq}} = \\sqrt{{{ind(RK_F, 2)}\\times40}} = {ind(REQ_F, 2)}\\) cm → \\(V_{{c,\\mathrm{{berkas}}}} = 21{{,}}1\\times{ind(MK_F, 2)}\\times2\\times{ind(RK_F, 2)}\\times\\ln({ind(DK_F, 0)}/{ind(REQ_F, 2)})/{ind(1 + RK_F / 20, 3)} = {ind(VC_F2, 1)}\\) kV: aman saat cuaca cerah, tetapi cadangannya hanya ± {ind((VC_F2 / VF275 - 1) * 100, 0)} %. Untuk hujan dan gangguan radio, sub-konduktor yang lebih besar (mis. 2 × ACSR 400) lebih tepat.",
+            "❌ V<sub>c</sub> Peek adalah tegangan fasa–netral (bandingkan dengan 275/√3), dan berkas membagi muatan ke beberapa sub-konduktor sehingga V<sub>c</sub> ikut naik. Hitung ln(D/r) dengan r dan D dalam cm, lalu ulangi dengan rumus berkas pada Persamaan 5.",
             "Petunjuk: (1) Hitung tegangan kritis korona satu konduktor dan bandingkan dengan tegangan fasa. (2) Taksir rugi korona per km dan total. (3) Ulangi dengan berkas 2 dan simpulkan; bahas RI dan hujan.")
     q3 = fq(3, "168,85,247", "violet", FQ_JUDUL[2],
             f"Jalur 275 kV itu menyeberangi jalan raya dengan gawang <b>{ind(SPAN_F, 0)} m</b>. Konduktor ACSR 240 (w = {ind(W_F, 0)} N/m) ditarik {ind(T_F / 1000, 0)} kN pada keadaan suhu maksimum. Hitung andongan (Persamaan 4) dan tinggi titik gantung minimum agar jarak bebas di atas jalan raya {ind(H_JALAN, 0)} m terpenuhi; berapa tinggi menara bila rentengan isolator gantung dan lengan menambah ±4 m? Lalu tentukan jumlah piring isolator 275 kV: tegangan fasa {ind(VF275, 1)} kV dengan faktor keamanan 1,3 dibagi 11 kV per piring, dan hitung efisiensi rentengannya untuk k = 0,1 (Persamaan 3, Cell 2). Bahas mengapa jumlah piring di lapangan (18–20) lebih banyak daripada hasil hitung.",

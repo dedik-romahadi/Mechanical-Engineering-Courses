@@ -223,7 +223,7 @@ function andongan(host, opsi) {
 function berkas(host, opsi) {
   const S = 3, D = 500, MM = 0.87, P = 150, kawat = mesh(null, alum()), jarak = mesh(null, bajaHitam()), sinar = mesh(null, kaca(0xa58bff, 0.34, { emissive: 0x6a48ff, emissiveIntensity: 0.5 }), false);
   const letak = (p) => (p.n === 1 ? [[0, 0]] : p.n === 2 ? [[-p.s / 2, 0], [p.s / 2, 0]] : p.n === 3 ? [[-p.s / 2, -p.s * 0.2887], [p.s / 2, -p.s * 0.2887], [0, p.s * 0.5774]] : [[-p.s / 2, -p.s / 2], [p.s / 2, -p.s / 2], [p.s / 2, p.s / 2], [-p.s / 2, p.s / 2]]);
-  const req = (p) => (p.n === 1 ? p.r : (p.n * p.r * p.s ** (p.n - 1)) ** (1 / p.n)), Vc = (p) => { const q = req(p); return 21.1 * MM * q * Math.log(D / q); }, Vf = (p) => p.V / SQ3, rugi = (p) => (Vf(p) > Vc(p) ? 241 * 75 * Math.sqrt(req(p) / D) * (Vf(p) - Vc(p)) ** 2 * 1e-5 : 0);
+  const lingkar = (p) => (p.n === 1 ? 1 : p.s / (2 * Math.sin(Math.PI / p.n))), req = (p) => (p.n === 1 ? p.r : (p.n * p.r * lingkar(p) ** (p.n - 1)) ** (1 / p.n)), Vc = (p) => 21.1 * MM * p.n * p.r * Math.log(D / req(p)) / (1 + (p.n - 1) * p.r / lingkar(p)), Vf = (p) => p.V / SQ3, rugi = (p) => (Vf(p) > Vc(p) ? 241 * 75 * Math.sqrt(req(p) / D) * (Vf(p) - Vc(p)) ** 2 * 1e-5 : 0);
   const TEG = [150, 275, 500], kel = kelompok('tegangan', TEG.map((V) => ({ V })), (p, i) => p.V === TEG[i]), zB = 74;
   return peraga(host, opsi, {
     aria: 'Peraga 3D konduktor berkas dengan pemisah dan lingkaran jari-jari efektifnya', p: { n: opsi.n ?? 2, s: 40, r: 1.05, V: opsi.V ?? 275 }, lantai: -zB - 40, simbolDiam: true,
@@ -241,7 +241,7 @@ function berkas(host, opsi) {
     label: (p) => [{ t: `r<sub>eq</sub> = ${koma(req(p), 2)} cm`, k: 'u', p: [0, -P, p.n > 2 ? 0 : p.n > 1 ? req(p) * S : 6], dy: p.n > 2 ? 0 : -18 }],
     nilai: (p) => { const v = Vf(p), c = Vc(p), x = v > c; return ringkas(host, [['V<sub>fasa</sub>', `${koma(v, 1)} kV`], ['V<sub>c</sub> (Peek)', `${c < 1000 ? koma(c, 1) : ribuan(Math.round(c))} kV`], ['Keadaan', x ? 'Berkorona' : 'Aman', x ? 'awas' : ''], ['Rugi Korona', `${koma(rugi(p), 2)} kW/km`]], [2]); },
     atas: tombol('Tegangan saluran', 'tegangan', TEG.map((v) => `${v} kV`)), ...kel,
-    ket: 'Mulai dari berkas dua pada 275 kV, lalu ubah n menjadi 1: tegangan kritis turun di bawah tegangan fasa dan korona muncul, dengan rugi yang sama seperti pada Gambar 6. Lingkaran putus-putus = konduktor tunggal yang setara (jari-jari efektif). D = 500 cm, m = 0,87, δ = 1.',
+    ket: 'Mulai dari berkas dua pada 275 kV, lalu ubah n menjadi 1: tegangan kritis turun di bawah tegangan fasa dan korona muncul, dengan rugi yang sama seperti pada Gambar 6. Pada 500 kV berkas empat pun baru aman bila r ikut dibesarkan. Lingkaran putus-putus = jari-jari efektif. D = 500 cm, m = 0,87, δ = 1.',
   });
 }
 
