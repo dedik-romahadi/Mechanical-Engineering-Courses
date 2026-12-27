@@ -9,8 +9,9 @@ import sys
 
 SCR = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SCR))
+from foto import Foto, pelat  # noqa: E402
 from pustaka import Kode  # noqa: E402  (teks SVG berupa kode yang diketik)
-from pustaka import (AX, BG, GRID, TX, anim_panel, arrow, bagian, box, cards, chip, figure, formula, fq, ind, kode, kotak,  # noqa: E402
+from pustaka import (AX, GRID, TX, anim_panel, arrow, bagian, box, cards, chip, figure, formula, fq, ind, kode, kotak,  # noqa: E402
                      mc_block, pm_ref, svg, t, tabel, teks2, rumus_mentah)
 from tugas_gambar import AM, BL, CY, GN, PK, RD, VI, _panah, dim_h, dim_v, ext  # noqa: E402
 
@@ -150,12 +151,11 @@ def gambar2():
         b += t(170, y + 16, c_, 9.5, TX if i == 0 else AX, "middle")
     b += arrow(250, 112, 288, 112, "#00e09e", 1.6)
     b += t(269, 104, "ekspresi", 9.5, "#00e09e", "middle")
-    b += '<path d="M 296 74 V 182 A 44 14 0 0 0 384 182 V 74 Z" fill="rgba(34,211,238,.14)" stroke="#22d3ee" stroke-width="2"/>'
-    b += '<ellipse cx="340" cy="74" rx="44" ry="14" fill="rgba(34,211,238,.28)" stroke="#22d3ee" stroke-width="2"/>'
-    b += f'<line x1="340" y1="74" x2="384" y2="74" stroke="#f59e0b" stroke-width="1"/>'
-    b += t(362, 71, "r", 10.5, "#f59e0b", "middle", "700")
-    b += f'<line x1="396" y1="74" x2="396" y2="182" stroke="#f59e0b" stroke-width="1"/>'
-    b += t(402, 132, "h = 2r", 10.5, "#f59e0b", "start", "600")
+    f = Foto(14, "kaleng").di(342, 170, 1)
+    ya, r_ = f.p(0, 0, H_OPT)[1], R_OPT
+    b += f.svg() + f'<circle cx="342" cy="{ya:.1f}" r="2.2" fill="#0a101f"/>'
+    b += _panah(342, ya, 342 + r_, ya, "#0a101f", 1.3) + pelat(362, ya - 5, "r", "#f59e0b", 10.5)
+    b += ext(345 + r_, ya, 402, ya) + ext(345 + r_, 170, 402, 170) + dim_v(397, ya, 170, "h = 2r", kiri=False)
     b += t(340, 206, "Sketch XY ⌀2r → Pad h", 9.5, AX, "middle")
     b += t(340, 222, f"V₀ = {ind(V0, 0)} mm³ (tetap)", 9.5, "#00e09e", "middle")
     b += t(452, 52, "Rantai parametrik:", 11, "#22d3ee", "start", "600")
@@ -289,9 +289,10 @@ def gambar6():
     b = ""
     b += t(200, 36, "Kekakuan lentur sama (E·I tetap): h ∝ E<sup>−1/3</sup>", 10.5, TX, "middle", "600")
     s = 0.9
+    b += Foto(14, "baja").di(85, 190, s, (0, 0, 90)).svg() + Foto(14, "aluminium").di(195, 190, s, (0, -210, 90)).svg()
     b += f'<line x1="30" y1="190" x2="252" y2="190" stroke="{AX}" stroke-width="1.2"/>'
-    b += f'<rect x="40" y="{190 - H_R_ST * s:.1f}" width="90" height="{H_R_ST * s:.1f}" fill="rgba(148,163,184,.20)" stroke="{AX}" stroke-width="1.8"/>'
-    b += f'<rect x="150" y="{190 - H_R_AL * s:.1f}" width="90" height="{H_R_AL * s:.1f}" fill="rgba(34,211,238,.18)" stroke="#22d3ee" stroke-width="1.8"/>'
+    b += f'<rect x="40" y="{190 - H_R_ST * s:.1f}" width="90" height="{H_R_ST * s:.1f}" fill="none" stroke="{AX}" stroke-width="1.4"/>'
+    b += f'<rect x="150" y="{190 - H_R_AL * s:.1f}" width="90" height="{H_R_AL * s:.1f}" fill="none" stroke="#22d3ee" stroke-width="1.4"/>'
     b += t(85, 208, f"baja h = {ind(H_R_ST, 2)} mm", 9.5, AX, "middle")
     b += t(195, 208, f"aluminium h = {ind(H_R_AL, 2)} mm", 9.5, "#22d3ee", "middle")
     b += t(140, 226, f"penampang b × h (b = {B_R} mm)", 9.5, AX, "middle")
@@ -319,13 +320,6 @@ def gambar6():
 # Gambar 7 — gambar kerja praktik terbimbing (Bagian 09): pandangan depan lengan kantilever,
 # penampang Sketch YZ dengan batas ruang pasang, dan catatan besaran. Angka berasal dari konstanta
 # yang juga dipakai teks langkah.
-def _campur(warna, p):
-    """Warna hex pekat = latar BG dicampur warna dengan porsi p (pengganti rgba yang tidak dikenal MuPDF)."""
-    a = [int(BG[k:k + 2], 16) for k in (1, 3, 5)]
-    c = [int(warna[k:k + 2], 16) for k in (1, 3, 5)]
-    return "#" + "".join(f"{round(x + p * (y - x)):02x}" for x, y in zip(a, c))
-
-
 def _garis(x1, y1, x2, y2, warna, w=1.2, dash=""):
     d = f' stroke-dasharray="{dash}"' if dash else ""
     return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{warna}" stroke-width="{w}"{d}/>'
@@ -355,7 +349,8 @@ def gambar7():
     x1, yb = x0 + L_R * s, yt + H_R_ST * s           # tinggi digambar = datum baja, tanpa angka (h dihitung langkah 3)
     dl = 34                                           # lendutan ujung digambar diperbesar agar ujungnya lepas dari balok
     out += _jepit(x0, yt - 22, yb + 22) + t(x0 - 4, yt - 30, "jepit", 10, AX, "middle")
-    out += f'<rect x="{x0}" y="{yt:.1f}" width="{x1 - x0:.1f}" height="{yb - yt:.1f}" fill="{_campur(CY, .20)}" stroke="{CY}" stroke-width="1.8"/>'
+    out += Foto(14, "lengan").di(x0, yb, s, (0, 0, 130)).svg()
+    out += f'<rect x="{x0}" y="{yt:.1f}" width="{x1 - x0:.1f}" height="{yb - yt:.1f}" fill="none" stroke="{CY}" stroke-width="1.4"/>'
     w = [(x0 + k / 40 * (x1 - x0), dl * (k / 40) ** 2 * (3 - k / 40) / 2) for k in range(41)]
     for y_ in (yt, yb):
         out += f'<polyline points="{" ".join(f"{x:.1f},{y_ + v:.1f}" for x, v in w)}" fill="none" stroke="{VI}" stroke-width="1.3" stroke-dasharray="5 3"/>'
@@ -378,7 +373,8 @@ def gambar7():
     yh, ym = ya - H_R_ST * s2, ya - H_MAKS * s2
     out += t((xa + xb) / 2 - 18, 48, "Sketch YZ: penampang b × h", 11, TX, "middle", "600")
     out += f'<rect x="{xa}" y="{ym:.1f}" width="{xb - xa:.1f}" height="{ya - ym:.1f}" fill="none" stroke="{AX}" stroke-width="1" stroke-dasharray="5 4"/>'
-    out += f'<rect x="{xa}" y="{yh:.1f}" width="{xb - xa:.1f}" height="{ya - yh:.1f}" fill="{_campur(CY, .22)}" stroke="{CY}" stroke-width="1.8"/>'
+    out += Foto(14, "penampang").di(xa, ya, s2, (0, -50, 130)).svg()
+    out += f'<rect x="{xa}" y="{yh:.1f}" width="{xb - xa:.1f}" height="{ya - yh:.1f}" fill="none" stroke="{CY}" stroke-width="1.4"/>'
     out += t((xa + xb) / 2, ym + 16, "ruang pasang", 10, AX, "middle")
     out += ext(xa - 3, ym, xa - 22, ym) + ext(xa - 3, ya, xa - 22, ya) + dim_v(xa - 16, ym, ya, f"h ≤ {H_MAKS}", kiri=True)
     out += ext(xb + 3, yh, xb + 20, yh) + ext(xb + 3, ya, xb + 20, ya) + dim_v(xb + 14, yh, ya, "h", kiri=False)
@@ -411,7 +407,8 @@ def gambar7():
     xi, yi = 66, 474                                   # sudut kiri bawah penampang, skala 1 px/mm
     P = lambda u, v: f"{xi + u:.1f},{yi - v:.1f}"
     titik = [(0, 0), (100, 0), (100, 16), (54, 16), (54, 42), (100, 42), (100, 58), (0, 58), (0, 42), (46, 42), (46, 16), (0, 16)]
-    out += f'<polygon points="{" ".join(P(u, v) for u, v in titik)}" fill="{_campur(CY, .22)}" stroke="{CY}" stroke-width="1.8"/>'
+    out += Foto(14, "profil-i").di(xi, yi, 1, (0, -50, 130)).svg()
+    out += f'<polygon points="{" ".join(P(u, v) for u, v in titik)}" fill="none" stroke="{CY}" stroke-width="1.4"/>'
     out += ext(xi - 3, yi - 58, xi - 24, yi - 58) + ext(xi - 3, yi, xi - 24, yi) + dim_v(xi - 18, yi - 58, yi, "58", kiri=True)
     out += ext(xi + 103, yi - 58, xi + 124, yi - 58) + ext(xi + 103, yi - 42, xi + 124, yi - 42) + dim_v(xi + 118, yi - 58, yi - 42, "16", kiri=False)
     out += ext(xi, yi + 3, xi, yi + 24) + ext(xi + 100, yi + 3, xi + 100, yi + 24) + dim_h(xi, xi + 100, yi + 18, f"b = {B_R}")
@@ -945,41 +942,48 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W; const H = cv.height;
+  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W;
+  const sempit = W < 620, H = cv.height = sempit ? 330 : 200;   // ponsel: lengan di atas, tiga alternatif di bawahnya
   if (W < 120) return;   // tab tersembunyi: digambar ulang saat resize/tab dibuka
   const ctx = cv.getContext('2d');
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const x0 = W * 0.08, x1 = W * 0.52, cy = H * 0.46, hb = 20;
+  const x0 = sempit ? 40 : W * 0.08, x1 = sempit ? W - 52 : W * 0.52, cy = sempit ? 112 : 116, hb = 20, d = Math.min(34, W * 0.05);
+  // P: muka depan tegak lurus pandangan, kedalaman miring ke kanan atas (piksel)
+  const P = (ox, oy) => { const n = Math.hypot(0.5, 1, 0.36), N = w => { const q = Math.hypot(...w); return w.map(v => v / q); }, f = p => [ox + p[0] + 0.5 * p[1], oy - p[2] - 0.36 * p[1]];
+    f.f = [0.5 / n, -1 / n, 0.36 / n]; f.sk = 1; f.l = N([-0.35, -0.62, 0.8]); f.l2 = N([0.8, -0.3, 0.2]); f.h = N(f.l.map((v, i) => v + f.f[i])); return f; };
+  const tebal = (bentuk, m, y0) => _lgPrisma(bentuk, -(y0 || 0) - d, -(y0 || 0), m, p => [p[0], -p[2], p[1]]);
   // kolom rak (kiri) dan lengan kantilever yang melendut
-  ctx.fillStyle = 'rgba(148,163,184,.18)'; ctx.fillRect(x0 - 22, cy - 58, 18, 116);
-  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4; ctx.strokeRect(x0 - 22, cy - 58, 18, 116);
-  ctx.beginPath(); ctx.moveTo(x0, cy - hb);
-  for (let i = 0; i <= 40; i++) { const u = i / 40; ctx.lineTo(x0 + (x1 - x0) * u, cy - hb + 14 * (3 * u * u - u * u * u) / 2); }
-  for (let i = 40; i >= 0; i--) { const u = i / 40; ctx.lineTo(x0 + (x1 - x0) * u, cy + hb + 14 * (3 * u * u - u * u * u) / 2); }
-  ctx.closePath(); ctx.fillStyle = 'rgba(34,211,238,.14)'; ctx.fill(); ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.6; ctx.stroke();
+  const S = P(x0, cy), n = 24, w = u => 14 * (3 * u * u - u * u * u) / 2, L = x1 - x0;
+  _lgBenda(ctx, S, tebal([[-22, -58], [-4, -58], [-4, 58], [-22, 58]], 'gelap'));
+  const muka = [{ p: [[L, 0, -hb - 14], [L, d, -hb - 14], [L, d, hb - 14], [L, 0, hb - 14]], n: [1, 0, 0], m: 'baja' }];
+  for (let i = 0; i < n; i++) {
+    const a = i / n, b = (i + 1) / n, xa = L * a - (i ? 0 : 4), xb = L * b, za = -w(a), zb = -w(b), q = Math.hypot(xb - xa, zb - za);
+    muka.push({ p: [[xa, 0, za - hb], [xb, 0, zb - hb], [xb, 0, zb + hb], [xa, 0, za + hb]], n: [0, -1, 0], m: 'baja', halus: true });
+    muka.push({ p: [[xa, 0, za + hb], [xb, 0, zb + hb], [xb, d, zb + hb], [xa, d, za + hb]], n: [(za - zb) / q, 0, (xb - xa) / q], m: 'baja', halus: true });
+  }
+  _lgBenda(ctx, S, muka);
   ctx.strokeStyle = 'rgba(148,163,184,.45)'; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
-  ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke(); ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x0, cy + hb); ctx.lineTo(x1, cy + hb); ctx.stroke(); ctx.setLineDash([]);
   // beban ujung dan batas defleksi
-  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x1 - 6, cy - 34); ctx.lineTo(x1 - 6, cy + 4); ctx.stroke();
-  ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(x1 - 6, cy + 10); ctx.lineTo(x1 - 12, cy + 1); ctx.lineTo(x1, cy + 1); ctx.fill();
+  const xf = x1 - 6 + 0.25 * d, yf = cy - hb + 13 - 0.18 * d;
+  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xf, yf - 40); ctx.lineTo(xf, yf - 8); ctx.stroke();
+  ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(xf, yf); ctx.lineTo(xf - 6, yf - 10); ctx.lineTo(xf + 6, yf - 10); ctx.fill();
   ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'center';
-  ctx.fillStyle = '#f59e0b'; ctx.fillText('F = 4 000 N', x1 + 4, cy - 42);
+  ctx.fillStyle = '#f59e0b'; ctx.fillText('F = 4.000 N', x1 + 4, yf - 46);
   ctx.fillStyle = 'rgba(226,232,240,.85)'; ctx.fillText('L = 700 mm', (x0 + x1) / 2, cy + 52);
   ctx.fillStyle = '#ef4444'; ctx.fillText('δ ≤ 1,5 mm', x1 - 6, cy + 70);
   // tiga alternatif penampang di kanan
-  const bx = W * 0.62, bw = W * 0.09, gap = W * 0.12;
-  const alt = [['A baja pejal', 46, 'rgba(148,163,184,.30)', '#94a3b8'], ['B baja berusuk', 46, 'rgba(0,224,158,.25)', '#00e09e'], ['C aluminium', 66, 'rgba(239,68,68,.22)', '#ef4444']];
-  alt.forEach(([nama, hh, isi, garis], i) => {
-    const x = bx + i * gap, yb = cy + 30;
-    ctx.fillStyle = isi; ctx.fillRect(x, yb - hh, bw, hh);
-    ctx.strokeStyle = garis; ctx.lineWidth = 1.6; ctx.strokeRect(x, yb - hh, bw, hh);
-    if (i === 1) { ctx.fillStyle = 'rgba(0,224,158,.55)'; ctx.fillRect(x + bw / 2 - 3, yb - hh - 18, 6, 18); }
+  const gap = sempit ? (W - 24) / 3 : W * 0.125, bw = sempit ? Math.min(66, gap * 0.6) : W * 0.08, bx = sempit ? 12 + (gap - bw * 1.25) / 2 : W * 0.62, dr = bw / 2, yb = sempit ? H - 34 : cy + 30;
+  const alt = [['A baja pejal', 46, 'baja', '#94a3b8'], ['B baja berusuk', 46, 'baja', '#00e09e'], ['C aluminium', 66, [206, 209, 213], '#ef4444']];
+  alt.forEach(([nama, hh, bahan, garis], i) => {
+    const x = bx + i * gap, Q = P(x, yb);
+    _lgBenda(ctx, Q, tebal(i === 1 ? [[0, 0], [bw, 0], [bw, hh], [dr + 3, hh], [dr + 3, hh + 18], [dr - 3, hh + 18], [dr - 3, hh], [0, hh]] : [[0, 0], [bw, 0], [bw, hh], [0, hh]], bahan));
     ctx.fillStyle = garis; ctx.font = '9px JetBrains Mono'; ctx.textAlign = 'center';
     ctx.fillText(nama, x + bw / 2, yb + 14);
   });
   ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(0,224,158,.95)'; ctx.font = '10px JetBrains Mono';
-  ctx.fillText('■ min massa & CO₂  s.t.  δ ≤ 1,5 mm · h ≤ 90 mm · matriks keputusan berbobot', 14, 16);
+  ctx.fillText(sempit ? '■ min massa & CO₂  s.t.  δ ≤ 1,5 mm · h ≤ 90 mm' : '■ min massa & CO₂  s.t.  δ ≤ 1,5 mm · h ≤ 90 mm · matriks keputusan berbobot', 14, 16);
 }
 // Resize handler — gambar ulang kanvas forum; animasi materi mengurus dirinya sendiri.
 window.addEventListener('resize', () => {
