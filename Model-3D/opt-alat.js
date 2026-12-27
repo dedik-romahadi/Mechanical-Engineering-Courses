@@ -2,7 +2,7 @@
  * Bentuk bersama peraga 3D Optimalisasi dan Automasi (Model-3D/opt-NN.js): bearing 6205 dengan kinematikanya, rumah bearing,
  * akselerometer, kabel, dan layar pemantau. Satuan mm, sumbu Z ke atas; bearing dan rumahnya bersumbu Y menghadap pembaca.
  */
-import { T, PUTAR, ribuan, logam, kotakBulat, ekstrusi, poligon, persegi, cakram, silinder, revolusi } from './benda.js';
+import { T, PUTAR, ribuan, logam, mesh, kotakBulat, ekstrusi, poligon, persegi, cakram, silinder, revolusi } from './benda.js';
 
 /** Angka bergaya Indonesia tanpa desimal nol: 30 (bukan 30,00), 107,5. */
 export const angka = (v, d = 0) => { const t = ribuan(v, d), u = t.includes(',') ? t.replace(/0+$/, '').replace(/,$/, '') : t; return u === '-0' ? '0' : u.replace(/^-/, '−'); };
@@ -139,3 +139,14 @@ export const bahanLayar = () => new T.MeshStandardMaterial({ color: 0x0b0c0e, me
 /** Bilangan acak berbenih dan derau normal baku (tetap sama setiap kali halaman dibuka). */
 export function acak(benih) { let a = benih >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 export const derau = (r) => { let s = null; return () => { if (s !== null) { const v = s; s = null; return v; } const u = Math.sqrt(-2 * Math.log(1 - r())), f = PUTAR * r(); s = u * Math.sin(f); return u * Math.cos(f); }; };
+/** Benda bearing 6205 lengkap (separuh depan cincin dibelah) untuk peraga(); p.th = sudut poros dalam derajat. */
+export function bendaBearing(poros, bahanPoros) {
+  const th = (p) => p.th * Math.PI / 180, mula = -Math.PI / 2 + PUTAR / B6205.n / 2, bahanBola = bajaKilap(), putar = (p, a, q) => putarY(q, th(p));
+  return [
+    { id: 'luar', nama: 'Cincin Luar', info: 'diam di dalam rumah', mesh: [mesh(cincinLuar(true), baja({ roughness: 0.26 }))] }, { id: 'dalam', nama: 'Cincin Dalam', info: 'berputar bersama poros', mesh: [mesh(cincinDalam(true), baja({ roughness: 0.26 }))], pose: putar },
+    { id: 'poros', nama: 'Poros', mesh: [mesh(poros, bahanPoros), mesh(balok(0, -2.4, 10.2, 4, 4.4, 3.4, 0.3, 0.2), bajaGelap())], pose: putar },
+    { id: 'sangkar', nama: 'Sangkar', info: 'menjaga jarak antarbola', mesh: [mesh(sangkar(), logam(0xe0b060, { metalness: 0.55, roughness: 0.42 }))], pose: (p, a, q) => putarY(q, gerak(th(p)).sangkar - mula) },
+    ...Array.from({ length: B6205.n }, (_, i) => ({ id: `b${i}`, nama: 'Bola', info: '⌀7,94 mm, sembilan buah', mesh: [mesh(bolaBaja(), bahanBola)], pose: (p, a, q) => { a.set(...letakBola(i, gerak(th(p)).sangkar - mula)); putarY(q, gerak(th(p)).bola); } })),
+  ];
+}
+export const porosPendek = () => gabung([keY(silinder(12.45, -5, 40, 0.8)), keY(silinder(15.5, 7.6, 6, 0.4))]);

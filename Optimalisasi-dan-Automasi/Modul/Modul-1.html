@@ -2931,6 +2931,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <figcaption><strong>Gambar 4</strong> — Batas Nyquist menentukan laju sampling minimum. Laju sampling harus lebih dari dua kali frekuensi tertinggi yang ingin direkam; bila kurang, sinyal cepat terbaca sebagai frekuensi palsu.</figcaption>
   </figure>
 <!-- ILUSTRASI-STATIS:4:END -->
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <style>
+  .model-3d{margin:0 0 24px;border:1px solid #2a2a2e;border-radius:20px;overflow:hidden;background:#0f0f10}
+  .model-3d .m3-kepala{padding:15px 22px;font-weight:700;font-size:15px;color:#f5f5f5;border-bottom:1px solid #2a2a2e}
+  .model-3d .m3-diam{position:relative;background:#141416}
+  .model-3d .m3-diam img{display:block;width:100%;height:clamp(320px,56vw,500px);object-fit:contain}
+  .model-3d .m3-diam p{margin:0;padding:12px 22px;font-size:13px;color:#d6d6da}
+  .model-3d figcaption{padding:14px 22px 18px;font-size:14px;line-height:1.6;color:#d6d6da;border-top:1px solid #2a2a2e;text-align:left}
+  .model-3d [hidden]{display:none}
+  @media print{.model-3d{display:none}}
+  </style>
+  <figure class="model-3d" id="model-3d-opt-01-sampling">
+    <div class="m3-kepala">Model 3D Interaktif — Sampling dan Aliasing</div>
+    <div class="m3-diam"><img src="../../Model-3D/opt-01-sampling.webp" alt="Piringan bertanda kuning yang berputar di depan sensor dan layar berisi titik sampel serta sinyal yang terbaca" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Mulai dari contoh 600 Hz pada laju 1 kHz yang terbaca 400 Hz, lalu naikkan laju samplingnya sampai lebih dari dua kali frekuensi sinyal.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-opt-01-sampling'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Gambar 4.'; }
+    function muat() {
+      import('../../Model-3D/opt-01.js?v=b08e780a67').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'sampling'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 
   <div class="formula-block reveal">
     <div class="label">Teorema Nyquist-Shannon</div>
