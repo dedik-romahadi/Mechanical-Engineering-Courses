@@ -24,6 +24,8 @@
 #   TUMPANG kotak TINTA dua teks bersentuhan (celah < 1 px)       -> cacat
 #   KOTAK   teks memotong tepi <rect>                             -> cacat
 #   GARIS   titik sampel garis/tepi jatuh di kotak TINTA teks     -> cacat
+#   PELAT   label melebihi pelat gelapnya (<rect class="pelat">), atau pelat menutup teks lain -> cacat;
+#           garis yang tertutup pelat tidak dihitung sebagai GARIS
 #   TUMPANG-bbox / GARIS-bbox  hanya kotak getBBox (ruang kosong di atas/bawah huruf) -> kosmetik
 # Kode keluar 1 bila ada cacat.
 import collections
@@ -42,7 +44,7 @@ SCR = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SCR))
 
 KANAN, TEPI, CELAH = 16, 6, 1.0
-CACAT = {"LEWAT", "KANAN", "KIRI", "ATAS", "BAWAH", "TUMPANG", "KOTAK", "GARIS"}
+CACAT = {"LEWAT", "KANAN", "KIRI", "ATAS", "BAWAH", "TUMPANG", "KOTAK", "GARIS", "PELAT"}
 
 
 def cari_chrome():
@@ -137,6 +139,17 @@ def nilai(data, inter):
                 dalam = a["x0"] >= rx and a["x1"] <= rx + rw and a["y0"] >= ry and a["y1"] <= ry + rh
                 if potong and not dalam:
                     mas.append(("KOTAK", f"'{a['s'].strip()}' memotong rect {rx:g},{ry:g} {rw:g}×{rh:g}"))
+        for pl in d["PL"]:
+            k = pl["k"]
+            if pl["milik"] >= 0:
+                a = T[pl["milik"]]
+                i = a["ink"]
+                if i[0] < k[0] + 0.5 or i[2] > k[2] - 0.5 or i[1] < k[1] or i[3] > k[3]:
+                    mas.append(("PELAT", f"'{a['s'].strip()}' tinta {i[0]:.1f}..{i[2]:.1f} melebihi pelat {k[0]:.1f}..{k[2]:.1f}"))
+            for j in pl["tertutup"]:
+                i = T[j]["ink"]
+                if min(i[2], k[2]) - max(i[0], k[0]) > 0.5 and min(i[3], k[3]) - max(i[1], k[1]) > 0.5:
+                    mas.append(("PELAT", f"'{T[j]['s'].strip()}' tertutup pelat {k[0]:.1f},{k[1]:.1f}"))
         hasil.append((d["id"], mas))
     return hasil
 

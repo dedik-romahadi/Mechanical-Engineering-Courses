@@ -1093,14 +1093,28 @@ diganti dengan kata dari keluarga yang sama:
 
 ### 6.10 Model 3D interaktif (Three.js)
 
-Percontohan: Pemodelan CAD Modul 11 Bagian 04, rakitan engkol-peluncur. Model melengkapi gambar 2D, tidak menggantikannya: gambar bernomor tetap ada untuk PDF/Word dan perangkat tanpa WebGL.
+Percontohan: Pemodelan CAD Modul 11. Tujuh model mendampingi Gambar 2–7 dan Persamaan (4)–(5), satu model di tab Forum, dan tombol "Lihat 3D" di gambar acuan Tugas 1–5. Model melengkapi gambar 2D, tidak menggantikannya: gambar bernomor tetap ada untuk PDF/Word dan perangkat tanpa WebGL.
 
-- **Berkas:** `Model-3D/<nama>.js` (model), `Model-3D/<nama>.webp` (gambar diam), `Model-3D/three-<versi>.min.js` (pustaka, lisensi MIT di `LICENSE-three.txt`). Pustaka disimpan di situs, bukan CDN.
-- **Pemasang:** `node scripts/model-3d.mjs` (idempoten, penanda `MODEL-3D:BLOK`, daftar halaman di `MODEL`). Jalankan sesudah regenerasi halaman dan **sebelum** `terapkan.py --semua`; `--periksa` dijalankan CI. Setiap kali isi `<nama>.js` berubah, pemasang dijalankan ulang karena versi berkas ada di halaman.
+- **Berkas:** `Model-3D/<nama>.js` (model), `Model-3D/mesin.js` (mesin bersama: bahan, cahaya studio, garis ukur, tarik komponen, tombol; model baru cukup memanggil `pasangPeraga(host, opsi, spek)`), `Model-3D/<id>.webp` (gambar diam, dibuat `node scripts/model-3d/gambar-diam.mjs [id]`), `Model-3D/three-<versi>.min.js` (pustaka, lisensi MIT di `LICENSE-three.txt`). Pustaka disimpan di situs, bukan CDN.
+- **Pemasang:** `node scripts/model-3d.mjs` (idempoten, penanda `MODEL-3D:BLOK`, daftar di `MODEL`, boleh beberapa entri per halaman, `id` unik). Jalankan sesudah regenerasi halaman dan **sebelum** `terapkan.py --semua`; `--periksa` dijalankan CI. Setiap kali isi `<nama>.js` berubah, pemasang dijalankan ulang karena versi berkas (termasuk yang diimpornya) ada di halaman.
+- **Satu perender:** semua model berbasis `mesin.js` memakai satu konteks WebGL; peramban membatasi jumlahnya. Jangan membuat perender per model.
+- **Tugas:** tombol "Lihat 3D" (daftar `TUGAS`) memakai `opsi.simbol`: hanya huruf, tanpa angka contoh. Dimuat setelah diklik dan tidak menyentuh isian atau penilaian.
+- **Tidak boleh menembus:** pada semua posisi penggeser dan tarikan, tidak ada komponen yang memotong komponen lain, kecuali peraga interferensi.
 - **Muat malas:** model dan pustaka (±160 KB terkompresi) baru diunduh saat blok hampir terlihat. Bila gagal, blok menampilkan gambar diam dan menunjuk gambar 2D.
 - **Ukuran:** geometri dan posisi mengikuti gambar kerja modul. Angka yang tampil harus sama dengan tabel dan persamaan di halaman.
 - **Interaksi:** tahan komponen lalu geser = mekanisme bergerak; tarik area kosong = putar pandangan. Mode Lepas memindahkan atau memutar satu komponen. Di layar sentuh model aktif setelah diketuk supaya halaman tetap bisa digulir.
 - **Tampilan:** Tema Premium (§6.9) di dalam shadow DOM; teks minimal 12 px; gambar ulang hanya saat ada perubahan.
+
+#### Gambar 2D berbasis foto render
+
+Gambar 1–7, gambar acuan tugas, animasi, dan gambar forum CAD Modul 11 memakai foto render komponen yang sama dengan model 3D.
+
+- **Berkas:** `Pemodelan-Computer-Aided-Design/Gambar/Modul-N/<nama>.webp` dan `ukuran.json` (skala px/mm dan letak titik asal). Jangan menggambar ukuran di dalam foto.
+- **Membuat foto (3 langkah, folder kerja di luar repo):** `node scripts/model-3d/ekspor.mjs <kerja>` → `blender -b --factory-startup -t 6 -P scripts/model-3d/render_gambar.py -- <kerja> 0.75` → `python scripts/model-3d/pasang_foto.py <kerja>`. Render memakai CPU.
+- **Garis, huruf, dan ukuran tetap vektor** di atas foto lewat kelas `Foto` (`scripts/cad-modul/foto.py`): `p(x, y, z)` mengubah titik model (mm) menjadi titik gambar, jadi garis ukur selalu tepat pada komponennya.
+- **Label di atas foto** diberi `<rect class="pelat">` tepat sebelum teksnya; `periksa_gambar_chrome.py` memeriksa label muat di pelat dan pelat tidak menutup teks lain.
+- **Animasi:** foto komponen digambar di kanvas; selama foto belum termuat, animasi memakai gambar garis.
+- **Sumber:** pantulan studio berasal dari `studio_small_01` (Poly Haven, CC0) yang disertakan Blender; bentuk komponen dibuat sendiri.
 
 ### 6.11 Sampul 3D (percontohan)
 

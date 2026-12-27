@@ -58,7 +58,8 @@ function tinta(el, m) {
 }
 function ukurSvg(svg) {
   const vb = svg.viewBox.baseVal, W = vb.width, H = vb.height;
-  const T = [...svg.querySelectorAll('text')].filter(el => el.textContent.trim() && !takTampil(el)).map(el => {
+  const elT = [...svg.querySelectorAll('text')].filter(el => el.textContent.trim() && !takTampil(el));
+  const T = elT.map(el => {
     const b = el.getBBox(), m = matriks(svg, el);
     const c = [pt(m, b.x, b.y), pt(m, b.x + b.width, b.y), pt(m, b.x, b.y + b.height), pt(m, b.x + b.width, b.y + b.height)];
     const xs = c.map(p => p[0]), ys = c.map(p => p[1]);
@@ -66,9 +67,15 @@ function ukurSvg(svg) {
             size: +el.getAttribute('font-size'), wt: el.getAttribute('font-weight') || '', an: el.getAttribute('text-anchor'),
             ax: +el.getAttribute('x'), ay: +el.getAttribute('y'), ink: tinta(el, m), hits: []};
   });
+  // <rect class="pelat"> = pelat gelap di belakang satu label (teks tepat sesudahnya): garis yang digambar lebih dulu
+  // tertutup pelat, jadi titiknya di dalam pelat tidak dihitung mencoret; teks lain yang tertutup pelat adalah cacat.
+  const kotakDi = el => { const b = el.getBBox(), m = matriks(svg, el), p = pt(m, b.x, b.y), q = pt(m, b.x + b.width, b.y + b.height); return [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])]; };
+  const L = [...svg.querySelectorAll('rect.pelat')].map(el => ({el, k: kotakDi(el), milik: elT.indexOf(el.nextElementSibling)}));
+  const sesudah = (a, b) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+  const PL = L.map(l => ({k: l.k, milik: l.milik, tertutup: elT.map((e, i) => i).filter(i => i !== l.milik && sesudah(elT[i], l.el))}));
   const R = [], B = [];
   for (const el of svg.querySelectorAll('line,polyline,polygon,path,circle,ellipse,rect')) {
-    if (takTampil(el)) continue;
+    if (takTampil(el) || el.classList.contains('pelat')) continue;
     const cs = getComputedStyle(el), tg = el.tagName.toLowerCase();
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
     const sw = parseFloat(cs.strokeWidth) || 0, adaStroke = cs.stroke && cs.stroke !== 'none' && sw > 0 && parseFloat(cs.strokeOpacity || 1) > 0;
@@ -90,7 +97,8 @@ function ukurSvg(svg) {
     let desk = tg === 'line' ? `line ${(+el.getAttribute('x1')).toFixed(1)},${(+el.getAttribute('y1')).toFixed(1)}→${(+el.getAttribute('x2')).toFixed(1)},${(+el.getAttribute('y2')).toFixed(1)}`
                              : `${tg} [${bb.x.toFixed(1)}..${(bb.x + bb.width).toFixed(1)}×${bb.y.toFixed(1)}..${(bb.y + bb.height).toFixed(1)}]`;
     desk += adaStroke ? ` ${el.getAttribute('stroke') || cs.stroke} w${sw}${el.getAttribute('stroke-dasharray') ? ' putus' : ''}` : ` isian ${el.getAttribute('fill') || cs.fill}`;
-    B.push({desk, P, tambah});
+    const di = L.filter(l => sesudah(el, l.el)).map(l => l.k);
+    B.push({desk, P: P.filter(([x, y]) => !di.some(k => x > k[0] && x < k[2] && y > k[1] && y < k[3])), tambah});
   }
   for (const a of T) for (const b of B) {
     const x0 = a.x0 + SUSUT - b.tambah, x1 = a.x1 - SUSUT + b.tambah, y0 = a.y0 + SUSUT - b.tambah, y1 = a.y1 - SUSUT + b.tambah;
@@ -99,7 +107,7 @@ function ukurSvg(svg) {
     for (const [x, y] of b.P) { if (x > x0 && x < x1 && y > y0 && y < y1) n++; if (x > i0 && x < i1 && y > j0 && y < j1) ni++; }
     if (n || ni) a.hits.push([b.desk, n, ni]);
   }
-  return {id: svg.dataset.id, W, H, T, R};
+  return {id: svg.dataset.id, W, H, T, R, PL};
 }
 const pre = document.createElement('pre');
 pre.textContent = 'DA' + 'TA>>' + JSON.stringify([...document.querySelectorAll('svg[data-id]')].map(ukurSvg)) + '<<DA' + 'TA';

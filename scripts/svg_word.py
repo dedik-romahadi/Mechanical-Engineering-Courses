@@ -25,12 +25,15 @@ bukan diam-diam mencetak hitam atau garis utuh.
 """
 import base64
 import html
+import io
 import math
+import pathlib
 import re
 import struct
 import zlib
 
 import fitz  # PyMuPDF
+from PIL import Image
 
 
 def xml_aman(svg):
@@ -580,7 +583,17 @@ def _luapan(png_path, W, H, pad):
     return [round(v / skala) + 3 if v > skala else 0 for v in lebih]
 
 
-def render_svg(svg_markup, png_path, perluas_kanvas=True):
+def gambar_tertanam(svg, dasar):
+    """<image href="berkas.webp"> relatif terhadap folder `dasar` → PNG data URI beralfa (MuPDF tidak membaca webp/berkas luar)."""
+    def ganti(m):
+        berkas = (pathlib.Path(dasar) / m.group(2)).resolve()
+        with Image.open(berkas) as im, io.BytesIO() as b:
+            im.convert("RGBA").save(b, "PNG")
+            return f'{m.group(1)}data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}"'
+    return re.sub(r'(<image\b[^>]*?\bhref=")(?!data:)([^"]+)"', ganti, svg)
+
+
+def render_svg(svg_markup, png_path, perluas_kanvas=True, dasar=None):
     """SVG halaman modul → PNG beresolusi cetak untuk disisipkan ke Word.
 
     Kanvasnya tidak selalu persis viewBox gambar. Metrik font MuPDF tidak sama
@@ -594,6 +607,8 @@ def render_svg(svg_markup, png_path, perluas_kanvas=True):
     dan garis putus-putus dipecah menjadi strip nyata (`garis_putus_mupdf`) agar
     tidak tercetak sebagai garis utuh.
 
+    `dasar` = folder halaman, dasar alamat relatif foto <image> (lihat `gambar_tertanam`).
+
     `perluas_kanvas=False` melewati langkah perluasan: gambar dirender tepat pada
     viewBox-nya. Perluasan hanya dimaksudkan untuk selisih metrik font; teks yang
     juga melewati tepi di peramban adalah cacat sumber gambar (periksa dengan
@@ -604,6 +619,8 @@ def render_svg(svg_markup, png_path, perluas_kanvas=True):
     if "xmlns=" not in svg[:200]:
         svg = svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
     svg = tspan_mupdf(garis_putus_mupdf(warna_mupdf(svg)))
+    if dasar is not None:
+        svg = gambar_tertanam(svg, dasar)
     m = VIEWBOX.search(svg[:300])
     if perluas_kanvas and m and LATAR_SVG.search(svg[:600]):
         W, H = float(m.group(1)), float(m.group(2))

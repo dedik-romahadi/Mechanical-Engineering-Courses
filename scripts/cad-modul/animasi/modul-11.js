@@ -34,15 +34,50 @@ function _cad11Label(ctx,s,calon,warna,font){
     ctx.font=f||font||_F11_10; ctx.textAlign=al||'left'; const k=_cad11Tinta(ctx,s,x,y);
     if(k[0]<2||k[1]<2||k[2]>_G11.W-2||k[3]>_G11.H-2||_cad11Tindih(k)) continue;
     const h=_cad11Kena(k,1.5);
-    if(!h){ctx.fillStyle=warna; ctx.fillText(s,x,y); _cad11Daftar(k); return k;}
+    if(!h){ctx.fillStyle=warna; _ttlLabel(ctx,s,x,y,{pad:3,latar:'#0d0d0e'}); _cad11Daftar(k); return k;}
     if(h===1&&!lunak) lunak=[x,y,al,f,k]; if(!cadangan) cadangan=[x,y,al,f,k];
   }
   const [x,y,al,f,k]=lunak||cadangan||[calon[0][0],calon[0][1],calon[0][2],calon[0][3],[0,0,0,0]];
-  ctx.font=f||font||_F11_10; ctx.textAlign=al||'left'; ctx.fillStyle=warna; _ttlLabel(ctx,s,x,y,{pad:1}); _cad11Daftar(k); return k;
+  ctx.font=f||font||_F11_10; ctx.textAlign=al||'left'; ctx.fillStyle=warna; _ttlLabel(ctx,s,x,y,{pad:3,latar:'#0d0d0e'}); _cad11Daftar(k); return k;
 }
 // Calon melingkar di sekitar (x, y): cincin berjari-jari d0, d0+4, …, d1; 16 arah per cincin mulai dari arah a0
 // (radian, sumbu y ke atas) lalu bergantian ke dua sisinya. Label rata tengah, pusat tintanya di titik calon.
 function _cad11Cincin(x,y,d0,d1,a0){const c=[]; for(let d=d0;d<=d1;d+=4) for(let i=0;i<16;i++){const a=(a0||0)+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/8; c.push([x+d*Math.cos(a),y-d*Math.sin(a)+3.5,'center']);} return c;}
+// ── Foto komponen (render Blender, latar transparan) ──────────────────────────────────
+// [skala px/mm, letak titik asal model x, y (px)] dari Gambar/Modul-11/ukuran.json. Selama foto belum termuat (atau
+// gagal), fungsi mengembalikan false dan animasi memakai gambar garisnya.
+const _F11={'bagian-dasar':[3.4653,38.1188,107.426],'bagian-engkol':[7.4468,81.9149,67.0213],'bagian-batang':[5.625,-78.75,50.625],'bagian-peluncur':[9.1875,-909.562,101.062],'massa-pelat-atas':[4.5902,4.5902,325.902],'massa-boss-atas':[6.5625,-288.75,334.688],'massa-pelat-depan':[4.5902,4.5902,73.4426],'massa-boss-depan':[6,-264,336],'puli-1':[3.5766,147,147],'puli-2':[3.117,-534.262,245],'bus-saja':[11.6667,245,501.667],'poros-muka':[13.4815,182,478.593]}, _I11={};
+function _cad11Foto(n){
+  let i=_I11[n];
+  if(!i){i=_I11[n]=new Image(); i.onload=()=>{if(window._ttlGambarUlang) window._ttlGambarUlang();}; i.src='../Gambar/Modul-11/'+n+'.webp';}
+  return i.complete&&i.naturalWidth>0?i:null;
+}
+// Foto selebar potongan sumbu x: potongan = [[mm awal, mm akhir, x awal, x akhir], ...]; tinggi mm y0..y1 → piksel ya..yb.
+function _cad11Potong(ctx,n,potongan,y1,y0,ya,yb){
+  const i=_cad11Foto(n), f=_F11[n]; if(!i) return false;
+  for(const [a,b,xa,xb] of potongan) if(b>a&&xb>xa) ctx.drawImage(i,f[1]+a*f[0],f[2]-y1*f[0],(b-a)*f[0],(y1-y0)*f[0],xa,ya,xb-xa+0.4,yb-ya);
+  return true;
+}
+// Batang penghubung (engkol/batang) sepanjang p mm: kedua ujung berlubang tetap ukurannya, bagian tengahnya yang memanjang.
+// x0 = letak lubang pertama pada foto, p0 = jarak lubang pada foto.
+function _cad11Lengan(ctx,n,x0,p0,A,B,p,sk){
+  const u=Math.min(10,p/2-0.5);
+  ctx.save(); ctx.translate(A[0],A[1]); ctx.rotate(Math.atan2(B[1]-A[1],B[0]-A[0])); ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=5; ctx.shadowOffsetY=2;
+  const ok=_cad11Potong(ctx,n,[[x0-10,x0+u,-10*sk,u*sk],[x0+u,x0+p0-u,u*sk,(p-u)*sk],[x0+p0-u,x0+p0+10,(p-u)*sk,(p+10)*sk]],8,-8,-8*sk,8*sk);
+  ctx.restore(); return ok;
+}
+// Kotak/lingkaran bergambar foto; garis tepinya tetap dicatat supaya label menghindarinya.
+function _cad11KotakFoto(ctx,n,mm,x,y,w,h,isi,garis,lebar){
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=6; const ok=_cad11Potong(ctx,n,[[mm[0],mm[1],x,x+w]],mm[3],mm[2],y,y+h); ctx.restore();
+  if(!ok){_cad11Kotak(ctx,x,y,w,h,isi,garis,lebar); return;}
+  _cad11RuasJalur([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],1,true);
+}
+function _cad11PutarFoto(ctx,n,cx,cy,skala,sudut,x0){
+  const i=_cad11Foto(n), f=_F11[n]; if(!i) return false; const k=skala/f[0];
+  ctx.save(); ctx.translate(cx,cy); ctx.rotate(-sudut); ctx.drawImage(i,-(f[1]+(x0||0)*f[0])*k,-f[2]*k,i.naturalWidth*k,i.naturalHeight*k); ctx.restore(); return true;
+}
+// Penanda titik (pusat massa, sendi) yang terbaca di atas logam terang maupun cat kuning.
+function _cad11Titik(ctx,x,y,r,warna){_cad11Lingkar(ctx,x,y,r+2,'#0a0a0a',null); _cad11Lingkar(ctx,x,y,r,warna,null); _cad11RuasBusur(x,y,r+2,0,2*Math.PI,1);}
 // Garis yang dicatat: pembungkus _ttlGaris (putus-putus atau samar = garis bantu lunak).
 function _cad11G(ctx,x1,y1,x2,y2,warna,lebar,putus){_cad11Ruas(x1,y1,x2,y2,lebar||1,(putus&&putus.length)||_cad11Alfa(warna)<=0.4); _ttlGaris(ctx,x1,y1,x2,y2,warna,lebar,putus);}
 function _cad11Teks(ctx,s,x,y,warna,font,align){ctx.fillStyle=warna; ctx.font=font||"11px 'JetBrains Mono',monospace"; ctx.textAlign=align||'left'; ctx.fillText(s,x,y); _cad11Daftar(_cad11Tinta(ctx,s,x,y));}
@@ -93,7 +128,7 @@ let _ekFrame=0;
 function toggleEngkol(){_ttlToggle('engkol','btnEngkol',drawEngkol);}
 window.toggleEngkol=toggleEngkol;
 function drawEngkol(){
-  const k=_ttlKanvas('cvEngkol',360); if(!k) return; const {ctx,W,H}=k; _cad11Awal(W,H);
+  const k=_ttlKanvas('cvEngkol',_cad11TinggiSempit('cvEngkol',[[_TTL_SEMPIT,392],[1e9,360]])); if(!k) return; const {ctx,W,H}=k; _cad11Awal(W,H);
   const sempit=W<_TTL_SEMPIT;
   const r=_ttlNilai('sl_ek_r',25), l=Math.max(_ttlNilai('sl_ek_l',90),r+10), thS=_ttlNilai('sl_ek_th',60);
   _ttlTulis('v_ek_r',r.toFixed(0)); _ttlTulis('v_ek_l',l.toFixed(0)); _ttlTulis('v_ek_th',thS.toFixed(0));
@@ -105,30 +140,33 @@ function drawEngkol(){
   // skala: layar lebar = mekanisme di kiri; layar sempit = selebar kanvas pada pita ±104 px di bawah judul
   let sk, ox, oy;
   if(sempit){sk=Math.max(0.05,Math.min((W-28)/(l+3*r+14),36/r,2)); ox=(W-(l+3*r+14)*sk)/2+r*sk; oy=yA+52;}
-  else{sk=Math.max(0.05,Math.min((W*0.56)/(xmax+r+40),(H-80)/(2*r+40),(W*0.58)/(xmax+2*r+24))); ox=W*0.04+(r+10)*sk; oy=H*0.52;}
+  else{sk=Math.max(0.05,Math.min((W*0.56)/(xmax+r+40),(H-80)/(2*r+40),(H-108)/60,(W*0.58)/(xmax+2*r+24))); ox=W*0.04+(r+10)*sk; oy=H*0.5;}
   const X=v=>ox+v*sk, Y=v=>oy-v*sk;
-  // rel dan arsir dasar (grounded)
-  const yRel=oy+12*sk;
-  _cad11G(ctx,X(xmin-r-8),yRel,X(xmax+r+14),yRel,'rgba(148,163,184,.6)',1.4);
-  for(let xx=X(xmin-r-8);xx<X(xmax+r+14);xx+=12) _cad11G(ctx,xx,yRel,xx-6,yRel+8,'rgba(148,163,184,.3)',1);
-  _cad11G(ctx,X(xmin-r-8),oy,X(xmax+r+14),oy,'rgba(148,163,184,.25)',1,[5,4]);
-  // batas langkah
-  [xmin,xmax].forEach(v=>_cad11G(ctx,X(v),oy-16*sk,X(v),yRel,'rgba(0,224,158,.35)',1,[3,3]));
-  _cad11Lingkar(ctx,X(0),Y(0),r*sk,null,'rgba(245,158,11,.35)',1,[4,4]);
+  // pelat dasar beralur (grounded): alur mulai di belakang peluncur pada titik mati dalam
+  const yRel=oy+30*sk, xa=Math.max(8,Math.min(40,xmin-18)), xe=Math.max(xmax+22,xa+40);
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=10; ctx.shadowOffsetY=4;
+  const foto=_cad11Potong(ctx,'bagian-dasar',[[-10,30,X(-10),X(xa-10)],[30,60,X(xa-10),X(xa+20)],[60,184,X(xa+20),X(xe-6)],[184,190,X(xe-6),X(xe)]],30,-30,oy-30*sk,yRel); ctx.restore();
+  if(!foto) _cad11Kotak(ctx,X(-10),oy-30*sk,(xe+10)*sk,60*sk,'rgba(148,163,184,.08)','rgba(148,163,184,.6)',1.2);
   const A=[X(r*Math.cos(th)),Y(r*Math.sin(th))], B=[X(x),Y(0)];
-  _cad11Kotak(ctx,B[0]-12*sk,oy-10*sk,24*sk,22*sk,'rgba(168,85,247,.25)',_C11V,1.6);
-  _cad11G(ctx,A[0],A[1],B[0],B[1],_C11C,Math.max(3,4*sk));
-  _cad11G(ctx,X(0),Y(0),A[0],A[1],_C11A,Math.max(4,5*sk));
-  [[X(0),Y(0)],A,B].forEach(([px,py])=>_cad11Lingkar(ctx,px,py,4,'#0a101f','#e2e8f0',1.5));
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=6;
+  if(!_cad11Potong(ctx,'bagian-peluncur',[[100,130,B[0]-15*sk,B[0]+15*sk]],10,-10,oy-10*sk,oy+10*sk)) _cad11Kotak(ctx,B[0]-15*sk,oy-10*sk,30*sk,20*sk,'rgba(168,85,247,.25)',_C11V,1.6);
+  ctx.restore();
+  _cad11Lengan(ctx,'bagian-engkol',0,25,[X(0),Y(0)],A,r,sk); _cad11Lengan(ctx,'bagian-batang',25,90,A,B,l,sk);
+  // garis kinematik di atas foto: sumbu rel, batas langkah, lintasan pin A, r, dan l
+  _cad11G(ctx,X(-10),oy,X(xe),oy,'rgba(245,245,245,.55)',1,[8,4]);
+  [xmin,xmax].forEach(v=>_cad11G(ctx,X(v),oy-14*sk,X(v),oy+14*sk,'rgba(245,245,245,.55)',1,[3,3]));
+  _cad11Lingkar(ctx,X(0),Y(0),r*sk,null,_C11A,1.2,[4,4]);
+  for(const [p,q,w] of [[A,B,_C11C],[[X(0),Y(0)],A,_C11A]]){_cad11G(ctx,p[0],p[1],q[0],q[1],'#0a0a0a',4.6); _cad11G(ctx,p[0],p[1],q[0],q[1],w,2.2);}
+  [[X(0),Y(0)],A,B].forEach(([px,py])=>_cad11Lingkar(ctx,px,py,3.6,'#0a0a0a','#e2e8f0',1.6));
   // sudut θ (di layar sempit busurnya ikut skala)
-  const rho=sempit?Math.min(18,0.6*r*sk):18, bis=th/2;
-  ctx.strokeStyle=_C11G; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(X(0),Y(0),rho,0,-th,true); ctx.stroke(); _cad11RuasBusur(X(0),Y(0),rho,0,-th,1.2);
+  const rho=0.6*r*sk, bis=th/2;
+  ctx.strokeStyle=_C11C; ctx.lineWidth=1.6; ctx.beginPath(); ctx.arc(X(0),Y(0),rho,0,-th,true); ctx.stroke(); _cad11RuasBusur(X(0),Y(0),rho,0,-th,1.2);
   // dimensi x
-  const yD=yRel+22;
-  _cad11G(ctx,X(0),yRel+4,X(0),yD+6,_C11G,0.8,[3,2]); _cad11G(ctx,B[0],yRel+4,B[0],yD+6,_C11G,0.8,[3,2]);
-  _cad11Panah(ctx,X(0),yD,B[0],yD,_C11G); _cad11Panah(ctx,B[0],yD,X(0),yD,_C11G);
+  const yD=yRel+13;
+  _cad11G(ctx,X(0),oy+6,X(0),yD+6,'#c9c9cd',0.9); _cad11G(ctx,B[0],oy+6,B[0],yD+6,'#c9c9cd',0.9);
+  _cad11Panah(ctx,X(0),yD,B[0],yD,_C11A); _cad11Panah(ctx,B[0],yD,X(0),yD,_C11A);
   // kolom kanan (layar sempit: ditumpuk di bawah mekanisme): DOF dan rumus
-  const tx=sempit?14:W*0.64, ty=sempit?yA+120:H*0.14, jarak=sempit?[16,16,16,16,16]:[18,20,20,18,18];
+  const tx=sempit?14:W*0.64, ty=sempit?yD+32:H*0.14, jarak=sempit?[16,16,16,16,16]:[18,20,20,18,18];
   const yAkhir=_cad11Kolom(ctx,[
     ['Revolute ×3 + Slider ×1',_C11T,_F11_11,jarak[0]],
     ['F = 3(4 − 1) − 2·4 = 1 DOF',_C11G,_F11_11,jarak[1]],
@@ -157,10 +195,10 @@ function drawEngkol(){
   _cad11Label(ctx,'O',cO,'#e2e8f0',FB);
   const cT=[[X(0)+(rho+8)*Math.cos(bis),Y(0)-(rho+8)*Math.sin(bis)+4,'center'],[X(0)+(rho+13)*Math.cos(bis),Y(0)-(rho+13)*Math.sin(bis)+4,'center'],..._cad11Cincin(X(0),Y(0),rho+9,rho+41,bis)];
   if(!sempit) cT.unshift([X(0)+22,Y(0)-6,'left']);
-  _cad11Label(ctx,'θ',cT,_C11G,FT);
+  _cad11Label(ctx,'θ',cT,_C11C,FT);
   const sX='x = '+x.toFixed(2), dxB=B[0]-X(0);
   _cad11Label(ctx,sX,[[X(0)+dxB/2,yD-5,'center'],[X(0)+dxB/2,yD+15,'center'],[X(0)+dxB*0.72,yD-5,'center'],[X(0)+dxB*0.28,yD-5,'center'],
-    [X(0)+dxB*0.72,yD+15,'center'],[X(0)+dxB*0.28,yD+15,'center'],[B[0]+10,yD+4,'left'],[X(0)-10,yD+4,'right'],..._cad11Cincin(X(0)+dxB/2,yD,12,48,-Math.PI/2)],_C11G,_F11_10);
+    [X(0)+dxB*0.72,yD+15,'center'],[X(0)+dxB*0.28,yD+15,'center'],[B[0]+10,yD+4,'left'],[X(0)-10,yD+4,'right'],..._cad11Cincin(X(0)+dxB/2,yD,12,48,-Math.PI/2)],_C11A,_F11_10);
   _cad11Label(ctx,'x(θ)',[[gx+4,gy-gh-4,'left'],[gx+22,gy-gh-4,'left'],[gx+gw,gy-gh-4,'right'],[gx+gw/2,gy-gh-4,'center'],[gx+4,gy-gh+10,'left'],[gx+gw/2,gy-gh/2+3,'center']],_C11M,_F11_9);
   _cad11Label(ctx,'0°',[[gx,gy+10,'left']],_C11M,_F11_9); _cad11Label(ctx,'360°',[[gx+gw,gy+10,'right']],_C11M,_F11_9);
   _ttlTulis('engkolInfo','θ = '+thD.toFixed(0)+'°: x = '+r+'·cos θ + √('+l+'² − '+r+'²·sin² θ) = '+x.toFixed(3)+' mm; kemiringan batang φ = '+(phi*180/Math.PI).toFixed(2)+'°. Titik mati luar x = '+xmax+' (θ = 0°), titik mati dalam x = '+xmin+' (θ = 180°); satu sudut engkol menentukan seluruh posisi karena F = 1.');
@@ -200,36 +238,37 @@ function drawPusatMassa(){
   }
   // tampak atas
   const X=v=>ox+v*skT, Y=v=>oy-v*skT;
-  _cad11Kotak(ctx,X(0),Y(b),a*skT,b*skT,'rgba(34,211,238,.14)',_C11C,1.6);
-  _cad11Lingkar(ctx,X(xB),Y(b/2),dB/2*skT,'rgba(245,158,11,.25)',_C11A,1.6);
-  _cad11Lingkar(ctx,X(a/2),Y(b/2),3.5,null,_C11C,1.4); _cad11Lingkar(ctx,X(xB),Y(b/2),3.5,null,_C11A,1.4);
-  _cad11Lingkar(ctx,X(xbar),Y(b/2),4.5,_C11G,'#0a101f',1.2);
+  _cad11KotakFoto(ctx,'massa-pelat-atas',[0,a,0,b],X(0),Y(b),a*skT,b*skT,'rgba(34,211,238,.14)',_C11C,1.6);
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,.6)'; ctx.shadowBlur=9; ctx.shadowOffsetX=3; ctx.shadowOffsetY=4; const rB=dB/2*skT;
+  if(_cad11Potong(ctx,'massa-boss-atas',[[45,75,X(xB)-rB,X(xB)+rB]],50,20,Y(b/2)-rB,Y(b/2)+rB)) _cad11RuasBusur(X(xB),Y(b/2),rB,0,2*Math.PI,1); else _cad11Lingkar(ctx,X(xB),Y(b/2),rB,'rgba(245,158,11,.25)',_C11A,1.6);
+  ctx.restore();
+  _cad11Titik(ctx,X(a/2),Y(b/2),2.6,_C11C); _cad11Titik(ctx,X(xB),Y(b/2),2.6,_C11C); _cad11Titik(ctx,X(xbar),Y(b/2),4.2,_C11A);
   if(!sempit) _cad11Muat(ctx,labelAtas,X(0),Y(b)-8,W*0.48-8,_C11M,_F11_10,'left',12);
   // tampak samping
   const XS=v=>sx+v*skS, ZS=v=>sz-v*skS;
-  _cad11Kotak(ctx,XS(0),ZS(t),a*skS,t*skS,'rgba(34,211,238,.14)',_C11C,1.6);
-  _cad11Kotak(ctx,XS(xB-dB/2),ZS(t+hB),dB*skS,hB*skS,'rgba(245,158,11,.22)',_C11A,1.6);
-  [[XS(a/2),ZS(t/2),_C11C],[XS(xB),ZS(t+hB/2),_C11A]].forEach(([px,py,c])=>{_cad11Lingkar(ctx,px,py,3.5,'#0a101f',c,1.4); _cad11G(ctx,px-7,py,px+7,py,c,1); _cad11G(ctx,px,py-7,px,py+7,c,1);});
-  _cad11Lingkar(ctx,XS(xbar),ZS(zbar),4.5,_C11G,'#0a101f',1.2);
+  _cad11KotakFoto(ctx,'massa-pelat-depan',[0,a,0,t],XS(0),ZS(t),a*skS,t*skS,'rgba(34,211,238,.14)',_C11C,1.6);
+  _cad11KotakFoto(ctx,'massa-boss-depan',[45,75,15,55],XS(xB-dB/2),ZS(t+hB),dB*skS,hB*skS,'rgba(245,158,11,.22)',_C11A,1.6);
+  _cad11G(ctx,XS(a/2),ZS(t/2),XS(xB),ZS(t+hB/2),'#0a0a0a',1.2,[4,3]);
+  _cad11Titik(ctx,XS(a/2),ZS(t/2),2.6,_C11C); _cad11Titik(ctx,XS(xB),ZS(t+hB/2),2.6,_C11C); _cad11Titik(ctx,XS(xbar),ZS(zbar),4.2,_C11A);
   _cad11Teks(ctx,'tampak samping (XZ)',XS(0),sempit?ySamping:ZS(t+hB)-10,_C11M,_F11_10);
   // angka
   const V1s=V1.toLocaleString('id-ID'), jk=sempit?16:(W<640?15:18);
   _cad11Kolom(ctx,[
     [['V₁ = '+V1s+' mm³ (pelat),',' V₂ = '+V2.toFixed(0)+' mm³ (boss ⌀'+dB+' × '+hB+')'],_C11T,_F11_10,jk],
-    [['x̄ = (V₁·a/2 + V₂·x<sub>B</sub>)/(V₁ + V₂)',' = '+xbar.toFixed(3)+' mm'],_C11G,_F11_10,jk],
-    [['z̄ = (V₁·t/2 + V₂·(t + h<sub>B</sub>/2))','/(V₁ + V₂)',' = '+zbar.toFixed(3)+' mm'],_C11G,_F11_10,jk],
+    [['x̄ = (V₁·a/2 + V₂·x<sub>B</sub>)/(V₁ + V₂)',' = '+xbar.toFixed(3)+' mm'],_C11A,_F11_10,jk],
+    [['z̄ = (V₁·t/2 + V₂·(t + h<sub>B</sub>/2))','/(V₁ + V₂)',' = '+zbar.toFixed(3)+' mm'],_C11A,_F11_10,jk],
     [['Placement boss x<sub>B</sub> = '+xB.toFixed(1)+' mm',' (Fixed joint + Offset)'],_C11M,_F11_10,0]],sempit?14:sx,yTeks,sempit?W-28:W-sx-8,13);
   // Label yang menempel pada gambar ditulis terakhir di calon posisi pertama yang tidak dilewati garis.
   const FB="bold 10px 'JetBrains Mono',monospace", kanan=xbar<xB, rS=dB/2*skS;
   _cad11Label(ctx,'G₁',[[XS(0)-6,ZS(t/2)+4,'right'],[XS(0)-6,ZS(t/2)+12,'right'],[XS(0)-6,ZS(t)-3,'right'],..._cad11Cincin(XS(0),ZS(t/2),10,34,Math.PI)],_C11C,_F11_9);
   const kiriB=[XS(xB)-rS-5,ZS(t+hB/2)+4,'right'], kananB=[XS(xB)+rS+5,ZS(t+hB/2)+4,'left'];
   _cad11Label(ctx,'G₂',[...(sempit&&!kanan?[kiriB,kananB]:[kananB,kiriB]),[XS(xB),ZS(t+hB)-5,'center'],[XS(xB),ZS(t+hB)+12,'center'],
-    [XS(xB)+rS+5,ZS(t+hB)+9,'left'],[XS(xB)-rS-5,ZS(t+hB)+9,'right'],..._cad11Cincin(XS(xB),ZS(t+hB/2),rS+8,rS+44,kanan?0:Math.PI)],_C11A,_F11_9);
+    [XS(xB)+rS+5,ZS(t+hB)+9,'left'],[XS(xB)-rS-5,ZS(t+hB)+9,'right'],..._cad11Cincin(XS(xB),ZS(t+hB/2),rS+8,rS+44,kanan?0:Math.PI)],_C11C,_F11_9);
   const kiriG=[XS(xbar)-8,ZS(zbar)-6,'right'], kananG=[XS(xbar)+8,ZS(zbar)-6,'left'];
-  _cad11Label(ctx,'G',[...(sempit&&kanan?[kiriG,kananG]:[kananG,kiriG]),[XS(xbar)+8,ZS(zbar)+13,'left'],[XS(xbar)-8,ZS(zbar)+13,'right'],..._cad11Cincin(XS(xbar),ZS(zbar),11,47,Math.PI/2)],_C11G,FB);
+  _cad11Label(ctx,'G',[...(sempit&&kanan?[kiriG,kananG]:[kananG,kiriG]),[XS(xbar)+8,ZS(zbar)+13,'left'],[XS(xbar)-8,ZS(zbar)+13,'right'],..._cad11Cincin(XS(xbar),ZS(zbar),11,47,Math.PI/2)],_C11A,FB);
   const sXbar='x̄ = '+xbar.toFixed(2), rT=dB/2*skT;
   _cad11Label(ctx,sXbar,sempit?[[X(xbar),oy+14,'center'],[X(xbar)+30,oy+14,'center'],[X(xbar)-30,oy+14,'center'],..._cad11Cincin(X(xbar),oy+14,8,32,0)]
-    :[[X(xbar),Y(b/2)+rT+16,'center'],[X(xbar),Y(b/2)-rT-9,'center'],[X(xbar),oy+14,'center'],[X(xbar),Y(b)+13,'center'],..._cad11Cincin(X(xbar),Y(b/2),rT+10,rT+46,-Math.PI/2)],_C11G,_F11_10);
+    :[[X(xbar),Y(b/2)+rT+16,'center'],[X(xbar),Y(b/2)-rT-9,'center'],[X(xbar),oy+14,'center'],[X(xbar),Y(b)+13,'center'],..._cad11Cincin(X(xbar),Y(b/2),rT+10,rT+46,-Math.PI/2)],_C11A,_F11_10);
   _ttlTulis('pusatMassaInfo','Boss pada x<sub>B</sub> = '+xB.toFixed(1)+' mm: x̄ = '+xbar.toFixed(3)+' mm, z̄ = '+zbar.toFixed(3)+' mm dari V₁ = '+V1+' dan V₂ = '+V2.toFixed(1)+' mm³; itulah CenterOfMass dari Part.makeCompound(Shape semua link) untuk bahan seragam.');
   if(_ttlJalan('pusatmassa')){_pmFrame++; requestAnimationFrame(drawPusatMassa);}
 }
@@ -261,14 +300,15 @@ function drawSabuk(){
   for(let j=0;j<=n;j++){const ang=a0+(a1-a0)*j/n; sabuk.push([c1x+R1*sk*Math.cos(ang),cy-R1*sk*Math.sin(ang)]);}
   a0=-Math.PI/2-beta; a1=Math.PI/2+beta;
   for(let j=0;j<=n;j++){const ang=a0+(a1-a0)*j/n; sabuk.push([c2x+R2*sk*Math.cos(ang),cy-R2*sk*Math.sin(ang)]);}
-  ctx.strokeStyle=_C11V; ctx.lineWidth=2.4; ctx.beginPath(); sabuk.forEach(([px,py],j)=>j?ctx.lineTo(px,py):ctx.moveTo(px,py)); ctx.closePath(); ctx.stroke(); _cad11RuasJalur(sabuk,2.4,true);
-  _cad11Lingkar(ctx,c1x,cy,R1*sk,'rgba(34,211,238,.15)',_C11C,1.4); _cad11Lingkar(ctx,c2x,cy,R2*sk,'rgba(245,158,11,.15)',_C11A,1.4);
-  // jari-jari berputar (rasio i)
-  const th1=_sbFrame*4*Math.PI/180, th2=th1/i;
-  for(let j=0;j<3;j++){const a=th1+j*2*Math.PI/3; _cad11G(ctx,c1x,cy,c1x+R1*sk*0.85*Math.cos(a),cy-R1*sk*0.85*Math.sin(a),'rgba(34,211,238,.6)',1.4);}
-  for(let j=0;j<3;j++){const a=th2+j*2*Math.PI/3; _cad11G(ctx,c2x,cy,c2x+R2*sk*0.85*Math.cos(a),cy-R2*sk*0.85*Math.sin(a),'rgba(245,158,11,.6)',1.4);}
-  _cad11Lingkar(ctx,c1x,cy,3,'#e2e8f0',null); _cad11Lingkar(ctx,c2x,cy,3,'#e2e8f0',null);
-  _cad11Panah(ctx,c1x,yD,c2x,yD,_C11G); _cad11Panah(ctx,c2x,yD,c1x,yD,_C11G);
+  const th1=_sbFrame*4*Math.PI/180, th2=th1/i, jalur=()=>{ctx.beginPath(); sabuk.forEach(([px,py],j)=>j?ctx.lineTo(px,py):ctx.moveTo(px,py)); ctx.closePath(); ctx.stroke();};
+  // sabuk karet: badan gelap bertepi terang dengan tanda putih yang bergerak secepat keliling puli
+  ctx.save(); ctx.lineJoin='round'; ctx.strokeStyle='#8c8f94'; ctx.lineWidth=Math.max(4,5*sk); jalur(); ctx.strokeStyle='#2b2c2e'; ctx.lineWidth=Math.max(2.6,3.6*sk); jalur();
+  ctx.strokeStyle='#f0f0f0'; ctx.lineWidth=Math.max(2,2.6*sk); const Lp=Ltepat*sk; ctx.setLineDash([9,Math.max(20,Lp/5-9)]); ctx.lineDashOffset=th1*R1*sk; jalur(); ctx.restore(); _cad11RuasJalur(sabuk,Math.max(4,5*sk),true);
+  if(!_cad11PutarFoto(ctx,'puli-1',c1x,cy,R1*sk/37.5,-th1)) _cad11Lingkar(ctx,c1x,cy,R1*sk,'rgba(34,211,238,.15)',_C11C,1.4);
+  if(!_cad11PutarFoto(ctx,'puli-2',c2x,cy,R2*sk/75,-th2,250)) _cad11Lingkar(ctx,c2x,cy,R2*sk,'rgba(245,158,11,.15)',_C11A,1.4);
+  _cad11RuasBusur(c1x,cy,R1*sk*1.07,0,2*Math.PI,1); _cad11RuasBusur(c2x,cy,R2*sk*1.04,0,2*Math.PI,1);
+  _cad11G(ctx,c1x,cy,c1x,yD+5,'#c9c9cd',0.9); _cad11G(ctx,c2x,cy,c2x,yD+5,'#c9c9cd',0.9);
+  _cad11Panah(ctx,c1x,yD,c2x,yD,_C11A); _cad11Panah(ctx,c2x,yD,c1x,yD,_C11A);
   const j=sempit?[14,16,16,16,19,15,16]:[16,20,20,20,28,18,20];
   _cad11Kolom(ctx,[
     ['L = 2C + π(D₁+D₂)/2',_C11C,_F11_11,j[0]],
@@ -286,7 +326,7 @@ function drawSabuk(){
   _cad11Label(ctx,sD1,[[jepit(sD1,c1x),cy+r1+16,'center'],[jepit(sD1,c1x),cy+r1+13,'center'],[jepit(sD1,c1x),cy+r1+28,'center'],[c1x-r1*0.7-4,cy+r1*0.7+12,'right'],[c1x-r1-6,cy+4,'right'],[jepit(sD1,c1x),cy-r1-8,'center'],..._cad11Cincin(c1x,cy,r1+12,r1+52,-Math.PI/2)],_C11C,_F11_10);
   _cad11Label(ctx,sD2,[[jepit(sD2,c2x),cy+r2+16,'center'],[jepit(sD2,c2x),cy+r2+13,'center'],[c2x+r2*0.7+4,cy+r2*0.7+12,'left'],[c2x+r2+6,cy+4,'left'],[jepit(sD2,c2x),cy+r2+28,'center'],[c2x-r2*0.7-4,cy+r2*0.7+12,'right'],[jepit(sD2,c2x),cy-r2-8,'center'],..._cad11Cincin(c2x,cy,r2+12,r2+52,-Math.PI/2)],_C11A,_F11_10);
   const mC=(c1x+c2x)/2;
-  _cad11Label(ctx,'C = '+C,[[mC,yD-5,'center'],[mC,yD+13,'center'],[mC-40,yD-5,'center'],[mC+40,yD-5,'center'],[mC-40,yD+13,'center'],[mC+40,yD+13,'center'],..._cad11Cincin(mC,yD,10,42,Math.PI/2)],_C11G,_F11_10);
+  _cad11Label(ctx,'C = '+C,[[mC,yD-5,'center'],[mC,yD+13,'center'],[mC-40,yD-5,'center'],[mC+40,yD-5,'center'],[mC-40,yD+13,'center'],[mC+40,yD+13,'center'],..._cad11Cincin(mC,yD,10,42,Math.PI/2)],_C11A,_F11_10);
   _ttlTulis('sabukInfo','D₁ = '+D1+', D₂ = '+D2+', C = '+C+': L = 2·'+C+' + π·'+((D1+D2)/2)+' + '+((D2-D1)*(D2-D1)/(4*C)).toFixed(3)+' = '+Ldekat.toFixed(2)+' mm (panjang singgung tepat '+Ltepat.toFixed(2)+' mm, selisih '+Math.abs(Ltepat-Ldekat).toFixed(3)+' mm); rasio i = '+i.toFixed(3)+', puli besar '+n2.toFixed(0)+' rpm; sudut lilit puli kecil '+lilit.toFixed(1)+'°.');
   if(_ttlJalan('sabuk')){_sbFrame++; requestAnimationFrame(drawSabuk);}
 }
@@ -314,15 +354,17 @@ function drawClearance(){
   // celah diperbesar 300x relatif (skala gambar: R setara 120 px); jari-jari poros dijepit agar tetap di dalam bus
   const rd=Math.max(4,Math.min(R+m-4,R-c*zoom*R/120));
   const warna=c>0?_C11G:(c<0?_C11R:_C11A);
-  // bus (persegi) dan lubang
-  _cad11Kotak(ctx,cx-R-m,cy-R-m,2*R+2*m,2*R+2*m,'rgba(148,163,184,.08)','rgba(148,163,184,.6)',1.2);
-  _cad11Lingkar(ctx,cx,cy,R,'#0a101f',_C11C,1.8);
-  // poros; bila interferensi, cincin tumpang tindih merah
-  if(c<0){_cad11Lingkar(ctx,cx,cy,rd,'rgba(239,68,68,.35)',_C11R,1.8); _cad11Lingkar(ctx,cx,cy,R,null,_C11C,1.8,[4,3]);}
-  else {_cad11Lingkar(ctx,cx,cy,rd,'rgba(245,158,11,.25)',_C11A,1.8);}
+  // bus persegi (foto dipotong setebal m di sekeliling lubang) dan lubang gelapnya
+  const kf=R/12.5, xb=cx-R-m, yb=cy-R-m, sb=2*R+2*m; let foto=null;
+  _cad11Kotak(ctx,xb,yb,sb,sb,'rgba(148,163,184,.08)','rgba(148,163,184,.6)',1.2);
+  ctx.save(); ctx.beginPath(); ctx.rect(xb,yb,sb,sb); ctx.clip(); foto=_cad11Foto('bus-saja'); if(foto){const f=_F11['bus-saja'], q=kf/f[0], z0=22*kf; ctx.drawImage(foto,cx-f[1]*q,cy-f[2]*q+z0,foto.naturalWidth*q,foto.naturalHeight*q);} ctx.restore();
+  _cad11Lingkar(ctx,cx,cy,R,'#0a0a0a',_C11C,1.2);
+  // poros; bila interferensi, cincin tumpang tindih merah di atas foto
+  const pf=_cad11Foto('poros-muka'); if(pf){const f=_F11['poros-muka'], q=rd/12.5/f[0]; ctx.drawImage(pf,cx-f[1]*q,cy-f[2]*q+22*rd/12.5,pf.naturalWidth*q,pf.naturalHeight*q); _cad11RuasBusur(cx,cy,rd,0,2*Math.PI,1);} else _cad11Lingkar(ctx,cx,cy,rd,'rgba(245,158,11,.25)',_C11A,1.8);
+  if(c<0){ctx.save(); ctx.globalAlpha=0.8; ctx.strokeStyle=_C11R; ctx.lineWidth=Math.max(1,rd-R); ctx.beginPath(); ctx.arc(cx,cy,(rd+R)/2,0,2*Math.PI); ctx.stroke(); ctx.restore(); _cad11Lingkar(ctx,cx,cy,R,null,'#0a0a0a',1.3,[4,3]);}
   // panah celah radial
   const ang=-0.6;
-  if(c>0) _cad11Panah(ctx,cx+rd*Math.cos(ang),cy+rd*Math.sin(ang),cx+R*Math.cos(ang),cy+R*Math.sin(ang),_C11G);
+  if(c>0) for(const [q,p] of [[rd-18,rd],[R+18,R]]){_cad11G(ctx,cx+q*Math.cos(ang),cy+q*Math.sin(ang),cx+p*Math.cos(ang),cy+p*Math.sin(ang),'#0a0a0a',4); _cad11Panah(ctx,cx+q*Math.cos(ang),cy+q*Math.sin(ang),cx+p*Math.cos(ang),cy+p*Math.sin(ang),_C11A);}
   const lL=sempit?W-24:W*0.56-16;
   _cad11Muat(ctx,'lubang ⌀D (bus, grounded)',cx,yL,lL,_C11C,_F11_10,'center');
   _cad11Muat(ctx,'poros ⌀d (Cylindrical joint)',cx,yL+13,lL,_C11A,_F11_10,'center');
@@ -337,8 +379,8 @@ function drawClearance(){
     [['Part Common volume',' = '+(c<0?'> 0 (tabrakan!)':'0')],c<0?_C11R:_C11M,_F11_10,j[5]],
     [['joint tetap terbentuk;',' tabrakan harus Anda periksa'],_C11M,_F11_10,0]],tx,ty,sempit?W-28:W-tx-8,13);
   // label c di ujung panah celah, di calon pertama yang tidak dilewati lingkaran lubang, poros, atau tepi bus
-  if(c>0){const ux=cx+R*Math.cos(ang), uy=cy+R*Math.sin(ang);
-    _cad11Label(ctx,'c',[[ux+8,uy-4,'left'],[ux+9,uy+9,'left'],[ux+4,uy-9,'left'],[cx+(R+m/2)*Math.cos(ang),cy+(R+m/2)*Math.sin(ang)+4,'center'],..._cad11Cincin(ux,uy,10,34,-ang)],_C11G,"bold 11px 'JetBrains Mono',monospace");}
+  if(c>0){const ux=cx+(R+18)*Math.cos(ang), uy=cy+(R+18)*Math.sin(ang);
+    _cad11Label(ctx,'c',[[ux+8,uy-4,'left'],[ux+9,uy+9,'left'],[ux+4,uy-9,'left'],[cx+(R+m/2)*Math.cos(ang),cy+(R+m/2)*Math.sin(ang)+4,'center'],..._cad11Cincin(ux,uy,10,34,-ang)],_C11A,"bold 11px 'JetBrains Mono',monospace");}
   _ttlTulis('clearanceInfo','D = '+D.toFixed(2)+', d = '+d.toFixed(3)+': c = ('+D.toFixed(2)+' − '+d.toFixed(3)+')/2 = '+c.toFixed(4)+' mm — '+(c>0?'kelonggaran (Std Measure Distance membaca angka ini)':(c<0?'interferensi: Part Common bervolume > 0, model harus dikoreksi':'pas'))+'.');
   if(_ttlJalan('clearance')){_clFrame++; requestAnimationFrame(drawClearance);}
 }
