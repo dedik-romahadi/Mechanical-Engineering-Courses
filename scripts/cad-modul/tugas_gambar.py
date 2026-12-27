@@ -180,11 +180,12 @@ def _m1():
 
 # ═══════════════════════════ Modul 2 ═══════════════════════════
 def _m2():
+    from foto import Foto, pelat
     out = []
     # T1 offset
     ox, oy, a, b, tt = 80, 180, 180, 90, 22
-    body = f'<circle cx="{ox}" cy="{oy}" r="2.5" fill="{TX}"/>' + t(ox + 6, oy - 6, "(0, 0)", 9, AX, "start")
-    body += f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="rgba(34,211,238,.16)" stroke="{CY}" stroke-width="2"/>'
+    body = Foto(2, "tugas-1").di(ox, oy, a / 120).svg() + f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="none" stroke="{CY}" stroke-width="1.4"/>'
+    body += f'<circle cx="{ox}" cy="{oy}" r="2.5" fill="{TX}"/>' + pelat(ox + 24, oy - 12, "(0, 0)", AX, 9)
     body += f'<rect x="{ox - tt}" y="{oy - b - tt}" width="{a + 2 * tt}" height="{b + 2 * tt}" fill="none" stroke="{AM}" stroke-width="1.8" stroke-dasharray="6 4"/>'
     body += dim_h(ox, ox + a, oy - b - tt - 14, "a") + dim_v(ox + a + tt + 16, oy - b, oy, "b", kiri=False)
     body += dim_v(ox + a * 0.6, oy, oy + tt, "t", kiri=False)
@@ -219,11 +220,10 @@ def _m2():
     out.append(gambar_tugas(body, "Tugas 3 — pola lubang PolarArray"))
     # T4 ortho array
     ox, oy, a, b, nx, d = 60, 180, 250, 95, 4, 22
-    body = sumbu2d(ox, oy, 30, 30)
-    body += f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="rgba(34,211,238,.16)" stroke="{CY}" stroke-width="2"/>'
     jarak = a / (nx + 1)
+    body = Foto(2, "tugas-4").di(ox, oy, a / 160).svg() + sumbu2d_foto(ox, oy, 30, 30) + f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="none" stroke="{CY}" stroke-width="1.4"/>'
     for k in range(nx):
-        body += f'<circle cx="{ox + jarak * (k + 1):.1f}" cy="{oy - b / 2}" r="{d / 2}" fill="#0a101f" stroke="{GR if k == 0 else CY}" stroke-width="2"/>'
+        body += f'<circle cx="{ox + jarak * (k + 1):.1f}" cy="{oy - b / 2}" r="{d / 2}" fill="none" stroke="{GR if k == 0 else CY}" stroke-width="2"/>'
     body += dim_h(ox, ox + a, oy - b - 14, "a") + dim_v(ox + a + 16, oy - b, oy, "b", kiri=False)
     body += dim_h(ox, ox + jarak, oy + 16, "a/(n+1)", atas=False) + dim_h(ox + jarak, ox + 2 * jarak, oy + 16, "a/(n+1)", atas=False)
     body += dim_v(ox - 14, oy - b, oy - b / 2, "b/2")
@@ -232,13 +232,13 @@ def _m2():
     # T5 trapesium berlayer
     ox, oy, W, H, s_ = 70, 180, 220, 110, 70
     pts = [(ox, oy), (ox + W, oy), (ox + W - s_, oy - H), (ox, oy - H)]
-    body = sumbu2d(ox, oy, 30, 30)
-    body += poli(pts, "rgba(34,211,238,.16)", CY, 2)
+    body = Foto(2, "tugas-5").di(ox, oy, W / 140).svg() + sumbu2d_foto(ox, oy, 30, 30) + poli(pts, "none", CY, 1.4)
     body += dim_h(ox, ox + W, oy + 18, "W", atas=False) + dim_v(ox - 14, oy - H, oy, "H") + dim_h(ox + W - s_, ox + W, oy - H - 12, "s")
     rr = 40
     th = math.atan2(H, s_)
+    body += alas(*[(ox + W - rr * math.cos(th * k / 12), oy - rr * math.sin(th * k / 12)) for k in range(13)], w=4)
     body += f'<path d="M {ox + W - rr} {oy} A {rr} {rr} 0 0 1 {ox + W - rr * math.cos(th):.1f} {oy - rr * math.sin(th):.1f}" fill="none" stroke="{PK}" stroke-width="1.4"/>'
-    body += t(ox + W - rr - 8, oy - 14, "θ", 12, PK, "end", "700")
+    body += pelat(ox + W - rr - 14, oy - 19, "θ", PK, 12)
     body += t(ox + W - s_ / 2 + 14, oy - H / 2, "sisi miring", 9.5, AX, "start")
     body += catatan(["Layer Kontur: Draft Wire tertutup", "  (0,0)→(W,0)→(W−s,H)→(0,H)", "Layer Dimensi: dimensi W, H,", "  dan ANGULAR alas–sisi miring", "baca: nilai sudut θ (°)"], 330, 40)
     out.append(gambar_tugas(body, "Tugas 5 — trapesium berlayer dengan dimensi angular"))
