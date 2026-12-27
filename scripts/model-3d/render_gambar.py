@@ -33,7 +33,7 @@ def muat(nama):
         me=bpy.data.meshes.new('x'); n=len(P)//3
         me.vertices.add(len(P)); me.vertices.foreach_set('co',P.ravel()); me.loops.add(len(P)); me.loops.foreach_set('vertex_index',np.arange(len(P)))
         me.polygons.add(n); me.polygons.foreach_set('loop_start',np.arange(n)*3); me.polygons.foreach_set('use_smooth',np.ones(n,bool)); me.update()
-        
+
         if 'C' in k:
             C=np.array(k['C'],np.float32).reshape(-1,3); w=me.color_attributes.new('Warna','FLOAT_COLOR','POINT'); w.data.foreach_set('color',np.hstack([C,np.ones((len(C),1),np.float32)]).ravel())
         me.normals_split_custom_set(N.tolist()); me.materials.append(bahan(k))
