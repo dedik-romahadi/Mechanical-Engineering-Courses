@@ -62,7 +62,7 @@ const q = P([85, 0, 7 - 30*amp*obj.shape(1)]); _akPanah(ctx, [q[0], q[1] - 40*s]
 plate:`const s = Math.min(1.35, splitX/215);\n_akPelat(ctx, splitX/2, H/2 + 4, s, amp);`,
 buckling:`const s = Math.min(1.15, splitX/150);\n_akKolom(ctx, splitX/2, H/2 + 8, s, amp*24);`,
 tapered:`${BALOK}
-_akJepit(ctx, P, -80); _akBalok(ctx, P, -80, 88, u => 18*amp*obj.shape(u), u => 7 + 34*u*u, 'kuning');`},
+_akJepit(ctx, P, 88); _akBalok(ctx, P, -86, 72, u => 18*amp*obj.shape(u), u => 7 + 34*u*u, 'kuning');`},
 [M(8)]:{
 motor:`${S}\n_akMesinPegas(ctx, cx, ya, s, val, t*5);\n${T("`Δx = ${val.toFixed(2)}`",11)}`,
 pend:`${S}
