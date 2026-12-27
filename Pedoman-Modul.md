@@ -1091,6 +1091,17 @@ diganti dengan kata dari keluarga yang sama:
     - Tab Tugas dan Forum tersembunyi di Mode Preview: tampilkan secara paksa atau login.
     - Cover dan animasi diukur sesudah animasi masuk selesai.
 
+### 6.10 Model 3D interaktif (Three.js)
+
+Percontohan: Pemodelan CAD Modul 11 Bagian 04, rakitan engkol-peluncur. Model melengkapi gambar 2D, tidak menggantikannya: gambar bernomor tetap ada untuk PDF/Word dan perangkat tanpa WebGL.
+
+- **Berkas:** `Model-3D/<nama>.js` (model), `Model-3D/<nama>.webp` (gambar diam), `Model-3D/three-<versi>.min.js` (pustaka, lisensi MIT di `LICENSE-three.txt`). Pustaka disimpan di situs, bukan CDN.
+- **Pemasang:** `node scripts/model-3d.mjs` (idempoten, penanda `MODEL-3D:BLOK`, daftar halaman di `MODEL`). Jalankan sesudah regenerasi halaman dan **sebelum** `terapkan.py --semua`; `--periksa` dijalankan CI. Setiap kali isi `<nama>.js` berubah, pemasang dijalankan ulang karena versi berkas ada di halaman.
+- **Muat malas:** model dan pustaka (±160 KB terkompresi) baru diunduh saat blok hampir terlihat. Bila gagal, blok menampilkan gambar diam dan menunjuk gambar 2D.
+- **Ukuran:** geometri dan posisi mengikuti gambar kerja modul. Angka yang tampil harus sama dengan tabel dan persamaan di halaman.
+- **Interaksi:** tahan komponen lalu geser = mekanisme bergerak; tarik area kosong = putar pandangan. Mode Lepas memindahkan atau memutar satu komponen. Di layar sentuh model aktif setelah diketuk supaya halaman tetap bisa digulir.
+- **Tampilan:** Tema Premium (§6.9) di dalam shadow DOM; teks minimal 12 px; gambar ulang hanya saat ada perubahan.
+
 ---
 
 ## 7. Struktur dan penilaian exam
