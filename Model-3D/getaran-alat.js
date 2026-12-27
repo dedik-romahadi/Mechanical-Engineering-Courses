@@ -164,7 +164,7 @@ export function rigTegak({ X = 0, ZS = 140, hm = 62, lebar = 150, tebal = 84, D 
   const dasar = mesh(gabung([pelatDasar(lebar + 80, tebal + 46, 14), geser(silinder(26, 14, 5), -jarak, 0, 0), geser(silinder(20, 14, 5), jarak, 0, 0)]), cat());
   const massa = mesh(gabung([balok(lebar, tebal, hm, 5, 1.6), geser(silinder(16, -4, 4.5), jarak, 0, 0), geser(silinder(26, -4, 4.5), -jarak, 0, 0), ...tambahan]), bahanMassa || baja());
   const ulir = pegas({ r: D / 2, n }), dp = peredam({ R: 17, H: ZS - 54, batang: ZS - 70 });
-  dasar.position.x = X; for (const q of dp.mesh) q.position.x = X + jarak; 
+  dasar.position.x = X; for (const q of dp.mesh) q.position.x = X + jarak;
   return {
     dasar, massa, ulir, dp, D, n, ZS, atas: ZS + hm, tengah: ZS + hm / 2,
     pasang(x, k, y = 0) { dasar.position.z = y; dp.tabung.position.z = dp.isi.position.z = 19 + y; ulir.pasang([X - jarak, 0, 19 + y], [X - jarak, 0, ZS + x - 4], kawat(k, D, n)); dp.torak.naik(ZS + x - 4 - dp.panjang); },   // y = gerak dasar
