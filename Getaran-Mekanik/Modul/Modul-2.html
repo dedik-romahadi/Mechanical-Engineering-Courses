@@ -2740,7 +2740,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     var f = document.getElementById('model-3d-getaran-02-energi'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
     function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (2) dan animasi di halaman ini.'; }
     function muat() {
-      import('../../Model-3D/getaran-02.js?v=23de121742').then(function (mod) {
+      import('../../Model-3D/getaran-02.js?v=f3ceac95ca').then(function (mod) {
         hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'energi'}, { gagal: gagal })); diam.hidden = true;
       }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
     }
@@ -3000,7 +3000,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     var f = document.getElementById('model-3d-getaran-02-dof'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
     function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (4) dan animasi di halaman ini.'; }
     function muat() {
-      import('../../Model-3D/getaran-02.js?v=23de121742').then(function (mod) {
+      import('../../Model-3D/getaran-02.js?v=f3ceac95ca').then(function (mod) {
         hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'dof'}, { gagal: gagal })); diam.hidden = true;
       }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
     }
@@ -4549,7 +4549,7 @@ function _gtRona(m,k){const c=_LG_RONA[m]||m||_LG_RONA.baja; return 'rgb('+c.map
 // Gradien melintang silinder dari (x0,y0) ke (x1,y1).
 function _gtSilinder(ctx,x0,y0,x1,y1,m){const g=ctx.createLinearGradient(x0,y0,x1,y1); [[0,0.42],[0.28,1.42],[0.42,1.05],[0.78,0.55],[1,0.34]].forEach(([t,k])=>g.addColorStop(t,_gtRona(m,k))); return g;}
 function _gtTeks(ctx,teks,x,y,uk,m){ctx.fillStyle=m==='gelap'||m==='hitam'||m==='merah'?'#ffffff':'#111111'; ctx.font='bold '+uk+'px JetBrains Mono'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(teks,x,y+1);}
-// Balok: o = {m bahan, d tebal, arsir, teks, uk ukuran huruf}.
+// Balok: o = {m bahan, d tebal, arsir, teks, uk ukuran huruf, ty letak teks 0–1 dari atas}.
 function _gtBalok(ctx,x,y,w,h,o){
   o=o||{}; const d=o.d===undefined?Math.min(16,Math.max(5,Math.min(w,h)*0.3)):o.d, u=d*_GT_DX, v=d*_GT_DY, m=o.m||'baja';
   const muka=(t,c)=>{ctx.beginPath(); t.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fillStyle=c; ctx.strokeStyle=c; ctx.lineWidth=0.6; ctx.lineJoin='round'; ctx.fill(); ctx.stroke();};
@@ -4560,7 +4560,7 @@ function _gtBalok(ctx,x,y,w,h,o){
     g=ctx.createLinearGradient(x,y,x+w*0.7,y+h); g.addColorStop(0,_gtRona(m,1.12)); g.addColorStop(1,_gtRona(m,0.74)); muka([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],g);
     if(o.arsir){ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle='rgba(20,22,25,.26)'; ctx.lineWidth=1.4; ctx.beginPath(); for(let q=x-h;q<x+w;q+=8){ctx.moveTo(q,y+h); ctx.lineTo(q+h,y);} ctx.stroke(); ctx.restore();}
     ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=0.8; ctx.beginPath(); ctx.moveTo(x,y+h); ctx.lineTo(x,y); ctx.lineTo(x+w,y); ctx.lineTo(x+w,y+h); ctx.stroke();
-    if(o.teks) _gtTeks(ctx,o.teks,x+w/2,y+h/2,o.uk||14,m);
+    if(o.teks) _gtTeks(ctx,o.teks,x+w/2,y+h*(o.ty||0.5),o.uk||14,m);
   });
 }
 // Titik tengah muka atas balok: tempat duduk pegas atau batang di atasnya.
@@ -4620,6 +4620,17 @@ function _gtKolom(ctx,x0,y0,x1,y1,w,m){const t=[]; for(let i=0;i<=12;i++){const 
 function _gtRoda(ctx,x,y,r){
   _lgAsli(ctx,()=>{ctx.globalAlpha=1; ctx.setLineDash([]); ctx.fillStyle='#0d0d0f'; ctx.beginPath(); ctx.arc(x+r*0.2,y-r*0.13,r,0,2*Math.PI); ctx.fill(); const g=ctx.createRadialGradient(x-r*0.3,y-r*0.3,r*0.2,x,y,r); g.addColorStop(0,'#55585d'); g.addColorStop(1,'#1d1e21'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI); ctx.fill(); ctx.strokeStyle='#6b6f75'; ctx.lineWidth=0.8; ctx.stroke();});
   _gtCakram(ctx,x,y,r*0.56,{m:'putih',d:0,naf:0.3,lubang:5});
+}
+// Impeler: n sudu melengkung berputar di dalam rumah berjari-jari r.
+function _gtKipas(ctx,x,y,r,putar,n,m){
+  _lgAsli(ctx,()=>{ctx.globalAlpha=1; ctx.setLineDash([]); ctx.shadowBlur=0; const g=ctx.createRadialGradient(x-r*0.3,y-r*0.3,r*0.1,x,y,r); g.addColorStop(0,'#3a3d42'); g.addColorStop(1,'#131416'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI); ctx.fill();
+    for(let i=0;i<n;i++){const a=putar+i/n*2*Math.PI, L=(q,b)=>[x+r*q*Math.cos(a+b),y+r*q*Math.sin(a+b)], t=[L(0.16,-0.4),L(0.55,-0.06),L(0.93,0.16),L(0.93,0.36),L(0.55,0.2),L(0.16,0.5)], k=0.75+0.55*Math.max(0,Math.cos(a+2.3)); ctx.fillStyle=_gtRona(m||'baja',k); ctx.strokeStyle=_gtRona(m||'baja',k*0.5); ctx.lineWidth=0.8; ctx.beginPath(); ctx.moveTo(...t[0]); ctx.quadraticCurveTo(...t[1],...t[2]); ctx.lineTo(...t[3]); ctx.quadraticCurveTo(...t[4],...t[5]); ctx.closePath(); ctx.fill(); ctx.stroke();}});
+  _gtCakram(ctx,x,y,r*0.2,{m:'baja',d:0,naf:0});
+}
+// Cakram dilihat miring dari samping: elips rx × ry bertebal t pada poros mendatar.
+function _gtPiring(ctx,x,y,rx,ry,t,m){
+  _lgAsli(ctx,()=>{ctx.globalAlpha=1; ctx.setLineDash([]); ctx.shadowBlur=0; ctx.fillStyle=_gtSilinder(ctx,0,y-ry,0,y+ry,m); ctx.beginPath(); ctx.ellipse(x-t/2,y,rx,ry,0,Math.PI/2,1.5*Math.PI); ctx.lineTo(x+t/2,y-ry); ctx.ellipse(x+t/2,y,rx,ry,0,-Math.PI/2,Math.PI/2); ctx.closePath(); ctx.fill();
+    const g=ctx.createLinearGradient(x,y-ry,x+rx,y+ry); g.addColorStop(0,_gtRona(m,1.3)); g.addColorStop(1,_gtRona(m,0.72)); ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(x+t/2,y,rx,ry,0,0,2*Math.PI); ctx.fill(); ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=0.8; ctx.stroke();});
 }
 // AKHIR ALAT GETARAN KANVAS
 // ── HERO WAVE ANIMATIONS — SVG path animation matching Modul-Getaran.html ──

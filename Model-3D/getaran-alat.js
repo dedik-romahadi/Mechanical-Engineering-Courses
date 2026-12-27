@@ -164,10 +164,10 @@ export function rigTegak({ X = 0, ZS = 140, hm = 62, lebar = 150, tebal = 84, D 
   const dasar = mesh(gabung([pelatDasar(lebar + 80, tebal + 46, 14), geser(silinder(26, 14, 5), -jarak, 0, 0), geser(silinder(20, 14, 5), jarak, 0, 0)]), cat());
   const massa = mesh(gabung([balok(lebar, tebal, hm, 5, 1.6), geser(silinder(16, -4, 4.5), jarak, 0, 0), geser(silinder(26, -4, 4.5), -jarak, 0, 0), ...tambahan]), bahanMassa || baja());
   const ulir = pegas({ r: D / 2, n }), dp = peredam({ R: 17, H: ZS - 54, batang: ZS - 70 });
-  dasar.position.x = X; for (const q of dp.mesh) q.position.x = X + jarak; for (const q of [dp.tabung, dp.isi]) q.position.z = 19;
+  dasar.position.x = X; for (const q of dp.mesh) q.position.x = X + jarak; 
   return {
     dasar, massa, ulir, dp, D, n, ZS, atas: ZS + hm, tengah: ZS + hm / 2,
-    pasang(x, k) { ulir.pasang([X - jarak, 0, 19], [X - jarak, 0, ZS + x - 4], kawat(k, D, n)); dp.torak.naik(ZS + x - 4 - dp.panjang); },
+    pasang(x, k, y = 0) { dasar.position.z = y; dp.tabung.position.z = dp.isi.position.z = 19 + y; ulir.pasang([X - jarak, 0, 19 + y], [X - jarak, 0, ZS + x - 4], kawat(k, D, n)); dp.torak.naik(ZS + x - 4 - dp.panjang); },   // y = gerak dasar
     benda: (x, o = {}) => [
       { id: 'dasar', nama: 'Dasar', info: 'penumpu tetap', mesh: [dasar] }, { id: 'pegas', nama: 'Pegas', info: o.pegas || ((p) => `k = ${angka(p.k, 0)} N/m`), mesh: [ulir] },
       { id: 'peredam', nama: 'Peredam', info: o.peredam || ((p) => `c = ${angka(p.c, 1)} N·s/m`), mesh: dp.mesh },
@@ -177,3 +177,55 @@ export function rigTegak({ X = 0, ZS = 140, hm = 62, lebar = 150, tebal = 84, D 
 }
 /** Papan rekam tegak a × b yang tepi kirinya di x dan tengahnya setinggi z. */
 export function layarTegak(x, y, z, a, b) { const m = papan(a, b); m.rotation.x = PI / 2; m.position.set(x + a / 2, y + 3, z); return m; }
+
+/* ── Mesin putar (sumbu poros = sumbu X) ── */
+/** Bentuk datar (y, z) diekstrusi sepanjang X mulai x0. */
+export const keYZ = (g, x0 = 0) => (g.rotateX(PI / 2), g.rotateZ(PI / 2), geser(g, x0, 0, 0));
+export const porosX = (r, x0, L, tumpul = 1) => geser(keX(silinder(r, 0, L, tumpul)), x0, 0, 0);
+export const cakramX = (R, x0, t, lubang = [], tumpul = 1) => geser(keX(ekstrusi(cakram(R, lubang), t, tumpul)), x0, 0, 0);
+export const lubangLingkar = (n, R, r, awal = 0) => [...Array(n)].map((_, i) => [cos(awal + i / n * PUTAR) * R, sin(awal + i / n * PUTAR) * R, r]);
+/** Motor listrik bersirip; sumbu poros di z = 0, kaki di z = −H, badan dari x = 0 ke x = −L. Kembalian: {badan, poros(panjang)}. */
+export function motor({ R = 36, L = 104, H = 50, r = 8 } = {}) {
+  const n = 28, P = []; for (let i = 0; i < n; i++) for (const [q, a] of [[R * 0.88, -0.27], [R, -0.2], [R, 0.2], [R * 0.88, 0.27]]) { const t = (i + a) / n * PUTAR; P.push([q * cos(t), q * sin(t)]); }
+  const badan = gabung([
+    geser(keX(ekstrusi(poligon(P), L - 34, 0)), -L + 22, 0, 0), geser(keX(silinder(R + 1, 0, 12, 2)), -12, 0, 0), geser(keX(silinder(R * 0.42, 0, 5, 1)), -0.5, 0, 0), geser(keX(silinder(R + 1, 0, 22, 4)), -L, 0, 0),
+    ...lubangLingkar(4, R * 0.78, 1, PI / 4).map(([y, z]) => geser(keX(baut(0, 0, 0, 3.4, 3)), 0, y, z)),
+    ...[-1, 1].map((s) => geser(balok(L * 0.62, 16, 9, 2), -L * 0.5, s * (R * 0.86), -H)), ...[-1, 1].map((s) => geser(balok(L * 0.5, 7, H - R * 0.42, 1.5), -L * 0.5, s * (R * 0.8), -H + 5)),
+    ...[-1, 1].flatMap((s) => [-0.74, -0.26].map((a) => baut(a * L, s * (R * 0.86 + 3), -H + 9, 3.6, 3.4))), geser(balok(38, 34, 15, 3), -L * 0.52, 0, R * 0.9),
+  ]);
+  return { badan, poros: (A) => silinderX(r, -6, A + 6) };
+}
+const silinderX = (r, x0, L) => porosX(r, x0, L);
+/** Rumah bantalan duduk (pillow block); sumbu lubang di z = 0, alas di z = −H, tebal t berpusat di x = 0. */
+export function rumahBantalan({ r = 9, R = 22, H = 40, t = 22, lebar = 84 } = {}) {
+  const P = [[-lebar / 2, -H], [lebar / 2, -H], [lebar / 2, -H + 10], [R + 6, -H + 10]]; for (let i = 0; i <= 24; i++) { const a = -0.25 + (PI + 0.5) * i / 24; P.push([R * cos(a), R * sin(a)]); } P.push([-R - 6, -H + 10], [-lebar / 2, -H + 10]);
+  const s = poligon(P), l = new T.Path(); l.absarc(0, 0, r + 6, 0, PUTAR, true); s.holes.push(l);
+  return gabung([keYZ(ekstrusi(s, t, 1.2), -t / 2), ...[-1, 1].map((k) => baut(0, k * (lebar / 2 - 9), -H + 10, 4.6, 4.4)), cincinX(r + 0.2, r + 5.4, -t / 2 + 2, t - 4)]);
+}
+export const cincinX = (a, b, x0, t) => geser(keX(putaran([[a, 0], [b, 0], [b, t], [a, t]], true, 48)), x0, 0, 0);
+/** Kopling cakar dua belah (flens baja dan elemen karet) dari x0 sepanjang L. */
+export const kopling = (R, x0, L) => ({ baja: gabung([porosX(R, x0, L * 0.36), porosX(R, x0 + L * 0.64, L * 0.36)]), karet: porosX(R * 0.94, x0 + L * 0.36, L * 0.28, 0.4) });
+/** Accelerometer industri di titik asal, sumbu +Z: alas segi enam, badan, konektor, dan kabel ke arah [x, y, z] relatif. */
+export function sensor({ s = 1, kabel = [[0, 0, 44], [16, 0, 58], [50, 0, 50]] } = {}) {
+  const hex = new T.CylinderGeometry(9 * s, 9 * s, 6 * s, 6); hex.rotateX(PI / 2);
+  return { badan: gabung([geser(hex.toNonIndexed(), 0, 0, 3 * s), silinder(8 * s, 6 * s, 20 * s, 1.2)]), konektor: gabung([silinder(4.4 * s, 26 * s, 9 * s), silinder(3 * s, 35 * s, 9 * s)]), kabel: pipa(kabel.map((p) => p.map((q) => q * s)), 1.8 * s) };
+}
+/** Pipa halus beruas banyak lewat titik-titik (Catmull–Rom). */
+export function pipa(titik, r, ruas = 10, S = 10) {
+  const P = []; const G = (i) => titik[max(0, min(titik.length - 1, i))];
+  for (let i = 0; i < titik.length - 1; i++) for (let j = 0; j < ruas + (i === titik.length - 2 ? 1 : 0); j++) { const t = j / ruas, [a, b, c, d] = [G(i - 1), G(i), G(i + 1), G(i + 2)]; P.push([0, 1, 2].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3))); }
+  const V = [], N = [], C = P.map((p, i) => { const q = new T.Vector3(...P[min(i + 1, P.length - 1)]).sub(new T.Vector3(...P[max(0, i - 1)])).normalize(); return { p, q }; }); let u = new T.Vector3(0, 1, 0.01);
+  const cin = C.map(({ p, q }) => { u = u.clone().addScaledVector(q, -u.dot(q)).normalize(); const w = new T.Vector3().crossVectors(q, u); return [...Array(S)].map((_, j) => { const a = j / S * PUTAR, n = u.clone().multiplyScalar(cos(a)).addScaledVector(w, sin(a)); return [n, [p[0] + r * n.x, p[1] + r * n.y, p[2] + r * n.z]]; }); });
+  for (let i = 0; i + 1 < cin.length; i++) for (let j = 0; j < S; j++) { const l = (j + 1) % S; for (const [n, v] of [cin[i][j], cin[i][l], cin[i + 1][l], cin[i][j], cin[i + 1][l], cin[i + 1][j]]) { V.push(...v); N.push(n.x, n.y, n.z); } }
+  const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(V, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new T.Float32BufferAttribute(new Float32Array(V.length / 3 * 2), 2)); return g;
+}
+/**
+ * Mesin di atas empat pegas isolator di atas pondasi beton. Alas mesin di z = ZB saat x = 0.
+ * pasang(x, kSatu, dasar) menaruh mesin; kSatu = kekakuan satu pegas (N/m), 0 = dibaut langsung.
+ */
+export function mesinPegas({ X = 0, a = 190, b = 120, tp = 12, HP = 40, Lp = 90, D = 40, n = 3, pondasi = [270, 180] } = {}) {
+  const ZB = HP + 6 + Lp, slab = mesh(geser(balok(...pondasi, HP, 4, 2), X, 0, 0), beton()), tapak = [-1, 1].flatMap((i) => [-1, 1].map((j) => [X + i * (a / 2 - 26), j * (b / 2 - 24)]));
+  const cawan = mesh(gabung(tapak.map(([x, y]) => geser(silinder(D / 2 + 7, HP, 6), x, y, 0))), bajaHitam()), pelat = gabung([balok(a, b, tp, 5, 1.4), ...tapak.map(([x, y]) => geser(silinder(D / 2 + 7, -5, 5.5), x - X, y, 0))]), ulir = tapak.map(() => pegas({ r: D / 2, d: 6, n }));
+  const dp = peredam({ R: 15, H: Lp - 24, batang: Lp - 27, lubang: 5 }); for (const q of dp.mesh) q.position.x = X; dp.tabung.position.z = dp.isi.position.z = HP;
+  return { slab, cawan, pelat, ulir, dp, ZB: ZB + 5, tapak, tp, atas: ZB + 5 + tp, HP, pasang(x, k1) { const w = kawat(k1, D, n); dp.torak.naik(ZB + 5 + x - dp.panjang); ulir.forEach((u, i) => u.pasang([...tapak[i], HP + 6], [...tapak[i], ZB + x], w)); } };
+}
