@@ -14,6 +14,7 @@ from pustaka import Kode  # noqa: E402  (teks SVG berupa kode yang diketik)
 from pustaka import (AX, GRID, TX, anim_panel, arrow, bagian, box, cards, chip, figure, formula, fq, ind, kode, kotak,  # noqa: E402
                      mc_block, pm_ref, svg, t, tabel, teks2, rumus_mentah)
 from pustaka import BG  # noqa: E402
+from foto import Foto, pelat  # noqa: E402
 from tugas_gambar import AM, CY, GN, PK, RD, VI, _panah, dim_h, dim_v, ext  # noqa: E402
 
 NOMOR = 9
@@ -80,13 +81,6 @@ def _grad(gid):
     return f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="1" y2="0">{stops}</linearGradient></defs>'
 
 
-def _dinding(x, y0, y1, arah=1):
-    out = f'<line x1="{x}" y1="{y0}" x2="{x}" y2="{y1}" stroke="{AX}" stroke-width="2"/>'
-    for yy in range(int(y0), int(y1), 8):
-        out += f'<line x1="{x}" y1="{yy + 8}" x2="{x - 8 * arah}" y2="{yy}" stroke="{AX}" stroke-width="1"/>'
-    return out
-
-
 def gambar1():
     b = _grad("m9g1")
     w, h = 124, 54
@@ -108,24 +102,32 @@ def gambar1():
     return svg(680, 248, b, "Gambar 1 — Alur membaca hasil FEM: objek hasil, kontur, min/maks, pembanding analitis")
 
 
+def _skala(x, y, w, kiri, kanan):
+    """Legenda kontur: batang warna FEM (foto Modul 8, peta warna yang sama) dengan nilai di kedua ujungnya."""
+    return Foto(8, "skala").pas(x, y, w, 7).svg() + t(x - 5, y + 7, kiri, 9.5, TX, "end") + t(x + w + 5, y + 7, kanan, 9.5, TX, "start")
+
+
+def _semula(f, L, h):
+    """Garis putus-putus muka depan balok sebelum melendut."""
+    p = [f.p(0, 0, 0), f.p(L, 0, 0), f.p(L, 0, h), f.p(0, 0, h)]
+    return f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in p)}" fill="none" stroke="{TX}" stroke-width="1" stroke-dasharray="5 4"/>'
+
+
+def _ukur_delta(x, y0, y1, warna="#00e09e"):
+    """Ukuran lendutan tegak di x dari y0 sampai y1 dengan garis bantu pendek dari kiri."""
+    g = lambda a, b, c, d, w: f'<line x1="{a:.1f}" y1="{b:.1f}" x2="{c:.1f}" y2="{d:.1f}" stroke="{warna}" stroke-width="{w}"/>'
+    return g(x - 10, y0, x + 4, y0, 0.8) + g(x - 10, y1, x + 4, y1, 0.8) + g(x, y0, x, y1, 1.3) + t(x + 7, (y0 + y1) / 2 + 4, "δ", 11, warna, "start", "700")
+
+
 def gambar2():
-    b = ""
-    x0, x1, y0, y1 = 70, 330, 80, 120
-    nx, nz = 26, 8
-    for i in range(nx):
-        for j in range(nz):
-            xa = x0 + (x1 - x0) * i / nx
-            ya = y0 + (y1 - y0) * j / nz
-            xm = (i + 0.5) / nx
-            ym = abs((j + 0.5) / nz - 0.5) * 2
-            v = (1 - xm) * ym
-            b += f'<rect x="{xa:.1f}" y="{ya:.1f}" width="{(x1 - x0) / nx + 0.4:.1f}" height="{(y1 - y0) / nz + 0.4:.1f}" fill="{_warna(v)}" opacity=".85"/>'
-    b += f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" fill="none" stroke="{TX}" stroke-width="1.2"/>'
-    b += _dinding(x0, y0 - 10, y1 + 10)
-    b += f'<line x1="{x0}" y1="{(y0 + y1) / 2}" x2="{x1}" y2="{(y0 + y1) / 2}" stroke="{TX}" stroke-width=".8" stroke-dasharray="6 3"/>'
-    b += arrow(x1, 40, x1, y0 - 2, "#ef4444", 2)
-    b += t(x1 + 8, 60, "F", 11, "#ef4444", "start", "700")
-    b += t(x1 + 6, 104, "sumbu netral", 9.5, AX, "start")
+    x0, x1, y1 = 70, 330, 118
+    f = Foto(9, "kontur").di(x0, y1, (x1 - x0) / L_C)
+    b = f.svg()
+    (xa, ya), (xb, yb) = f.p(0, 0, H_C / 2), f.p(L_C, 0, H_C / 2)
+    b += f'<line x1="{xa:.1f}" y1="{ya:.1f}" x2="{xb + 4:.1f}" y2="{yb:.1f}" stroke="{TX}" stroke-width="1" stroke-dasharray="6 3"/>'
+    b += t(x1 + 6, 60, "F", 11, "#ef4444", "start", "700")
+    b += t(x1 + 8, 109, "sumbu netral", 9.5, AX, "start")
+    b += _skala(222, 150, 70, "0", "σ<sub>maks</sub>")
     b += t(200, 70, "σ = M(x)·y/I, M(x) = F·(L − x)", 10.5, TX)
     b += f'<polygon points="{x0},190 {x0},150 {x1},190" fill="rgba(239,68,68,.25)" stroke="#ef4444" stroke-width="1.4"/>'
     b += t(x0, 144, "σ<sub>maks</sub> = 6FL/(bh²) di jepitan", 10, "#ef4444", "start", "600")
@@ -145,29 +147,22 @@ def gambar2():
 def gambar3():
     b = ""
     # (a) kantilever
-    xa, xb, ya = 50, 250, 70
-    b += _dinding(xa, ya - 16, ya + 16)
-    b += f'<line x1="{xa}" y1="{ya}" x2="{xb}" y2="{ya}" stroke="rgba(148,163,184,.5)" stroke-width="3" stroke-dasharray="6 4"/>'
-    pts = []
-    for k in range(41):
-        u = k / 40
-        pts.append((xa + (xb - xa) * u, ya + 30 * u * u * (3 - u) / 2))
-    b += f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="#22d3ee" stroke-width="3"/>'
-    b += arrow(xb, 30, xb, ya - 2, "#ef4444", 2) + t(xb + 8, 44, "F", 11, "#ef4444", "start", "700")
-    b += arrow(xb + 14, ya, xb + 14, ya + 30, "#00e09e", 1.4) + t(xb + 20, ya + 20, "δ", 11, "#00e09e", "start", "700")
-    b += t(xa - 10, 46, "kantilever, beban ujung", 10.5, "#22d3ee", "start", "600")
-    b += t(150, 124, "δ<sub>maks</sub> = F·L³/(3·E·I) di ujung bebas", 10.5, "#22d3ee")
+    f = Foto(9, "kantilever").di(50, 96, 1.3)
+    d = 20 * 1200 * L_C ** 3 / (3 * E_ST * I_C)                # lendutan pada foto: 20 × δ pada F = 1200 N
+    b += f.svg() + _semula(f, L_C, H_C)
+    b += _ukur_delta(f.p(L_C, 0, 0)[0] + 14, 96, f.p(L_C, 0, -d)[1])
+    b += t(318, 62, "F", 11, "#ef4444", "start", "700")
+    b += t(58, 44, "kantilever, beban ujung (lendutan diperbesar)", 10.5, "#22d3ee", "start", "600")
+    b += t(180, 146, "δ<sub>maks</sub> = F·L³/(3·E·I) di ujung bebas", 10.5, "#22d3ee")
     # (b) tumpuan sederhana
-    xa, xb, yb = 50, 250, 190
-    for xx in (xa, xb):
-        b += f'<polygon points="{xx},{yb} {xx - 9},{yb + 16} {xx + 9},{yb + 16}" fill="none" stroke="{AX}" stroke-width="1.5"/>'
-    b += f'<line x1="{xa}" y1="{yb}" x2="{xb}" y2="{yb}" stroke="rgba(148,163,184,.5)" stroke-width="3" stroke-dasharray="6 4"/>'
-    pts = [(xa + (xb - xa) * k / 40, yb + 30 * math.sin(math.pi * k / 40)) for k in range(41)]
-    b += f'<polyline points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="none" stroke="#f59e0b" stroke-width="3"/>'
-    b += arrow(150, 150, 150, yb - 2, "#ef4444", 2) + t(158, 164, "F", 11, "#ef4444", "start", "700")
-    b += arrow(150 + 14, yb, 150 + 14, yb + 30, "#00e09e", 1.4) + t(170, yb + 20, "δ", 11, "#00e09e", "start", "700")
-    b += t(xa - 10, 166, "tumpuan sederhana", 10.5, "#f59e0b", "start", "600")
-    b += t(150, 244, "δ<sub>maks</sub> = F·L³/(48·E·I) di tengah bentang", 10.5, "#f59e0b")
+    f = Foto(9, "tumpuan").di(50, 202, 0.7)
+    d = 10 * 5000 * L_S ** 3 / (48 * E_ST * I_S)               # lendutan pada foto: 10 × δ pada F = 5000 N
+    b += f.svg() + _semula(f, L_S, H_S)
+    b += t(236, 184, "F", 11, "#ef4444", "start", "700")
+    xm, y1 = f.p(L_S / 2, 0, -d)
+    b += f'<line x1="{xm:.1f}" y1="202" x2="{xm:.1f}" y2="{y1:.1f}" stroke="{TX}" stroke-width="1.6"/>' + pelat(xm + 12, y1 - 5, "δ", "#00e09e", 11, 14)
+    b += t(50, 172, "tumpuan sederhana", 10.5, "#f59e0b", "start", "600")
+    b += t(225, 246, "δ<sub>maks</sub> = F·L³/(48·E·I) di tengah bentang", 10.5, "#f59e0b")
     b += t(452, 50, "Contoh:", 11, TX, "start", "600")
     b += t(452, 68, f"kantilever {F_C} N, L {L_C}, {B_C} × {H_C}", 10, AX, "start")
     b += t(452, 86, f"δ = {ind(DELTA_C, 4)} mm", 10.5, "#00e09e", "start")
@@ -209,13 +204,9 @@ def gambar4():
 
 def gambar5():
     b = ""
-    for k, (hh, sp) in enumerate(zip(KONV_H[:3], [20, 10, 5])):
+    for k, hh in enumerate(KONV_H[:3]):
         ox, oy, sz = 20 + k * 100, 50, 80
-        b += f'<rect x="{ox}" y="{oy}" width="{sz}" height="{sz}" fill="rgba(34,211,238,.08)" stroke="#22d3ee" stroke-width="1.2"/>'
-        for g in range(sp, sz, sp):
-            b += f'<line x1="{ox + g}" y1="{oy}" x2="{ox + g}" y2="{oy + sz}" stroke="rgba(34,211,238,.35)" stroke-width=".6"/>'
-            b += f'<line x1="{ox}" y1="{oy + g}" x2="{ox + sz}" y2="{oy + g}" stroke="rgba(34,211,238,.35)" stroke-width=".6"/>'
-        b += f'<circle cx="{ox + sz / 2}" cy="{oy + sz / 2}" r="14" fill="#0a101f" stroke="#f59e0b" stroke-width="1.4"/>'
+        b += Foto(9, f"mesh-{hh}").pas(ox - 3, oy - 3, sz + 6, sz + 6).svg()
         b += t(ox + sz / 2, 146, f"h = {hh} mm", 9.5, AX) + t(ox + sz / 2, 158, f"≈ {ind(KONV_N[k], 0)} elemen", 9.5, AX)
     b += t(20, 180, f"Perubahan σ<sub>maks</sub>: {ind(KONV_UBAH[1], 1)} % → {ind(KONV_UBAH[2], 1)} % → {ind(KONV_UBAH[3], 1)} %", 10, TX, "start")
     b += t(20, 198, "konvergen bila perubahan terakhir < 2–5 %", 10, "#00e09e", "start")
@@ -240,12 +231,11 @@ def gambar5():
 
 def gambar6():
     b = ""
-    px0, px1, py0, py1 = 110, 330, 70, 170
-    cx, cy, rr = (px0 + px1) / 2, (py0 + py1) / 2, 25
-    b += f'<rect x="{px0}" y="{py0}" width="{px1 - px0}" height="{py1 - py0}" fill="rgba(34,211,238,.12)" stroke="#22d3ee" stroke-width="1.8"/>'
-    b += f'<circle cx="{cx}" cy="{cy}" r="{rr}" fill="#0a101f" stroke="#a855f7" stroke-width="1.8"/>'
-    b += t(cx, cy + 4, "⌀d", 10, "#a855f7", "middle", "600")
-    for ya, yb in ((py0, cy - 10), (cy + 10, py1)):                               # diputus di belakang label ⌀d
+    px0, px1, py0, py1 = 96, 348, 78, 162                                         # 180 × 60 mm pada 1,4 px/mm
+    cx, cy, rr = (px0 + px1) / 2, (py0 + py1) / 2, D_P / 2 * 1.4
+    b += Foto(9, "pelat").di(px0, py1, 1.4).svg()
+    b += pelat(cx - 28, cy + 4, "⌀d", "#e2e8f0", 10, 20) + f'<line x1="{cx - 18}" y1="{cy}" x2="{cx - rr:.1f}" y2="{cy}" stroke="{TX}" stroke-width="1.2"/>'
+    for ya, yb in ((py0 - 4, cy - rr), (cy + rr, py1 + 4)):
         b += f'<line x1="{cx}" y1="{ya}" x2="{cx}" y2="{yb}" stroke="{AX}" stroke-width=".8" stroke-dasharray="4 3"/>'
     # distribusi tegangan Kirsch pada penampang bersih (ligamen atas dan bawah)
     for tanda in (-1, 1):
@@ -253,13 +243,14 @@ def gambar6():
         for k in range(21):
             rho = rr + (cy - py0 - rr) * k / 20
             s = (1 + (rr / rho) ** 2 / 2 + 3 * (rr / rho) ** 4 / 2) / 3
-            pts.append((cx + 34 * s, cy + tanda * rho))
+            pts.append((cx + 40 * s, cy + tanda * rho))
         pts.append((cx, cy + tanda * (cy - py0)))
-        b += f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="rgba(239,68,68,.35)" stroke="#ef4444" stroke-width="1.2"/>'
-    b += arrow(px0, cy, 60, cy, "#f59e0b", 2) + t(54, cy + 4, "F", 11, "#f59e0b", "end", "700")
-    b += arrow(px1, cy, 380, cy, "#f59e0b", 2) + t(386, cy + 4, "F", 11, "#f59e0b", "start", "700")
-    b += f'<line x1="96" y1="{py0}" x2="96" y2="{py1}" stroke="{AX}" stroke-width="1"/>' + t(90, 96, "W", 10.5, AX, "end", "600")
-    b += t(cx, 58, "σ<sub>maks</sub> = K<sub>t</sub>·σ<sub>nom</sub> di tepi lubang (merah)", 10, "#ef4444", "middle", "600")
+        b += f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}" fill="rgba(10,16,31,.45)" stroke="{TX}" stroke-width="1.2"/>'
+    b += arrow(px0, cy, 48, cy, "#f59e0b", 2.4) + t(42, cy + 4, "F", 11, "#f59e0b", "end", "700")
+    b += arrow(px1, cy, 396, cy, "#f59e0b", 2.4) + t(402, cy + 4, "F", 11, "#f59e0b", "start", "700")
+    b += f'<line x1="82" y1="{py0}" x2="82" y2="{py1}" stroke="{AX}" stroke-width="1"/>' + t(76, 96, "W", 10.5, AX, "end", "600")
+    b += _skala(cx - 50, 202, 100, "0", "σ<sub>maks</sub>")
+    b += t(cx, 62, "σ<sub>maks</sub> = K<sub>t</sub>·σ<sub>nom</sub> di tepi lubang (merah)", 10, "#ef4444", "middle", "600")
     b += t(cx, 190, "σ<sub>nom</sub> = F / ((W − d)·t) pada penampang bersih", 10, AX, "middle")
     b += t(452, 56, "Contoh pelat berlubang:", 11, "#a855f7", "start", "600")
     b += t(452, 74, f"W = {W_P}, t = {T_P}, d = {D_P}, F = {F_P} N", 10, AX, "start")
@@ -312,8 +303,7 @@ def gambar7():
 
     # ── A · tampak atas (bidang XY) dengan tumpuan dan beban ──
     b += t(20, 22, "A · TAMPAK ATAS (bidang XY)", 11, TX, "start", "700")
-    b += _g7_kotak(x0, yA, Lp, Wp, CY, CY, 0.14, 1.8)
-    b += f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="{rp:.1f}" fill="{BG}" stroke="{VI}" stroke-width="1.8"/>'
+    b += Foto(9, "pelat-atas").di(x0, yO, k).svg() + _g7_kotak(x0, yA, Lp, Wp, CY, sw=1.4)
     b += _g7_garis(hx - rp - 10, hy, hx + 66, hy, AX, 0.8, "8 3 2 3")            # sumbu lubang, juga garis bantu 30
     b += _g7_garis(hx, hy - rp - 10, hx, yO + 28, AX, 0.8, "8 3 2 3")            # sumbu lubang, juga garis bantu 90
     b += _g7_jepit(x0, yA - 10, yO + 10)
@@ -327,12 +317,12 @@ def gambar7():
     b += ext(x0, yO + 12, x0, yO + 54) + dim_h(x0, hx, yO + 22, f"{XL}")
     b += ext(x0 + Lp, yO + 2, x0 + Lp, yO + 54) + dim_h(x0, x0 + Lp, yO + 48, f"{L}")
     b += ext(x0 - 4, yA, x0 - 36, yA) + ext(x0 - 4, yO, x0 - 36, yO) + dim_v(x0 - 30, yA, yO, f"{W_P}")
-    b += dim_v(hx + 60, hy, yO, f"{W_P // 2}", kiri=False)
+    b += _g7_garis(hx + 60, hy, hx + 60, yO, BG, 3.4) + dim_v(hx + 60, hy, yO, "", kiri=False) + pelat(hx + 78, (hy + yO) / 2 + 4, f"{W_P // 2}", AM, 11, 22)
     a = math.radians(135)
     tx_, ty_ = hx + rp * math.cos(a), hy - rp * math.sin(a)
-    b += _panah(hx - 44, yA + 16, tx_, ty_, AM, 1) + _g7_garis(hx - 44, yA + 16, hx - 56, yA + 16, AM, 1)
-    b += t(hx - 60, yA + 20, f"⌀{D_P}", 11, AM, "end", "600")
-    b += t(hx - 8, hy + rp + 16, "Pocket Through all", 10, VI, "end", "600")
+    b += _g7_garis(hx - 44, yA + 16, tx_, ty_, BG, 3) + _panah(hx - 44, yA + 16, tx_, ty_, AM, 1.2)
+    b += pelat(hx - 44, yA + 20, f"⌀{D_P}", AM, 11, 30, "end")
+    b += pelat(hx - 12, hy + rp + 18, "Pocket Through all", VI, 10, 100, "end")
     # titik asal sketsa (sudut kiri-bawah pelat) dan sumbu X–Y kecil di pojok kiri-bawah
     b += f'<circle cx="{x0}" cy="{yO:.1f}" r="2.6" fill="{TX}"/>' + t(x0 - 6, yO + 16, "(0, 0)", 10, TX, "end")
     sx, sy = 24, yO + 64
@@ -343,7 +333,7 @@ def gambar7():
     yB = yO + 110
     tp = T_P * k
     b += t(20, yB - 24, "B · TAMPAK DEPAN (bidang XZ)", 11, TX, "start", "700")
-    b += _g7_kotak(x0, yB, Lp, tp, CY, CY, 0.14, 1.6)
+    b += Foto(9, "pelat-depan").di(x0, yB + tp, k).svg() + _g7_kotak(x0, yB, Lp, tp, CY, sw=1.2)
     for xx in (hx - rp, hx + rp):                                                 # lubang tembus: garis tersembunyi
         b += _g7_garis(xx, yB, xx, yB + tp, VI, 1, "3 2")
     b += _g7_garis(hx, yB - 8, hx, yB + tp + 8, AX, 0.8, "8 3 2 3")
@@ -881,43 +871,43 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W; const H = cv.height;
+  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W;
+  const sempit = W < 620, H = cv.height = sempit ? 300 : 260;
   if (W < 120) return;   // tab tersembunyi: digambar ulang saat resize/tab dibuka
-  const ctx = (typeof _ttlRumusKtx === 'function' ? _ttlRumusKtx : c => c)(cv.getContext('2d'));  // notasi <sub>/<sup> (animasi/dasar.js)
+  const g2 = cv.getContext('2d'), ctx = (typeof _ttlRumusKtx === 'function' ? _ttlRumusKtx : c => c)(g2);  // notasi <sub>/<sup> (animasi/dasar.js)
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const x0 = W * 0.18, x1 = W * 0.62, yT = H * 0.30, yB = H * 0.86, tb = 12;
-  // lantai
-  ctx.strokeStyle = 'rgba(148,163,184,.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0 - 40, yB); ctx.lineTo(x1 + 40, yB); ctx.stroke();
-  // kolom utama dan balok atas (profil kotak)
-  ctx.fillStyle = 'rgba(34,211,238,.14)'; ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.4;
-  [[x0 - tb, yT, tb, yB - yT], [x1, yT, tb, yB - yT]].forEach(r => { ctx.fillRect(r[0], r[1], r[2], r[3]); ctx.strokeRect(r[0], r[1], r[2], r[3]); });
-  // balok atas melendut (garis putus = semula, tebal = terdeformasi)
-  ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(148,163,184,.5)'; ctx.strokeRect(x0, yT - tb, x1 - x0, tb); ctx.setLineDash([]);
-  ctx.fillStyle = 'rgba(34,211,238,.14)'; ctx.strokeStyle = '#22d3ee'; ctx.beginPath();
-  const bend = 14; for (let i = 0; i <= 40; i++) { const u = i / 40, x = x0 + (x1 - x0) * u, y = yT - tb + bend * Math.sin(Math.PI * u); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-  for (let i = 40; i >= 0; i--) { const u = i / 40, x = x0 + (x1 - x0) * u, y = yT + bend * Math.sin(Math.PI * u); ctx.lineTo(x, y); }
-  ctx.closePath(); ctx.fill(); ctx.stroke();
-  // beban 50 kN di tengah
-  const xm = (x0 + x1) / 2; ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(xm, yT - tb - 40); ctx.lineTo(xm, yT - tb - 6); ctx.stroke();
-  ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.moveTo(xm, yT - tb); ctx.lineTo(xm - 5, yT - tb - 9); ctx.lineTo(xm + 5, yT - tb - 9); ctx.closePath(); ctx.fill();
-  ctx.font = "bold 10px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.fillText('F = 50 kN', xm + 8, yT - tb - 26);
+  const L = 240, T = 160, tb = 20, b = 34, bend = 15, y1 = sempit ? 208 : 206, xp = W * (sempit ? 0.60 : 0.56);
+  const panah = (a, c, w) => { ctx.strokeStyle = ctx.fillStyle = w; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(c[0], c[1] - 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(...c); ctx.lineTo(c[0] - 5, c[1] - 9); ctx.lineTo(c[0] + 5, c[1] - 9); ctx.closePath(); ctx.fill(); };
+  const putus = (a, w) => { ctx.setLineDash([5, 4]); ctx.strokeStyle = w; ctx.lineWidth = 1; ctx.beginPath(); a.forEach((q, i) => i ? ctx.lineTo(...q) : ctx.moveTo(...q)); ctx.stroke(); ctx.setLineDash([]); };
+  // rangka portal: alas, dua kolom, dan balok atas yang melendut (diperbesar)
+  const w = u => -bend * (1 - Math.cos(2 * Math.PI * u)) / 2, N = 24, balok = [];
+  for (let i = 0; i < N; i++) { const u = i / N, v = (i + 1) / N, p = w(u), q = w(v), x = u * L, z = v * L;
+    balok.push({ p: [[x, 0, T + tb + p], [z, 0, T + tb + q], [z, b, T + tb + q], [x, b, T + tb + p]], n: [0, 0, 1], m: 'baja', halus: true, atas: 2e3 }, { p: [[x, 0, T + p], [z, 0, T + q], [z, 0, T + tb + q], [x, 0, T + tb + p]], n: [0, -1, 0], m: 'baja', halus: true, atas: 2e3 }); }
+  const kotak = (x0, x1, c, d, z0, z1, m, atas) => _lgPrisma([[x0, c], [x1, c], [x1, d], [x0, d]], z0, z1, m).map(q => ({ ...q, atas }));
+  const portal = [...kotak(-44, L + 44, -14, b + 14, -9, 0, 'gelap', 0), ...kotak(-tb, 0, 0, b, 0, T + tb, 'baja', 1e3), ...kotak(L, L + tb, 0, b, 0, T + tb, 'baja', 3e3), ...balok];
+  const P = _lgMuat(portal, 24, 16, sempit ? 8 : W * 0.06, 66, xp - 8, y1, 2); _lgBenda(g2, P, portal);
+  putus([P([0, 0, T]), P([L, 0, T])], 'rgba(226,232,240,.75)');
   // sudut dalam tajam: titik singular (glow merah)
-  [[x0, yT], [x1, yT]].forEach(([sx, sy]) => { const g = ctx.createRadialGradient(sx, sy, 2, sx, sy, 18); g.addColorStop(0, 'rgba(239,68,68,.95)'); g.addColorStop(1, 'rgba(239,68,68,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, 18, 0, Math.PI * 2); ctx.fill(); });
-  ctx.fillStyle = '#ef4444'; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'right'; ctx.fillText('σ<sub>vm</sub> 168 MPa di sudut tajam → singular?', x0 - 6, yT + 24);
-  // defleksi balok atas
-  ctx.strokeStyle = '#00e09e'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(xm + 40, yT); ctx.lineTo(xm + 40, yT + bend); ctx.stroke();
-  ctx.fillStyle = '#00e09e'; ctx.textAlign = 'left'; ctx.fillText('δ = 2,9 mm ≤ L/500 = 2,4 mm?', xm + 46, yT + bend + 4);
-  // kolom penopang langsing yang menekuk
-  const xk = W * 0.80, amp = 12; ctx.strokeStyle = '#a855f7'; ctx.lineWidth = 3; ctx.beginPath();
-  for (let i = 0; i <= 40; i++) { const u = i / 40, y = yB - (yB - yT) * u, x = xk + amp * Math.sin(Math.PI * u); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-  ctx.stroke();
-  ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(168,85,247,.5)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(xk, yB); ctx.lineTo(xk, yT); ctx.stroke(); ctx.setLineDash([]);
-  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(xk, yT - 34); ctx.lineTo(xk, yT - 6); ctx.stroke();
-  ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(xk, yT); ctx.lineTo(xk - 5, yT - 9); ctx.lineTo(xk + 5, yT - 9); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#a855f7'; ctx.textAlign = 'left'; ctx.fillText('P 12 kN', xk + 8, yT - 20); ctx.fillText('kolom 20 × 8 × 900', xk + 14, (yT + yB) / 2); ctx.fillText('P<sub>cr</sub> = π²EI/L² ≈ 2,2 kN → tekuk', xk + 14, (yT + yB) / 2 + 14);
-  ctx.fillStyle = 'rgba(0,224,158,.95)'; ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = 'left';
-  ctx.fillText('■ audit: singularitas vs K<sub>t</sub> · konvergensi & validasi · SF luluh, L/500, SF tekuk', 14, 16);
+  [[0, 0, T], [L, 0, T]].forEach(a => { const [sx, sy] = P(a), g = ctx.createRadialGradient(sx, sy, 1, sx, sy, 15); g.addColorStop(0, 'rgba(239,68,68,.95)'); g.addColorStop(1, 'rgba(239,68,68,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, 15, 0, Math.PI * 2); ctx.fill(); });
+  const at = P([L / 2, b / 2, T + tb - bend]); panah([at[0], at[1] - 34], at, '#ef4444');
+  ctx.font = "bold 11px 'JetBrains Mono',monospace"; ctx.textAlign = 'left'; ctx.fillText('F = 50 kN', at[0] + 9, at[1] - 22);
+  const d0 = P([L / 2, 0, T]), d1 = P([L / 2, 0, T - bend]); ctx.strokeStyle = '#00e09e'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(...d0); ctx.lineTo(...d1); ctx.stroke();
+  ctx.fillStyle = '#00e09e'; ctx.fillText('δ', d1[0] + 6, d1[1] + 12);
+  // kolom penopang langsing yang menekuk pada sumbu lemahnya (diperbesar)
+  const K = 160, amp = 13, tk = 7, lk = 18, s = u => amp * Math.sin(Math.PI * u), kolom = [];
+  for (let i = 0; i < N; i++) { const u = i / N, v = (i + 1) / N, p = s(u), q = s(v), z = u * K, y = v * K;
+    kolom.push({ p: [[p, 0, z], [p + tk, 0, z], [q + tk, 0, y], [q, 0, y]], n: [0, -1, 0], m: 'baja', halus: true, atas: 1e3 }, { p: [[p + tk, 0, z], [p + tk, lk, z], [q + tk, lk, y], [q + tk, 0, y]], n: [1, 0, 0], m: 'baja', halus: true, atas: 1e3 }); }
+  const penopang = [...kotak(-20, 27, -10, lk + 10, -9, 0, 'gelap', 0), ...kolom, ...kotak(-10, 17, -5, lk + 5, K, K + 8, 'gelap', 2e3)];
+  const Q = _lgMuat(penopang, 24, 16, xp + 8, 66, W - (sempit ? 8 : W * 0.08), y1, 2); _lgBenda(g2, Q, penopang);
+  putus([Q([tk / 2, 0, 0]), Q([tk / 2, 0, K])], 'rgba(226,232,240,.75)');
+  const ak = Q([tk / 2, lk / 2, K + 8]); panah([ak[0], ak[1] - 30], ak, '#f59e0b'); ctx.fillText('P 12 kN', ak[0] + 9, ak[1] - 19);
+  // keterangan di bawah gambar
+  const teks = [['#ef4444', 'σ<sub>vm</sub> 168 MPa di sudut tajam → singular?'], ['#00e09e', 'δ = 2,9 mm ≤ L/500 = 2,4 mm?'], ['rgba(226,232,240,.9)', 'kolom 20 × 8 × 900 (tekuk diperbesar)'], ['#a855f7', 'P<sub>cr</sub> = π²EI/L² ≈ 2,2 kN → tekuk']];
+  ctx.font = "10px 'JetBrains Mono',monospace"; ctx.textAlign = sempit ? 'left' : 'center';
+  teks.forEach(([c, t], i) => { ctx.fillStyle = c; ctx.fillText(t, sempit ? 14 : i < 2 ? (W * 0.06 + xp) / 2 : (xp + W) / 2, sempit ? 232 + i * 17 : 228 + i % 2 * 17); });
+  ctx.fillStyle = 'rgba(0,224,158,.95)'; ctx.textAlign = 'left';
+  ctx.fillText(sempit ? '■ audit: singularitas · validasi · SF · L/500' : '■ audit: singularitas vs K<sub>t</sub> · konvergensi & validasi · SF luluh, L/500, SF tekuk', 14, 16);
 }
 // Resize handler — gambar ulang kanvas forum; animasi materi mengurus dirinya sendiri.
 window.addEventListener('resize', () => {
