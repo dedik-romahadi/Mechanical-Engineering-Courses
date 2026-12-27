@@ -321,6 +321,7 @@ def _m3():
 
 # ═══════════════════════════ Modul 4 ═══════════════════════════
 def _m4():
+    from foto import Foto, pelat
     out = []
     # T1 profil poros bertingkat
     ox, oy = 60, 180
@@ -329,22 +330,24 @@ def _m4():
     for l in ls:
         xs.append(xs[-1] + l)
     pts = [(ox, oy), (ox, oy - hs[0]), (xs[1], oy - hs[0]), (xs[1], oy - hs[1]), (xs[2], oy - hs[1]), (xs[2], oy - hs[2]), (xs[3], oy - hs[2]), (xs[3], oy)]
-    body = poli(pts, "rgba(34,211,238,.16)", CY, 2)
+    body = Foto(4, "tugas-1").di(ox, oy, 1).svg() + poli(pts, "none", CY, 1.6) + alas((ox, oy), (xs[3], oy), w=3)
     body += f'<line x1="{ox - 10}" y1="{oy}" x2="{xs[3] + 10}" y2="{oy}" stroke="{RD}" stroke-width=".8" stroke-dasharray="8 3 2 3"/>'
     for i, lab in enumerate(["l₁", "l₂", "l₃"]):
         body += dim_h(xs[i], xs[i + 1], oy + 18, lab, atas=False)
     for i, lab in enumerate(["h₁", "h₂", "h₃"]):
-        body += dim_v((xs[i] + xs[i + 1]) / 2, oy - hs[i], oy, lab, GR, kiri=False)
+        xm, ym = (xs[i] + xs[i + 1]) / 2, oy - hs[i] / 2
+        body += alas((xm, oy - hs[i]), (xm, oy), w=4) + dim_v(xm, oy - hs[i], oy, "", GR, kiri=False) + pelat(xm + 15, ym + 4, lab, GR, 11)
     body += t(ox - 6, oy + 12, "(0, 0)", 9, AX, "end") + t(xs[3] + 14, oy + 4, "sumbu poros", 9, RD, "start")
     body += catatan(["Draft Wire 8 titik (Make Face)", "Layer Dimensi: 3 dimensi", "  BERANTAI l₁, l₂, l₃ + 3 vertikal", "baca: Area profil = Σ lᵢ·hᵢ"], 330, 40)
     out.append(gambar_tugas(body, "Tugas 1 — setengah profil poros bertingkat dengan dimensi berantai"))
     # T2 sektor
     cx0, cy0, r, th = 110, 190, 150, 55
     ex, ey = cx0 + r * math.cos(math.radians(th)), cy0 - r * math.sin(math.radians(th))
-    body = f'<path d="M {cx0} {cy0} L {cx0 + r} {cy0} A {r} {r} 0 0 0 {ex:.1f} {ey:.1f} Z" fill="rgba(34,211,238,.16)" stroke="{CY}" stroke-width="2"/>'
+    body = Foto(4, "tugas-2").di(cx0, cy0, 1).svg() + f'<path d="M {cx0} {cy0} L {cx0 + r} {cy0} A {r} {r} 0 0 0 {ex:.1f} {ey:.1f} Z" fill="none" stroke="{CY}" stroke-width="1.6"/>'
     am = math.radians(th / 2)
+    body += alas((cx0, cy0), (cx0 + r * math.cos(am), cy0 - r * math.sin(am)), w=3.6) + alas(*[(cx0 + 44 * math.cos(am * k / 8), cy0 - 44 * math.sin(am * k / 8)) for k in range(17)], w=3.8)
     body += f'<line x1="{cx0}" y1="{cy0}" x2="{cx0 + r * math.cos(am):.1f}" y2="{cy0 - r * math.sin(am):.1f}" stroke="{AM}" stroke-width="1"/>' + t(cx0 + r * math.cos(am) + 8, cy0 - r * math.sin(am) + 14, "R (dimensi radius)", 10, AM, "start", "600")
-    body += f'<path d="M {cx0 + 44} {cy0} A 44 44 0 0 0 {cx0 + 44 * math.cos(math.radians(th)):.1f} {cy0 - 44 * math.sin(math.radians(th)):.1f}" fill="none" stroke="{PK}" stroke-width="1.4"/>' + t(cx0 + 52, cy0 - 14, "θ (angular)", 10.5, PK, "start", "700")
+    body += f'<path d="M {cx0 + 44} {cy0} A 44 44 0 0 0 {cx0 + 44 * math.cos(math.radians(th)):.1f} {cy0 - 44 * math.sin(math.radians(th)):.1f}" fill="none" stroke="{PK}" stroke-width="1.4"/>' + pelat(cx0 + 52, cy0 - 7, "θ (angular)", PK, 10.5, rata="start")
     body += f'<circle cx="{cx0}" cy="{cy0}" r="2.5" fill="{TX}"/>' + t(cx0 - 4, cy0 + 14, "(0, 0)", 9, AX, "end")
     body += catatan(["Draft Arc r, 0°…θ, pusat (0, 0)", "+ 2 Line radial → Upgrade → face", "Dimensi RADIUS pada busur (R…)", "Dimensi ANGULAR dua garis radial", "baca: Area sektor = ½·r²·θ"], 330, 40)
     out.append(gambar_tugas(body, "Tugas 2 — sektor lingkaran dengan dimensi R dan angular"))
@@ -355,23 +358,27 @@ def _m4():
     body = (_panah(ox, oy, ox + 24, oy, RD, 1.2) + _panah(ox, oy, ox, oy - 24, GN, 1.2)
             + t(ox + 30, oy + 13, "X", 10, RD, "start", "700") + t(ox + 4, oy - 30, "Y", 10, GN, "start", "700")
             + f'<circle cx="{ox}" cy="{oy}" r="2.5" fill="{TX}"/>' + t(ox - 4, oy + 14, "(0, 0)", 9, AX, "end"))
-    body += f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="rgba(34,211,238,.16)" stroke="{CY}" stroke-width="2"/>'
+    body = Foto(4, "tugas-3").di(ox, oy, 1).svg() + f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="none" stroke="{CY}" stroke-width="1.6"/>' + alas((ox, oy - 24), (ox, oy), (ox + 24, oy)) + body
+    body += alas(L1, L3, w=4)
     for (px, py), lab in zip([L1, L2, L3], ["L1", "L2", "L3"]):
-        body += f'<circle cx="{px}" cy="{py}" r="{d / 2}" fill="#0a101f" stroke="{CY}" stroke-width="2"/>' + t(px, py - d / 2 - 4, lab, 9, AX, "middle")
-    body += f'<line x1="{L1[0]}" y1="{L1[1]}" x2="{L3[0]}" y2="{L3[1]}" stroke="{GR}" stroke-width="1.4" stroke-dasharray="4 3"/>' + t((L1[0] + L3[0]) / 2 + 8, (L1[1] + L3[1]) / 2 + 12, "jarak L1–L3", 10, GR, "start", "600")
+        body += f'<circle cx="{px}" cy="{py}" r="{d / 2}" fill="none" stroke="{CY}" stroke-width="1.6"/>' + pelat(px, py - d / 2 - 5, lab, TX, 9)
+    body += f'<line x1="{L1[0]}" y1="{L1[1]}" x2="{L3[0]}" y2="{L3[1]}" stroke="{GR}" stroke-width="1.4" stroke-dasharray="4 3"/>' + pelat((L1[0] + L3[0]) / 2 + 10, (L1[1] + L3[1]) / 2 + 14, "jarak L1–L3", GR, 10, rata="start")
     body += dim_h(ox, L1[0], oy + 20, "x₁", atas=False) + dim_h(ox, L2[0], oy + 38, "x₂", atas=False) + dim_h(ox, L3[0], oy + 56, "x₃", atas=False)
     body += dim_v(ox - 14, L1[1], oy, "y₁") + dim_v(ox - 34, L3[1], oy, "y₃")
-    body += t(ox + a - 6, oy - 8, "3 × ⌀d tembus", 9.5, VI, "end", "600")
+    body += pelat(ox + a - 5, oy - 9, "3 × ⌀d tembus", VI, 9.5, rata="end")
     body += catatan(["Rectangle + 3 Circle ⌀d", "  (L1, L2, L3)", "Dimensi BASELINE X dan Y", "  dari sudut kiri-bawah; ⌀d", "Draft Text “3 × ⌀d tembus”", "baca: jarak pusat L1 ke L3"], 334, 36)
     out.append(gambar_tugas(body, "Tugas 3 — pelat tiga lubang dengan dimensi baseline dan teks", h=250))
     # T4 slot
     ox, oy, L, d = 90, 130, 200, 60
     r = d / 2
-    body = f'<path d="M {ox} {oy - r} H {ox + L} A {r} {r} 0 0 1 {ox + L} {oy + r} H {ox} A {r} {r} 0 0 1 {ox} {oy - r} Z" fill="rgba(0,224,158,.14)" stroke="{GR}" stroke-width="2.2"/>'
-    body += f'<rect x="{ox}" y="{oy - r}" width="{L}" height="{d}" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="1" stroke-dasharray="4 3"/>'
+    body = Foto(4, "tugas-4").di(ox, oy, 1).svg() + f'<path d="M {ox} {oy - r} H {ox + L} A {r} {r} 0 0 1 {ox + L} {oy + r} H {ox} A {r} {r} 0 0 1 {ox} {oy - r} Z" fill="none" stroke="{GR}" stroke-width="1.8"/>'
     for px in (ox, ox + L):
-        body += f'<circle cx="{px}" cy="{oy}" r="{r}" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="1" stroke-dasharray="4 3"/>' + f'<circle cx="{px}" cy="{oy}" r="2.5" fill="{TX}"/>'
-    body += t(ox - 2, oy + 12, "(0, 0)", 9, AX, "end")  # di antara lingkaran putus dan tepi persegi putus
+        body += alas(*[(px + r * math.cos(k * math.pi / 24), oy - r * math.sin(k * math.pi / 24)) for k in range(49)], w=2.8) + alas((px, oy - r), (px, oy + r), w=2.8)
+    body += alas((ox + L, oy), (ox + L + r * math.cos(0.6), oy + r * math.sin(0.6)), w=3.4)
+    body += f'<rect x="{ox}" y="{oy - r}" width="{L}" height="{d}" fill="none" stroke="rgba(203,213,225,.8)" stroke-width="1" stroke-dasharray="4 3"/>'
+    for px in (ox, ox + L):
+        body += f'<circle cx="{px}" cy="{oy}" r="{r}" fill="none" stroke="rgba(203,213,225,.8)" stroke-width="1" stroke-dasharray="4 3"/>' + f'<circle cx="{px}" cy="{oy}" r="2.5" fill="{TX}"/>'
+    body += pelat(ox + 20, oy + 14, "(0, 0)", TX, 9)
     body += dim_h(ox, ox + L, oy - r - 16, "L") + dim_h(ox - r, ox + L + r, oy + r + 24, "L + d", atas=False)
     body += f'<line x1="{ox + L}" y1="{oy}" x2="{ox + L + r * math.cos(0.6):.1f}" y2="{oy + r * math.sin(0.6):.1f}" stroke="{AM}" stroke-width="1"/>' + t(ox + L + r * math.cos(0.6) + 4, oy + r * math.sin(0.6) + 8, "R = d/2", 10.5, AM, "start", "600")
     body += catatan(["Rectangle L × d (sumbu y = 0)", "+ 2 Circle ⌀d di (0,0) & (L,0)", "Part → Boolean → Union (Fuse)", "Dimensi L, L + d, R;", "  AnnotationStyle “ISO-A4”", "baca: Area slot"], 334, 40)
@@ -379,14 +386,14 @@ def _m4():
     # T5 pelat chamfer + label + TechDraw
     ox, oy, a, b, c, d = 50, 195, 210, 120, 40, 34
     pts = [(ox, oy), (ox + a, oy), (ox + a, oy - b + c), (ox + a - c, oy - b), (ox, oy - b)]
-    body = sumbu2d(ox, oy, 24, 24)
-    body += poli(pts, "rgba(34,211,238,.16)", CY, 2)
-    body += f'<circle cx="{ox + a / 2}" cy="{oy - b / 2}" r="{d / 2}" fill="#0a101f" stroke="{CY}" stroke-width="2"/>'
+    body = Foto(4, "tugas-5").di(ox, oy, 1).svg() + poli(pts, "none", CY, 1.6) + sumbu2d_foto(ox, oy, 24, 24)
+    body += f'<circle cx="{ox + a / 2}" cy="{oy - b / 2}" r="{d / 2}" fill="none" stroke="{CY}" stroke-width="1.6"/>'
     body += dim_h(ox, ox + a, oy + 18, "a", atas=False) + dim_v(ox - 14, oy - b, oy, "b") + dim_h(ox + a - c, ox + a, oy - b - 12, "c") + dim_v(ox + a + 14, oy - b, oy - b + c, "c", kiri=False)
-    body += t(ox + a / 2 + d / 2 + 5, oy - b / 2 + 4, "⌀d", 10.5, VI, "start", "600")
+    body += pelat(ox + a / 2 + d / 2 + 14, oy - b / 2 + 4, "⌀d", VI, 10.5)
     body += f'<polyline points="{ox + a - c / 2 + 4},{oy - b + c / 2 - 4} {ox + a - c - 30},{oy - b - 30} {ox + a - c - 60},{oy - b - 30}" fill="none" stroke="{GR}" stroke-width="1"/>' + t(ox + a - c - 64, oy - b - 26, "Label “C… × 45°”", 9.5, GR, "end", "600")
     rr = 26
-    body += f'<path d="M {ox + a - rr} {oy - b + c} A {rr} {rr} 0 0 1 {ox + a - rr * 0.707:.1f} {oy - b + c - rr * 0.707:.1f}" fill="none" stroke="{PK}" stroke-width="1.2"/>' + t(ox + a - rr - 6, oy - b + c - 10, "45°", 9.5, PK, "end", "700")
+    body += alas(*[(ox + a - rr * math.cos(math.pi * k / 32), oy - b + c - rr * math.sin(math.pi * k / 32)) for k in range(9)], w=3.6)
+    body += f'<path d="M {ox + a - rr} {oy - b + c} A {rr} {rr} 0 0 1 {ox + a - rr * 0.707:.1f} {oy - b + c - rr * 0.707:.1f}" fill="none" stroke="{PK}" stroke-width="1.2"/>' + pelat(ox + a - rr - 5, oy - b + c - 6, "45°", PK, 9.5, rata="end")
     body += f'<rect x="372" y="140" width="88" height="62" fill="rgba(255,255,255,.03)" stroke="{AX}" stroke-width="1"/><rect x="384" y="150" width="46" height="26" fill="rgba(34,211,238,.15)" stroke="{CY}"/>' + t(416, 194, "TechDraw A4", 9, AX, "middle")
     body += catatan(["Wire a × b, chamfer c × 45°", "Circle ⌀d di (a/2, b/2) → Cut", "Dimensi a, b, c, 45°, ⌀d", "Label berpanah ke chamfer", "TechDraw A4 + 1 View", "baca: Area face pelat"], 330, 40)
     out.append(gambar_tugas(body, "Tugas 5 — pelat berpinggul dengan label dan lembar TechDraw", h=246))
