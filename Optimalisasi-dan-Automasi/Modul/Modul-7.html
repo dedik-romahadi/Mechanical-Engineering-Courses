@@ -2899,6 +2899,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <figcaption><strong>Gambar 4</strong> — Empat frekuensi khas kerusakan bearing. Letak kerusakan menentukan frekuensinya, dan keempat angka itu dihitung dari geometri bearing beserta putaran porosnya.</figcaption>
   </figure>
 <!-- ILUSTRASI-STATIS:4:END -->
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <style>
+  .model-3d{margin:0 0 24px;border:1px solid #2a2a2e;border-radius:20px;overflow:hidden;background:#0f0f10}
+  .model-3d .m3-kepala{padding:15px 22px;font-weight:700;font-size:15px;color:#f5f5f5;border-bottom:1px solid #2a2a2e}
+  .model-3d .m3-diam{position:relative;background:#141416}
+  .model-3d .m3-diam img{display:block;width:100%;height:clamp(320px,56vw,500px);object-fit:contain}
+  .model-3d .m3-diam p{margin:0;padding:12px 22px;font-size:13px;color:#d6d6da}
+  .model-3d figcaption{padding:14px 22px 18px;font-size:14px;line-height:1.6;color:#d6d6da;border-top:1px solid #2a2a2e;text-align:left}
+  .model-3d [hidden]{display:none}
+  @media print{.model-3d{display:none}}
+  </style>
+  <figure class="model-3d" id="model-3d-opt-07-bearing">
+    <div class="m3-kepala">Model 3D Interaktif — Frekuensi Khas Bearing 6205</div>
+    <div class="m3-diam"><img src="../../Model-3D/opt-07-bearing.webp" alt="Bearing 6205 dengan cincin terbelah, sembilan bola, sangkar kuningan, dan cacat merah pada cincin luar" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Pilih letak cacat, lalu putar porosnya: hitung benturan tiap putaran dan cocokkan dengan BPFO, BPFI, BSF, dan FTF pada Persamaan (4).</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-opt-07-bearing'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Gambar 4.'; }
+    function muat() {
+      import('../../Model-3D/opt-07.js?v=e89f2b0f05').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'bearing'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 
   <div class="formula-block reveal">
     <div class="label">Empat Frekuensi Karakteristik Bearing (n bola, d ball, D pitch, α contact angle, fr shaft speed)</div>
@@ -3095,6 +3127,28 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div class="formula">\(f_{BP} = N_{blade} \times fr\)</div>
     </div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <figure class="model-3d" id="model-3d-opt-07-gigi">
+    <div class="m3-kepala">Model 3D Interaktif — Frekuensi Kait Roda Gigi</div>
+    <div class="m3-diam"><img src="../../Model-3D/opt-07-gigi.webp" alt="Pinion kuning dengan satu gigi cacat berwarna merah berkait dengan roda gigi 40 gigi" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Ubah jumlah gigi dan putaran: GMF mengikuti jumlah gigi, sedangkan pita sampingnya mengikuti putaran poros.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-opt-07-gigi'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai kartu Gear Mesh Frequency di atas.'; }
+    function muat() {
+      import('../../Model-3D/opt-07.js?v=e89f2b0f05').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'gigi'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 
   <div class="info-box reveal">
     <strong>Kaitan ke Pertemuan Berikutnya:</strong><br>
