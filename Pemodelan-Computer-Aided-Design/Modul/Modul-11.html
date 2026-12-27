@@ -2660,6 +2660,35 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["G hijau adalah pusat ma
   </div>
 </div>
 
+<!-- SAMPUL-3D:BLOK BEGIN v1 -->
+<style>
+.sampul-3d{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .8s ease}
+.sampul-3d canvas{display:block;width:100%;height:100%;background:transparent!important}
+.sampul-3d-siap>.sampul-3d{opacity:1}
+#page-modul .hero.academic-hero.sampul-3d-siap>.hero-waves{display:none!important}
+@media print{.sampul-3d{display:none}}
+</style>
+<script>
+(function () {
+  var hero = document.querySelector('#page-modul .hero.academic-hero');
+  if (!hero || !('IntersectionObserver' in window) || (navigator.connection && navigator.connection.saveData)) return;
+  function terbuka() {                      // jangan memuat apa pun selama layar login menutupi cover
+    var r = hero.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, Math.min(innerHeight - 5, Math.max(5, r.bottom - 40)));
+    return r.width > 0 && r.bottom > 60 && r.top < innerHeight && !!e && hero.contains(e);
+  }
+  var jam = setInterval(function () {
+    if (document.hidden || !terbuka()) return;
+    clearInterval(jam);
+    var w = document.createElement('div'); w.className = 'sampul-3d'; w.setAttribute('aria-hidden', 'true');
+    hero.insertBefore(w, hero.firstChild);
+    function batal() { hero.classList.remove('sampul-3d-siap'); w.remove(); }
+    import('../../Model-3D/sampul-engkol-peluncur.js?v=99fbd0a2d6').then(function (mod) {
+      w.sampul = mod.pasang(w, { gagal: batal }); hero.classList.add('sampul-3d-siap');
+    }).catch(function (e) { console.warn('[Sampul 3D]', e); batal(); });
+  }, 700);
+})();
+</script>
+<!-- SAMPUL-3D:BLOK END v1 -->
 <!-- COUNTDOWN -->
 <div style="padding:48px 32px 0">
   <div class="countdown-wrap reveal">
@@ -2968,7 +2997,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["G hijau adalah pusat ma
     var f = document.getElementById('model-3d-engkol-peluncur'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
     function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Gambar 3 dan Gambar 7.'; }
     function muat() {
-      import('../../Model-3D/engkol-peluncur.js?v=d3605c6b3d').then(function (mod) {
+      import('../../Model-3D/engkol-peluncur.js?v=72f4a91c59').then(function (mod) {
         hidup.hidden = false; mod.pasang(hidup, { gagal: gagal }); diam.hidden = true;
       }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
     }
