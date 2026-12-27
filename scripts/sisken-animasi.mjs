@@ -342,13 +342,9 @@ var posisi=_siskenStep2(z,wn,tSekarang);
 _siskenTitik(x,skY.x(tSekarang),skY.y(posisi),6,'#ec4899');
 var dindingX=s.pad+14, tengah=s.atas+s.tinggi*0.45;
 var jangkau=s.lebar*0.22, xm=dindingX+30+posisi*jangkau*0.55+jangkau*0.25;
-x.strokeStyle='#8ea6c8';x.lineWidth=3;
-x.beginPath();x.moveTo(dindingX,tengah-56);x.lineTo(dindingX,tengah+56);x.stroke();
-x.strokeStyle='#5eead4';x.lineWidth=2;x.beginPath();x.moveTo(dindingX,tengah);
-var seg=8;for(var i2=1;i2<seg;i2++){var sx=dindingX+(xm-34-dindingX)*i2/seg;x.lineTo(sx,tengah+((i2%2)?-13:13))}
-x.lineTo(xm-34,tengah);x.stroke();
-x.fillStyle='rgba(103,232,249,.8)';x.fillRect(xm-34,tengah-27,54,54);
-x.fillStyle='#06202b';x.font='bold 18px JetBrains Mono';x.textAlign='center';x.fillText('m',xm-7,tengah+7);x.textAlign='left';
+var P=_akP(dindingX,tengah,1,14,14), X=(xm-34-dindingX)/Math.cos(14*Math.PI/180);
+_lgBenda(x,P,_akKotak(-14,-30,-38,300,60,8,'gelap',3));_lgBenda(x,P,_akKotak(-14,-30,-30,14,60,94,'baja',2));
+_akPegas(x,P,[0,0,0],[X,0,0],13,3.6,8);_lgBenda(x,P,_akKotak(X,-26,-29.6,55,52,56,'kuning',4));_akTeks(x,P,[X+27,-27,-2],'m','#1a1400',18);
 x.font='16px JetBrains Mono';x.fillStyle='#9fb2cc';
 x.fillText('m=1, k=4 → ζ = c/4 = '+z.toFixed(2),s.pad,s.h-13);
 x.textAlign='right';x.fillText('waktu →',s.w-s.pad,s.h-13);x.textAlign='left';

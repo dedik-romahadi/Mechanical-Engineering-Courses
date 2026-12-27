@@ -5,6 +5,7 @@ import math
 
 from pustaka import (py, AX, BOX, GRID, TX, anim_panel, arrow, bagian, box, cards, figure, formula, teks2,
                      fq, ind, kode, kotak, mc_block, pm_ref, svg, t, tabel)
+from foto import Foto
 
 NOMOR = 12
 PERTEMUAN = 13
@@ -128,22 +129,23 @@ def gambar2():
 
 def gambar3():
     b = t(330, 20, "Peralatan proteksi dan pemisah pada penyulang 20 kV (SUTM)", 12, TX, "middle", "700")
-    y = 80
+    y = 142
     b += f'<rect x="20" y="{y - 22}" width="60" height="44" rx="6" fill="{BOX}" stroke="#f59e0b" stroke-width="1.6"/>' + t(50, y - 4, "GI 20 kV", 9.5, "#f59e0b", "middle", "700") + t(50, y + 9, "OCR + GFR", 9, AX)
     alat = [(110, "PMT", "#ef4444", "pemutus di GI,\ndiperintah relai"), (200, "LBS", "#94a3b8", "pemisah beban,\nmanuver seksi"), (300, "REC", "#a855f7", "recloser: buka–tutup\notomatis 2–3×"), (400, "SEC", "#22d3ee", "sectionalizer: hitung\noperasi recloser"), (500, "FCO", "#f59e0b", "fuse cut-out\ncabang/trafo"), (590, "LA", "#00e09e", "arrester\npetir")]
     tepi = [80] + [v for x, *_ in alat for v in (x - 16, x + 16)] + [620]
     for xa, xb in zip(tepi[0::2], tepi[1::2]):              # penyulang terputus di tiap kotak alat
         b += kawat(xa, y, xb, y, "#22d3ee", 2.4)
     for x, nama, c, ket in alat:
+        b += Foto(12, nama.lower()).pas(x - 40, 32, 80, 92).svg()
         b += f'<rect x="{x - 16}" y="{y - 12}" width="32" height="24" rx="4" fill="{BOX}" stroke="{c}" stroke-width="1.8"/>' + t(x, y + 4, nama, 9.5, c, "middle", "700")
         for i, baris in enumerate(ket.split("\n")):
             b += t(x + 6, y + 34 + i * 12, baris, 9, AX, "start") if nama == "FCO" else t(x, y + 34 + i * 12, baris, 9, AX)
     b += kawat(500, y + 12, 500, y + 70, "#f59e0b", 1.4) + f'<circle cx="500" cy="{y + 80}" r="9" fill="{BOX}" stroke="#a855f7" stroke-width="1.6"/><circle cx="500" cy="{y + 92}" r="9" fill="{BOX}" stroke="#a855f7" stroke-width="1.6"/>' + t(524, y + 90, "trafo distribusi", 9, AX, "start")
-    b += t(330, 198, "Zona: relai GI (cadangan seluruh penyulang) → recloser (seksi tengah–ujung) → fuse cabang (satu cabang/trafo);", 10.5, AX)
-    b += t(330, 212, "makin ke hilir makin cepat dan makin kecil bagian yang padam", 10.5, AX)
-    b += t(330, 230, "Gangguan temporer (70–80 %): recloser membuka cepat lalu menutup; permanen: recloser lockout atau fuse lebur,", 10.5, AX)
-    b += t(330, 244, "sectionalizer/LBS mengisolasi seksi", 10.5, AX)
-    return svg(660, 254, b, "Gambar 3 — Peralatan proteksi dan pemisah pada penyulang dan zonanya")
+    b += t(330, 260, "Zona: relai GI (cadangan seluruh penyulang) → recloser (seksi tengah–ujung) → fuse cabang (satu cabang/trafo);", 10.5, AX)
+    b += t(330, 274, "makin ke hilir makin cepat dan makin kecil bagian yang padam", 10.5, AX)
+    b += t(330, 292, "Gangguan temporer (70–80 %): recloser membuka cepat lalu menutup; permanen: recloser lockout atau fuse lebur,", 10.5, AX)
+    b += t(330, 306, "sectionalizer/LBS mengisolasi seksi", 10.5, AX)
+    return svg(660, 316, b, "Gambar 3 — Peralatan proteksi dan pemisah pada penyulang dan zonanya")
 
 
 def gambar4():

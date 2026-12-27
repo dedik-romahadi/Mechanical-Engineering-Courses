@@ -2999,6 +2999,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong>📐 Persamaan (5)</strong> — Alasan kuantitatif umpan balik dipakai: bila plant bergeser 20% (\(\frac{dG}{G}\) = 0,2), perilaku loop tertutup hanya bergeser \(S\) kalinya. Dengan gain loop 9, S = 0,1, artinya pergeseran 20% di plant tinggal terasa 2%. Umpan balik menukar gain menjadi kekebalan terhadap ketidakpastian.
     <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(S\)</span><span>Fungsi sensitivitas: seberapa tembus pergeseran plant ke perilaku tertutup</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(G\)</span><span>Gain jalur maju</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(H\)</span><span>Gain umpan balik</span></span><span class="anim-var nw3"><span class="rumus-notasi">\(\frac{dT}{T}\)</span><span>Perubahan relatif perilaku loop tertutup</span></span><span class="anim-var nw4"><span class="rumus-notasi">\(\frac{dG}{G}\)</span><span>Perubahan relatif plant (penuaan, suhu, beban)</span></span></div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <style>
+  .model-3d{margin:0 0 24px;border:1px solid #2a2a2e;border-radius:20px;overflow:hidden;background:#0f0f10}
+  .model-3d .m3-kepala{padding:15px 22px;font-weight:700;font-size:15px;color:#f5f5f5;border-bottom:1px solid #2a2a2e}
+  .model-3d .m3-diam{position:relative;background:#141416}
+  .model-3d .m3-diam img{display:block;width:100%;height:clamp(320px,56vw,500px);object-fit:contain}
+  .model-3d .m3-diam p{margin:0;padding:12px 22px;font-size:13px;color:#d6d6da}
+  .model-3d figcaption{padding:14px 22px 18px;font-size:14px;line-height:1.6;color:#d6d6da;border-top:1px solid #2a2a2e;text-align:left}
+  .model-3d [hidden]{display:none}
+  @media print{.model-3d{display:none}}
+  </style>
+  <figure class="model-3d" id="model-3d-sisken-04-servo">
+    <div class="m3-kepala">Model 3D Interaktif — Meja Servo Tanpa dan dengan Umpan Balik</div>
+    <div class="m3-diam"><img src="../../Model-3D/sisken-04-servo.webp" alt="Dua meja servo berulir bola dengan perintah posisi yang sama; meja kuning memakai encoder" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Geser gain plant dan gain loop, lalu bandingkan pergeseran meja tanpa sensor dengan meja ber-encoder.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-sisken-04-servo'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (5).'; }
+    function muat() {
+      import('../../Model-3D/sisken-04.js?v=e4fb323994').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'servo'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
   <h3 class="reveal" style="font-size:23px;color:#e7eefc;margin:34px 0 14px;font-family:'Playfair Display',serif">Superposisi pada Sistem Banyak Masukan</h3>
   <p class="section-desc reveal">Sistem kendali nyata jarang hanya memiliki satu masukan. Selain setpoint, terdapat gangguan beban, derau sensor, dan kadang masukan feedforward. Karena sistemnya linier, pengaruh masing-masing dapat dihitung terpisah lalu dijumlahkan, dan sifat inilah yang disebut superposisi. Perhatikan ilustrasinya pada Gambar 7.</p>
   <figure class="ilustrasi reveal">

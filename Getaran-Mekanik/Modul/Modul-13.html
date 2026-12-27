@@ -2916,6 +2916,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong>📐 Persamaan (5)</strong> — Empat frekuensi khas bearing menunjuk letak kerusakan berbeda, dan keempatnya dihitung dari geometri bearing beserta putaran porosnya.
     <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(\text{BPFO}\)</span><span>Cacat pada cincin luar</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(\text{BPFI}\)</span><span>Cacat pada cincin dalam</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(\text{BSF}\)</span><span>Cacat pada elemen gelinding</span></span><span class="anim-var nw3"><span class="rumus-notasi">\(\text{FTF}\)</span><span>Cacat pada sangkar</span></span></div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <style>
+  .model-3d{margin:0 0 24px;border:1px solid #2a2a2e;border-radius:20px;overflow:hidden;background:#0f0f10}
+  .model-3d .m3-kepala{padding:15px 22px;font-weight:700;font-size:15px;color:#f5f5f5;border-bottom:1px solid #2a2a2e}
+  .model-3d .m3-diam{position:relative;background:#141416}
+  .model-3d .m3-diam img{display:block;width:100%;height:clamp(320px,56vw,500px);object-fit:contain}
+  .model-3d .m3-diam p{margin:0;padding:12px 22px;font-size:13px;color:#d6d6da}
+  .model-3d figcaption{padding:14px 22px 18px;font-size:14px;line-height:1.6;color:#d6d6da;border-top:1px solid #2a2a2e;text-align:left}
+  .model-3d [hidden]{display:none}
+  @media print{.model-3d{display:none}}
+  </style>
+  <figure class="model-3d" id="model-3d-getaran-13-bantalan">
+    <div class="m3-kepala">Model 3D Interaktif — Bantalan Bola 6205 dengan Cacat</div>
+    <div class="m3-diam"><img src="../../Model-3D/getaran-13-bantalan.webp" alt="Penampang bantalan bola dengan cincin, sangkar, sembilan bola, cacat berwarna merah, dan layar sinyal" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Pilih letak cacat dan atur putaran poros. Gerak sangkar dan bola mengikuti FTF dan BSF, dan setiap sentuhan dengan cacat memberi satu denyut pada layar.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-getaran-13-bantalan'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (5) di halaman ini.'; }
+    function muat() {
+      import('../../Model-3D/getaran-13.js?v=fc4718577b').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'bantalan'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 <!-- PERSAMAAN-STATIS:5:END -->
 
   <div class="cards reveal" style="margin-bottom:32px">
@@ -2984,6 +3016,28 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong>📐 Persamaan (6)</strong> — Frekuensi jala roda gigi adalah jumlah gigi dikali putaran; kerusakan gigi menambahkan sideband berjarak satu putaran di kiri dan kanannya.
     <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(\text{GMF}\)</span><span>Gear mesh frequency</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(N\)</span><span>Jumlah gigi roda gigi</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(f_r\)</span><span>Frekuensi rotasi poros</span></span></div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <figure class="model-3d" id="model-3d-getaran-13-rodagigi">
+    <div class="m3-kepala">Model 3D Interaktif — Frekuensi Temu Gigi dan Pita Sisi</div>
+    <div class="m3-diam"><img src="../../Model-3D/getaran-13-rodagigi.webp" alt="Pasangan roda gigi lurus dengan satu gigi rusak berwarna merah, layar sinyal, dan spektrum di sekitar GMF" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Atur putaran pinyon, jumlah gigi roda besar, dan tingkat kerusakan. GMF ditentukan oleh jumlah gigi, sedangkan jarak pita sisi menunjukkan poros yang giginya rusak.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-getaran-13-rodagigi'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (6) di halaman ini.'; }
+    function muat() {
+      import('../../Model-3D/getaran-13.js?v=fc4718577b').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'rodagigi'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 <!-- PERSAMAAN-STATIS:6:END -->
 
   <div class="cards reveal" style="margin-bottom:32px">

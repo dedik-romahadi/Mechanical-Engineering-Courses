@@ -6,6 +6,7 @@ import math
 
 from pustaka import (py, AX, BOX, GRID, TX, anim_panel, arrow, bagian, box, cards, figure, formula,
                      fq, ind, kode, kotak, mc_block, pm_ref, svg, t, tabel)
+from foto import Foto, pelat
 
 NOMOR = 9
 PERTEMUAN = 10
@@ -86,11 +87,13 @@ def kapasitor(x, y1, y2, c, label):
 def gambar1():
     b = t(180, 22, "Susunan mendatar dan besaran geometrisnya", 12, TX, "middle", "700")
     cy = 100
-    for i, (x, lab, c) in enumerate([(70, "a", "#ef4444"), (180, "b", "#f59e0b"), (290, "c", "#22d3ee")]):
-        b += f'<circle cx="{x}" cy="{cy}" r="9" fill="{c}"/>' + t(x, cy - 18, lab, 12, c, "middle", "700")
-    b += arrow(80, cy + 26, 170, cy + 26, "#94a3b8", 1.2) + arrow(170, cy + 26, 80, cy + 26, "#94a3b8", 1.2) + t(125, cy + 42, f"D = {ind(D_M, 0)} m", 10.5, AX)
-    b += arrow(190, cy + 26, 280, cy + 26, "#94a3b8", 1.2) + arrow(280, cy + 26, 190, cy + 26, "#94a3b8", 1.2) + t(235, cy + 42, f"D = {ind(D_M, 0)} m", 10.5, AX)
-    b += arrow(70, cy + 60, 290, cy + 60, "#94a3b8", 1.2) + arrow(290, cy + 60, 70, cy + 60, "#94a3b8", 1.2) + t(180, cy + 76, f"2D = {ind(2 * D_M, 0)} m", 10.5, AX)
+    f = Foto(9, "mendatar").di(180, cy + 90 * 110 / 120, 110 / 120)   # 1 m = 20 satuan model; D = 6 m = 110 satuan gambar
+    b += f.svg()
+    for x, lab, c in [(70, "a", "#ef4444"), (180, "b", "#f59e0b"), (290, "c", "#22d3ee")]:
+        b += t(x, 53, lab, 12, c, "middle", "700")
+    b += arrow(80, cy + 26, 170, cy + 26, "#94a3b8", 1.2) + arrow(170, cy + 26, 80, cy + 26, "#94a3b8", 1.2) + pelat(125, cy + 43, f"D = {ind(D_M, 0)} m", TX, 10.5)
+    b += arrow(190, cy + 26, 280, cy + 26, "#94a3b8", 1.2) + arrow(280, cy + 26, 190, cy + 26, "#94a3b8", 1.2) + pelat(235, cy + 43, f"D = {ind(D_M, 0)} m", TX, 10.5)
+    b += arrow(70, cy + 60, 290, cy + 60, "#94a3b8", 1.2) + arrow(290, cy + 60, 70, cy + 60, "#94a3b8", 1.2) + pelat(180, cy + 77, f"2D = {ind(2 * D_M, 0)} m", TX, 10.5)
     b += t(180, 206, f"GMD = ∛(D·D·2D) = {ind(GMD, 3)} m", 11, TX, "middle", "600") + t(180, 222, f"GMR = 0,7788·r = {ind(GMR * 100, 3)} cm (r = {ind(R_CM, 2)} cm)", 10.5, AX)
     b += t(500, 22, "Dari geometri ke parameter per km", 12, TX, "middle", "700")
     for i, (judul, isi, c) in enumerate([("Induktansi", f"L = 0,2 ln(GMD/GMR) = {ind(L_KM, 4)} mH/km", "#f59e0b"), ("Reaktansi seri", f"x = 2πf·L = {ind(X_KM, 4)} Ω/km", "#a855f7"),
@@ -103,13 +106,15 @@ def gambar1():
 
 def gambar2():
     b = t(165, 22, "Konduktor tunggal", 12, TX, "middle", "700") + t(495, 22, "Berkas dua (s = 40 cm)", 12, TX, "middle", "700")
-    b += f'<circle cx="165" cy="90" r="12" fill="#94a3b8"/>' + t(165, 120, f"r = {ind(R_CM, 2)} cm · GMR = {ind(GMR * 100, 3)} cm", 10, AX)
-    b += f'<circle cx="470" cy="90" r="12" fill="#94a3b8"/><circle cx="520" cy="90" r="12" fill="#94a3b8"/>' + arrow(482, 110, 508, 110, "#94a3b8", 1) + t(495, 124, "s = 40 cm", 9.5, AX)
-    b += t(495, 140, f"GMR<sub>b</sub> = √(GMR·s) = {ind(GMR_B * 100, 2)} cm · r<sub>b</sub> = √(r·s) = {ind(RB * 100, 2)} cm", 10, AX)
+    b += Foto(9, "tunggal").di(165, 70, 0.72).svg() + t(165, 146, f"r = {ind(R_CM, 2)} cm · GMR = {ind(GMR * 100, 3)} cm", 10, AX)
+    f = Foto(9, "berkas").di(495, 70, 0.72)
+    (xa, ya), (xb, yb) = f.p(-100, -130, -16), f.p(100, -130, -16)
+    b += f.svg() + arrow(xa, ya, xb, yb, "#94a3b8", 1.2) + arrow(xb, yb, xa, ya, "#94a3b8", 1.2) + pelat((xa + xb) / 2, (ya + yb) / 2 + 4, "s = 40 cm", TX, 9.5)
+    b += t(495, 146, f"GMR<sub>b</sub> = √(GMR·s) = {ind(GMR_B * 100, 2)} cm · r<sub>b</sub> = √(r·s) = {ind(RB * 100, 2)} cm", 10, AX)
     for x, L_, C_, Zc_ in [(165, L_KM, C_KM, ZC), (495, L_B, C_B, ZC_B)]:
-        b += t(x, 166, f"L = {ind(L_, 4)} mH/km", 10.5, "#f59e0b", "middle", "600") + t(x, 182, f"C = {ind(C_ * 1000, 3)} nF/km", 10.5, "#22d3ee", "middle", "600") + t(x, 198, f"Z<sub>c</sub> = {ind(Zc_, 0)} Ω · SIL 150 kV = {ind(22500 / Zc_, 1)} MW", 10.5, "#ec4899", "middle", "600")
-    b += t(330, 226, f"Berkas menurunkan L {ind((1 - L_B / L_KM) * 100, 0)} % dan menaikkan C {ind((C_B / C_KM - 1) * 100, 0)} %: Z<sub>c</sub> turun, SIL naik, gradien permukaan turun", 11, AX)
-    return svg(660, 240, b, "Gambar 2 — Pengaruh konduktor berkas pada L, C, dan Z<sub>c</sub>")
+        b += t(x, 172, f"L = {ind(L_, 4)} mH/km", 10.5, "#f59e0b", "middle", "600") + t(x, 188, f"C = {ind(C_ * 1000, 3)} nF/km", 10.5, "#22d3ee", "middle", "600") + t(x, 204, f"Z<sub>c</sub> = {ind(Zc_, 0)} Ω · SIL 150 kV = {ind(22500 / Zc_, 1)} MW", 10.5, "#ec4899", "middle", "600")
+    b += t(330, 232, f"Berkas menurunkan L {ind((1 - L_B / L_KM) * 100, 0)} % dan menaikkan C {ind((C_B / C_KM - 1) * 100, 0)} %: Z<sub>c</sub> turun, SIL naik, gradien permukaan turun", 11, AX)
+    return svg(660, 246, b, "Gambar 2 — Pengaruh konduktor berkas pada L, C, dan Z<sub>c</sub>")
 
 
 def gambar3():

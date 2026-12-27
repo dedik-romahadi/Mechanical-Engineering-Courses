@@ -23,15 +23,23 @@ function drawGeometri(){
   const p=_param9(D,r,n,s);
   // kiri: gambar tiga fasa mendatar
   const cx=W*0.28, cy=H*0.45, sk=Math.min(W*0.22/D,60);
-  _ttlGaris(ctx,cx-D*sk-30,cy+40,cx+D*sk+30,cy+40,'rgba(148,163,184,.4)',1);
-  const warna=['rgba(239,68,68,.95)','rgba(255,179,0,.95)','rgba(0,229,255,.95)'];
+  _ttlGaris(ctx,cx-D*sk-10,cy+52,cx+D*sk+10,cy+52,'rgba(148,163,184,.4)',1);
+  const warna=['rgba(239,68,68,.95)','rgba(255,179,0,.95)','rgba(0,229,255,.95)'], yA=cy-66, yB=cy-(n>1?20:10);
+  // palang, isolator, dan ujung konduktor berarsir (warna logam asli lewat _lgAsli)
+  _lgAsli(ctx,()=>{
+    const pita=(x0,y0,w,h,tegak)=>{const g=tegak?ctx.createLinearGradient(x0,0,x0+w,0):ctx.createLinearGradient(0,y0,0,y0+h); [[0,'#6f747b'],[0.35,'#e4e7ea'],[1,'#565a60']].forEach(q=>g.addColorStop(q[0],q[1])); ctx.fillStyle=g; ctx.fillRect(x0,y0,w,h);};
+    const uj=Math.max(4,Math.min(24,W*0.55-12-cx-D*sk)); pita(cx-D*sk-uj,yA-8,2*D*sk+2*uj,8,false);
+    [-1,0,1].forEach(i=>{const x=cx+i*D*sk; pita(x-1.5,yA,3,yB-yA,true);
+      for(let q=0;q<5;q++){const y=yA+7+q*(yB-yA-10)/5, g=ctx.createLinearGradient(x-9,0,x+9,0); [[0,'#3c1f14'],[0.35,'#b06a4a'],[1,'#32190f']].forEach(v=>g.addColorStop(v[0],v[1])); ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(x,y,9,3,0,0,Math.PI*2); ctx.fill();}
+    });
+  });
   [[-1,'a'],[0,'b'],[1,'c']].forEach(([i,lab],q)=>{
     const x=cx+i*D*sk; const rr=Math.max(4,Math.min(10,r*4));
-    for(let j=0;j<n;j++){const ang=2*Math.PI*j/n+(n===2?Math.PI/2:0); const px=x+(n>1?12:0)*Math.cos(ang), py=cy+(n>1?12:0)*Math.sin(ang); ctx.fillStyle=warna[q]; ctx.beginPath(); ctx.arc(px,py,rr,0,Math.PI*2); ctx.fill();}
-    ctx.fillStyle=warna[q]; ctx.font="600 11px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText(lab,x,cy-26);
+    for(let j=0;j<n;j++){const ang=2*Math.PI*j/n+(n===2?Math.PI/2:0); const px=x+(n>1?12:0)*Math.cos(ang), py=cy+(n>1?12:0)*Math.sin(ang); _lgAsli(ctx,()=>{const g=ctx.createRadialGradient(px-rr*0.35,py-rr*0.4,rr*0.1,px,py,rr); g.addColorStop(0,'#ffffff'); g.addColorStop(0.45,'#c3c7cc'); g.addColorStop(1,'#5d6268'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(px,py,rr,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#2b2d30'; ctx.beginPath(); ctx.arc(px,py,rr*0.34,0,Math.PI*2); ctx.fill();});}
+    ctx.fillStyle=warna[q]; ctx.font="600 11px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText(lab,x,yA-14);
   });
-  _ttlGaris(ctx,cx-D*sk,cy+28,cx,cy+28,'rgba(148,163,184,.8)',1.2); ctx.fillStyle='rgba(148,163,184,.9)'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText('D = '+D.toFixed(1)+' m',cx-D*sk/2,cy+42);
-  ctx.fillText('GMD = D·∛2 = '+p.GMD.toFixed(3)+' m',cx,cy+62); ctx.fillText('GMR'+(n>1?'<sub>b</sub>':'')+' = '+(p.GMRb*100).toFixed(3)+' cm · r'+(n>1?'<sub>b</sub>':'')+' = '+(p.rb*100).toFixed(3)+' cm',cx,cy+76);
+  _ttlGaris(ctx,cx-D*sk,cy+30,cx,cy+30,'rgba(148,163,184,.8)',1.2); ctx.fillStyle='rgba(148,163,184,.9)'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText('D = '+D.toFixed(1)+' m',cx-D*sk/2,cy+44);
+  ctx.fillText('GMD = D·∛2 = '+p.GMD.toFixed(3)+' m',cx,cy+68); ctx.fillText('GMR'+(n>1?'<sub>b</sub>':'')+' = '+(p.GMRb*100).toFixed(3)+' cm · r'+(n>1?'<sub>b</sub>':'')+' = '+(p.rb*100).toFixed(3)+' cm',cx,cy+82);
   // kanan: batang L, C, X, B
   const bx=W*0.55, bw=W-bx-20, by=24, bh=(H-60)/4;
   const item=[['L (mH/km)',p.L,2.0,'rgba(255,179,0,.85)'],['C (nF/km)',p.C*1000,20,'rgba(0,229,255,.85)'],['X<sub>L</sub> (Ω/km)',p.x,0.6,'rgba(168,85,247,.85)'],['B (µS/km)',p.b*1e6,6,'rgba(0,224,158,.85)']];

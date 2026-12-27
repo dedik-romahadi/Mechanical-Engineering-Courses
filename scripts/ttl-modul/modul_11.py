@@ -5,6 +5,7 @@ import math
 
 from pustaka import (py, AX, BOX, GRID, TX, anim_panel, arrow, bagian, box, cards, figure, formula,
                      fq, ind, kode, kotak, mc_block, pm_ref, svg, t, tabel, rumus_mentah)
+from foto import Foto
 
 NOMOR = 11
 PERTEMUAN = 12
@@ -84,22 +85,24 @@ def kotak_svg(x, y, w, h, c, label, sub=""):
 def gambar1():
     b = t(330, 20, "Rantai pasokan dari pembangkit sampai stopkontak", 12, TX, "middle", "700")
     tahap = [("Pembangkit", "11–24 kV", "#ef4444"), ("Transmisi", "150/500 kV", "#f59e0b"), ("GI 150/20 kV", "trafo 60 MVA", "#a855f7"), ("JTM 20 kV", "penyulang", "#22d3ee"), ("Gardu\ndistribusi", "20 kV/400 V", "#00e09e"), ("JTR 380/220 V", "jurusan", "#22d3ee"), ("Pelanggan", "SR 1/3 fasa", "#00e09e")]
+    foto = [Foto(2, "generator"), Foto(2, "saluran"), Foto(2, "penurun"), Foto(2, "penyulang"), Foto(2, "distribusi"), Foto(11, "jtr"), Foto(2, "beban")]
+    F = 62                                                        # tinggi bidang foto di atas tulisan kotak
     for i, (nama, sub, c) in enumerate(tahap):
         x = 12 + i * 92
         judul = nama.split("\n")
-        b += f'<rect x="{x}" y="36" width="84" height="54" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>'
+        b += f'<rect x="{x}" y="36" width="84" height="{54 + F}" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>' + foto[i].pas(x + 5, 40, 74, 58).svg()
         for k, baris in enumerate(judul):
-            b += t(x + 42, 36 + (20 if len(judul) == 1 else 16) + 13 * k, baris, 11, c, "middle", "700")
-        b += t(x + 42, 36 + (38 if len(judul) == 1 else 46), sub, 9.5, AX)
+            b += t(x + 42, 36 + F + (20 if len(judul) == 1 else 16) + 13 * k, baris, 11, c, "middle", "700")
+        b += t(x + 42, 36 + F + (38 if len(judul) == 1 else 46), sub, 9.5, AX)
         if i < len(tahap) - 1:
-            b += arrow(x + 84, 63, x + 92, 63, AX, 1.4)
-    b += f'<rect x="12" y="100" width="636" height="2" fill="{GRID}"/>'
-    b += t(150, 120, "SISTEM TRANSMISI (Modul 7–9)", 10.5, "#f59e0b", "middle", "700") + t(480, 120, "SISTEM DISTRIBUSI (Modul 10–12)", 10.5, "#00e09e", "middle", "700")
-    b += t(330, 142, "Distribusi primer (JTM 20 kV): GI → penyulang → gardu distribusi;", 10.5, AX)
-    b += t(330, 156, "distribusi sekunder (JTR 380/220 V): gardu → jurusan → sambungan rumah", 10.5, AX)
-    b += t(330, 174, "Rugi teknis nasional ± 9 %: hampir dua pertiganya terjadi di distribusi (JTR dan trafo distribusi),", 10.5, AX)
-    b += t(330, 188, "karena arus besar pada tegangan rendah", 10.5, AX)
-    return svg(660, 198, b, "Gambar 1 — Kedudukan sistem distribusi dalam rantai pasokan tenaga listrik")
+            b += arrow(x + 84, 94, x + 92, 94, AX, 1.4)
+    b += f'<rect x="12" y="{100 + F}" width="636" height="2" fill="{GRID}"/>'
+    b += t(150, 182, "SISTEM TRANSMISI (Modul 7–9)", 10.5, "#f59e0b", "middle", "700") + t(480, 182, "SISTEM DISTRIBUSI (Modul 10–12)", 10.5, "#00e09e", "middle", "700")
+    b += t(330, 204, "Distribusi primer (JTM 20 kV): GI → penyulang → gardu distribusi;", 10.5, AX)
+    b += t(330, 218, "distribusi sekunder (JTR 380/220 V): gardu → jurusan → sambungan rumah", 10.5, AX)
+    b += t(330, 236, "Rugi teknis nasional ± 9 %: hampir dua pertiganya terjadi di distribusi (JTR dan trafo distribusi),", 10.5, AX)
+    b += t(330, 250, "karena arus besar pada tegangan rendah", 10.5, AX)
+    return svg(660, 260, b, "Gambar 1 — Kedudukan sistem distribusi dalam rantai pasokan tenaga listrik")
 
 
 def gambar2():
@@ -171,12 +174,14 @@ def gambar4():
     for i, x in enumerate([75, 110, 145, 180]):
         b += kawat(x, 210, x, 232, "#00e09e", 1.4) + t(x, 244, f"J{i + 1}", 9.5, "#00e09e", "middle", "600")
     b += t(130, 258, "4 jurusan JTR 380/220 V,", 9.5, AX) + t(130, 270, "masing-masing ≤ 63 A (NH 63 A)", 9.5, AX)
+    f = Foto(11, "gardu").pas(284, 32, 152, 294)                  # foto gardu yang sama, di antara diagram dan tabel
+    b += f.svg()
     # tabel kecil kanan: pembebanan
     kolom = [("Beban puncak", f"{ind(P_TRAFO, 0)} kW, pf {ind(PF_TRAFO, 1)}"), ("S beban", f"{ind(S_BEBAN, 0)} kVA"), ("Pembebanan", f"{ind(PEMBEBANAN, 0)} % (sasaran 60–80 %)"), ("Arus TR", f"{ind(S_BEBAN * 1000 / (SQ3 * 400), 0)} A pada 400 V"), ("Arus TM", f"{ind(S_BEBAN * 1000 / (SQ3 * 20000), 1)} A pada 20 kV"), ("Rugi trafo", "P₀ ≈ 0,4 kW + P<sub>k</sub> ≈ 3 kW × (0,8)²")]
     for i, (k_, v_) in enumerate(kolom):
-        y = 44 + i * 34
-        b += f'<rect x="300" y="{y}" width="340" height="28" rx="6" fill="{BOX}" stroke="{GRID}" stroke-width="1"/>' + t(310, y + 18, k_, 10.5, TX, "start", "600") + t(630, y + 18, v_, 10, "#22d3ee", "end")
-    return svg(660, 280, b, "Gambar 4 — Susunan gardu distribusi portal dan pembebanan trafonya")
+        y = 62 + i * 38
+        b += f'<rect x="440" y="{y}" width="208" height="28" rx="6" fill="{BOX}" stroke="{GRID}" stroke-width="1"/>' + t(446, y + 18, k_, 10, TX, "start", "600") + t(642, y + 18, v_, 9, "#22d3ee", "end")
+    return svg(660, 336, b, "Gambar 4 — Susunan gardu distribusi portal dan pembebanan trafonya")
 
 
 def gambar5():
