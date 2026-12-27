@@ -229,3 +229,28 @@ export function mesinPegas({ X = 0, a = 190, b = 120, tp = 12, HP = 40, Lp = 90,
   const dp = peredam({ R: 15, H: Lp - 24, batang: Lp - 27, lubang: 5 }); for (const q of dp.mesh) q.position.x = X; dp.tabung.position.z = dp.isi.position.z = HP;
   return { slab, cawan, pelat, ulir, dp, ZB: ZB + 5, tapak, tp, atas: ZB + 5 + tp, HP, pasang(x, k1) { const w = kawat(k1, D, n); dp.torak.naik(ZB + 5 + x - dp.panjang); ulir.forEach((u, i) => u.pasang([...tapak[i], HP + 6], [...tapak[i], ZB + x], w)); } };
 }
+
+/* ── Sistem banyak massa ── */
+/** Dua kereta beroda di antara dua dinding dengan tiga pegas (m₁, m₂; k₁, k₂, k₃). pasang(x1, x2, k, k2) dalam mm; papan rekam di belakang. */
+export function duaKereta({ X0 = 95, XD = 235, S = 36 } = {}) {
+  const alas = mesh(gabung([geser(balok(2 * XD + 60, 130, 14, 6), 0, 0, 0), ...[-24, 24].map((y) => geser(balok(2 * XD - 8, 10, 5, 1), 0, y, 14)), ...[-1, 1].flatMap((i) => [geser(balok(16, 100, 78, 3), i * (XD + 8), 0, 14), geser(keX(silinder(15, -3, 6)), i * (XD - 3), 0, 60)])]), cat());
+  const kereta = [baja(), kuning()].map((b) => mesh(gabung([geser(balok(2 * S, 70, 54, 4, 1.6), 0, 0, 34), ...[-1, 1].map((i) => geser(keX(silinder(15, -3, 6)), i * (S + 3), 0, 60 - 0))]), b)), roda = kereta.map(() => mesh(gabung([-1, 1].flatMap((i) => [-24, 24].map((y) => geser(keY(silinder(7.4, -4, 8)), i * 20, y, 26.4)))), bajaPutar()));
+  const ulir = [0, 1, 2].map(() => pegas({ r: 13, n: 8 })), papanRekam = layarTegak(-210, 62, 196, 420, 120);
+  return {
+    alas, kereta, roda, ulir, papanRekam, S,
+    pasang(x1, x2, k, k2) { const a = -X0 + x1, b = X0 + x2, e = S + 6, w = [k, k2, k].map((q) => min(5, max(1.6, kawat(q * 60, 26, 8)))); ulir[0].pasang([-XD + 6, 0, 60], [a - e, 0, 60], w[0]); ulir[1].pasang([a + e, 0, 60], [b - e, 0, 60], w[1]); ulir[2].pasang([b + e, 0, 60], [XD - 6, 0, 60], w[2]); },
+    benda: (x, o = {}) => [{ id: 'alas', nama: 'Rel dan Dinding', info: 'penumpu tetap', mesh: [alas] }, { id: 'layar', nama: 'Papan Rekam', info: o.rekam || 'x₁ abu-abu, x₂ kuning', mesh: [papanRekam] }, ...ulir.map((m, i) => ({ id: `k${i}`, nama: `Pegas k${'₁₂₃'[i]}`, info: o.pegas?.(i), mesh: [m] })), ...[0, 1].map((i) => ({ id: `m${i}`, nama: `Massa m${'₁₂'[i]}`, info: o.massa, mesh: [kereta[i], roda[i]], pose: (p, pos) => pos.set((i ? X0 : -X0) + x(p)[i], 0, 0) }))],
+    label: (x) => [0, 1].map((i) => ({ t: i ? 'm₂' : 'm₁', k: i ? 'u' : undefined, p: [(i ? X0 : -X0) + x[i], -36, 60] })),
+    rekam(G, f, lama, skala) { for (const [i, warna] of [[0, 'p'], [1, 'u']]) jejak(G, { asal: [-200, 60, 196], u: [1, 0, 0], v: [0, 0, 1], L: 400, lama, n: 220, warna, tengah: i === 0, f: (s) => f(s)[i] * skala }); },
+  };
+}
+/** Gedung geser N lantai: pelat a × b, tinggi tingkat h; pasang(X[]) memasang simpangan lantai dalam mm. */
+export function gedung({ X = 0, n = 5, a = 150, b = 100, h = 58, tebal = 12, bahan = baja, atas = kuning } = {}) {
+  const pondasi = mesh(geser(balok(a + 70, b + 60, 18, 4, 2), X, 0, 0), beton()), pelat = [...Array(n)].map((_, i) => mesh(gabung([balok(a, b, tebal, 3), ...[-1, 1].flatMap((u) => [-1, 1].map((v) => geser(balok(14, 14, 4, 1), u * (a / 2 - 14), v * (b / 2 - 14), tebal)))]), (i === n - 1 ? atas : bahan)())), tiang = pelat.map(() => [...Array(4)].map(() => kolom({ b: 10, t: 4 })));
+  const z = (i) => 18 + (i + 1) * h - tebal;                                       // dasar pelat ke-i (i mulai 0) untuk n lantai
+  return { pondasi, pelat, tiang, z, tebal, puncak: (N) => z(N - 1) + tebal,
+    pasang(x) { x.forEach((q, i) => tiang[i].forEach((m, j) => { const u = (j & 1 ? 1 : -1) * (a / 2 - 14), v = (j & 2 ? 1 : -1) * (b / 2 - 14); m.pasang(X + u + (i ? x[i - 1] : 0), v, i ? z(i - 1) + tebal + 4 : 18, X + u + q, z(i)); })); } };
+}
+/** Rangka geser seragam (massa m dan kekakuan tingkat k sama): ωⱼ/√(k/m) dan pola gerak φⱼ (panjang satu). Nomor mode dan lantai mulai 1. */
+export const geserOmega = (N, j) => 2 * sin((2 * j - 1) * PI / (2 * (2 * N + 1)));
+export function geserPola(N, j) { const f = [...Array(N)].map((_, i) => sin((2 * j - 1) * (i + 1) * PI / (2 * N + 1))), L = hypot(...f); return f.map((v) => v / L); }
