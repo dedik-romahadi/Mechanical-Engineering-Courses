@@ -798,7 +798,7 @@ def bangun(n, tmpdir):
                 cap = el.xpath("./figcaption")
                 if svg:
                     png = Path(tmpdir) / f"m{n}-g{n_gambar}.png"
-                    render_svg(svg, png)
+                    render_svg(svg, png, dasar=KURSUS / "Modul")
                     W.gambar(png)
                 if cap:
                     W.caption([(t, b, i, sk) for t, b, i, sk in rapikan_runs(runs_dari(cap[0]))])
@@ -895,7 +895,7 @@ def bangun(n, tmpdir):
             acuan = T["acuan"][k - 1] if k - 1 < len(T["acuan"]) else None
             if acuan and acuan["svg"]:
                 png = Path(tmpdir) / f"m{n}-t{k}.png"
-                render_svg(acuan["svg"], png)
+                render_svg(acuan["svg"], png, dasar=KURSUS / "Modul")
                 W.gambar(png, 13.0)
             if acuan and acuan["ket"]:
                 W.caption([(t, True, i, sk) for t, _, i, sk in acuan["ket"]])

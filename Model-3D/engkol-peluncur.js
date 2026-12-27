@@ -5,6 +5,7 @@
  * Dimuat malas oleh blok MODEL-3D di halaman (scripts/model-3d.mjs).
  */
 import * as T from './three-0.188.0.min.js';
+import { GAYA, ABU, koma, logam, kuning, lingkungan, pasangStudio, alas } from './mesin.js';
 
 export const R = 25, L = 90;
 const LUBANG = 4;                       // jari-jari lubang ⌀8
@@ -43,8 +44,6 @@ export const KOMPONEN = [
   { id: 'peluncur', nama: 'Peluncur', ukuran: '30 × 20 × 20 mm, ⌀8', volume: '10.994,69', joint: 'Slider pada alur, Revolute di B', urai: 26, pusat: [0, 0, 10] },
 ];
 
-const koma = (v, d) => v.toFixed(d).replace('.', ',');
-
 function lempeng(x0, y0, p, l, lubang, tebal, tumpul) {
   const s = new T.Shape();
   s.moveTo(x0, y0); s.lineTo(x0 + p, y0); s.lineTo(x0 + p, y0 + l); s.lineTo(x0, y0 + l); s.closePath();
@@ -60,37 +59,15 @@ function tebalkan(s, tebal, b) {
   return g;
 }
 
-/** Tekstur kekasaran bergaris halus (bekas pemesinan), dibuat dengan bilangan acak berbenih. */
-function teksturGerinda() {
-  const n = 128, d = new Uint8Array(n * n * 4);
-  let a = 7;
-  const acak = () => ((a = (a * 16807) % 2147483647) / 2147483647);
-  for (let y = 0; y < n; y++) {
-    const baris = 150 + acak() * 80;
-    let v = baris;
-    for (let x = 0; x < n; x++) {
-      v += (acak() - 0.5) * 14 + (baris - v) * 0.12;
-      const i = (y * n + x) * 4; d[i] = d[i + 1] = d[i + 2] = Math.max(0, Math.min(255, v)); d[i + 3] = 255;
-    }
-  }
-  const t = new T.DataTexture(d, n, n, T.RGBAFormat);
-  t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(1 / 70, 1 / 26);   // UV ekstrusi bersatuan mm
-  t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4;
-  t.needsUpdate = true;
-  return t;
-}
-
 /** Bahan dan geometri keempat komponen (dipakai model interaktif dan sampul modul). */
 export function bahanDanBentuk(tinggiPeluncur = 20) {
-  const gerinda = teksturGerinda();
-  const logam = (o) => new T.MeshStandardMaterial({ metalness: 0.88, roughness: 0.52, roughnessMap: gerinda, ...o });
   const bahan = {
-    dasar: logam({ color: 0x6f757c }),
-    engkol: new T.MeshPhysicalMaterial({ color: 0xffbf00, metalness: 0, roughness: 0.75, envMapIntensity: 0.55, clearcoat: 0.15, clearcoatRoughness: 0.35 }),
+    dasar: logam(ABU.dasar, { mm: true }),
+    engkol: kuning({ mm: true }),
     // Ujung batang dan peluncur berpuncak sebidang (z = 22) menurut gambar kerja; batang digambar 0,05 mm
     // lebih tinggi (lihat dudukan) supaya kedua muka tidak berebut piksel.
-    batang: logam({ color: 0xcfd2d6, roughness: 0.5 }),
-    peluncur: logam({ color: 0x8f949b, roughness: 0.6 }),
+    batang: logam(ABU.terang, { mm: true, roughness: 0.42 }),
+    peluncur: logam(ABU.sedang, { mm: true, roughness: 0.6 }),
   };
   const bentukDasar = () => {
     const u = new T.Shape();       // lapisan atas berbentuk U: alur terbuka di x = 190
@@ -107,45 +84,6 @@ export function bahanDanBentuk(tinggiPeluncur = 20) {
   };
   return { bahan, geometri };
 }
-
-const GAYA = `
-:host{display:block;color:#f5f5f5;font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;font-size:14px;line-height:1.5}
-*{box-sizing:border-box}
-.pentas{position:relative;height:clamp(320px,56vw,500px);background:#141416;overflow:hidden;user-select:none;-webkit-user-select:none}
-.akar:fullscreen{background:#0a0a0a;display:flex;flex-direction:column;overflow:auto}
-.akar:fullscreen .pentas{flex:1;height:auto;min-height:50vh}
-canvas{display:block;width:100%;height:100%;outline:none}
-.nilai{position:absolute;left:14px;top:12px;display:grid;grid-template-columns:auto auto;gap:1px 10px;padding:9px 13px;background:rgba(10,10,10,.86);border:1px solid #38383c;border-radius:10px;pointer-events:none;font-variant-numeric:tabular-nums}
-.nilai span{color:#b9b9bf}.nilai b{color:#FFD60A;font-weight:700;text-align:right}
-.alat{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
-.alat button{width:40px;height:40px;padding:0;font-size:18px;line-height:1}
-.info{position:absolute;left:14px;bottom:12px;right:14px;pointer-events:none;display:flex}
-.info div{padding:7px 12px;background:rgba(10,10,10,.86);border:1px solid #38383c;border-radius:10px;font-size:13px;max-width:100%}
-.info b{color:#FFD60A}
-.lab{position:absolute;left:0;top:0;padding:1px 7px;border-radius:6px;background:rgba(10,10,10,.82);color:#f5f5f5;font-size:12.5px;font-weight:600;white-space:nowrap;pointer-events:none;font-variant-numeric:tabular-nums}
-.lab.u{color:#FFD60A}
-.kendali{padding:16px 20px 18px;display:grid;gap:14px;border-top:1px solid #2a2a2e}
-.baris{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
-.grup{display:inline-flex;border:1px solid #45454b;border-radius:10px;overflow:hidden}
-.grup button{border:0;border-radius:0}.grup button+button{border-left:1px solid #45454b}
-button{font:600 13px/1.2 inherit;font-family:inherit;color:#f5f5f5;background:#1c1c1f;border:1px solid #45454b;border-radius:10px;padding:10px 14px;min-height:40px;cursor:pointer}
-button:hover{background:#2a2a2e}
-button[aria-pressed=true]{background:#FFD60A;color:#0a0a0a}
-[data-komponen] button{display:inline-flex;align-items:center;gap:7px}
-[data-komponen] button::before{content:'';width:9px;height:9px;border-radius:50%;background:#FFD60A}
-[data-komponen] button[aria-pressed=true]{background:#1c1c1f;color:#f5f5f5}
-[data-komponen] button[aria-pressed=false]{color:#9a9aa1;text-decoration:line-through}
-[data-komponen] button[aria-pressed=false]::before{background:transparent;box-shadow:inset 0 0 0 2px #6a6a70}
-button:focus-visible,input:focus-visible{outline:2px solid #FFD60A;outline-offset:2px}
-label{display:flex;align-items:center;gap:12px;flex:1 1 240px;color:#d6d6da;font-size:13px}
-input[type=range]{flex:1;min-width:110px;height:28px;accent-color:#FFD60A;cursor:pointer}
-.ket{color:#b9b9bf;font-size:13px;margin:0}
-.aktif{position:absolute;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.28);border:0;border-radius:0;width:100%;padding:0 0 14px}
-.aktif span{background:#FFD60A;color:#0a0a0a;border-radius:12px;padding:12px 18px;font-size:14px;font-weight:700}
-.sentuh .aktif{display:flex}.sentuh.hidup .aktif{display:none}
-[hidden]{display:none!important}
-@media(max-width:560px){.kendali{padding:14px}.nilai{left:8px;top:8px;padding:6px 9px;font-size:13px}.alat{right:8px;top:8px}.info{left:8px;right:8px;bottom:8px}}
-`;
 
 const ISI = `
 <div class="akar">
@@ -189,7 +127,9 @@ const KET = {
   lepas: 'Tahan satu komponen lalu geser untuk memindahkan atau memutarnya sendiri. Tarik area kosong untuk memutar pandangan. Pasang Lagi mengembalikan semua komponen.',
 };
 
+/** opsi.awal 'urai' = mulai dalam keadaan terurai; opsi.simbol = gambar acuan soal (huruf saja, tanpa angka). */
 export function pasang(host, opsi = {}) {
+  const simbol = !!opsi.simbol;
   const akarBayang = host.shadowRoot || host.attachShadow({ mode: 'open' });
   akarBayang.innerHTML = `<style>${GAYA}</style>${ISI}`;
   const $ = (s) => akarBayang.querySelector(s), $$ = (s) => [...akarBayang.querySelectorAll(s)];
@@ -207,19 +147,15 @@ export function pasang(host, opsi = {}) {
   pentas.prepend(kanvas);
 
   const adegan = new T.Scene(); adegan.background = new T.Color(0x141416);
-  const pmrem = new T.PMREMGenerator(perender);
-  adegan.environment = pmrem.fromScene(new T.RoomEnvironment(), 0.03).texture; pmrem.dispose();
-  adegan.environmentRotation.x = Math.PI / 2; adegan.environmentIntensity = 0.62;
+  pasangStudio(adegan, lingkungan(perender));
   const kamera = new T.PerspectiveCamera(26, 1, 5, 4000); kamera.up.set(0, 0, 1);
-  const lampu = new T.DirectionalLight(0xffffff, 1.7);
+  const lampu = new T.DirectionalLight(0xffffff, 2.3);
   lampu.position.set(40, -150, 260); lampu.target.position.set(85, 0, 0); lampu.castShadow = true;
   lampu.shadow.mapSize.setScalar(matchMedia('(pointer: coarse)').matches ? 1024 : 2048); lampu.shadow.bias = -0.0004; lampu.shadow.normalBias = 0.25; lampu.shadow.radius = 4;
   Object.assign(lampu.shadow.camera, { left: -190, right: 190, top: 190, bottom: -190, near: 20, far: 700 });
   adegan.add(lampu, lampu.target);
 
-  const lantai = new T.Mesh(new T.PlaneGeometry(1200, 1200), new T.ShadowMaterial({ opacity: 0.45 }));
-  lantai.position.z = -0.3; lantai.receiveShadow = true; adegan.add(lantai);
-  const kisi = new T.GridHelper(600, 30, 0x34343a, 0x242428); kisi.rotation.x = Math.PI / 2; kisi.position.set(80, 0, -0.35); adegan.add(kisi);
+  const lantai = alas(3600); lantai.position.set(80, 0, -0.3); lantai.receiveShadow = true; adegan.add(lantai);
 
   /* Komponen */
   const { bahan, geometri } = bahanDanBentuk();
@@ -278,7 +214,7 @@ export function pasang(host, opsi = {}) {
     const sisi = s > 0 && c < -0.42 * R ? -1 : s < 0 && c > -0.42 * R ? -1 : 1;     // sisi engkol yang tidak tertutup batang
     label[5].p.set(c / 2 + 17 * sisi * Math.sin(st.th), s / 2 - 17 * sisi * Math.cos(st.th), 10);
     teks(label[0].el, 'O'); teks(label[1].el, 'A'); teks(label[2].el, 'B');
-    teks(label[3].el, `x = ${koma(x, 3)}`); teks(label[4].el, `l = ${L}`); teks(label[5].el, `r = ${R}`);
+    teks(label[3].el, simbol ? 'x' : `x = ${koma(x, 3)}`); teks(label[4].el, simbol ? 'l' : `l = ${L}`); teks(label[5].el, simbol ? 'r' : `r = ${R}`);
     const der = bungkus(st.th) / RAD;
     teks($n.th, `${koma(der, Math.abs(der - Math.round(der)) < 0.05 ? 0 : 1)}°`); teks($n.x, `${koma(x, 3)} mm`); teks($n.phi, `${koma(Math.abs(miringBatang(st.th)) / RAD, 2)}°`);
     if (akarBayang.activeElement !== geserTh || !st.jalan) geserTh.value = String(Math.round(der));
@@ -445,7 +381,7 @@ export function pasang(host, opsi = {}) {
   function warnai() {
     for (const b of bagian) { const nyala = b.id === st.pilih ? 0.16 : b.id === st.sorot ? 0.09 : 0; bahan[b.id].emissive.setHex(0xffd60a); bahan[b.id].emissiveIntensity = nyala; }
     const b = per[st.sorot || st.pilih], kotak = $('.info div'); kotak.parentElement.hidden = !b;
-    if (b) kotak.innerHTML = `<b>${b.nama}</b> · ${b.ukuran} · ${b.volume} mm³ · ${b.joint}`;
+    if (b) kotak.innerHTML = simbol ? `<b>${b.nama}</b> · ${b.joint}` : `<b>${b.nama}</b> · ${b.ukuran} · ${b.volume} mm³ · ${b.joint}`;
     minta();
   }
 
@@ -454,7 +390,7 @@ export function pasang(host, opsi = {}) {
     st.mode = m; henti();
     $$('[data-mode]').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.mode === m)));
     $$('[data-hanya]').forEach((t) => { t.hidden = t.dataset.hanya !== m; });
-    $('.ket').textContent = KET[m];
+    $('.ket').textContent = KET[m] + (simbol ? ' Huruf pada gambar sama dengan simbol di teks tugas; nilainya mengikuti soal Anda.' : '');
     if (m === 'gerak') rakit();
   }
   function cara(c) { st.cara = c; $$('[data-cara]').forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.cara === c))); }
@@ -515,7 +451,8 @@ export function pasang(host, opsi = {}) {
     if (!perlu) return;
     perlu = false; susun(); perender.render(adegan, kamera); taruhLabel(lebar, tinggi);
   }
-  mode('gerak'); cara('geser'); warnai(); ukur(); requestAnimationFrame(putaran);
+  if (simbol) $('.nilai').hidden = true;
+  mode(opsi.awal === 'urai' ? 'lepas' : 'gerak'); cara('geser'); warnai(); if (opsi.awal === 'urai') { aturUrai(0.8); geserUrai.value = '80'; } ukur(); requestAnimationFrame(putaran);
 
   return {
     st, bagian, kamera, kendali, sudutKe, pandang, posisiX, terpasang,
