@@ -2710,14 +2710,14 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 1 �
     </div>
     <div class="card">
       <div class="card-icon">🔧</div>
-      <h3>Class I–IV (Group Mesin)</h3>
-      <p>Threshold ISO 10816-3 berbeda per kelas: <em>Class I</em> (small &lt; 15 kW: motor pump kecil), <em>Class II</em> (medium 15–75 kW: blower, kompresor kecil), <em>Class III</em> (large machines on rigid foundations: turbin uap), <em>Class IV</em> (large machines on flexible foundations: paper machine, large compressor). Mesin yang sama bisa "OK" di Class IV (toleransi besar) tetapi "DANGER" di Class I (toleransi ketat). <strong style="color:var(--cyan)">Selalu cek kelas mesin sebelum pilih threshold</strong>.</p>
-      <div class="formula">\(\text{Class } I (\text{small}) \to IV (\text{large flex})\)</div>
+      <h3>Group 1 dan Group 2 (Kelompok Mesin)</h3>
+      <p>ISO 10816-3 membagi mesin menurut daya: <em>Group 2</em> (menengah, 15–300 kW: pompa, blower, kompresor) dan <em>Group 1</em> (besar, di atas 300 kW sampai 50 MW). Pada pondasi rigid, batas A/B, B/C, dan C/D adalah 1.4 / 2.8 / 4.5 mm/s untuk Group 2 dan 2.3 / 4.5 / 7.1 mm/s untuk Group 1. Jadi RMS 4.0 mm/s termasuk Zone C pada pompa 50 kW, tetapi Zone B pada motor 3 MW. <strong style="color:var(--cyan)">Selalu cek kelompok mesin sebelum pilih threshold</strong>. Class I–IV adalah penggolongan ISO 10816-1 dengan batas yang berbeda, jangan dicampur dengan tabel ini.</p>
+      <div class="formula">Group 2: 15–300 kW<br>Group 1: &gt; 300 kW</div>
     </div>
     <div class="card">
       <div class="card-icon">🏗️</div>
       <h3>Rigid vs Flexible Foundation</h3>
-      <p>Foundation = pondasi mesin. <strong>Rigid</strong> (concrete masif, baseplate steel tebal): vibrasi yang ditransmit kecil → threshold lebih ketat. <strong>Flexible</strong> (skid mounting, isolator karet, struktural baja): foundation menyerap vibrasi → threshold lebih longgar. ISO 10816 punya tabel terpisah untuk keduanya. <em>Rule of thumb</em>: kalau natural frequency foundation &gt; 25% frequency mesin, considered rigid; kalau di bawah, flexible.</p>
+      <p>Foundation = pondasi mesin. <strong>Rigid</strong> (concrete masif, baseplate steel tebal): vibrasi yang ditransmit kecil → threshold lebih ketat. <strong>Flexible</strong> (skid mounting, isolator karet, struktural baja): foundation menyerap vibrasi → threshold lebih longgar. ISO 10816 punya tabel terpisah untuk keduanya. <em>Rule of thumb</em>: kalau natural frequency terendah mesin beserta pondasinya minimal 25% di atas frekuensi eksitasi utama (biasanya putaran mesin), considered rigid; selain itu flexible.</p>
       <div class="formula">\(f_{n,\text{found}} \text{ vs } f_{\text{machine}}\)</div>
     </div>
     <div class="card">
@@ -2747,7 +2747,7 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 1 �
   </div>
 
   <div class="info-box reveal">
-    <strong>Contoh Konkret, Pump Sentrifugal 50 kW (Class II, rigid):</strong><br>
+    <strong>Contoh Konkret, Pump Sentrifugal 50 kW (Group 2, rigid):</strong><br>
     Pump baru commissioning: RMS velocity di bearing housing = 0.9 mm/s → <strong>Zone A (Good)</strong>. Setelah 6 bulan operasi, RMS naik perlahan ke 2.1 mm/s → <strong>Zone B (Acceptable)</strong>, masih OK tetapi perlu plan inspection. Setelah 8 bulan: 3.4 mm/s → <strong>Zone C (Unsatisfactory)</strong>, silakan schedule preventive maintenance dalam 2 minggu. Bulan ke-9, suddenly jump ke 5.2 mm/s → <strong>Zone D (Danger)</strong>, kemudian shutdown immediately. Investigasi ketemu bearing inner race spalling. Tanpa rule-based ISO 10816, mungkin baru ketahuan saat catastrophic failure.
   </div>
 
@@ -2895,7 +2895,7 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 1 �
 
   <div class="info-box reveal">
     <strong>Contoh Konkret, Hysteresis Mencegah Chattering:</strong><br>
-    Mesin dengan RMS = 2.79 mm/s (di sekitar \(T_{\text{warn}}\) = 2.8). Tanpa hysteresis: noise ±0.05 mm/s membuat status flicker Zone A ↔ B setiap 100 ms, yakni 600 alert/menit, operator gila. Dengan hysteresis (\(T_{\text{warn}}\)_on = 2.8, \(T_{\text{warn}}\)_off = 2.6): status pindah ke "warning" hanya jika RMS &gt; 2.8, dan kembali ke "normal" hanya jika RMS turun &lt; 2.6. Margin 0.2 mm/s &gt;&gt; noise 0.05 → tidak ada chattering. Hasil: alert hanya pada transition genuine, bukan noise.
+    Mesin dengan RMS = 2.79 mm/s (di sekitar \(T_{\text{alert}}\) = 2.8). Tanpa hysteresis: noise ±0.05 mm/s membuat status flicker Zone B ↔ C setiap 100 ms, yakni 600 alert/menit, operator gila. Dengan hysteresis (\(T_{\text{on}}\) = 2.8, \(T_{\text{off}}\) = 2.6): status pindah ke "alert" hanya jika RMS &gt; 2.8, dan kembali ke "warning" hanya jika RMS turun &lt; 2.6. Margin 0.2 mm/s &gt;&gt; noise 0.05 → tidak ada chattering. Hasil: alert hanya pada transition genuine, bukan noise.
   </div>
 
   <div class="tip-box reveal">
@@ -3251,7 +3251,7 @@ window.__tpGambar = {"asli": ["figure.ilustrasi:has(svg[aria-label^=\"Gambar 1 �
 np.random.<span class="fn">seed</span>(<span class="nm">42</span>)
 
 <span class="cm"># ═══════════════════════════════════════════════════════════════════</span>
-<span class="cm"># SCENARIO: Pump sentrifugal 50 kW (Class II, rigid foundation)</span>
+<span class="cm"># SCENARIO: Pump sentrifugal 50 kW (Group 2, rigid foundation)</span>
 <span class="cm">#   Pakai ISO 10816-3 Group 2 thresholds:</span>
 <span class="cm">#     A (Good)        : RMS ≤ 1.4 mm/s</span>
 <span class="cm">#     B (Acceptable)  : 1.4 < RMS ≤ 2.8 mm/s</span>

@@ -3157,7 +3157,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 <div class="section" id="m-visualisasi">
   <div class="section-label reveal cyan-label">Visualisasi</div>
   <h2 class="section-title reveal">5-DoF Building Mode Shapes<br>Visualisasi Modal Pattern</h2>
-  <p class="section-desc reveal">Klik mode untuk lihat shape getaran building 5 lantai. Mode 1 monotonic, mode 2 punya 1 zero crossing, mode N punya N-1 zeros. Frekuensi naik dengan mode. Lima animasi: (1) eigenvalue solver visualization, (2) <strong>slider</strong> N-DoF, (3) <strong>toggle</strong> normalization mode, (4) <strong>radio</strong> mode 1/2/3/4, (5) <strong>dropdown</strong> aplikasi modal.</p>
+  <p class="section-desc reveal">Klik mode untuk lihat shape getaran building 4 lantai. Mode 1 monotonic, mode 2 punya 1 zero crossing, mode N punya N-1 zeros. Frekuensi naik dengan mode. Lima animasi: (1) eigenvalue solver visualization, (2) <strong>slider</strong> N-DoF, (3) <strong>toggle</strong> normalization mode, (4) <strong>radio</strong> mode 1/2/3/4, (5) <strong>dropdown</strong> aplikasi modal.</p>
 
   <div class="reveal" style="background:#020812;border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:24px">
     <canvas id="cv-m9" height="320" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
@@ -3190,7 +3190,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <div id="cvNStory_info" style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)"></div>
       <div class="tip-box" style="margin-top:16px">
         <strong>📊 Cara Membaca:</strong> Geser jumlah lantai gedung, frekuensi natural ω₁ < ω₂ < ... < ω<sub>N</sub> otomatis terhitung.<br>
-        <strong>Insight:</strong> Untuk gedung shear-building N lantai (m identik, k identik per kolom), \(\omega _i\) = 2·sin((2i-1)π/(2(2N+1)))·\(\sqrt{k/m}\). N=10 → ω<sub>1</sub> ≈ 0.31, ω<sub>10</sub> ≈ 1.99.
+        <strong>Insight:</strong> Untuk gedung shear-building N lantai (m identik, k identik per kolom), \(\omega _i\) = 2·sin((2i-1)π/(2(2N+1)))·\(\sqrt{k/m}\). N=10 → ω<sub>1</sub> ≈ 0.15, ω<sub>10</sub> ≈ 1.98 (dalam satuan \(\sqrt{k/m}\)).
       </div>
     </div>
   </div>
@@ -13092,7 +13092,7 @@ setInterval(()=>{renderVisitors(latestVisitors);},30000);
 // ════════════════════════════════════════════════════════════
 // Helpers shear-building (dipakai bersama oleh Anim 2/3/4)
 function _sbOmega(N, k){ return 2*Math.sin((2*k-1)*Math.PI/(2*(2*N+1))); }  // ωₖ/√(k/m), k=1..N
-function _sbPhi(N, k, i){ return Math.sin(k*Math.PI*(2*i-1)/(2*N+1)); }      // φᵢ utk mode k, lantai i=1..N
+function _sbPhi(N, k, i){ return Math.sin((2*k-1)*i*Math.PI/(2*N+1)); }      // φᵢ utk mode k, lantai i=1..N
 function _massNormScale(phi){ // skala s sehingga (s·φ)ᵀM(s·φ)=1 dgn M=I
   let ssq=0; for(const p of phi) ssq += p*p; return ssq>0 ? 1/Math.sqrt(ssq) : 1;
 }
@@ -13189,7 +13189,7 @@ function drawNStory(){
     ctx.strokeStyle='#ffb300'; ctx.lineWidth=1; ctx.strokeRect(bx, y0+plotH-bh, bw*0.7, bh);
     // value label (skip kalau bar terlalu sempit)
     if(N <= 8){
-      ctx.fillStyle='#fff'; ctx.font='9px JetBrains Mono'; ctx.textAlign='center';
+      ctx.fillStyle='#fff'; ctx.font='9px JetBrains Mono'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
       ctx.fillText(w.toFixed(2), bx+bw*0.35, y0+plotH-bh-3);
     }
     // x label
@@ -13198,7 +13198,7 @@ function drawNStory(){
   }
   // axis labels
   ctx.fillStyle='#ffb300'; ctx.font='bold 10px JetBrains Mono'; ctx.textAlign='left';
-  ctx.fillText('ωᵢ / √(k/m)', x0, y0-4);
+  ctx.fillText('ωᵢ / √(k/m)', x0+4, y0-10);
 
   const info = document.getElementById('cvNStory_info');
   if(info){
@@ -13292,7 +13292,8 @@ function drawNorm(){
   ctx.beginPath(); ctx.moveTo(xZero, plotTopY); ctx.lineTo(xZero, plotBotY); ctx.stroke(); ctx.setLineDash([]);
   // grid ±1
   ctx.fillStyle='rgba(255,255,255,.45)'; ctx.font='9px JetBrains Mono'; ctx.textAlign='center';
-  for(const tv of [-1,-0.5,0,0.5,1]){
+  const sempit = plotW < 150;   // ponsel: nilai φ cukup di baris keterangan
+  for(const tv of sempit ? [-1,0,1] : [-1,-0.5,0,0.5,1]){
     const tx = xZero + tv*plotW*0.35;
     ctx.strokeStyle='rgba(255,255,255,.06)'; ctx.beginPath(); ctx.moveTo(tx, plotTopY); ctx.lineTo(tx, plotBotY); ctx.stroke();
     ctx.fillText(tv.toFixed(1), tx, plotBotY+12);
@@ -13316,7 +13317,7 @@ function drawNorm(){
   for(let i=0;i<N;i++){
     ctx.beginPath(); ctx.arc(xZero + phiN[i]*ptScale, floorYs[i], 4, 0, Math.PI*2); ctx.fill();
     ctx.fillStyle='#fff'; ctx.font='9px JetBrains Mono'; ctx.textAlign='left'; ctx.textBaseline='middle';
-    ctx.fillText('φ'+(i+1)+'='+phiN[i].toFixed(3), xZero + phiN[i]*ptScale + 7, floorYs[i]);
+    if(!sempit) ctx.fillText('φ'+(i+1)+'='+phiN[i].toFixed(3), xZero + phiN[i]*ptScale + 7, floorYs[i]);
     ctx.fillStyle=color;
   }
   // guide constraint line
@@ -13326,18 +13327,18 @@ function drawNorm(){
     const gx = xZero + 1*ptScale;
     ctx.beginPath(); ctx.moveTo(gx, plotTopY); ctx.lineTo(gx, plotBotY); ctx.stroke();
     ctx.fillStyle=color; ctx.font='bold 9px JetBrains Mono'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-    ctx.fillText('max = 1', gx+4, plotTopY+10);
+    ctx.fillText('max = 1', gx+4, plotBotY-8);
   } else {
     // mass-norm: tampilkan Σφᵢ² = 1 (jumlah kuadrat)
     ctx.setLineDash([]);
     ctx.fillStyle=color; ctx.font='bold 10px JetBrains Mono'; ctx.textAlign='left';
     let ssq=0; for(const p of phiN) ssq+=p*p;
-    ctx.fillText('Σφᵢ² = '+ssq.toFixed(3), cPadL+4, plotTopY+10);
+    if(!sempit) ctx.fillText('Σφᵢ² = '+ssq.toFixed(3), cPadL+4, plotTopY+10);
   }
   ctx.setLineDash([]);
   // judul plot kanan
   ctx.fillStyle=color; ctx.font='bold 11px JetBrains Mono'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-  ctx.fillText('Mode Shape φ (mode 1)', cPadL+plotW/2, plotTopY-4);
+  ctx.fillText(sempit ? 'φ (mode 1)' : 'Mode Shape φ (mode 1)', cPadL+plotW/2, 38);
 
   const info = document.getElementById('cvNorm_info');
   if(info){
@@ -13383,12 +13384,12 @@ function drawModeSel(){
   const labelByMode = { m1:'Mode 1 (fundamental)', m2:'Mode 2', m3:'Mode 3', m4:'Mode 4' };
   const kByMode = { m1:1, m2:2, m3:3, m4:4 };
   const color = colorByMode[_cvModeSel_val] || colorByMode.m1;
-  const label = labelByMode[_cvModeSel_val] || labelByMode.m1;
+  const label = labelByMode[_cvModeSel_val] || labelByMode.m1, sempit = W < 420;
   const k = kByMode[_cvModeSel_val] || 1;
   const N = 4;
 
   ctx.fillStyle = color; ctx.font = 'bold 14px JetBrains Mono'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-  ctx.fillText(label + ' · gedung 4-lantai', 14, 24);
+  ctx.fillText(sempit ? label : label + ' · gedung 4-lantai', 14, 24);
 
   // Mode shape & frequency
   const phi=[]; for(let i=1;i<=N;i++) phi.push(_sbPhi(N,k,i));
@@ -13431,7 +13432,7 @@ function drawModeSel(){
 
   // judul
   ctx.fillStyle=color; ctx.font='bold 11px JetBrains Mono'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
-  ctx.fillText(`Mode shape (k = ${k})`, cPadL+plotW/2, plotTopY-4);
+  ctx.fillText(sempit ? `k = ${k}` : `Mode shape (k = ${k})`, cPadL+plotW/2, 38);
 
   // sumbu
   ctx.strokeStyle='rgba(255,255,255,.30)'; ctx.lineWidth=1;

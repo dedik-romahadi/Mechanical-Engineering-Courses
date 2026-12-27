@@ -2496,9 +2496,9 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 <!-- ─── SUBNAV (only visible when Modul tab is active) ─── -->
 <div id="modulSubnav" class="subnav-bar show">
   <a href="#m-persamaan">Mengapa Frequency Domain</a>
-  <a href="#m-solusi">Statistik Dasar</a>
-  <a href="#m-dmf">Bentuk Sinyal</a>
-  <a href="#m-resonansi">Crest, Kurtosis, Skewness</a>
+  <a href="#m-solusi">DFT &amp; FFT</a>
+  <a href="#m-dmf">Spektrum &amp; PSD</a>
+  <a href="#m-resonansi">Frekuensi Bearing</a>
   <a href="#m-analogi">Analogi</a>
   <a href="#m-isolasi">Aplikasi</a>
   <a href="#m-jupyter">Python</a>
@@ -2947,25 +2947,25 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <div class="card">
       <div class="card-icon">⭕</div>
       <h3>BPFO — Outer-race Defect</h3>
-      <p>Ball Pass Frequency, Outer race: <code>BPFO = (n/2)·fr·(1−(d/D)·cosα)</code>. Bearing 6205 (n=9, d=7.94 mm, D=39 mm, α=0°) pada motor 1480 rpm (fr ≈ 24.67 Hz): <strong>BPFO ≈ 88.6 Hz</strong>. Saat outer race rusak (paling umum: spalling lokal), tiap bola yang lewat defect menghasilkan impak. Peak diskrit muncul di <em>BPFO + harmoni</em> (2·BPFO, 3·BPFO).</p>
+      <p>Ball Pass Frequency, Outer race: <code>BPFO = (n/2)·fr·(1−(d/D)·cosα)</code>. Bearing 6205 (n=9, d=7.94 mm, D=39 mm, α=0°) pada motor 1480 rpm (fr ≈ 24.67 Hz): <strong>BPFO ≈ 88.4 Hz</strong>. Saat outer race rusak (paling umum: spalling lokal), tiap bola yang lewat defect menghasilkan impak. Peak diskrit muncul di <em>BPFO + harmoni</em> (2·BPFO, 3·BPFO).</p>
       <div class="formula">BPFO ≈ (n/2)·fr·(1−d/\(D \cos\alpha\))</div>
     </div>
     <div class="card">
       <div class="card-icon">🔵</div>
       <h3>BPFI — Inner-race Defect</h3>
-      <p>Ball Pass Frequency, Inner race: <code>BPFI = (n/2)·fr·(1+(d/D)·cosα)</code>. Untuk 6205 di 1480 rpm: <strong>BPFI ≈ 133.3 Hz</strong>. Selalu &gt; BPFO. Ciri khas inner-race fault: peak BPFI <strong>dimodulasi oleh fr</strong> (karena inner race berputar bersama shaft), terlihat sebagai <em>sideband</em> di BPFI ± fr di spektrum envelope.</p>
+      <p>Ball Pass Frequency, Inner race: <code>BPFI = (n/2)·fr·(1+(d/D)·cosα)</code>. Untuk 6205 di 1480 rpm: <strong>BPFI ≈ 133.6 Hz</strong>. Selalu &gt; BPFO. Ciri khas inner-race fault: peak BPFI <strong>dimodulasi oleh fr</strong> (karena inner race berputar bersama shaft), terlihat sebagai <em>sideband</em> di BPFI ± fr di spektrum envelope.</p>
       <div class="formula">\(\text{BPFI} > \text{BPFO selalu}\)</div>
     </div>
     <div class="card">
       <div class="card-icon">⚪</div>
       <h3>BSF — Ball / Roller Defect</h3>
-      <p>Ball Spin Frequency: <code>BSF = (D/2d)·fr·(1 − (d/D)²·cos²α)</code>. Untuk 6205 di 1480 rpm: <strong>BSF ≈ 56.9 Hz</strong>. Saat bola sendiri rusak (spalling pada permukaan bola), defect masuk-keluar zona beban tiap setengah putaran, peak BSF muncul tetapi sering bersama harmoni 2·BSF. Defect bola lebih sulit dideteksi dibanding race fault karena posisinya berputar bersama cage.</p>
+      <p>Ball Spin Frequency: <code>BSF = (D/2d)·fr·(1 − (d/D)²·cos²α)</code>. Untuk 6205 di 1480 rpm: <strong>BSF ≈ 58.1 Hz</strong>. Saat bola sendiri rusak (spalling pada permukaan bola), defect masuk-keluar zona beban tiap setengah putaran, peak BSF muncul tetapi sering bersama harmoni 2·BSF. Defect bola lebih sulit dideteksi dibanding race fault karena posisinya berputar bersama cage.</p>
       <div class="formula">\(\text{BSF} ≪ \text{BPFO biasanya}\)</div>
     </div>
     <div class="card">
       <div class="card-icon">🌀</div>
       <h3>FTF — Cage Defect (Fundamental Train Frequency)</h3>
-      <p>Frekuensi cage: <code>FTF = (fr/2)·(1−(d/D)·cosα)</code>. Untuk 6205 di 1480 rpm: <strong>FTF ≈ 9.85 Hz</strong>. Selalu &lt; fr/2. Peak di FTF muncul saat <em>cage retak / aus</em>, biasanya akhir umur bearing. FTF rendah, cocok dideteksi dengan FFT resolusi tinggi (Δf &lt; 0.5 Hz). Sering ada sebagai modulasi sideband di sekitar BPFO/BPFI.</p>
+      <p>Frekuensi cage: <code>FTF = (fr/2)·(1−(d/D)·cosα)</code>. Untuk 6205 di 1480 rpm: <strong>FTF ≈ 9.82 Hz</strong>. Selalu &lt; fr/2. Peak di FTF muncul saat <em>cage retak / aus</em>, biasanya akhir umur bearing. FTF rendah, cocok dideteksi dengan FFT resolusi tinggi (Δf &lt; 0.5 Hz). Sering ada sebagai modulasi sideband di sekitar BPFO/BPFI.</p>
       <div class="formula">\(\text{FTF} &lt; fr/2 \text{ selalu}\)</div>
     </div>
     <div class="card">

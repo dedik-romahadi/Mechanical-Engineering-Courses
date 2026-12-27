@@ -1116,7 +1116,7 @@ export const MATERI = {
         ["Frekuensi alami dari waktu menetap", "wn = 4/(zeta*t_s) = 4/(0,5912*4) = 1,6917", "Tuntutan kecepatan menetapkan wn."],
         ["Hitung Ki", "Ki = tau*wn^2/K = 5*2,8619/2 = 7,1547", "Memakai hasil pencocokan suku konstanta."],
         ["Hitung Kp", "Kp = (2*zeta*wn*tau - 1)/K = (2*0,5912*1,6917*5 - 1)/2", "Memakai hasil pencocokan koefisien s."],
-        ["Selesaikan Kp", "= (10,0 - 1)/2 = 4,5", "Perhatikan 2ζω<sub>n</sub> = 4/t<sub>s</sub> = 1, sehingga 2ζω<sub>n</sub>τ = 5."],
+        ["Selesaikan Kp", "= (10,0 - 1)/2 = 4,5", "Perhatikan 2ζω<sub>n</sub> = 2 × 4/t<sub>s</sub> = 2, sehingga 2ζω<sub>n</sub>τ = 10."],
         ["Periksa waktu integral", "Ti = Kp/Ki = 4,5/7,1547 = 0,629 s", "Jauh lebih kecil daripada tau = 5 s, artinya aksi integral memang agresif."],
       ],
       answer: "Diperoleh Kp = 4,5 dan Ki = 7,1547. Nilai ini titik awal, bukan nilai akhir: sebelum dipakai, sinyal kendali pada saat awal harus diperiksa terhadap batas actuator, dan aksi integral yang agresif menuntut anti-windup yang benar-benar bekerja.",
