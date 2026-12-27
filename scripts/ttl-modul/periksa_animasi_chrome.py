@@ -79,8 +79,8 @@ def _muat(nama, path):
 def skrip_animasi(N, asal):
     """Teks skrip animasi Modul N dari sumber atau dari halaman terbit; (teks, galat)."""
     if asal == "sumber":
-        js = (SCR / "animasi" / f"modul-{N}.js").read_text(encoding="utf-8")
-        return (js if N == 1 else (SCR / "animasi" / "dasar.js").read_text(encoding="utf-8") + "\n" + js), None
+        from pustaka import animasi_js  # milik TTL (SCR di depan sys.path)
+        return animasi_js(N), None
     berkas = HALAMAN / f"Modul-{N}.html"
     if not berkas.exists():
         return None, f"{berkas.name} tidak ada"

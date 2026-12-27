@@ -424,7 +424,10 @@ export function pasang(host, opsi = {}) {
   function ukur() {
     const w = pentas.clientWidth, h = pentas.clientHeight; if (!w || !h || (w === lebar && h === tinggi)) return;
     const awal = !lebar, rasio = kamera.aspect; lebar = w; tinggi = h; kamera.aspect = w / h; kamera.updateProjectionMatrix(); perender.setSize(w, h, false);
-    if (awal) pandang('iso', true); else if (kamera.aspect < rasio) zum(rasio / kamera.aspect); else minta();
+    if (awal) pandang('iso', true); else {
+      if (kamera.aspect < rasio) zum(rasio / kamera.aspect);
+      if (terlihat) tampilkan(); else minta();               // mengubah ukuran mengosongkan kanvas: gambar lagi sebelum layar dilukis
+    }
   }
   new ResizeObserver(ukur).observe(pentas);
   new IntersectionObserver((k) => { terlihat = k[k.length - 1].isIntersecting; if (!terlihat) matikan(); else { waktuJalan = performance.now(); minta(); } }).observe(pentas);
@@ -449,8 +452,9 @@ export function pasang(host, opsi = {}) {
     }
     if (kendali.enabled) kendali.update();
     if (!perlu) return;
-    perlu = false; susun(); perender.render(adegan, kamera); taruhLabel(lebar, tinggi);
+    tampilkan();
   }
+  function tampilkan() { perlu = false; susun(); perender.render(adegan, kamera); taruhLabel(lebar, tinggi); }
   if (simbol) $('.nilai').hidden = true;
   mode(opsi.awal === 'urai' ? 'lepas' : 'gerak'); cara('geser'); warnai(); if (opsi.awal === 'urai') { aturUrai(0.8); geserUrai.value = '80'; } ukur(); requestAnimationFrame(putaran);
 

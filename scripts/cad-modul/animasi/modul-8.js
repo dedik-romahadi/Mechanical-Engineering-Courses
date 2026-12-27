@@ -8,10 +8,34 @@
 const _CAD8_E=210000, _CAD8_RHO=7850, _CAD8_BETA=[1.875104,4.694091,7.854757];
 const _C8F11="11px 'JetBrains Mono',monospace", _C8F10="10px 'JetBrains Mono',monospace";
 const _C8TEKS='rgba(226,232,240,.92)', _C8ABU='rgba(148,163,184,.85)';
+// Balok dan jepitan digambar seperti foto Gambar 4–6: muka depan ditambah muka atas setebal _C8D px, dilihat dari depan atas.
+// Warna benda dan kontur FEM tidak dipetakan tema (_lgAsli); peta warnanya sama dengan peraga 3D dan foto.
+const _C8D=9, _C8PETA=[[59,130,246],[34,211,238],[34,197,94],[245,158,11],[239,68,68]];
+function _cad8Fem(v,k){
+  const q=Math.min(1,Math.max(0,v))*4, i=Math.min(3,Math.floor(q)), f=q-i;
+  return 'rgb('+_C8PETA[i].map((a,j)=>Math.round((a+(_C8PETA[i+1][j]-a)*f)*(k||1))).join(',')+')';
+}
 function _cad8Dinding(ctx,x,y0,y1){
-  ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y1); ctx.stroke();
-  ctx.lineWidth=.8; ctx.strokeStyle='#94a3b8';
-  for(let y=y0;y<y1;y+=7){ctx.beginPath(); ctx.moveTo(x,y+7); ctx.lineTo(x-6,y); ctx.stroke();}
+  _lgAsli(ctx,()=>{
+    const g=ctx.createLinearGradient(x-12,0,x,0); g.addColorStop(0,'#8b9096'); g.addColorStop(.5,'#74797f'); g.addColorStop(1,'#5d6268');
+    ctx.fillStyle='#4b4f55'; ctx.fillRect(x-12,y0-_C8D,12,_C8D); ctx.fillStyle=g; ctx.fillRect(x-12,y0,12,y1-y0);
+    ctx.strokeStyle='rgba(225,228,232,.55)'; ctx.lineWidth=.8; ctx.beginPath(); ctx.moveTo(x-12,y0); ctx.lineTo(x,y0); ctx.stroke();
+  });
+}
+// Balok 0…L setebal hp px: ya(x) = tepi atas muka depan, X(x) = letak mendatar, nilai(x,z) 0…1 → kontur (z: 0 bawah, 1 atas) atau null = baja.
+function _cad8Badan(ctx,X,L,ya,hp,nilai,nx,nz){
+  _lgAsli(ctx,()=>{
+    nx=nx||48; nz=nilai?nz||1:1; const x=i=>i/nx*L, isi=(a,b,c,d,w)=>{ctx.fillStyle=ctx.strokeStyle=w; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineTo(...c); ctx.lineTo(...d); ctx.closePath(); ctx.fill(); ctx.stroke();};
+    ctx.lineWidth=.6;
+    for(let i=0;i<nx;i++){
+      const a=X(x(i)), b=X(x(i+1)), p=ya(x(i)), q=ya(x(i+1)), xm=(x(i)+x(i+1))/2;
+      isi([a,p-_C8D],[b,q-_C8D],[b,q],[a,p],nilai?_cad8Fem(nilai(xm,1),.72):'#64686e');
+      for(let j=0;j<nz;j++){const u=j/nz*hp, v=(j+1)/nz*hp; let w;
+        if(nilai) w=_cad8Fem(nilai(xm,1-(j+.5)/nz)); else {w=ctx.createLinearGradient(0,p,0,p+hp); w.addColorStop(0,'#c6cad0'); w.addColorStop(1,'#949aa2');}
+        isi([a,p+u],[b,q+u],[b,q+v],[a,p+v],w);}
+    }
+    ctx.strokeStyle='rgba(236,238,242,.5)'; ctx.lineWidth=.8; ctx.beginPath(); for(let i=0;i<=nx;i++) i?ctx.lineTo(X(x(i)),ya(x(i))):ctx.moveTo(X(0),ya(0)); ctx.stroke();
+  });
 }
 function _cad8Panah(ctx,x1,y1,x2,y2,w,lebar){
   const a=Math.atan2(y2-y1,x2-x1);
@@ -53,20 +77,22 @@ function drawMesh(){
   const ox=sempit?18:W*0.05, oy=sempit?82:H*0.42;
   const X=x=>ox+x*sk, Y=y=>oy+y*sk;
   const ny=n, nx=Math.round(n*L/h), dx=L/nx, dy=h/ny;
-  ctx.fillStyle='rgba(34,211,238,.08)'; ctx.strokeStyle=orde===2?'rgba(245,158,11,.75)':'rgba(34,211,238,.75)'; ctx.lineWidth=n>5?0.5:0.8;
-  for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){
-    const x0=X(i*dx), y0=Y(j*dy);
-    ctx.beginPath(); ctx.rect(x0,y0,dx*sk,dy*sk); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x0+dx*sk,y0+dy*sk); ctx.stroke();
-  }
-  if(orde===2&&n<=3){
-    ctx.fillStyle='#f59e0b';
-    for(let i=0;i<=nx;i++) for(let j=0;j<ny;j++){ctx.beginPath(); ctx.arc(X(i*dx),Y((j+0.5)*dy),1.6,0,6.283); ctx.fill();}
-    for(let i=0;i<nx;i++) for(let j=0;j<=ny;j++){ctx.beginPath(); ctx.arc(X((i+0.5)*dx),Y(j*dy),1.6,0,6.283); ctx.fill();}
-    for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){ctx.beginPath(); ctx.arc(X((i+0.5)*dx),Y((j+0.5)*dy),1.6,0,6.283); ctx.fill();}
-  }
+  _cad8Badan(ctx,X,L,()=>oy,h*sk,null,1);
+  _lgAsli(ctx,()=>{
+    ctx.strokeStyle='#171b21'; ctx.lineWidth=n>5?0.5:0.8; ctx.beginPath();
+    for(let i=0;i<nx;i++){const x0=X(i*dx), x1=X((i+1)*dx); ctx.moveTo(x0,Y(0)-_C8D); ctx.lineTo(x0,Y(h)); ctx.moveTo(x0,Y(0)); ctx.lineTo(x1,Y(0)-_C8D);
+      for(let j=0;j<ny;j++){ctx.moveTo(x0,Y(j*dy)); ctx.lineTo(x1,Y((j+1)*dy));}}
+    for(let j=0;j<=ny;j++){ctx.moveTo(X(0),Y(j*dy)); ctx.lineTo(X(L),Y(j*dy));}
+    ctx.moveTo(X(0),Y(0)-_C8D); ctx.lineTo(X(L),Y(0)-_C8D); ctx.lineTo(X(L),Y(h)); ctx.stroke();
+  });
+  if(orde===2&&n<=3) _lgAsli(ctx,()=>{
+    ctx.fillStyle='#d98a00'; const titik=(x,y)=>{ctx.beginPath(); ctx.arc(X(x),Y(y),1.8,0,6.283); ctx.fill();};
+    for(let i=0;i<=nx;i++) for(let j=0;j<ny;j++) titik(i*dx,(j+0.5)*dy);
+    for(let i=0;i<nx;i++) for(let j=0;j<=ny;j++) titik((i+0.5)*dx,j*dy);
+    for(let i=0;i<nx;i++) for(let j=0;j<ny;j++) titik((i+0.5)*dx,(j+0.5)*dy);
+  });
   _cad8Dinding(ctx,X(0),Y(0)-8,Y(h)+8);
-  _cad8Panah(ctx,X(L)-3,Y(0)-34,X(L)-3,Y(0)-3,'#ef4444',1.6);
+  _cad8Panah(ctx,X(L)-5,Y(0)-38,X(L)-5,Y(0)-_C8D/2,'#ef4444',1.8);
   ctx.fillStyle='#ef4444'; ctx.font="bold 11px 'JetBrains Mono',monospace"; ctx.textAlign='left'; ctx.fillText('F',X(L)+4,Y(0)-20);
   // Keterangan balok ditengahkan di bawahnya: satu baris bila muat (desktop); bila tidak, dipecah di antara frasa
   // tanpa melewati tepi kanvas atau masuk kolom rumus.
@@ -114,13 +140,10 @@ function drawDefleksi(){
   const hp=Math.max(6,h*sk), amp=sempit?62:H*0.32;
   const faktor=amp/Math.max(dM,1e-6);
   const X=x=>ox+x*sk, yy=x=>F*x*x*(3*L-x)/(6*_CAD8_E*I)*faktor;
-  ctx.strokeStyle='rgba(148,163,184,.4)'; ctx.setLineDash([5,4]); ctx.lineWidth=1; ctx.strokeRect(X(0),oy,L*sk,hp); ctx.setLineDash([]);
+  _cad8Badan(ctx,X,L,x=>oy+yy(x),hp,(x,z)=>F/Math.max(FM,1)*(1-x/L)*Math.abs(2*z-1),48,6);   // kontur σ(x, z) terhadap σ maks pada F penuh
   _cad8Dinding(ctx,X(0),oy-10,oy+hp+10);
-  ctx.beginPath();
-  for(let i=0;i<=40;i++){const x=L*i/40; i?ctx.lineTo(X(x),oy+yy(x)):ctx.moveTo(X(x),oy+yy(x));}
-  for(let i=40;i>=0;i--){const x=L*i/40; ctx.lineTo(X(x),oy+hp+yy(x));}
-  ctx.closePath(); ctx.fillStyle='rgba(34,211,238,.18)'; ctx.fill(); ctx.strokeStyle='#22d3ee'; ctx.lineWidth=1.8; ctx.stroke();
-  const tx=W*0.66, ax=X(L)-3, ay=oy+yy(L), ekor=ay-30-22*(F/Math.max(FM,1)), yD=oy+hp+yy(L)/2+4;
+  ctx.strokeStyle='rgba(226,232,240,.6)'; ctx.setLineDash([5,4]); ctx.lineWidth=1; ctx.strokeRect(X(0),oy,L*sk,hp); ctx.setLineDash([]);
+  const tx=W*0.66, ax=X(L)-5, ay=oy+yy(L)-_C8D/2+3, ekor=ay-30-22*(F/Math.max(FM,1)), yD=oy+hp+yy(L)/2+4;
   _cad8Panah(ctx,ax,ekor,ax,ay-3,'#ef4444',1.8);
   // Label F di kanan panah mengikuti ujung balok, tetapi berhenti 3 px di atas pangkal garis penanda δ (di bawah
   // balok semula) agar tidak dilintasi garis itu, dan diangkat bila mendekati label δ. Bila pada F penuh label itu
@@ -129,12 +152,12 @@ function drawDefleksi(){
   // lebar label pada F penuh sehingga tidak berganti selama animasi.
   ctx.fillStyle='#ef4444'; ctx.font="bold 11px 'JetBrains Mono',monospace";
   const sF='F = '+F.toFixed(0)+' N', wF=ctx.measureText('F = '+FM.toFixed(0)+' N').width, batas=sempit?W-8:tx-8;
-  if(ax+6+wF<=batas){ctx.textAlign='left'; ctx.fillText(sF,ax+6,Math.min(ay-26,yD-12,oy+hp-3));}
-  else {ctx.textAlign='right'; ctx.fillText(sF,Math.max(8+wF,ax-6),oy-22);}
+  if(ax+11+wF<=batas){ctx.textAlign='left'; ctx.fillText(sF,ax+11,Math.min(ay-26,yD-12,oy+hp-3));}
+  else {ctx.textAlign='right'; ctx.fillText(sF,Math.max(8+wF,ax-6),oy-22-_C8D);}
   ctx.textAlign='left';
   ctx.strokeStyle='#00e09e'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(L)+12,oy+hp); ctx.lineTo(X(L)+12,oy+hp+yy(L)); ctx.stroke();
   ctx.fillStyle='#00e09e'; ctx.font="11px 'JetBrains Mono',monospace"; ctx.fillText('δ',X(L)+16,yD);
-  ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(X(0)+3,oy-2,4,0,6.283); ctx.fill(); ctx.font="10px 'JetBrains Mono',monospace"; ctx.fillText('σ maks',X(0)+10,oy-8);
+  ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.arc(X(0)+3,oy-_C8D-4,3,0,6.283); ctx.fill(); ctx.font="10px 'JetBrains Mono',monospace"; ctx.fillText('σ maks',X(0)+10,oy-_C8D-6);
   const sSkala='skala lendutan tampilan ×'+faktor.toFixed(0), sL='L = '+L+' mm';
   const butir=[[_C8TEKS,_C8F11,'I = b·h³/12 = '+_cad8Id(I,1)+' mm⁴'],['#22d3ee',_C8F11,'δ = F·L³/(3·E·I)'],['#00e09e',_C8F11,'= '+d.toFixed(4)+' mm'],['#f59e0b',_C8F11,'σ = 6·F·L/(b·h²)'],['#00e09e',_C8F11,'= '+s.toFixed(2)+' MPa'],
     [_C8ABU,_C8F10,'E = 210000 MPa (baja)'],[_C8ABU,_C8F10,'δ ∝ L³/h³ · σ ∝ L/h²']];
@@ -160,22 +183,21 @@ let _cad8KlFrame=0;
 function toggleKalor(){_ttlToggle('kalor8','btnKalor',drawKalor);}
 window.toggleKalor=toggleKalor;
 function drawKalor(){
-  const k=_ttlKanvas('cvKalor',344); if(!k) return; const {ctx,W,H}=k; const sempit=W<_TTL_SEMPIT;
+  const k=_ttlKanvas('cvKalor',352); if(!k) return; const {ctx,W,H}=k; const sempit=W<_TTL_SEMPIT;
   const dT=_ttlNilai('sl_kl_dT',80), L=_ttlNilai('sl_kl_L',180), kk=_ttlNilai('sl_kl_k',50);
   _ttlTulis('v_kl_dT',dT.toFixed(0)); _ttlTulis('v_kl_L',L.toFixed(0)); _ttlTulis('v_kl_k',kk.toFixed(0));
   const b=30, h=15, A=b*h*1e-6, q=kk*A*dT/(L/1000), T1=300+dT, T2=300;
   // Ponsel: batang selebar kanvas (L maks 300 mm) di bawah judul dua baris, grafik T(x) di bawahnya, lalu kolom rumus.
-  const sk=Math.max(0.05,sempit?(W-40)/300:(W*0.56)/300), ox=sempit?18:W*0.05, oy=sempit?62:H*0.22;
+  const sk=Math.max(0.05,sempit?(W-40)/300:(W*0.56)/300), ox=sempit?18:W*0.05, oy=sempit?70:H*0.22;
   const hp=sempit?Math.min(20,Math.max(10,h*sk*1.2)):Math.max(10,h*sk*1.2);
   const X=x=>ox+x*sk;
-  const warna=f=>'rgb('+Math.round(60+190*f)+','+Math.round(80+40*(1-Math.abs(2*f-1)))+','+Math.round(240-190*f)+')';
-  const n=40; for(let i=0;i<n;i++){ctx.fillStyle=warna(1-i/(n-1)); ctx.fillRect(X(i*L/n),oy,L*sk/n+.6,hp);}
-  ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=1.2; ctx.strokeRect(X(0),oy,L*sk,hp);
+  _cad8Badan(ctx,X,L,()=>oy,hp,x=>1-x/L,60,1);
+  _cad8Dinding(ctx,X(0),oy-3,oy+hp+3);
   const sT1='T₁ = '+T1+' K', sT2='T₂ = '+T2+' K';
-  ctx.font="bold 11px 'JetBrains Mono',monospace"; ctx.fillStyle='#ef4444'; ctx.textAlign='left'; ctx.fillText(sT1,X(0),oy-8);
+  ctx.font="bold 11px 'JetBrains Mono',monospace"; ctx.fillStyle='#ef4444'; ctx.textAlign='left'; ctx.fillText(sT1,X(0)+3,oy-_C8D-6);
   // T₂ di atas ujung kanan; pindah ke bawah batang bila akan menimpa label T₁ (batang pendek atau kanvas sempit).
   const t2Bawah=X(0)+ctx.measureText(sT1).width+8>X(L)-ctx.measureText(sT2).width;
-  ctx.fillStyle='#3b82f6'; ctx.textAlign='right'; ctx.fillText(sT2,X(L),t2Bawah?oy+hp+13:oy-8); ctx.textAlign='left';
+  ctx.fillStyle='#3b82f6'; ctx.textAlign='right'; ctx.fillText(sT2,X(L),t2Bawah?oy+hp+13:oy-_C8D-6); ctx.textAlign='left';
   // partikel kalor: lajunya sebanding q (ilustratif)
   const laju=Math.min(6,0.4+q/8), jumlah=8;
   for(let i=0;i<jumlah;i++){
@@ -224,14 +246,14 @@ function drawGetar(){
   const phiL=Math.abs(phi(1))||1;
   const amp=_ttlJalan('getar8')?Math.sin(_cad8GtFrame/(6+mode*2)):1;
   // Ponsel: balok selebar kanvas (L maks 300 mm) di bawah judul; ruang di atas dinding cukup untuk baris judul ketiga.
-  const sk=Math.max(0.05,sempit?(W-36)/300:(W*0.56)/300), ox=sempit?18:W*0.05, oy=sempit?112:H*0.5, A0=sempit?50:H*0.3;
+  const sk=Math.max(0.05,sempit?(W-36)/300:(W*0.56)/300), ox=sempit?18:W*0.05, oy=sempit?112:H*0.5, A0=sempit?42:H*0.3;
   const X=x=>ox+x*sk;
-  _cad8Dinding(ctx,X(0),oy-A0-6,oy+A0+6);
-  ctx.strokeStyle='rgba(148,163,184,.35)'; ctx.setLineDash([5,4]); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(0),oy); ctx.lineTo(X(L),oy); ctx.stroke(); ctx.setLineDash([]);
-  [1,-1].forEach(s=>{ctx.strokeStyle='rgba(168,85,247,.3)'; ctx.lineWidth=1; ctx.setLineDash([3,3]); ctx.beginPath(); for(let i=0;i<=60;i++){const xi=i/60, y=oy-s*phi(xi)/phiL*A0; i?ctx.lineTo(X(xi*L),y):ctx.moveTo(X(0),oy);} ctx.stroke(); ctx.setLineDash([]);});
-  ctx.strokeStyle='#a855f7'; ctx.lineWidth=Math.max(2,h*sk*0.35); ctx.lineCap='round'; ctx.beginPath();
-  for(let i=0;i<=60;i++){const xi=i/60, y=oy-amp*phi(xi)/phiL*A0; i?ctx.lineTo(X(xi*L),y):ctx.moveTo(X(0),oy);}
-  ctx.stroke(); ctx.lineCap='butt';
+  const tb=Math.min(16,Math.max(6,h*sk));
+  _cad8Badan(ctx,X,L,x=>oy-amp*phi(x/L)/phiL*A0-tb/2,tb,x=>Math.abs(phi(x/L))/phiL,72,1);   // kontur = besar simpangan mode
+  _cad8Dinding(ctx,X(0),oy-A0-2,oy+A0+6);
+  ctx.strokeStyle='rgba(226,232,240,.55)'; ctx.setLineDash([5,4]); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(0),oy); ctx.lineTo(X(L),oy); ctx.stroke(); ctx.setLineDash([]);
+  [1,-1].forEach(s=>{ctx.strokeStyle='rgba(168,85,247,.55)'; ctx.lineWidth=1; ctx.setLineDash([3,3]); ctx.beginPath(); for(let i=0;i<=60;i++){const xi=i/60, y=oy-s*phi(xi)/phiL*A0; i?ctx.lineTo(X(xi*L),y):ctx.moveTo(X(0),oy);} ctx.stroke(); ctx.setLineDash([]);});
+
   // Keterangan mode di bawah balok, dijepit agar tidak keluar kanvas (L pendek) atau masuk kolom rumus.
   const tx=W*0.66, kanan=sempit?W-8:tx-10;
   ctx.fillStyle='rgba(148,163,184,.9)'; ctx.font=_C8F10; ctx.textAlign='center';

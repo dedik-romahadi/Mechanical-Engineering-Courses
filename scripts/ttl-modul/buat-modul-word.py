@@ -757,13 +757,15 @@ def bangun(n, tmpdir):
         for el in B["el"]:
             tag = el.tag if isinstance(el.tag, str) else ""
             kelas = el.get("class", "") or ""
+            if "model-3d" in kelas:
+                continue  # model 3D interaktif hanya untuk layar dan bukan gambar bernomor
             if tag == "figure":
                 svg = M["svgs"][n_gambar] if n_gambar < len(M["svgs"]) else None
                 n_gambar += 1
                 cap = el.xpath("./figcaption")
                 if svg:
                     png = Path(tmpdir) / f"m{n}-g{n_gambar}.png"
-                    render_svg(svg, png)
+                    render_svg(svg, png, dasar=KURSUS / "Modul")
                     W.gambar(png)
                 if cap:
                     W.caption([(t, b, i, sk) for t, b, i, sk in rapikan_runs(runs_dari(cap[0]))])

@@ -16,6 +16,14 @@ function _cad13Ind(x,d){return x.toFixed(d).replace('.',',');}
 // Spasi tak terputus: _ttlTeks hanya memecah baris di spasi biasa, jadi rumus dan pasangan nilai–satuan
 // yang diikat tidak terbelah saat judul dipecah di ponsel (tampilannya sama persis dengan spasi biasa).
 function _cad13Ikat(s){return s.replace(/ /g,'\u00a0');}
+// Proyeksi kabinet: muka depan (bidang x-z) tetap berskala penuh sehingga garis ukur 2D tetap tepat; arah y miring ke kanan atas.
+function _cad13Serong(sk,cx,cy){
+  const n=Math.hypot(0.35,1,0.25), P=p=>[cx+sk*(p[0]+0.35*p[1]),cy-sk*(p[2]+0.25*p[1])], N=w=>{const L=Math.hypot(...w); return w.map(x=>x/L);};
+  P.f=[0.35/n,-1/n,0.25/n]; P.sk=sk; P.l=N([-0.35,-0.62,0.8]); P.l2=N([0.8,-0.3,0.2]); P.h=N(P.l.map((v,i)=>v+P.f[i])); return P;
+}
+// Bentuk pada bidang x-z (berlawanan jarum jam) dengan tebal arah y dari y0 sampai y1; muka depan bisa diberi bahan lain (muka potong).
+function _cad13Tebal(bentuk,y0,y1,m,depan){const o=_lgPrisma(bentuk,-y1,-y0,m,p=>[p[0],-p[2],p[1]]); if(depan) o[o.length-2].m=depan; return o;}
+const _CAD13_RONA=['baja',[206,209,213],[158,146,132],[186,194,186],[58,60,64]];
 // material: nama pendek, E (MPa), rho (g/mm3), f (kg CO2/kg), warna
 const _CAD13_MAT=[['Baja',210000,7.85e-3,2.0,_C13C],['Alumin.',70000,2.70e-3,12.0,_C13A],['Titan.',110000,4.50e-3,35.0,_C13V],['Magnes.',45000,1.80e-3,20.0,_C13P],['CFRP',70000,1.60e-3,25.0,_C13G]];
 
@@ -42,12 +50,13 @@ function drawMaterial(){
   if(!sempit){
     _cad13Muat(ctx,judul,12,18,W-24,_C13T);
     // penampang b x h_i (kiri)
-    const sk=Math.max(0.05,Math.min((W*0.40)/(5*(b+14)),(H*0.46)/hMaks));
+    const sk=Math.max(0.05,Math.min((W*0.40)/(5*(b+14)),(H*0.46)/(hMaks+8)));
     const dasar=H*0.70, x0=W*0.04;
     data.forEach((dd,i)=>{
       const wpx=Math.max(4,b*sk), hpx=Math.max(3,dd.h*sk), x=x0+i*(wpx+12*sk+6);
       const tebal=i===sorot?2.2:1.2;
-      _cad13Kotak(ctx,x,dasar-hpx,wpx,hpx,i===sorot?'rgba(226,232,240,.18)':'rgba(148,163,184,.10)',dd.warna,tebal);
+      _lgBenda(ctx,_cad13Serong(1,x,dasar),_cad13Tebal(_lgKotak(0,0,wpx,hpx),0,30*sk,_CAD13_RONA[i]));
+      _cad13Kotak(ctx,x,dasar-hpx,wpx,hpx,null,dd.warna,tebal);
       _cad13Teks(ctx,dd.nama,x+wpx/2,dasar+14,i===sorot?_C13T:_C13M,f9,'center');
       _cad13Teks(ctx,'h '+_cad13Ind(dd.h,1),x+wpx/2,dasar+26,dd.warna,f9,'center');
     });
@@ -70,11 +79,12 @@ function drawMaterial(){
     // ringkasan material yang disorot bertumpuk di bawahnya.
     let y=_cad13Muat(ctx,judul,12,18,W-24,_C13T);
     const m=8, kol=(W-2*m)/5, hPen=64;
-    const sk=Math.max(0.05,Math.min((kol-8)/b,hPen/hMaks));
+    const sk=Math.max(0.05,Math.min((kol-8)/(b+7),hPen/(hMaks+5)));
     const dasar=y+4+hPen;
     data.forEach((dd,i)=>{
       const wpx=Math.max(4,b*sk), hpx=Math.max(3,dd.h*sk), xc=m+kol*(i+0.5);
-      _cad13Kotak(ctx,xc-wpx/2,dasar-hpx,wpx,hpx,i===sorot?'rgba(226,232,240,.18)':'rgba(148,163,184,.10)',dd.warna,i===sorot?2.2:1.2);
+      _lgBenda(ctx,_cad13Serong(1,xc-wpx/2,dasar),_cad13Tebal(_lgKotak(0,0,wpx,hpx),0,20*sk,_CAD13_RONA[i]));
+      _cad13Kotak(ctx,xc-wpx/2,dasar-hpx,wpx,hpx,null,dd.warna,i===sorot?2.2:1.2);
       _cad13Muat(ctx,dd.nama,xc,dasar+13,kol-3,i===sorot?_C13T:_C13M,f9,'center');
       _cad13Muat(ctx,'h '+_cad13Ind(dd.h,1),xc,dasar+25,kol-3,dd.warna,f9,'center');
     });
@@ -111,33 +121,35 @@ function drawBillet(){
   const vPart=b*(a*t+(c-t)*t), vBillet=a*b*c, U=100*vPart/vBillet;
   const f9="9px 'JetBrains Mono',monospace", f10="10px 'JetBrains Mono',monospace";
   // Judul lebih dulu: bila terpecah menjadi dua baris (tablet), gambar billet diturunkan secukupnya.
-  const yT=_cad13Muat(ctx,'Billet '+_cad13Ikat('a × b × c')+' dipesin menjadi braket L '+_cad13Ikat('(kedalaman b = '+b+' mm);')+' '+_cad13Ikat('merah = bahan')+' yang menjadi serpihan',12,18,W-24,_C13T);
+  const yT=_cad13Muat(ctx,'Billet '+_cad13Ikat('a × b × c')+' dipesin menjadi braket L '+_cad13Ikat('(kedalaman b = '+b+' mm);')+' '+_cad13Ikat('bahan tembus pandang')+' menjadi serpihan',12,18,W-24,_C13T);
   // Label c ditulis rata kanan di kiri gambar. Bila 0,05·W tidak cukup untuk labelnya (≤ 800 px), gambar
   // digeser agar label berjarak 6 px dari tepi kiri; di 1000 px ruangnya cukup sehingga tidak berubah.
   ctx.font=f10; const wC=ctx.measureText('c = '+c.toFixed(0)).width;
   const ox=!sempit&&W*0.05>=wC+8?W*0.05:Math.max(sempit?12:W*0.05,wC+12);
   let sk, oy;
-  if(!sempit){sk=Math.max(0.05,Math.min((W*0.46)/a,(H-80-(yT>33?yT-29:0))/c)); oy=H*0.80;}
-  else {const hGb=Math.max(80,H-yT-196); sk=Math.max(0.05,Math.min((W-ox-12)/a,hGb/c)); oy=yT+6+hGb;}
+  if(!sempit){sk=Math.max(0.05,Math.min((W*0.46)/(a+0.35*b),(H-80-(yT>33?yT-29:0))/(c+0.25*b))); oy=H*0.80;}
+  else {const hGb=Math.max(80,H-yT-196); sk=Math.max(0.05,Math.min((W-ox-12)/(a+0.35*b),hGb/(c+0.25*b))); oy=yT+6+hGb;}
   const X=v=>ox+v*sk, Y=v=>oy-v*sk;
-  // billet penuh (garis putus)
-  _cad13Kotak(ctx,X(0),Y(c),a*sk,c*sk,'rgba(148,163,184,.05)',null);
-  ctx.setLineDash([6,4]); _cad13Kotak(ctx,X(0),Y(c),a*sk,c*sk,null,'rgba(148,163,184,.65)',1.2); ctx.setLineDash([]);
+  // braket L (produk) sebagai benda pejal sedalam b
+  const S=_cad13Serong(sk,ox,oy);
+  _lgBayang(ctx,S,[[0,0,0],[a,0,0],[a,b,0],[0,b,0]]);
+  _lgBenda(ctx,S,_cad13Tebal([[0,0],[a,0],[a,t],[t,t],[t,c],[0,c]],0,b,'baja'));
   // bahan yang belum terbuang (menyusut mengikuti p)
-  const wSisa=(a-t)*sk*(1-p), hSisa=(c-t)*sk*(1-p);
+  const wSisa=(a-t)*sk, hSisa=(c-t)*sk*(1-p), zs=t+(c-t)*(1-p);
   if(wSisa>1&&hSisa>1){
-    _cad13Kotak(ctx,X(t),Y(c),wSisa,hSisa,'rgba(239,68,68,.20)','rgba(239,68,68,.75)',1.2);
-    for(let i=0;i<14;i++){const dx=i*12; if(dx<wSisa) _ttlGaris(ctx,X(t)+dx,Y(c)+Math.min(hSisa,0),X(t)+Math.min(dx+22,wSisa),Y(c)+Math.min(22,hSisa),'rgba(239,68,68,.35)',1);}
-    // label di bawah pita arsir (arsir mengisi 22 px teratas), hanya selama muat di dalam sisa bahan; arti warna
-    // merah juga tertulis di judul. Dulu label di tengah sisa bahan sehingga tercoret garis arsir saat bahan menipis.
-    ctx.font=f10; if(wSisa>=ctx.measureText('serpihan').width+8&&hSisa>=40) _cad13Teks(ctx,'serpihan',X(t)+wSisa/2,Y(c)+Math.max(31.5,14.6+hSisa/2),'rgba(239,68,68,.95)',f10,'center');
+    // sisa bahan merah tembus pandang di atas kaki, menyusut dari atas seperti dimakan pisau frais
+    ctx.save(); ctx.globalAlpha=0.62; _lgBenda(ctx,S,_cad13Tebal(_lgKotak(t,t,a-t,zs-t),0,b,'merah')); ctx.restore();
+    // label hanya selama muat di dalam sisa bahan; arti warna merah juga tertulis di judul
+    ctx.font=f10; if(wSisa>=ctx.measureText('serpihan').width+12&&hSisa>=(t*sk>=15?22:46)){ctx.fillStyle='#ffb4ae'; ctx.textAlign='center'; _ttlLabel(ctx,'serpihan',X(t)+wSisa/2,Y(zs)+hSisa/2+4-(t*sk>=15?0:12),{pad:3});}
   }
-  // profil L (produk)
+  // billet penuh (garis putus)
+  ctx.setLineDash([6,4]); _cad13Kotak(ctx,X(0),Y(c),a*sk,c*sk,null,'rgba(148,163,184,.65)',1.2); ctx.setLineDash([]);
+  // sketsa profil L
   ctx.beginPath();
   ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(a),Y(0)); ctx.lineTo(X(a),Y(t)); ctx.lineTo(X(t),Y(t)); ctx.lineTo(X(t),Y(c)); ctx.lineTo(X(0),Y(c)); ctx.closePath();
-  ctx.fillStyle='rgba(34,211,238,.22)'; ctx.fill(); ctx.strokeStyle=_C13C; ctx.lineWidth=1.8; ctx.stroke();
+  ctx.strokeStyle=_C13C; ctx.lineWidth=1.4; ctx.stroke();
   // label t di tengah kaki; bila kaki lebih tipis dari hurufnya (ponsel, t kecil) label diletakkan tepat di atas kaki
-  _cad13Teks(ctx,'t = '+t.toFixed(0),X(a/2),t*sk>=13?Y(t/2)+4:Y(t)-5,_C13C,f10,'center');
+  ctx.font=f10; ctx.fillStyle=_C13C; ctx.textAlign='center'; _ttlLabel(ctx,'t = '+t.toFixed(0),X(a/2),t*sk>=15?Y(t/2)+4:Y(t)-6,{pad:3});
   _cad13Panah(ctx,X(0),oy+18,X(a),oy+18,_C13A); _cad13Panah(ctx,X(a),oy+18,X(0),oy+18,_C13A);
   _cad13Teks(ctx,'a = '+a.toFixed(0),X(a/2),oy+14,_C13A,f10,'center');
   _cad13Teks(ctx,'c = '+c.toFixed(0),X(0)-6,Y(c/2),_C13A,f10,'right');
@@ -240,16 +252,21 @@ function drawCangkang(){
   // Layar lebar: dasar penampang di H − 40 (bukan 0,76·H) supaya label "muka atas dibuang" di atas
   // garis putus tidak menimpa judul saat penampang setinggi-tingginya. Ponsel: penampang di bawah judul.
   let sk, ox, oy;
-  if(!sempit){sk=Math.max(0.05,Math.min((W*0.42)/a,(H-90)/h)); ox=W*0.05; oy=H-40;}
-  else {const hGb=110; sk=Math.max(0.05,Math.min((W-24)/a,hGb/h)); ox=12; oy=yT+14+hGb;}
+  if(!sempit){sk=Math.max(0.05,Math.min((W*0.42)/(a+21),(H-94)/(h+15))); ox=W*0.05; oy=H-40;}
+  else {const hGb=110; sk=Math.max(0.05,Math.min((W-24)/(a+21),hGb/(h+15))); ox=12; oy=yT+14+hGb;}
   const X=v=>ox+v*sk, Y=v=>oy-v*sk;
+  // paruh belakang housing: dinding belakang lebih dulu, lalu dinding samping dan dasar dengan muka potong kuning
+  const S=_cad13Serong(sk,ox,oy), d=b/2;
+  _lgBayang(ctx,S,[[0,0,0],[a,0,0],[a,d,0],[0,d,0]]);
+  _lgBenda(ctx,S,_cad13Tebal(_lgKotak(0,0,a,h),d-t,d,'baja'));
+  _lgBenda(ctx,S,_cad13Tebal([[0,0],[a,0],[a,h],[a-t,h],[a-t,t],[t,t],[t,h],[0,h]],0,d-t,'baja','kuning'));
   ctx.setLineDash([5,4]); _cad13Kotak(ctx,X(0),Y(h),a*sk,h*sk,null,'rgba(148,163,184,.5)',1.1); ctx.setLineDash([]);
   ctx.beginPath();
   ctx.moveTo(X(0),Y(h)); ctx.lineTo(X(t),Y(h)); ctx.lineTo(X(t),Y(t)); ctx.lineTo(X(a-t),Y(t)); ctx.lineTo(X(a-t),Y(h)); ctx.lineTo(X(a),Y(h)); ctx.lineTo(X(a),Y(0)); ctx.lineTo(X(0),Y(0)); ctx.closePath();
-  ctx.fillStyle='rgba(0,224,158,.22)'; ctx.fill(); ctx.strokeStyle=_C13G; ctx.lineWidth=1.8; ctx.stroke();
-  _cad13Panah(ctx,X(t),Y(h)+16,X(0),Y(h)+16,_C13A);
-  _cad13Teks(ctx,'t = '+_cad13Ind(t,1)+' mm',X(t)+8,Y(h)+20,_C13A,sempit?f9:f10);
-  _cad13Teks(ctx,'muka atas dibuang',X(a/2),Y(h)-8,_C13M,f10,'center');
+  ctx.strokeStyle=_C13G; ctx.lineWidth=1.2; ctx.stroke();
+  ctx.font=sempit?f9:f10; ctx.fillStyle=_C13A; ctx.textAlign='left'; _ttlLabel(ctx,'t = '+_cad13Ind(t,1)+' mm',X(t)+9,Y(h/2)+4,{pad:3});
+  _cad13Panah(ctx,X(t)+7,Y(h/2),X(t),Y(h/2),_C13A);
+  _cad13Teks(ctx,'muka atas dibuang',X(a/2)+0.175*d*sk,Y(h)-0.25*d*sk-8,_C13M,f10,'center');
   _cad13Panah(ctx,X(0),oy+22,X(a),oy+22,_C13A); _cad13Panah(ctx,X(a),oy+22,X(0),oy+22,_C13A);
   _cad13Teks(ctx,'a = '+a.toFixed(0),X(a/2),oy+18,_C13A,f10,'center');
   const baris=[['V<sub>pejal</sub> = '+vSolid.toFixed(0)+' mm³ → '+mSolid.toFixed(0)+' g',_C13M,0,4],['V<sub>cangkang</sub> = '+vShell.toFixed(0)+' mm³',_C13C,18,6],

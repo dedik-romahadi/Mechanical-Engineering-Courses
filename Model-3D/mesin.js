@@ -314,12 +314,13 @@ export function pasangPeraga(host, opsi, spek) {
   Object.assign(lampu.shadow.camera, { left: -jangkau, right: jangkau, top: jangkau, bottom: -jangkau, near: 1, far: jangkau * 3.2 });
   adegan.add(lampu, lampu.target);
   const lantai = alas(jangkau * 24); lantai.position.set(pusat.x, pusat.y, dasar - 0.3); lantai.receiveShadow = true; adegan.add(lantai);
+  adegan.fog = { isFog: true, name: '', color: new T.Color(0x141416), near: 1, far: 2 };   // T.Fog tidak ada di berkas three ringkas; hanya lantai yang memudar ke latar, supaya tepinya tidak terlihat sebagai garis
 
   /* Benda: bahan disalin per benda supaya sorotan tidak menular */
   const benda = spek.benda.map((b) => {
     const g = new T.Group(), salin = new Map();
     for (const m of b.mesh) {
-      if (!salin.has(m.material)) salin.set(m.material, m.material.clone());
+      if (!salin.has(m.material)) { const c = m.material.clone(); c.fog = false; salin.set(m.material, c); }
       m.material = salin.get(m.material); m.userData.id = b.id; if (m.castShadow !== null) m.castShadow = m.receiveShadow = true; g.add(m);
     }
     adegan.add(g); return { ...b, g, bahan: [...salin.values()] };
@@ -362,7 +363,7 @@ export function pasangPeraga(host, opsi, spek) {
       const t = g.teks ? g.teks(p[g.n]) : String(Math.round(p[g.n])); if (g.out.textContent !== t) { g.out.textContent = t; g.input.setAttribute('aria-valuetext', t); }
     }
     spek.perbarui?.(p, $);
-    const kt = typeof spek.ket === 'function' ? spek.ket(p) : spek.ket; if ($ket.textContent !== kt) $ket.textContent = kt;
+    const kt = typeof spek.ket === 'function' ? spek.ket(p) : spek.ket; if ($ket.dataset.t !== kt) { $ket.dataset.t = kt; $ket.innerHTML = kt; }
   }
   const $nilai = $('.nilai'), $ket = $('.ket'), $info = $('.info');
 
@@ -533,7 +534,10 @@ export function pasangPeraga(host, opsi, spek) {
     const w = pentas.clientWidth, h = pentas.clientHeight; if (!w || !h || (w === lebar && h === tinggi)) return;
     const pertama = !lebar, lama = kamera.aspect; rasio = Math.min(devicePixelRatio || 1, 2);
     const pasangUkuran = () => { lebar = w; tinggi = h; kamera.aspect = w / h; kamera.updateProjectionMatrix(); kanvas.width = Math.round(w * rasio); kanvas.height = Math.round(h * rasio); };
-    if (pertama) { pasangUkuran(); pandang('iso', true); } else if (Math.abs(lama - w / h) > 1e-3) pertahankan(pasangUkuran, true); else { pasangUkuran(); minta(); }
+    if (pertama) { pasangUkuran(); pandang('iso', true); } else {
+      if (Math.abs(lama - w / h) > 1e-3) pertahankan(pasangUkuran, true); else pasangUkuran();
+      if (terlihat && !berhenti) tampilkan(); else minta();   // mengubah ukuran mengosongkan kanvas: gambar lagi sebelum layar dilukis
+    }
   }
   function gambarGaris(W, H) {
     const { pos, warna } = ruasGaris, xy = [];
@@ -541,9 +545,11 @@ export function pasangPeraga(host, opsi, spek) {
     const coret = (pilih, tebal, gaya) => { ctx.beginPath(); warna.forEach((w, i) => { if (pilih && w !== pilih) return; const k = i * 4; ctx.moveTo(xy[k], xy[k + 1]); ctx.lineTo(xy[k + 2], xy[k + 3]); }); ctx.lineWidth = tebal * rasio; ctx.strokeStyle = gaya; ctx.stroke(); };
     ctx.lineCap = 'round'; coret(null, 4.4, 'rgba(8,8,8,.5)'); coret('a', 1.3, WARNA.a); for (const w of 'pmu') coret(w, 2, WARNA[w]);
   }
+  function tampilkan() { perlu = false; susun(); gambar(); taruhLabel(lebar, tinggi); }
   function gambar() {
     const W = kanvas.width, H = kanvas.height, m = mesin;
     if (W > m.w || H > m.h) { m.w = Math.max(W, m.w); m.h = Math.max(H, m.h); m.r.setSize(m.w, m.h, false); }
+    const jauh = kamera.position.distanceTo(kendali.target); adegan.fog.near = jauh * 1.5; adegan.fog.far = jauh * 5;
     m.r.setViewport(0, 0, W, H); m.r.setScissor(0, 0, W, H); m.r.render(adegan, kamera);
     ctx.drawImage(m.r.domElement, 0, m.h - H, W, H, 0, 0, W, H);
     gambarGaris(W, H);
@@ -569,7 +575,7 @@ export function pasangPeraga(host, opsi, spek) {
     }
     if (kendali.enabled) kendali.update();
     if (!perlu) return;
-    perlu = false; susun(); gambar(); taruhLabel(lebar, tinggi);
+    tampilkan();
   }
   const api = {
     p, st, benda: per, kamera, kendali, atur, menuju, pandang, henti, minta, pilih, akar, $, $$,

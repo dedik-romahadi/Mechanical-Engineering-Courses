@@ -99,12 +99,20 @@ function _cad7Poli3(ctx,pts,az,el,sk,cx,cy,isi,garis,lebar,putus){
   ctx.beginPath(); P.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath();
   if(isi){ctx.fillStyle=isi; ctx.fill();} ctx.strokeStyle=garis; ctx.lineWidth=lebar||1.4; ctx.stroke(); ctx.setLineDash([]);
 }
-function _cad7Silinder(ctx,x0,y0,z0,z1,r,az,el,sk,cx,cy,isi,garis){
-  const n=28;
-  for(let i=0;i<n;i++){const t0=i/n*2*Math.PI, t1=(i+1)/n*2*Math.PI;
-    _cad7Poli3(ctx,[[x0+r*Math.cos(t0),y0+r*Math.sin(t0),z0],[x0+r*Math.cos(t1),y0+r*Math.sin(t1),z0],[x0+r*Math.cos(t1),y0+r*Math.sin(t1),z1],[x0+r*Math.cos(t0),y0+r*Math.sin(t0),z1]],az,el,sk,cx,cy,isi,'rgba(148,163,184,.25)',0.6);}
-  const atas=[]; for(let i=0;i<n;i++){const t0=i/n*2*Math.PI; atas.push([x0+r*Math.cos(t0),y0+r*Math.sin(t0),z1]);}
-  _cad7Poli3(ctx,atas,az,el,sk,cx,cy,isi,garis,1.3);
+// Limas terpancung logam dari dua segi empat (bawah dan atas, berlawanan jarum jam dilihat dari atas).
+function _cad7Limas(A,B){
+  const muka=(p)=>{const u=p[1].map((v,i)=>v-p[0][i]), w=p[2].map((v,i)=>v-p[0][i]), n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]], L=Math.hypot(...n)||1; return {p,n:n.map(v=>v/L),m:'baja'};};
+  return [...A.map((q,i)=>{const j=(i+1)%A.length; return muka([q,A[j],B[j],B[i]]);}),muka(B),muka(A.slice().reverse())];
+}
+// Rongga terbuka atas: dinding dalam dan dasar digambar hanya di dalam bukaan `atas` (sesudah badannya digambar).
+function _cad7Rongga(ctx,P,atas,bawah){
+  const jalur=()=>{ctx.beginPath(); atas.map(P).forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath();};
+  const dalam=_cad7Limas(bawah,atas).slice(0,4).map(q=>({p:q.p,n:q.n.map(v=>-v),m:[128,133,141]}));
+  _lgAsli(ctx,()=>{jalur(); ctx.clip(); ctx.fillStyle='#070707'; ctx.fill(); _lgBenda(ctx,P,[{p:bawah,n:[0,0,1],m:[150,155,163],atas:-1e3},...dalam]);});
+  _lgAsli(ctx,()=>{jalur(); ctx.strokeStyle='rgba(20,20,22,.8)'; ctx.lineWidth=0.9; ctx.stroke();});
+}
+function _cad7Ruas3(ctx,pts,az,el,sk,cx,cy,garis,lebar,putus){
+  ctx.setLineDash(putus||[]); ctx.strokeStyle=garis; ctx.lineWidth=lebar||1.4; ctx.beginPath(); pts.map(p=>_cad7P(p,az,el,sk,cx,cy)).forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.stroke(); ctx.setLineDash([]);
 }
 const _cad7Rp=(x,d)=>x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 // Tata letak ponsel: skala dan pusat proyeksi agar semua titik 3D muat di kotak (x0, y0, w, h). Kotak yang
@@ -137,7 +145,7 @@ function drawExtrude(){
   _ttlTulis('v_ex_w',w.toFixed(0)); _ttlTulis('v_ex_h',h.toFixed(0)); _ttlTulis('v_ex_t',t.toFixed(0)); _ttlTulis('v_ex_l',LM.toFixed(0));
   const L=_ttlJalan('extrude')?LM*(0.5+0.5*Math.sin(_c7exFrame/40-Math.PI/2)):LM;
   const az=35, el=28, Ls=Math.max(w,h)*0.45;
-  const prof=[[0,0,0],[w,0,0],[w,t,0],[t,t,0],[t,h,0],[0,h,0]], atas=prof.map(p=>[p[0],p[1],L]), penuh=[...prof,...prof.map(p=>[p[0],p[1],LM])];
+  const prof=[[0,0,0],[w,0,0],[w,t,0],[t,t,0],[t,h,0],[0,h,0]], penuh=[...prof,...prof.map(p=>[p[0],p[1],LM])];
   // Selubung model pada panjang penuh LM (tetap selama animasi). Ponsel: model + huruf sumbu ditengahkan di bawah
   // judul dua baris. Lebar: titik asal dan skala semula, dikecilkan hanya bila akan masuk judul atau kolom rumus.
   const {sk,cx,cy,sb}=_cad7Simpan('ex',[W,H,w,h,t,LM].join('|'),()=>{
@@ -145,10 +153,9 @@ function drawExtrude(){
     const b0=sempit?_cad7Muat(penuh,az,el,D[0]+18,D[1]+14,D[2]-D[0]-36,D[3]-D[1]-28):{sk:Math.max(0.05,Math.min(W*0.55,H*1.1)/(w+h+LM)*1.05),cx:W*0.30,cy:H*0.72};
     return _cad7Pas(ctx,az,el,b0.sk,b0.cx,b0.cy,Ls,penuh,D,sempit);
   });
-  _cad7Sumbu(ctx,sb);
-  for(let i=0;i<6;i++){const j=(i+1)%6; _cad7Poli3(ctx,[prof[i],prof[j],atas[j],atas[i]],az,el,sk,cx,cy,'rgba(34,211,238,.10)','rgba(34,211,238,.7)',1.1);}
-  _cad7Poli3(ctx,atas,az,el,sk,cx,cy,'rgba(34,211,238,.22)','#22d3ee',1.8);
-  _cad7Poli3(ctx,prof,az,el,sk,cx,cy,'rgba(245,158,11,.12)','#f59e0b',1.4,[5,3]);
+  const P=_lgProyeksi(az,el,sk,cx,cy);
+  _lgBayang(ctx,P,prof); if(L>0.2) _lgBenda(ctx,P,_lgPrisma(prof.map(p=>[p[0],p[1]]),0,L,'baja')); else _cad7Poli3(ctx,prof,az,el,sk,cx,cy,'rgba(245,158,11,.5)','#f59e0b',1.4);
+  _cad7Sumbu(ctx,sb); _cad7Ruas3(ctx,[prof[5],prof[0],prof[1]],az,el,sk,cx,cy,'#f59e0b',1.8);   // Draft Wire di alas
   const A=w*t+(h-t)*t, V=L*A;
   ctx.textAlign='left';
   const judul=['Draft Wire L '+w+' × '+h+' (t = '+t+')','→ Part Extrude '+L.toFixed(1)+' mm searah Z'];
@@ -190,10 +197,12 @@ function drawPolar(){
   const X=x=>cx+x*sk, Y=y=>cy-y*sk;
   // Sumbu Y berhenti di bawah judul.
   ctx.strokeStyle=_C7X; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(-D/2-8),Y(0)); ctx.lineTo(X(D/2+8),Y(0)); ctx.stroke(); ctx.strokeStyle=_C7Y; ctx.beginPath(); ctx.moveTo(X(0),Y(-D/2-8)); ctx.lineTo(X(0),Math.max(Y(D/2+8),sempit?42:28)); ctx.stroke();
-  ctx.fillStyle='rgba(34,211,238,.14)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(X(0),Y(0),D/2*sk,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  const gl=ctx.createLinearGradient(X(-D/2),Y(D/2),X(D/2),Y(-D/2)); gl.addColorStop(0,'#c3c8cf'); gl.addColorStop(.5,'#9aa0a8'); gl.addColorStop(1,'#787d85');
+  ctx.fillStyle=gl; ctx.strokeStyle='#d7dbe0'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(X(0),Y(0),D/2*sk,0,Math.PI*2); ctx.fill(); ctx.stroke();
   ctx.fillStyle='#020812'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(X(0),Y(0),d0/2*sk,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle='#0a101f'; ctx.lineWidth=2.6; ctx.beginPath(); ctx.arc(X(0),Y(0),Dbc/2*sk,0,Math.PI*2); ctx.stroke();
   ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.arc(X(0),Y(0),Dbc/2*sk,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
-  for(let i=0;i<tampil;i++){const a=i/n*2*Math.PI; ctx.fillStyle='#020812'; ctx.strokeStyle=i?'#a855f7':'#00e09e'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.arc(X(Dbc/2*Math.cos(a)),Y(Dbc/2*Math.sin(a)),db/2*sk,0,Math.PI*2); ctx.fill(); ctx.stroke();}
+  for(let i=0;i<tampil;i++){const a=i/n*2*Math.PI; ctx.fillStyle='#020812'; ctx.strokeStyle=i?'#0a101f':'#f59e0b'; ctx.lineWidth=i?1:2.2; ctx.beginPath(); ctx.arc(X(Dbc/2*Math.cos(a)),Y(Dbc/2*Math.sin(a)),db/2*sk,0,Math.PI*2); ctx.fill(); ctx.stroke();}
   if(n>1){
     const rD=D/2*sk+6, rL=rD+5;
     ctx.strokeStyle='#ec4899'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(X(0),Y(0),rD,-a1,0); ctx.stroke();
@@ -241,11 +250,12 @@ function drawLoft(){
     const b0=sempit?_cad7Muat(penuh,az,el,D[0]+18,D[1]+14,D[2]-D[0]-36,D[3]-D[1]-28):{sk:Math.max(0.05,Math.min(W*0.5,H*1.15)/(Math.max(a1,a2)+Math.max(b1,b2)+h)*1.05),cx:W*0.30,cy:H*0.74};
     return _cad7Pas(ctx,az,el,b0.sk,b0.cx,b0.cy,Ls,penuh,D,sempit);
   });
-  _cad7Sumbu(ctx,sb);
-  for(let i=0;i<4;i++){const j=(i+1)%4; _cad7Poli3(ctx,[bawah[i],bawah[j],atas[j],atas[i]],az,el,sk,cx,cy,'rgba(34,211,238,.10)','rgba(34,211,238,.7)',1.1);}
-  _cad7Poli3(ctx,atas,az,el,sk,cx,cy,'rgba(34,211,238,.24)','#22d3ee',1.8);
-  _cad7Poli3(ctx,bawah,az,el,sk,cx,cy,'rgba(245,158,11,.12)','#f59e0b',1.4,[5,3]);
-  _cad7Poli3(ctx,tengah,az,el,sk,cx,cy,'rgba(236,72,153,.28)','#ec4899',1.6);
+  // bagian di bawah penampang logam, penampang kuning, bagian di atasnya tembus pandang
+  const P=_lgProyeksi(az,el,sk,cx,cy); _lgBayang(ctx,P,bawah); _cad7Sumbu(ctx,sb);
+  if(z>0.3) _lgBenda(ctx,P,_cad7Limas(bawah,tengah));
+  _lgAsli(ctx,()=>_lgMuka(ctx,P,{p:tengah,n:[0,0,1],m:'kuning'}));
+  [2,1,0,3].forEach(i=>{const j=(i+1)%4; _cad7Poli3(ctx,[tengah[i],tengah[j],atas[j],atas[i]],az,el,sk,cx,cy,'rgba(148,163,184,.10)','rgba(226,232,240,.75)',1);});
+  _cad7Poli3(ctx,atas,az,el,sk,cx,cy,null,'#22d3ee',1.4); _cad7Ruas3(ctx,[bawah[3],bawah[0],bawah[1]],az,el,sk,cx,cy,'#f59e0b',1.6);
   const da=a2-a1, db=b2-b1, V=h*(a1*b1+(a1*db+b1*da)/2+da*db/3), Az=az_*bz;
   ctx.textAlign='left';
   const j1='Loft ruled '+a1+' × '+b1+' (z = 0)', j2='→ '+a2+' × '+b2+' (z = '+h+')', j3='penampang di z = '+z.toFixed(1);
@@ -288,15 +298,11 @@ function drawShell(){
     const b0=sempit?_cad7Muat(penuh,az,el,D[0]+18,D[1]+14,D[2]-D[0]-36,D[3]-D[1]-28):{sk:Math.max(0.05,Math.min(W*0.36,H*1.0)/(a+b+h)*1.15),cx:W*0.20,cy:H*0.74};
     return _cad7Pas(ctx,az,el,b0.sk,b0.cx,b0.cy,Ls,penuh,D,sempit);
   });
-  _cad7Sumbu(ctx,sb);
-  const dalam=[[t,t,t],[a-t,t,t],[a-t,b-t,t],[t,b-t,t]], dalamAtas=dalam.map(p=>[p[0],p[1],h]);
-  for(let i=0;i<4;i++){const j=(i+1)%4; _cad7Poli3(ctx,[luar[i],luar[j],luarAtas[j],luarAtas[i]],az,el,sk,cx,cy,'rgba(236,72,153,.10)','rgba(236,72,153,.7)',1.1);}
-  _cad7Poli3(ctx,dalam,az,el,sk,cx,cy,'rgba(236,72,153,.06)','rgba(236,72,153,.35)',0.8);
-  for(let i=0;i<4;i++){const j=(i+1)%4; _cad7Poli3(ctx,[dalam[i],dalam[j],dalamAtas[j],dalamAtas[i]],az,el,sk,cx,cy,'rgba(2,8,18,.55)','rgba(236,72,153,.35)',0.8);}
-  for(let i=0;i<4;i++){const j=(i+1)%4; _cad7Poli3(ctx,[luarAtas[i],luarAtas[j],dalamAtas[j],dalamAtas[i]],az,el,sk,cx,cy,'rgba(236,72,153,.28)','#ec4899',1.3);}
+  const P=_lgProyeksi(az,el,sk,cx,cy), D4=z=>[[t,t,z],[a-t,t,z],[a-t,b-t,z],[t,b-t,z]];
+  _lgBayang(ctx,P,luar); _lgBenda(ctx,P,_lgPrisma(_lgKotak(0,0,a,b),0,h,'baja')); _cad7Rongga(ctx,P,D4(h),D4(t)); _cad7Sumbu(ctx,sb);
   // penampang tegak (x–z): di tengah kanvas (lebar) atau di bawah balok, ditengahkan bersama label h dan t (ponsel)
   const pw=sempit?Math.min(W*0.36,110):W*0.16, px=sempit?(W-pw-60)/2+12:W*0.46, ph=Math.min(sempit?56:H*0.5,pw*h/a), sx=pw/a, sz=ph/h, py=sempit?242:H*0.78;
-  ctx.fillStyle='rgba(236,72,153,.25)'; ctx.strokeStyle='#ec4899'; ctx.lineWidth=1.6;
+  ctx.fillStyle='rgba(236,72,153,.85)'; ctx.strokeStyle='#ec4899'; ctx.lineWidth=1.2;
   ctx.beginPath(); ctx.rect(px,py-ph,pw,ph); ctx.fill(); ctx.stroke();
   ctx.fillStyle='#020812'; ctx.fillRect(px+t*sx,py-ph,pw-2*t*sx,ph-t*sz);
   ctx.strokeStyle='rgba(236,72,153,.6)'; ctx.lineWidth=1; ctx.strokeRect(px+t*sx,py-ph-0.5,pw-2*t*sx,ph-t*sz+0.5);

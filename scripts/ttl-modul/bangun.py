@@ -19,7 +19,7 @@ import sys
 
 SCR = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SCR))
-from pustaka import koma_katex, nama_berkas_word  # noqa: E402
+from pustaka import animasi_js, koma_katex, nama_berkas_word  # noqa: E402
 REPO = SCR.parent.parent
 N = int(sys.argv[1])
 assert N >= 2, "Modul 1 dibangun oleh bangun-modul-1-dari-sisken.py"
@@ -200,7 +200,7 @@ ganti_re(r"const compHardDefs = \[\n.*?\n    \];", lambda m: hd)
 # ── 6. Animasi materi ──
 i = s.index('<script id="ttl-modul-1-animations">')
 j = s.index("</script>", i) + len("</script>")
-js = (SCR / "animasi" / "dasar.js").read_text(encoding="utf-8") + "\n" + (SCR / "animasi" / f"modul-{N}.js").read_text(encoding="utf-8")
+js = animasi_js(N)
 s = s[:i] + f'<script id="ttl-modul-{N}-animations">\n' + js + "</script>" + s[j:]
 
 # ── 7. Tab Setup Python dan Pembagian Kelompok dibuang (pola Sisken Modul 2–14) ──

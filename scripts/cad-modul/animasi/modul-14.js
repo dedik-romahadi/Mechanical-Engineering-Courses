@@ -29,6 +29,24 @@ function _cad14Gauge(ctx, x, y0, w, h, v, maks, warna, label, batas, lebarLabel)
 // yang diikat tidak terbelah saat teks dipecah di ponsel (tampilannya sama persis dengan spasi biasa).
 function _cad14Ikat(s) { return s.replace(/ /g, '\u00a0'); }
 function _cad14Num(v, d) { return v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+// Benda berbayang (animasi/logam.js): muka depan tegak lurus pandangan, sumbu y (kedalaman) miring ke kanan atas.
+const _C14_AL = [206, 209, 213];
+function _cad14Miring(sk, ox, oy, kx, kz) {
+  const n = Math.hypot(kx, 1, kz), N = w => { const L = Math.hypot(...w); return w.map(v => v / L); }, P = p => [ox + sk * (p[0] + kx * p[1]), oy - sk * (p[2] + kz * p[1])];
+  P.f = [kx / n, -1 / n, kz / n]; P.sk = sk; P.l = N([-0.35, -0.62, 0.8]); P.l2 = N([0.8, -0.3, 0.2]); P.h = N(P.l.map((v, i) => v + P.f[i])); return P;
+}
+function _cad14Tebal(bentuk, y1, m) { return _lgPrisma(bentuk, -y1, 0, m, p => [p[0], -p[2], p[1]]); }
+// Silinder rebah berjari-jari R, lubang q (0 = pejal), panjang D ke arah y.
+function _cad14Cincin(R, q, D, m, muka) {
+  const n = 56, out = [], S = (r, t, y) => [r * Math.cos(t), y, r * Math.sin(t)];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 2 * Math.PI, b = (i + 1) / n * 2 * Math.PI, c = Math.cos((a + b) / 2), s = Math.sin((a + b) / 2);
+    out.push({ p: [S(R, a, 0), S(R, b, 0), S(R, b, D), S(R, a, D)], n: [c, 0, s], m, halus: true });
+    if (q > 0.5) out.push({ p: [S(q, a, 0), S(q, b, 0), S(q, b, D), S(q, a, D)], n: [-c, 0, -s], m: 'gelap', halus: true });
+    out.push({ p: [S(q > 0.5 ? q : 0, a, 0), S(R, a, 0), S(R, b, 0), S(q > 0.5 ? q : 0, b, 0)], n: [0, -1, 0], m: muka || m, halus: true, atas: 1e3 });
+  }
+  return out;
+}
 // Luas permukaan kaleng tertutup bervolume V0 (mm³) sebagai fungsi jari-jari r (mm).
 function _cad14Kaleng(r, V0) { return 2 * Math.PI * r * r + 2 * V0 / r; }
 
@@ -42,14 +60,14 @@ function drawKaleng() {
   const k = _ttlKanvas('cvKaleng', 420); if (!k) return; const { ctx, W, H } = k;
   const sempit = W < _TTL_SEMPIT;
   const Vml = _ttlNilai('sl_kl_V', 500), rM = _ttlNilai('sl_kl_r', 43);
-  _ttlTulis('v_kl_V', Vml.toFixed(0)); _ttlTulis('v_kl_r', rM.toFixed(0));
+  _ttlTulis('v_kl_V', _cad14Num(Vml, 0)); _ttlTulis('v_kl_r', _cad14Num(rM, 0));
   const V0 = Vml * 1000;                                   // mL → mm³
   const rOpt = Math.cbrt(V0 / (2 * Math.PI)), hOpt = 2 * rOpt, aOpt = 6 * Math.PI * rOpt * rOpt;
   const r = _ttlJalan('kaleng') ? rOpt * (1.05 + 0.55 * Math.sin(_klFrame / 60)) : rM;
   const h = V0 / (Math.PI * r * r), A = _cad14Kaleng(r, V0);
   const f10 = _C14_F10;
   const judul = 'Kaleng tertutup ' + _cad14Ikat('V₀ = ' + _cad14Num(V0, 0) + ' mm³') + ' (tetap)';
-  const tAs = 'A* = ' + _cad14Num(aOpt, 0) + ' mm²', tA = 'A = ' + _cad14Num(A, 0) + ' mm² (+' + (100 * (A - aOpt) / aOpt).toFixed(1) + ' %)';
+  const tAs = 'A* = ' + _cad14Num(aOpt, 0) + ' mm²', tA = 'A = ' + _cad14Num(A, 0) + ' mm² (+' + _cad14Num(100 * (A - aOpt) / aOpt, 1) + ' %)';
   // Tata letak. Layar lebar: kaleng kiri, kurva A(r) kanan. Ponsel: judul dan tiga keterangan kurva
   // di atas, kurva selebar kanvas, lalu kaleng di bawahnya.
   let sk, cx, yb, px0, px1, py0, py1, yAtas, xKanan;
@@ -69,18 +87,17 @@ function drawKaleng() {
   // Skala per bingkai dijepit: kaleng tinggi-ramping (r kecil) dan label r tetap di bawah judul/kurva,
   // kaleng pendek-lebar tidak keluar tepi kiri dan label r-nya tidak masuk ke area kurva, dan elips dasar
   // menyisakan ruang bagi dua label h di bawahnya (di ponsel jari-jari gambar paling besar 44 px).
-  ctx.font = f10; const tR = 'r = ' + r.toFixed(1), wR = ctx.measureText(tR).width;
+  ctx.font = f10; const tR = 'r = ' + _cad14Num(r, 1), wR = ctx.measureText(tR).width;
   const skF = Math.max(0.01, Math.min(sk, (cx - 6) / r, (xKanan - wR - 6 - cx) / r, (yb - yAtas) / (h + 0.28 * r), (H - 31.5 - yb) / (0.28 * r), sempit ? 44 / r : Infinity));
   const rr = r * skF, hh = h * skF;
-  ctx.beginPath(); ctx.ellipse(cx, yb - hh, rr, rr * 0.28, 0, 0, Math.PI * 2);
-  ctx.fillStyle = 'rgba(34,211,238,.28)'; ctx.fill(); ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.8; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(cx - rr, yb - hh); ctx.lineTo(cx - rr, yb); ctx.ellipse(cx, yb, rr, rr * 0.28, 0, Math.PI, 0, true); ctx.lineTo(cx + rr, yb - hh);
-  ctx.fillStyle = 'rgba(34,211,238,.12)'; ctx.fill(); ctx.strokeStyle = '#22d3ee'; ctx.stroke();
-  _ttlGaris(ctx, cx, yb - hh, cx + rr, yb - hh, '#f59e0b', 1.2);
+  const tegak = _cad14Miring(1, cx, yb, 0, 0.28);
+  _lgBenda(ctx, tegak, _lgPutar([[0, 0], [rr, 0], [rr, hh], [0, hh]], 360, 'baja', 72));
+  _lgAsli(ctx, () => { ctx.strokeStyle = 'rgba(40,42,46,.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(cx, yb - hh, rr * 0.92, rr * 0.92 * 0.28, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(cx, yb - hh); ctx.lineTo(cx + rr, yb - hh); ctx.stroke(); });
   _cad14Teks(ctx, tR, cx + rr + 6, yb - hh - 4, '#f59e0b', f10);
   const yH = yb + Math.max(22, 0.28 * rr + 9.5);   // label h tepat di bawah elips dasar kaleng yang lebar
-  _cad14Teks(ctx, 'h = ' + h.toFixed(1), cx, yH, '#f59e0b', f10, 'center');
-  _cad14Teks(ctx, 'h/2r = ' + (h / (2 * r)).toFixed(2), cx, yH + 16, h / (2 * r) > 0.96 && h / (2 * r) < 1.04 ? '#00e09e' : 'rgba(148,163,184,.9)', f10, 'center');
+  _cad14Teks(ctx, 'h = ' + _cad14Num(h, 1), cx, yH, '#f59e0b', f10, 'center');
+  _cad14Teks(ctx, 'h/2r = ' + _cad14Num(h / (2 * r), 2), cx, yH + 16, h / (2 * r) > 0.96 && h / (2 * r) < 1.04 ? '#00e09e' : 'rgba(148,163,184,.9)', f10, 'center');
   if (!sempit) _cad14Teks(ctx, judul, 12, 18, 'rgba(226,232,240,.92)');
   // kurva A(r) dengan minimum; rentang r diperlebar hanya bila r slider (jeda) di luar 0,45–1,9·r*,
   // supaya titiknya tetap di atas kurva dan di dalam grafik (rentang animasi 0,5–1,6·r* tidak berubah)
@@ -96,7 +113,7 @@ function drawKaleng() {
   const xr = X(Math.max(rMin, Math.min(rMax, r)));
   ctx.beginPath(); ctx.arc(xr, Y(A), 4.5, 0, Math.PI * 2); ctx.fillStyle = '#f59e0b'; ctx.fill();
   _ttlGaris(ctx, xr, Y(A), xr, py0, '#f59e0b', 1, [3, 3]);
-  const tRo = 'r* = ' + rOpt.toFixed(2);
+  const tRo = 'r* = ' + _cad14Num(rOpt, 2);
   ctx.font = f10; _cad14Teks(ctx, tRo, _cad14Tengah(ctx, tRo, X(rOpt), W, 6), py0 + 16, '#00e09e', f10, 'center');
   if (!sempit) {
     _cad14Teks(ctx, 'A(r) = 2πr² + 2V₀/r', px0 + 10, py1 - 14, 'rgba(148,163,184,.9)', f10);
@@ -104,7 +121,7 @@ function drawKaleng() {
     _cad14Teks(ctx, tAs, px1, py1 - 28, '#00e09e', f10, 'right');
     _cad14Teks(ctx, tA, px1, py1 - 14, '#f59e0b', f10, 'right');
   }
-  _ttlTulis('kalengInfo', 'V₀ = ' + _cad14Num(V0, 0) + ' mm³ → r* = ' + rOpt.toFixed(3) + ' mm, h* = 2r* = ' + hOpt.toFixed(3) + ' mm, A* = ' + aOpt.toFixed(2) + ' mm²; pada r = ' + r.toFixed(2) + ' mm tinggi menjadi ' + h.toFixed(2) + ' mm dan luasnya ' + A.toFixed(2) + ' mm² (' + (100 * (A - aOpt) / aOpt).toFixed(2) + ' % di atas minimum)');
+  _ttlTulis('kalengInfo', 'V₀ = ' + _cad14Num(V0, 0) + ' mm³ → r* = ' + _cad14Num(rOpt, 3) + ' mm, h* = 2r* = ' + _cad14Num(hOpt, 3) + ' mm, A* = ' + _cad14Num(aOpt, 2) + ' mm²; pada r = ' + _cad14Num(r, 2) + ' mm tinggi menjadi ' + _cad14Num(h, 2) + ' mm dan luasnya ' + _cad14Num(A, 2) + ' mm² (' + _cad14Num(100 * (A - aOpt) / aOpt, 2) + ' % di atas minimum)');
   if (_ttlJalan('kaleng')) { _klFrame++; requestAnimationFrame(drawKaleng); }
 }
 
@@ -118,7 +135,7 @@ function drawBalokMassa() {
   const k = _ttlKanvas('cvBalokMassa', 380); if (!k) return; const { ctx, W, H } = k;
   const sempit = W < _TTL_SEMPIT;
   const F = _ttlNilai('sl_bm_F', 3000), L = _ttlNilai('sl_bm_L', 500), dIz = Math.max(0.1, _ttlNilai('sl_bm_d', 1));
-  _ttlTulis('v_bm_F', F.toFixed(0)); _ttlTulis('v_bm_L', L.toFixed(0)); _ttlTulis('v_bm_d', _cad14Num(dIz, 1));
+  _ttlTulis('v_bm_F', _cad14Num(F, 0)); _ttlTulis('v_bm_L', _cad14Num(L, 0)); _ttlTulis('v_bm_d', _cad14Num(dIz, 1));
   const b = 60;
   const tS = Math.sqrt(6 * F * L / (b * _C14_SIZIN)), tD = Math.cbrt(4 * F * L * L * L / (_C14_EST * b * dIz));
   const tReq = Math.max(tS, tD);
@@ -127,23 +144,23 @@ function drawBalokMassa() {
   const layak = sg <= _C14_SIZIN && dl <= dIz;
   const f10 = _C14_F10;
   const judul = 'Pelat kantilever baja ' + _cad14Ikat('b = ' + b + ' mm;') + ' sapuan tebal t terhadap dua kendala';
-  const baris = [['t<sub>σ</sub> = ' + tS.toFixed(2) + '  t<sub>δ</sub> = ' + tD.toFixed(2) + ' mm', 'rgba(148,163,184,.95)', f10],
-                 ['t<sub>req</sub> = maks = ' + tReq.toFixed(3) + ' mm', '#00e09e'],
+  const baris = [['t<sub>σ</sub> = ' + _cad14Num(tS, 2) + '  t<sub>δ</sub> = ' + _cad14Num(tD, 2) + ' mm', 'rgba(148,163,184,.95)', f10],
+                 ['t<sub>req</sub> = maks = ' + _cad14Num(tReq, 3) + ' mm', '#00e09e'],
                  ['kendala aktif: ' + (tD >= tS ? 'defleksi' : 'tegangan'), '#ec4899', f10]];
   // Label t di kanan ujung pelat: sisakan ruang selebar label terlebar selama sapuan (t ≤ 1,42·t_req).
-  ctx.font = f10; const wT = ctx.measureText('t = ' + (tReq * 1.42).toFixed(2) + ' mm').width;
+  ctx.font = f10; const wT = ctx.measureText('t = ' + _cad14Num(tReq * 1.42, 2) + ' mm').width;
   let x0, cy, sk, gx, gy, gh, gd, gw, lebarLabel;
   if (!sempit) {
     x0 = W * 0.09; cy = H * 0.50; gx = W * 0.64; gy = H * 0.80; gh = H * 0.46; gd = 66; gw = 34;
     // di tablet pelat dipendekkan agar label t tidak menimpa batang ukur; desktop tetap W·0,44
-    sk = Math.max(0.03, Math.min((W * 0.44) / L, (gx - x0 - wT - 16) / L, (H * 0.30) / Math.max(tReq * 1.6, 20)));
+    sk = Math.max(0.03, Math.min((W * 0.44) / (L + 21), (gx - x0 - wT - 16) / (L + 21), (H * 0.30) / Math.max(tReq * 1.6, 20)));
     _cad14Teks(ctx, judul, 12, 18, 'rgba(226,232,240,.92)');
     baris.forEach(([s, w, f], i) => _cad14Teks(ctx, s, W * 0.64, H * 0.15 + 18 * i, w, f));
   } else {
     // Ponsel: judul, pelat selebar kanvas, tiga baris angka, lalu tiga batang ukur berjajar.
     let y = _cad14Muat(ctx, judul, 12, 18, W - 24, 'rgba(226,232,240,.92)');
     x0 = 22;
-    sk = Math.max(0.03, Math.min((W - x0 - wT - 20) / L, 34 / Math.max(tReq * 1.6, 20)));
+    sk = Math.max(0.03, Math.min((W - x0 - wT - 20) / (L + 21), 34 / Math.max(tReq * 1.6, 20)));
     cy = y + 66;
     y = cy + 64;
     baris.forEach(([s, w, f]) => { y = _cad14Muat(ctx, s, 12, y, W - 24, w, f) + 4; });
@@ -153,18 +170,19 @@ function drawBalokMassa() {
   const x1 = x0 + L * sk, th = t * sk;
   for (let i = 0; i <= 6; i++) { _ttlGaris(ctx, x0, cy - th / 2 - 10 + i * (th + 20) / 6, x0 - 8, cy - th / 2 - 2 + i * (th + 20) / 6, '#94a3b8', 1); }
   _ttlGaris(ctx, x0, cy - th / 2 - 12, x0, cy + th / 2 + 12, '#94a3b8', 1.6);
-  ctx.fillStyle = layak ? 'rgba(0,224,158,.16)' : 'rgba(239,68,68,.16)'; ctx.strokeStyle = layak ? '#00e09e' : '#ef4444'; ctx.lineWidth = 2;
-  ctx.fillRect(x0, cy - th / 2, x1 - x0, th); ctx.strokeRect(x0, cy - th / 2, x1 - x0, th);
-  _ttlGaris(ctx, x1 - 6, cy - th / 2 - 34, x1 - 6, cy - th / 2 - 6, '#f59e0b', 1.8);
-  ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(x1 - 6, cy - th / 2 - 2); ctx.lineTo(x1 - 11, cy - th / 2 - 11); ctx.lineTo(x1 - 1, cy - th / 2 - 11); ctx.fill();
-  _cad14Teks(ctx, 'F = ' + F.toFixed(0) + ' N', x1 - 2, cy - th / 2 - 40, '#f59e0b', f10, 'right');
-  _cad14Teks(ctx, 'L = ' + L.toFixed(0) + ' mm', (x0 + x1) / 2, cy + th / 2 + 26, 'rgba(148,163,184,.9)', f10, 'center');
-  _cad14Teks(ctx, 't = ' + t.toFixed(2) + ' mm', x1 + 8, cy + 4, layak ? '#00e09e' : '#ef4444', f10);
+  const dx = 0.35 * b * sk, dz = 0.25 * b * sk, xf = x1 - 6 + dx / 2, yf = cy - th / 2 - dz / 2;
+  _lgBenda(ctx, _cad14Miring(sk, x0, cy + th / 2, 0.35, 0.25), _cad14Tebal(_lgKotak(0, 0, L, t), b, 'baja'));
+  ctx.strokeStyle = layak ? '#00e09e' : '#ef4444'; ctx.lineWidth = 2; ctx.strokeRect(x0, cy - th / 2, x1 - x0, th);
+  _ttlGaris(ctx, xf, yf - 34, xf, yf - 6, '#f59e0b', 1.8);
+  ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(xf, yf); ctx.lineTo(xf - 5, yf - 9); ctx.lineTo(xf + 5, yf - 9); ctx.fill();
+  _cad14Teks(ctx, 'F = ' + _cad14Num(F, 0) + ' N', xf + 4, yf - 40, '#f59e0b', f10, 'right');
+  _cad14Teks(ctx, 'L = ' + _cad14Num(L, 0) + ' mm', (x0 + x1) / 2, cy + th / 2 + 26, 'rgba(148,163,184,.9)', f10, 'center');
+  _cad14Teks(ctx, 't = ' + _cad14Num(t, 2) + ' mm', x1 + dx + 8, cy + 4, layak ? '#00e09e' : '#ef4444', f10);
   // dua rasio kendala + massa
   _cad14Gauge(ctx, gx, gy, gw, gh, sg / _C14_SIZIN, 2.4, sg <= _C14_SIZIN ? '#00e09e' : '#ef4444', 'σ/σ<sub>izin</sub>', 1, lebarLabel);
   _cad14Gauge(ctx, gx + gd, gy, gw, gh, dl / dIz, 2.4, dl <= dIz ? '#00e09e' : '#ef4444', 'δ/δ<sub>izin</sub>', 1, lebarLabel);
   _cad14Gauge(ctx, gx + 2 * gd, gy, gw, gh, ms, _C14_RHO_ST * b * L * tReq * 1.6, '#22d3ee', 'massa', undefined, lebarLabel);
-  _ttlTulis('balokMassaInfo', 'F = ' + F.toFixed(0) + ' N, L = ' + L.toFixed(0) + ' mm, δ<sub>izin</sub> = ' + dIz.toFixed(1) + ' mm → t<sub>σ</sub> = ' + tS.toFixed(3) + ' mm dan t<sub>δ</sub> = ' + tD.toFixed(3) + ' mm, sehingga t<sub>req</sub> = ' + tReq.toFixed(3) + ' mm (kendala ' + (tD >= tS ? 'defleksi' : 'tegangan') + ' aktif); pada t = ' + t.toFixed(2) + ' mm: σ = ' + sg.toFixed(1) + ' MPa, δ = ' + dl.toFixed(3) + ' mm, massa = ' + ms.toFixed(3) + ' kg (' + (layak ? 'layak' : 'belum layak') + ')');
+  _ttlTulis('balokMassaInfo', 'F = ' + _cad14Num(F, 0) + ' N, L = ' + _cad14Num(L, 0) + ' mm, δ<sub>izin</sub> = ' + _cad14Num(dIz, 1) + ' mm → t<sub>σ</sub> = ' + _cad14Num(tS, 3) + ' mm dan t<sub>δ</sub> = ' + _cad14Num(tD, 3) + ' mm, sehingga t<sub>req</sub> = ' + _cad14Num(tReq, 3) + ' mm (kendala ' + (tD >= tS ? 'defleksi' : 'tegangan') + ' aktif); pada t = ' + _cad14Num(t, 2) + ' mm: σ = ' + _cad14Num(sg, 1) + ' MPa, δ = ' + _cad14Num(dl, 3) + ' mm, massa = ' + _cad14Num(ms, 3) + ' kg (' + (layak ? 'layak' : 'belum layak') + ')');
   if (_ttlJalan('balokmassa')) { _bmFrame++; requestAnimationFrame(drawBalokMassa); }
 }
 
@@ -178,16 +196,16 @@ function drawTabung() {
   const k = _ttlKanvas('cvTabung', 400); if (!k) return; const { ctx, W, H } = k;
   const sempit = W < _TTL_SEMPIT;
   const ds = _ttlNilai('sl_tb_ds', 50), kM = Math.min(0.9, _ttlNilai('sl_tb_k', 0.75));
-  _ttlTulis('v_tb_ds', ds.toFixed(0)); _ttlTulis('v_tb_k', _cad14Num(kM, 2));
+  _ttlTulis('v_tb_ds', _cad14Num(ds, 0)); _ttlTulis('v_tb_k', _cad14Num(kM, 2));
   const kNow = _ttlJalan('tabung') ? kM * (0.5 + 0.5 * Math.sin(_tbFrame / 55 - Math.PI / 2)) : kM;
   const dO = ds / Math.pow(1 - Math.pow(kNow, 4), 0.25), dI = kNow * dO;
   const aPejal = Math.PI * ds * ds / 4, aTab = Math.PI * (dO * dO - dI * dI) / 4;
   const iP = Math.PI * Math.pow(ds, 4) / 64, iT = Math.PI * (Math.pow(dO, 4) - Math.pow(dI, 4)) / 64;
   const f10 = _C14_F10;
   const judul = 'Kekakuan sama ' + _cad14Ikat('(I tetap):') + ' ' + _cad14Ikat('d<sub>o</sub> = d<sub>s</sub>/(1 − k⁴)<sup>1/4</sup>');
-  const lPejal = 'poros pejal ⌀' + ds.toFixed(0), lTabung = 'tabung ⌀' + dO.toFixed(2) + ' / ⌀' + dI.toFixed(2);
-  const baris = [['k = d<sub>i</sub>/d<sub>o</sub> = ' + kNow.toFixed(3), '#22d3ee'], [_cad14Ikat('I pejal ' + _cad14Num(iP, 0) + ' ≈') + ' ' + _cad14Ikat('I tabung ' + _cad14Num(iT, 0)), 'rgba(148,163,184,.9)', f10],
-                 ['volume ' + (100 * aTab / aPejal).toFixed(1) + ' % → hemat ' + (100 * (1 - aTab / aPejal)).toFixed(1) + ' %', '#00e09e']];
+  const lPejal = 'poros pejal ⌀' + _cad14Num(ds, 0), lTabung = 'tabung ⌀' + _cad14Num(dO, 2) + ' / ⌀' + _cad14Num(dI, 2);
+  const baris = [['k = d<sub>i</sub>/d<sub>o</sub> = ' + _cad14Num(kNow, 3), '#22d3ee'], [_cad14Ikat('I pejal ' + _cad14Num(iP, 0) + ' ≈') + ' ' + _cad14Ikat('I tabung ' + _cad14Num(iT, 0)), 'rgba(148,163,184,.9)', f10],
+                 ['volume ' + _cad14Num(100 * aTab / aPejal, 1) + ' % → hemat ' + _cad14Num(100 * (1 - aTab / aPejal), 1) + ' %', '#00e09e']];
   let sk, cy, cx1, cx2, yL1, yL2, gx, gy, gh, gd, y;
   if (!sempit) {
     sk = Math.max(0.05, Math.min((W * 0.17) / (ds * 1.35), (H - 96) / (ds * 1.35)));
@@ -206,20 +224,20 @@ function drawTabung() {
     const dMaks = ds / Math.pow(1 - Math.pow(0.9, 4), 0.25);
     sk = Math.max(0.05, Math.min((W * 0.40) / dMaks, 110 / dMaks));
     const R = dMaks / 2 * sk;
-    cx1 = W * 0.27; cx2 = W * 0.72; cy = y + 4 + R;
+    cx1 = W * 0.25; cx2 = W * 0.70; cy = y + 4 + R + 0.125 * ds * sk;
     yL1 = cy + R + 16; yL2 = yL1 + 14;
     y = yL2 + 22;
     baris.forEach(([s, w, f]) => { y = _cad14Muat(ctx, s, 12, y, W - 24, w, f, 'left', { lh: 12 }) + 6; });
     gd = W * 0.34; gx = W / 3 - 18; gy = H - 22; gh = gy - (y - 8);
   }
-  ctx.beginPath(); ctx.arc(cx1, cy, ds / 2 * sk, 0, Math.PI * 2); ctx.fillStyle = 'rgba(148,163,184,.30)'; ctx.fill(); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.beginPath(); ctx.arc(cx2, cy, dO / 2 * sk, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,224,158,.28)'; ctx.fill(); ctx.strokeStyle = '#00e09e'; ctx.lineWidth = 2; ctx.stroke();
-  if (dI > 0.5) { ctx.beginPath(); ctx.arc(cx2, cy, dI / 2 * sk, 0, Math.PI * 2); ctx.fillStyle = '#020812'; ctx.fill(); ctx.strokeStyle = '#00e09e'; ctx.lineWidth = 1.6; ctx.stroke(); }
+  _lgBenda(ctx, _cad14Miring(sk, cx1, cy, 0.35, 0.25), _cad14Cincin(ds / 2, 0, ds / 2, 'baja'));
+  if (dI > 1) _lgAsli(ctx, () => { ctx.beginPath(); ctx.arc(cx2, cy, dI / 2 * sk + 0.5, 0, Math.PI * 2); ctx.fillStyle = '#070707'; ctx.fill(); });
+  _lgBenda(ctx, _cad14Miring(sk, cx2, cy, 0.35, 0.25), _cad14Cincin(dO / 2, dI / 2, ds / 2, 'baja', 'kuning'));
   ctx.font = f10; _cad14Teks(ctx, lPejal, sempit ? _cad14Tengah(ctx, lPejal, cx1, W, 6) : cx1, yL1, '#94a3b8', f10, 'center');
   ctx.font = f10; _cad14Teks(ctx, lTabung, sempit ? _cad14Tengah(ctx, lTabung, cx2, W, 6) : cx2, yL2, '#00e09e', f10, 'center');
   _cad14Gauge(ctx, gx, gy, 36, gh, aPejal, aPejal * 1.1, '#94a3b8', 'A pejal');
   _cad14Gauge(ctx, gx + gd, gy, 36, gh, aTab, aPejal * 1.1, '#00e09e', 'A tabung');
-  _ttlTulis('tabungInfo', 'Poros pejal ⌀' + ds.toFixed(0) + ' mm diganti tabung dengan k = ' + kNow.toFixed(3) + ': d<sub>o</sub> = ' + dO.toFixed(3) + ' mm, d<sub>i</sub> = ' + dI.toFixed(3) + ' mm; momen inersia tetap ' + iT.toFixed(0) + ' mm⁴ sementara luas penampang turun dari ' + aPejal.toFixed(0) + ' ke ' + aTab.toFixed(0) + ' mm² (hemat bahan ' + (100 * (1 - aTab / aPejal)).toFixed(1) + ' %)');
+  _ttlTulis('tabungInfo', 'Poros pejal ⌀' + _cad14Num(ds, 0) + ' mm diganti tabung dengan k = ' + _cad14Num(kNow, 3) + ': d<sub>o</sub> = ' + _cad14Num(dO, 3) + ' mm, d<sub>i</sub> = ' + _cad14Num(dI, 3) + ' mm; momen inersia tetap ' + _cad14Num(iT, 0) + ' mm⁴ sementara luas penampang turun dari ' + _cad14Num(aPejal, 0) + ' ke ' + _cad14Num(aTab, 0) + ' mm² (hemat bahan ' + _cad14Num(100 * (1 - aTab / aPejal), 1) + ' %)');
   if (_ttlJalan('tabung')) { _tbFrame++; requestAnimationFrame(drawTabung); }
 }
 
@@ -233,7 +251,7 @@ function drawJejak() {
   const k = _ttlKanvas('cvJejak', 400); if (!k) return; const { ctx, W, H } = k;
   const sempit = W < _TTL_SEMPIT;
   const FM = _ttlNilai('sl_jj_F', 4000), L = _ttlNilai('sl_jj_L', 700), b = _ttlNilai('sl_jj_b', 100);
-  _ttlTulis('v_jj_F', FM.toFixed(0)); _ttlTulis('v_jj_L', L.toFixed(0)); _ttlTulis('v_jj_b', b.toFixed(0));
+  _ttlTulis('v_jj_F', _cad14Num(FM, 0)); _ttlTulis('v_jj_L', _cad14Num(L, 0)); _ttlTulis('v_jj_b', _cad14Num(b, 0));
   const F = _ttlJalan('jejak') ? FM * (0.55 + 0.45 * Math.sin(_jjFrame / 60)) : FM;
   const dIz = 1.5;
   const hS = Math.cbrt(4 * F * L * L * L / (_C14_EST * b * dIz)), hA = Math.cbrt(4 * F * L * L * L / (_C14_EAL * b * dIz));
@@ -241,10 +259,10 @@ function drawJejak() {
   const cS = _C14_FST * mS, cA = _C14_FAL * mA;
   const f10 = _C14_F10;
   const judul = 'Kekakuan sama: ' + ['h ∝ E<sup>−1/3</sup> ·', 'massa ∝ ρ·h ·', 'CO₂ = f·massa'].map(_cad14Ikat).join(' ');
-  const tParam = ['F = ' + F.toFixed(0) + ' N ·', 'L = ' + L.toFixed(0) + ' ·', 'b = ' + b.toFixed(0) + ' ·', 'δ<sub>izin</sub> 1,5 mm'].map(_cad14Ikat).join(' ');
-  const tHS = 'baja h = ' + hS.toFixed(1), tHA = 'alu h = ' + hA.toFixed(1);
-  const baris = [['massa (kg): ' + mS.toFixed(2) + ' vs ' + mA.toFixed(2), '#22d3ee'], ['CO₂ (kg): ' + cS.toFixed(1) + ' vs ' + cA.toFixed(1), '#ef4444'],
-                 [['aluminium', (mA / mS).toFixed(2) + '× massa,', 'tetapi', (cA / cS).toFixed(2) + '× jejak'].map(_cad14Ikat).join(' '), 'rgba(148,163,184,.9)']];
+  const tParam = ['F = ' + _cad14Num(F, 0) + ' N ·', 'L = ' + _cad14Num(L, 0) + ' ·', 'b = ' + _cad14Num(b, 0) + ' ·', 'δ<sub>izin</sub> 1,5 mm'].map(_cad14Ikat).join(' ');
+  const tHS = 'baja h = ' + _cad14Num(hS, 1), tHA = 'alu h = ' + _cad14Num(hA, 1);
+  const baris = [['massa (kg): ' + _cad14Num(mS, 2) + ' vs ' + _cad14Num(mA, 2), '#22d3ee'], ['CO₂ (kg): ' + _cad14Num(cS, 1) + ' vs ' + _cad14Num(cA, 1), '#ef4444'],
+                 [['aluminium', _cad14Num(mA / mS, 2) + '× massa,', 'tetapi', _cad14Num(cA / cS, 2) + '× jejak'].map(_cad14Ikat).join(' '), 'rgba(148,163,184,.9)']];
   const mMax = Math.max(mS, mA) * 1.15, cMax = Math.max(cS, cA) * 1.15;
   const batang = [[mS, mMax, '#94a3b8', 'm baja'], [mA, mMax, '#22d3ee', 'm alu'], [cS, cMax, '#00e09e', 'CO₂ baja'], [cA, cMax, '#ef4444', 'CO₂ alu']];
   if (!sempit) {
@@ -252,10 +270,8 @@ function drawJejak() {
     const sk = Math.max(0.04, Math.min((W * 0.12) / b, (H * 0.42) / Math.max(hA, 10)));
     const yb = H * 0.74, x1 = W * 0.08, x2 = W * 0.26;
     _ttlGaris(ctx, x1 - 10, yb, x2 + b * sk + 10, yb, 'rgba(148,163,184,.6)', 1.2);
-    ctx.fillStyle = 'rgba(148,163,184,.24)'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
-    ctx.fillRect(x1, yb - hS * sk, b * sk, hS * sk); ctx.strokeRect(x1, yb - hS * sk, b * sk, hS * sk);
-    ctx.fillStyle = 'rgba(34,211,238,.20)'; ctx.strokeStyle = '#22d3ee';
-    ctx.fillRect(x2, yb - hA * sk, b * sk, hA * sk); ctx.strokeRect(x2, yb - hA * sk, b * sk, hA * sk);
+    _lgBenda(ctx, _cad14Miring(sk, x1, yb, 0.35, 0.25), _cad14Tebal(_lgKotak(0, 0, b, hS), 40, 'baja'));
+    _lgBenda(ctx, _cad14Miring(sk, x2, yb, 0.35, 0.25), _cad14Tebal(_lgKotak(0, 0, b, hA), 40, _C14_AL));
     _cad14Teks(ctx, tHS, x1 + b * sk / 2, yb + 18, '#94a3b8', f10, 'center');
     _cad14Teks(ctx, tHA, x2 + b * sk / 2, yb + 34, '#22d3ee', f10, 'center');
     _cad14Teks(ctx, judul, 12, 18, 'rgba(226,232,240,.92)');
@@ -270,12 +286,10 @@ function drawJejak() {
     // lalu keempat batang ukur berjajar di bawah.
     let y = _cad14Muat(ctx, judul, 12, 18, W - 24, 'rgba(226,232,240,.92)');
     const hPx = 70, sk = Math.max(0.04, Math.min((W * 0.30) / b, hPx / Math.max(hA, 10)));
-    const yb = y + 6 + hPx, x1 = W * 0.12, x2 = W * 0.56, wb = b * sk;
+    const yb = y + 8 + hPx + 10 * sk, x1 = W * 0.10, x2 = W * 0.54, wb = b * sk;
     _ttlGaris(ctx, x1 - 10, yb, x2 + wb + 10, yb, 'rgba(148,163,184,.6)', 1.2);
-    ctx.fillStyle = 'rgba(148,163,184,.24)'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.8;
-    ctx.fillRect(x1, yb - hS * sk, wb, hS * sk); ctx.strokeRect(x1, yb - hS * sk, wb, hS * sk);
-    ctx.fillStyle = 'rgba(34,211,238,.20)'; ctx.strokeStyle = '#22d3ee';
-    ctx.fillRect(x2, yb - hA * sk, wb, hA * sk); ctx.strokeRect(x2, yb - hA * sk, wb, hA * sk);
+    _lgBenda(ctx, _cad14Miring(sk, x1, yb, 0.35, 0.25), _cad14Tebal(_lgKotak(0, 0, b, hS), 40, 'baja'));
+    _lgBenda(ctx, _cad14Miring(sk, x2, yb, 0.35, 0.25), _cad14Tebal(_lgKotak(0, 0, b, hA), 40, _C14_AL));
     ctx.font = f10; _cad14Teks(ctx, tHS, _cad14Tengah(ctx, tHS, x1 + wb / 2, W, 6), yb + 16, '#94a3b8', f10, 'center');
     ctx.font = f10; _cad14Teks(ctx, tHA, _cad14Tengah(ctx, tHA, x2 + wb / 2, W, 6), yb + 30, '#22d3ee', f10, 'center');
     y = _cad14Muat(ctx, tParam, 12, yb + 50, W - 24, 'rgba(148,163,184,.85)', f10, 'left', { lh: 12 }) + 8;
@@ -283,7 +297,7 @@ function drawJejak() {
     const gy = H - 22, gh = gy - (y - 8), gd = (W - 16) / 4, gw = Math.min(32, gd - 16);
     batang.forEach(([v, maks, w, lab], i) => _cad14Gauge(ctx, 8 + gd * (i + 0.5) - gw / 2, gy, gw, gh, v, maks, w, lab, undefined, gd - 4));
   }
-  _ttlTulis('jejakInfo', 'F = ' + F.toFixed(0) + ' N, L = ' + L.toFixed(0) + ' mm, b = ' + b.toFixed(0) + ' mm, δ<sub>izin</sub> = 1,5 mm → h baja ' + hS.toFixed(2) + ' mm dan h aluminium ' + hA.toFixed(2) + ' mm; massa ' + mS.toFixed(2) + ' kg vs ' + mA.toFixed(2) + ' kg, tetapi jejak CO₂ bahan ' + cS.toFixed(2) + ' kg vs ' + cA.toFixed(2) + ' kg — baja ' + (cA / cS).toFixed(2) + '× lebih rendah untuk kekakuan yang sama');
+  _ttlTulis('jejakInfo', 'F = ' + _cad14Num(F, 0) + ' N, L = ' + _cad14Num(L, 0) + ' mm, b = ' + _cad14Num(b, 0) + ' mm, δ<sub>izin</sub> = 1,5 mm → h baja ' + _cad14Num(hS, 2) + ' mm dan h aluminium ' + _cad14Num(hA, 2) + ' mm; massa ' + _cad14Num(mS, 2) + ' kg vs ' + _cad14Num(mA, 2) + ' kg, tetapi jejak CO₂ bahan ' + _cad14Num(cS, 2) + ' kg vs ' + _cad14Num(cA, 2) + ' kg — baja ' + _cad14Num(cA / cS, 2) + '× lebih rendah untuk kekakuan yang sama');
   if (_ttlJalan('jejak')) { _jjFrame++; requestAnimationFrame(drawJejak); }
 }
 

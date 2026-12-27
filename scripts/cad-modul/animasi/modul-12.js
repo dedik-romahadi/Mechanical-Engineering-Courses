@@ -167,12 +167,14 @@ function drawTabrak(){
   const tb=sempit?_cad12Muat(ctx,judul,12,16,W-24,_C12T,_F12_10,'left',13):_cad12Muat(ctx,judul,12,18,W-16,_C12T,_F12_11,'left',14);
   // layar sempit: balok selebar kanvas (B bergeser sampai δ = −3, b maks 60) dengan pita tetap, angka dan grafik di bawahnya
   let sk, ox, oy, yLab;
-  if(sempit){sk=Math.max(0.05,Math.min((W-28)/(a1+a2+3),76/60)); ox=(W-(a1+a2+3)*sk)/2; oy=29+tb+14; yLab=oy+b*sk+16;}
-  else{sk=Math.max(0.05,Math.min((W*0.50)/(a1+a2+14),(H*0.44)/(b+10))); ox=W*0.05; oy=H*0.30; yLab=oy+b*sk+16;}
+  if(sempit){sk=Math.max(0.05,Math.min((W-28)/(a1+a2+3),76/60)); ox=(W-(a1+a2+3)*sk)/2; oy=29+tb+14; yLab=oy+(b+h*0.12)*sk+16;}
+  else{sk=Math.max(0.05,Math.min((W*0.50)/(a1+a2+14),(H*0.44)/(b+10))); ox=W*0.05; oy=H*0.30; yLab=oy+(b+h*0.12)*sk+16;}
   const X=v=>ox+v*sk, Y=v=>oy+v*sk;
-  _cad12Kotak(ctx,X(0),Y(0),a1*sk,b*sk,'rgba(34,211,238,.12)',_C12C,1.6);
-  _cad12Kotak(ctx,X(a1-d),Y(0),a2*sk,b*sk,'rgba(245,158,11,.12)',_C12A,1.6);
-  if(d>0) _cad12Kotak(ctx,X(a1-d),Y(0),d*sk,b*sk,'rgba(239,68,68,.45)',_C12R,1.4);
+  // balok padat dilihat hampir tegak lurus dari atas; muka depannya setebal h terlihat tipis di bawah
+  const di=Math.max(0,d), P=_lgProyeksi(0,83,sk,ox,oy+sk*(b*Math.sin(83*Math.PI/180)+h*Math.cos(83*Math.PI/180)));
+  _lgBayang(ctx,P,[[0,0,0],[a1-d+a2,0,0],[a1-d+a2,b,0],[0,b,0]],0.6);
+  _lgBenda(ctx,P,[..._lgPrisma(_lgKotak(0,0,a1-di,b),0,h,'baja'),..._lgPrisma(_lgKotak(a1-d+di,0,a2-di,b),0,h,'kuning'),...(di?_lgPrisma(_lgKotak(a1-di,0,di,b),0,h,'merah'):[])]);
+  [[0,a1],[a1-d,a2]].forEach(([x,p])=>_cad12RuasJalur([[X(x),Y(0)],[X(x+p),Y(0)],[X(x+p),yLab-12],[X(x),yLab-12]],1,true));
   const eL=sempit?_cad12Muat(ctx,['tampak atas (XY)',' — penampang bersama b × h'],W/2,yLab,W-24,_C12M,_F12_10,'center',12)
     :_cad12Muat(ctx,['tampak atas (XY)',' — penampang bersama b × h'],X(0),yLab,W*0.55-X(0)-8,_C12M,_F12_10,'left',12);
   // kolom kanan (layar sempit: di bawah balok)
@@ -228,8 +230,11 @@ function drawDinding(){
   else{sk=Math.max(0.05,Math.min((W*0.46)/(a+16),(H*0.46)/(h+16))); ox=W*0.06; oy=H*0.30+h*sk;}
   const X=v=>ox+v*sk, Y=v=>oy-v*sk;
   // penampang XZ: badan penuh lalu rongga Pocket
-  _cad12Kotak(ctx,X(0),Y(h),a*sk,h*sk,tipis?'rgba(239,68,68,.16)':'rgba(34,211,238,.16)',tipis?_C12R:_C12C,1.8);
-  _cad12Kotak(ctx,X(w),Y(h),ai*sk,p*sk,'#0a101f','rgba(168,85,247,.85)',1.4);
+  // dinding belakang rongga (gelap), lalu bidang potong: dua dinding dan dasar; yang terlalu tipis menjadi merah
+  const D=_lgProyeksi(0,0,1,0,0), bid=(x0,x1,z0,z1,m)=>_lgAsli(ctx,()=>_lgMuka(ctx,D,{p:[[X(x0),0,-Y(z0)],[X(x1),0,-Y(z0)],[X(x1),0,-Y(z1)],[X(x0),0,-Y(z1)]],n:[0,-1,0],m}));
+  const bj=[255,262,274], mr=[330,84,66];
+  bid(w,a-w,dasar,h,[64,69,76]); bid(0,a,0,dasar,dasarTipis?mr:bj); bid(0,w,dasar,h,tipis?mr:bj); bid(a-w,a,dasar,h,tipis?mr:bj);
+  _cad12RuasJalur([[X(0),Y(h)],[X(w),Y(h)],[X(w),Y(dasar)],[X(a-w),Y(dasar)],[X(a-w),Y(h)],[X(a),Y(h)],[X(a),Y(0)],[X(0),Y(0)]],1.2,true);
   // penanda tebal dinding dan dasar
   _cad12Panah(ctx,X(0),Y(h)-10,X(w),Y(h)-10,warna); _cad12Panah(ctx,X(w),Y(h)-10,X(0),Y(h)-10,warna);
   _cad12Panah(ctx,X(a)+12,Y(dasar),X(a)+12,Y(0),dasarTipis?_C12R:_C12M);
@@ -282,13 +287,11 @@ function drawLengan(){
   const X=v=>ox+v*sk, Y=v=>oy-v*sk;
   _cad12Lingkar(ctx,X(0),Y(0),rs*sk,null,'rgba(236,72,153,.55)',1,[5,4]);
   // dinding
-  _cad12Kotak(ctx,X(Wd),yDa,10,yDb-yDa,'rgba(148,163,184,.20)','rgba(148,163,184,.65)',1.2);
-  for(let yy=yDa+H*0.02;yy<yDb-H*0.02;yy+=14) _cad12G(ctx,X(Wd)+10,yy,X(Wd)+18,yy-6,'rgba(148,163,184,.4)',0.8);
+  const A=_lgProyeksi(0,90,sk,ox,oy), dz=[[Wd,(oy-yDb)/sk],[Wd+12/sk,(oy-yDb)/sk],[Wd+12/sk,(oy-yDa)/sk],[Wd,(oy-yDa)/sk]];
+  _lgBenda(ctx,A,_lgPrisma(dz,0,8,'gelap')); _cad12RuasJalur(dz.map(([x,y])=>[X(x),Y(y)]),1.2,true);
   // lengan
-  ctx.beginPath(); sudut.forEach(([x,y],i)=>{i?ctx.lineTo(X(x),Y(y)):ctx.moveTo(X(x),Y(y));}); ctx.closePath(); _cad12RuasJalur(sudut.map(([x,y])=>[X(x),Y(y)]),1.8,true);
-  ctx.fillStyle=cSaat>0?'rgba(34,211,238,.20)':'rgba(239,68,68,.35)'; ctx.fill();
-  ctx.strokeStyle=cSaat>0?_C12C:_C12R; ctx.lineWidth=1.8; ctx.stroke();
-  _cad12Lingkar(ctx,X(0),Y(0),4,'#e2e8f0',null);
+  _lgBayang(ctx,A,sudut.map(q=>[q[0],q[1],0]),0.6); _lgBenda(ctx,A,_lgPrisma(sudut,0,8,cSaat>0?'kuning':'merah')); _cad12RuasJalur(sudut.map(([x,y])=>[X(x),Y(y)]),1.8,true);
+  _lgBenda(ctx,A,_lgPrisma(_lgLingkar(0,0,5/sk,28),0,14,'gelap')); _cad12RuasBusur(X(0),Y(0),5,0,2*Math.PI,2); _cad12Lingkar(ctx,X(0),Y(0),2,'#e2e8f0',null);
   // jarak sesaat
   const warna=cSaat>0?(Math.abs(cSaat-cMin)<0.5?_C12G:_C12A):_C12R;
   _cad12Panah(ctx,X(xMaks),Y(0)-24,X(Wd),Y(0)-24,warna);

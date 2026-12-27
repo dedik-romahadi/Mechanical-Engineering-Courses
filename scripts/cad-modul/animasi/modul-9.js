@@ -26,9 +26,36 @@ function _cad9LegendaDatar(ctx,x,y,w,teksMin,teksMaks){
   ctx.fillStyle='rgba(226,232,240,.9)'; ctx.font="10px "+_C9F;
   ctx.textAlign='left'; ctx.fillText(teksMin,x,y+24); ctx.textAlign='right'; ctx.fillText(teksMaks,x+w,y+24); ctx.textAlign='left';
 }
+// Benda digambar seperti foto Gambar 2: muka depan ditambah muka atas setebal _C9D px, dilihat dari depan atas.
+// Warna benda dan kontur tidak dipetakan tema (_lgAsli).
+const _C9D=9;
+function _cad9Gelap(v,k){return 'rgb('+_cad9Warna(v).match(/\d+/g).map(c=>Math.round(c*k)).join(',')+')';}
 function _cad9Dinding(ctx,x,y0,y1){
-  ctx.strokeStyle='rgba(148,163,184,.8)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x,y0); ctx.lineTo(x,y1); ctx.stroke();
-  ctx.lineWidth=1; for(let y=y0;y<y1;y+=8){ctx.beginPath(); ctx.moveTo(x,y+8); ctx.lineTo(x-8,y); ctx.stroke();}
+  _lgAsli(ctx,()=>{
+    const g=ctx.createLinearGradient(x-12,0,x,0); g.addColorStop(0,'#8b9096'); g.addColorStop(.5,'#74797f'); g.addColorStop(1,'#5d6268');
+    ctx.fillStyle='#4b4f55'; ctx.fillRect(x-12,y0-_C9D,12,_C9D); ctx.fillStyle=g; ctx.fillRect(x-12,y0,12,y1-y0);
+    ctx.strokeStyle='rgba(225,228,232,.55)'; ctx.lineWidth=.8; ctx.beginPath(); ctx.moveTo(x-12,y0); ctx.lineTo(x,y0); ctx.stroke();
+  });
+}
+// Kolom baja sepanjang sumbu tegak: x(u) = garis sumbu, u 0 (bawah) … 1 (atas); nilai(u) 0…1 → kontur simpangan, null = baja.
+function _cad9Batang(ctx,x,yB,yT,tebal,nilai){
+  _lgAsli(ctx,()=>{
+    const n=40, y=u=>yB-(yB-yT)*u, a=tebal/2;
+    for(let i=0;i<n;i++){const u=i/n, v=(i+1)/n, xu=x(u), xv=x(v), g=ctx.createLinearGradient(xu-a,0,xu+a,0);
+      [[0,.55],[.3,1],[.55,.9],[1,.5]].forEach(([p,k])=>g.addColorStop(p,nilai?_cad9Gelap(nilai((u+v)/2),k):'rgb('+[206,211,218].map(c=>Math.round(c*k)).join(',')+')'));
+      ctx.fillStyle=g; ctx.beginPath(); ctx.moveTo(xu-a,y(u)+.4); ctx.lineTo(xu+a,y(u)+.4); ctx.lineTo(xv+a,y(v)-.4); ctx.lineTo(xv-a,y(v)-.4); ctx.closePath(); ctx.fill();}
+  });
+}
+function _cad9Pelat(ctx,x,y,w,h){   // pelat atau alas baja
+  _lgAsli(ctx,()=>{const g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,'#a4a9b0'); g.addColorStop(1,'#565b62'); ctx.fillStyle=g; ctx.fillRect(x-w/2,y,w,h);});
+}
+function _cad9Pena(ctx,x,y,r){
+  _lgAsli(ctx,()=>{const g=ctx.createRadialGradient(x-r*.35,y-r*.35,.5,x,y,r); g.addColorStop(0,'#eef0f3'); g.addColorStop(1,'#6d727a'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill();});
+}
+// von Mises Kirsch pelat lebar (tarikan mendatar), dibagi nilainya di tepi lubang.
+function _cad9Kirsch(x,y,r){
+  const q=x*x+y*y||1, k=Math.min(1,r*r/q), c=(x*x-y*y)/q, s=2*x*y/q;
+  const a=.5*(1-k)+.5*(1-4*k+3*k*k)*c, t=.5*(1+k)-.5*(1+3*k*k)*c, u=-.5*(1+2*k-3*k*k)*s; return Math.sqrt(a*a-a*t+t*t+3*u*u)/3;
 }
 function _cad9Panah(ctx,x1,y1,x2,y2,warna,lebar){
   const a=Math.atan2(y2-y1,x2-x1), bx=x2-9*Math.cos(a), by=y2-9*Math.sin(a);
@@ -67,18 +94,20 @@ function drawKonturVM(){
   const x0=sempit?24:W*0.08, bw=sempit?W-x0-18:W*0.52, yc=sempit?yJ+70:H*0.42;
   const sk=Math.min(bw/L,(sempit?44:H*0.45)/h), bl=L*sk, bh=Math.max(h*sk,sempit?12:16), y0=yc-bh/2;
   const nx=48, nz=12;
-  for(let i=0;i<nx;i++) for(let j=0;j<nz;j++){
-    const xm=(i+0.5)/nx, ym=Math.abs((j+0.5)/nz-0.5)*2, v=lam*(1-xm)*ym;
-    ctx.fillStyle=_cad9Warna(v); ctx.fillRect(x0+bl*i/nx,y0+bh*j/nz,bl/nx+0.5,bh/nz+0.5);
-  }
-  ctx.strokeStyle='rgba(226,232,240,.8)'; ctx.lineWidth=1.2; ctx.strokeRect(x0,y0,bl,bh);
+  _lgAsli(ctx,()=>{
+    for(let i=0;i<nx;i++){
+      const xm=(i+0.5)/nx; ctx.fillStyle=_cad9Gelap(lam*(1-xm),.72); ctx.fillRect(x0+bl*i/nx,y0-_C9D,bl/nx+0.5,_C9D);
+      for(let j=0;j<nz;j++){ctx.fillStyle=_cad9Warna(lam*(1-xm)*Math.abs((j+0.5)/nz-0.5)*2); ctx.fillRect(x0+bl*i/nx,y0+bh*j/nz,bl/nx+0.5,bh/nz+0.5);}
+    }
+    ctx.strokeStyle='rgba(236,238,242,.55)'; ctx.lineWidth=.8; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x0+bl,y0); ctx.stroke();
+  });
   _cad9Dinding(ctx,x0,y0-10,y0+bh+10);
   ctx.setLineDash([6,3]); ctx.strokeStyle='rgba(226,232,240,.6)'; ctx.lineWidth=.8; ctx.beginPath(); ctx.moveTo(x0,y0+bh/2); ctx.lineTo(x0+bl,y0+bh/2); ctx.stroke(); ctx.setLineDash([]);
   // beban dan lendutan (visual); panjang panah dibatasi agar pangkalnya tidak menembus judul
   const pj=Math.max(6,Math.min(sempit?12+28*lam:16+40*lam,y0-4-(sempit?yJ-6:28)));
-  _cad9Panah(ctx,x0+bl,y0-pj-4,x0+bl,y0-3,'#ef4444',2.2);
+  _cad9Panah(ctx,x0+bl-4,y0-pj-6,x0+bl-4,y0-5,'#ef4444',2.2);
   // Label F di kiri panah dan label δ di bawah ujung balok: di kanan balok keduanya tertimpa legenda.
-  ctx.fillStyle='#ef4444'; ctx.font="bold 11px "+_C9F; ctx.textAlign='right'; ctx.fillText('F = '+(lam*F).toFixed(0)+' N',x0+bl-8,Math.min(y0-pj/2+4,y0-4));
+  ctx.fillStyle='#ef4444'; ctx.font="bold 11px "+_C9F; ctx.textAlign='right'; ctx.fillText('F = '+(lam*F).toFixed(0)+' N',x0+bl-12,Math.min(y0-pj/2,y0-_C9D-5));
   ctx.strokeStyle='rgba(0,224,158,.8)'; ctx.lineWidth=1.6; ctx.setLineDash([3,3]); ctx.beginPath();
   const dv=Math.min(sempit?24:40,delta*lam*sk*12); for(let i=0;i<=30;i++){const u=i/30; const y=y0+bh/2+dv*u*u*(3-u)/2; i?ctx.lineTo(x0+bl*u,y):ctx.moveTo(x0,y);} ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle='rgba(0,224,158,.9)'; ctx.font=f10; ctx.fillText('δ (diperbesar)',x0+bl,Math.max(y0+bh,y0+bh/2+dv)+13); ctx.textAlign='left';
@@ -172,10 +201,14 @@ function drawKtLubang(){
   const pa=sempit?22:Math.min(30,W*0.07-16);
   const sk=sempit?Math.min((W-2*(pa+23))/(2.4*Wp),64/Wp):Math.min((W*0.42)/(2.4*Wp),(H*0.5)/Wp);
   const pl=2.4*Wp*sk, ph=Wp*sk, px=sempit?(W-pl)/2:W*0.07, py=sempit?yJ+26:H*0.50-ph/2, cx=px+pl/2, cy=py+ph/2, rr=d/2*sk;
-  ctx.fillStyle='rgba(34,211,238,.12)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=1.6; ctx.fillRect(px,py,pl,ph); ctx.strokeRect(px,py,pl,ph);
-  ctx.fillStyle='#050b16'; ctx.strokeStyle='#a855f7'; ctx.beginPath(); ctx.arc(cx,cy,rr,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  _lgAsli(ctx,()=>{
+    const s=Math.max(2,pl/90), nx=Math.ceil(pl/s), ny=Math.ceil(ph/s);
+    for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){const x=i*pl/nx, y=j*ph/ny; ctx.fillStyle=_cad9Warna(_cad9Kirsch(px+x+s/2-cx,py+y+s/2-cy,rr)); ctx.fillRect(px+x,py+y,Math.min(pl/nx+1,pl-x),Math.min(ph/ny+1,ph-y));}
+    ctx.strokeStyle='rgba(236,238,242,.6)'; ctx.lineWidth=1; ctx.strokeRect(px,py,pl,ph);
+    ctx.fillStyle='#0b0f16'; ctx.beginPath(); ctx.arc(cx,cy,rr,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='rgba(236,238,242,.75)'; ctx.stroke();
+  });
   // distribusi Kirsch pada ligamen (skala relatif terhadap Kt)
-  ctx.fillStyle='rgba(239,68,68,.35)'; ctx.strokeStyle='#ef4444'; ctx.lineWidth=1.2;
+  ctx.fillStyle='rgba(110,14,14,.6)'; ctx.strokeStyle='#ff5a50'; ctx.lineWidth=1.6;
   [-1,1].forEach(sg=>{ctx.beginPath(); ctx.moveTo(cx,cy+sg*rr); for(let i=0;i<=20;i++){const rho=rr+(ph/2-rr)*i/20; const s=rho>0?(1+0.5*Math.pow(rr/rho,2)+1.5*Math.pow(rr/rho,4))/3:1; ctx.lineTo(cx+Math.min(0.35*pl,ph*0.45)*s*Kt/3,cy+sg*rho);} ctx.lineTo(cx,cy+sg*ph/2); ctx.closePath(); ctx.fill(); ctx.stroke();});
   _cad9Panah(ctx,px,cy,px-pa,cy,'#f59e0b',2); _cad9Panah(ctx,px+pl,cy,px+pl+pa,cy,'#f59e0b',2);
   ctx.fillStyle='#f59e0b'; ctx.font="bold 11px "+_C9F; ctx.textAlign='right'; ctx.fillText('F',px-pa-4,cy+4); ctx.textAlign='left'; ctx.fillText('F',px+pl+pa+4,cy+4);
@@ -218,21 +251,21 @@ function drawTekuk(){
   const yJ=sempit?46:32;
   // Puncak kolom diturunkan sehingga panah beban (panjangnya sebanding P) selalu di bawah judul.
   const cx=W*0.26, yTop=sempit?yJ+54:H*0.30, yBot=sempit?yTop+100:H*0.86, sk=(yBot-yTop), tebal=Math.max(4,h*sk/L*2);
-  // tumpuan sendi
-  ctx.fillStyle='rgba(148,163,184,.8)'; [yTop,yBot].forEach(y=>{ctx.beginPath(); ctx.arc(cx,y,4,0,Math.PI*2); ctx.fill();});
-  ctx.strokeStyle='rgba(148,163,184,.6)'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx-40,yBot+6); ctx.lineTo(cx+40,yBot+6); ctx.stroke();
+  // tumpuan sendi: alas dan pelat beban
+  _cad9Pelat(ctx,cx,yBot+5,72,6); _cad9Pelat(ctx,cx,yTop-9,30,4);
   // kolom
   ctx.setLineDash([4,4]); ctx.strokeStyle='rgba(148,163,184,.4)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(cx,yTop); ctx.lineTo(cx,yBot); ctx.stroke(); ctx.setLineDash([]);
   const A0=amp*W*0.07, goyang=amp?1+0.05*Math.sin(_c9tkFrame/6):1;
   // Garis dipendekkan setengah tebal di kedua ujung sehingga ujung bulatnya tepat di sendi dan
   // kolom yang gemuk tidak menutupi panah beban, label P, maupun alas.
   const u0=Math.min(0.2,tebal/2/(yBot-yTop));
-  ctx.strokeStyle=rasio<1?'#22d3ee':'#ef4444'; ctx.lineWidth=tebal; ctx.lineCap='round'; ctx.beginPath();
-  for(let i=0;i<=40;i++){const u=u0+(1-2*u0)*i/40; const x=cx+A0*goyang*Math.sin(Math.PI*u), y=yBot-(yBot-yTop)*u; i?ctx.lineTo(x,y):ctx.moveTo(x,y);} ctx.stroke(); ctx.lineCap='butt';
+  const du=(yBot-yTop)*u0;
+  _cad9Batang(ctx,u=>cx+A0*goyang*Math.sin(Math.PI*u),yBot-du,yTop+du,tebal,rasio<1?null:u=>amp*Math.sin(Math.PI*u));
+  [yTop,yBot].forEach(y=>_cad9Pena(ctx,cx,y,5));
   // beban
-  const pjMaks=yTop-6-(sempit?yJ+4:28), pj=14+(pjMaks-14)*Math.min(1,P/30000); _cad9Panah(ctx,cx,yTop-pj-6,cx,yTop-6,'#f59e0b',2.4);
+  const pjMaks=yTop-6-(sempit?yJ+4:28), pj=14+(pjMaks-14)*Math.min(1,P/30000); _cad9Panah(ctx,cx,yTop-pj-9,cx,yTop-9,'#f59e0b',2.4);
   // label P: di kanvas sedang ditaruh di kiri panah karena meter P/P_cr lebih dekat ke kolom
-  ctx.fillStyle='#f59e0b'; ctx.font="bold 11px "+_C9F; ctx.textAlign=sedang?'right':'left'; ctx.fillText('P = '+P.toFixed(0)+' N',sedang?cx-12:cx+12,yTop-pj/2);
+  ctx.fillStyle='#f59e0b'; ctx.font="bold 11px "+_C9F; ctx.textAlign=sedang?'right':'left'; ctx.fillText('P = '+P.toFixed(0)+' N',sedang?cx-19:cx+19,yTop-pj/2-4);
   // Label dimensi di bawah tumpuan: di samping kolom ia tertimpa kolom yang menekuk.
   ctx.fillStyle='rgba(226,232,240,.9)'; ctx.font=f10; ctx.textAlign=sempit?'left':'center';
   _ttlTeks(ctx,'L = '+L+' · '+b+' × '+h.toFixed(1)+' (h sumbu lemah)',sempit?12:cx,yBot+(sempit?22:24),sempit?W-24:2*cx-24,{lh:13});

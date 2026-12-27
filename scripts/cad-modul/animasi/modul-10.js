@@ -29,6 +29,13 @@ function _cad10Gauge(ctx,x,y0,w,h,v,maks,warna,label,batas){
   if(batas){const yb=y0-h*Math.min(1,batas/maks); _ttlGaris(ctx,x-6,yb,x+w+6,yb,'#ef4444',1.2,[4,3]);}
   _cad10Teks(ctx,label,x+w/2,y0+14,'rgba(226,232,240,.85)',"10px "+_C10F,'center');
 }
+// Isian logam datar (penampang dan pandangan depan): jalur() membentuk lintasan, lalu diisi gradien baja atau kuning.
+function _cad10Logam(ctx,y0,y1,jalur,kuning){
+  _lgAsli(ctx,()=>{const g=ctx.createLinearGradient(0,y0,0,Math.max(y0+1,y1)); (kuning?['#ffd23a','#eaa90c','#b97f00']:['#c3c8cf','#9aa0a8','#787d85']).forEach((w,i)=>g.addColorStop(i/2,w));
+    ctx.beginPath(); jalur(); ctx.closePath(); ctx.fillStyle=g; ctx.fill(); ctx.strokeStyle=kuning?'#ffe27a':'#d7dbe0'; ctx.lineWidth=1.4; ctx.stroke();});
+}
+// Garis sumbu di atas logam: alas gelap di bawah garis berwarna.
+function _cad10Sumbu(ctx,x0,y0,x1,y1,warna,lebar,putus){_lgAsli(ctx,()=>_ttlGaris(ctx,x0,y0,x1,y1,'rgba(10,12,16,.75)',lebar+1.6)); _ttlGaris(ctx,x0,y0,x1,y1,warna,lebar,putus);}
 function _cad10Igab(b,t,tr,hr){const A1=b*t,y1=t/2,A2=tr*hr,y2=t+hr/2; const yb=(A1*y1+A2*y2)/(A1+A2); return {I:b*t*t*t/12+A1*(y1-yb)*(y1-yb)+tr*hr*hr*hr/12+A2*(y2-yb)*(y2-yb),yb:yb};}
 function _cad10KtLubang(x){return 3.00-3.13*x+3.66*x*x-1.53*x*x*x;}
 
@@ -54,12 +61,14 @@ function drawFilletKt(){
   const sk=Math.max(0.05,sempit?Math.min((W-46)/(L1+L2+8),96/(tinggi+6)):Math.min((W*0.56)/(L1+L2+8),(H-80)/(tinggi+6)));
   const ox=sempit?24:W*0.05, oy=sempit?yJ+8+Math.max(10*sk+34,(10+rM)*sk+14,D/2*sk):H*0.52, X=x=>ox+x*sk, Y=y=>oy-y*sk;
   // batang bertingkat dengan fillet radius r di kedua sudut dalam bahu
-  ctx.beginPath(); ctx.moveTo(X(0),Y(D/2)); ctx.lineTo(X(L1),Y(D/2)); ctx.lineTo(X(L1),Y(d/2+r));
-  ctx.arc(X(L1+r),Y(d/2+r),r*sk,Math.PI,Math.PI/2,true);
-  ctx.lineTo(X(L1+L2),Y(d/2)); ctx.lineTo(X(L1+L2),Y(-d/2)); ctx.lineTo(X(L1+r),Y(-d/2));
-  ctx.arc(X(L1+r),Y(-d/2-r),r*sk,3*Math.PI/2,Math.PI,true);
-  ctx.lineTo(X(L1),Y(-D/2)); ctx.lineTo(X(0),Y(-D/2)); ctx.closePath();
-  ctx.fillStyle='rgba(34,211,238,.14)'; ctx.fill(); ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2; ctx.stroke();
+  // (bila r > h busur berhenti di tepi bahu, tidak menonjol di atasnya)
+  const aB=r>h?Math.asin((r-h)/r):0;
+  _cad10Logam(ctx,Y(D/2),Y(-D/2),()=>{
+    ctx.moveTo(X(0),Y(D/2)); if(r<=h) ctx.lineTo(X(L1),Y(D/2));
+    ctx.arc(X(L1+r),Y(d/2+r),r*sk,Math.PI-aB,Math.PI/2,true);
+    ctx.lineTo(X(L1+L2),Y(d/2)); ctx.lineTo(X(L1+L2),Y(-d/2));
+    ctx.arc(X(L1+r),Y(-d/2-r),r*sk,3*Math.PI/2,Math.PI+aB,true);
+    if(r<=h) ctx.lineTo(X(L1),Y(-D/2)); ctx.lineTo(X(0),Y(-D/2));});
   // jepit kiri, beban F di ujung kanan
   for(let i=0;i<=6;i++){const yy=Y(D/2)+i*(D*sk/6); _ttlGaris(ctx,X(0),yy,X(0)-8,yy+8,'#94a3b8',1);}
   _ttlGaris(ctx,X(L1+L2-4),Y(d/2)-34,X(L1+L2-4),Y(d/2)-4,'#f59e0b',1.8); ctx.fillStyle='#f59e0b'; ctx.beginPath(); ctx.moveTo(X(L1+L2-4),Y(d/2)-2); ctx.lineTo(X(L1+L2-4)-5,Y(d/2)-11); ctx.lineTo(X(L1+L2-4)+5,Y(d/2)-11); ctx.fill();
@@ -70,7 +79,7 @@ function drawFilletKt(){
   // label r mengikuti fillet, tetapi berhenti 6 px sebelum panah F (r besar di kanvas kecil)
   const sR='r = '+r.toFixed(1); ctx.font="bold 10px "+_C10F;
   _cad10Teks(ctx,sR,Math.min(X(L1+r)+4,X(L1+L2-4)-6-ctx.measureText(sR).width),Y(d/2+r)-6,'#ec4899',"bold 10px "+_C10F);
-  _cad10Teks(ctx,'h = '+h.toFixed(0),X(L1)-6,Y(D/2)+12,'#f59e0b',f10,'right');
+  _cad10Teks(ctx,'h = '+h.toFixed(0),X(L1)-6,Y(D/2)-6,'#f59e0b',f10,'right');
   // rumus (kanan; ponsel: di bawah batang) lalu batang σ_nom dan σ_maks vs σ_izin.
   // Batang ukur dibuat sedikit lebih pendek dari semula agar puncaknya tidak menabrak baris SF.
   const col=sm>_C10_SIZIN?'#ef4444':'#00e09e';
@@ -126,9 +135,9 @@ function drawRusuk(){
   }
   const X=x=>cx+x*sk, Y=y=>y0-y*sk;
   // kiri: penampang T (skala)
-  ctx.fillStyle='rgba(34,211,238,.18)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=1.8; ctx.fillRect(X(-b/2),Y(t),b*sk,t*sk); ctx.strokeRect(X(-b/2),Y(t),b*sk,t*sk);
-  if(hr>0){ctx.fillStyle='rgba(245,158,11,.28)'; ctx.strokeStyle='#f59e0b'; ctx.fillRect(X(-tr/2),Y(t+hr),tr*sk,hr*sk); ctx.strokeRect(X(-tr/2),Y(t+hr),tr*sk,hr*sk);}
-  _ttlGaris(ctx,X(-b/2)-14,Y(g.yb),X(b/2)+14,Y(g.yb),'#ef4444',1.2,[6,3,2,3]);
+  _cad10Logam(ctx,Y(t),Y(0),()=>ctx.rect(X(-b/2),Y(t),b*sk,t*sk));
+  if(hr>0) _cad10Logam(ctx,Y(t+hr),Y(t),()=>ctx.rect(X(-tr/2),Y(t+hr),tr*sk,hr*sk),true);
+  _cad10Sumbu(ctx,X(-b/2)-14,Y(g.yb),X(b/2)+14,Y(g.yb),'#ef4444',1.2,[6,3,2,3]);
   if(duaBaris){_cad10Teks(ctx,'sumbu netral',X(b/2)+16,Y(g.yb)+4,'#ef4444',f10); _cad10Teks(ctx,'ȳ = '+g.yb.toFixed(1),X(b/2)+16,Y(g.yb)+15,'#ef4444',f10);}
   else _cad10Teks(ctx,'sumbu netral ȳ = '+g.yb.toFixed(1),X(b/2)+16,Y(g.yb)+4,'#ef4444',f10);
   _cad10Teks(ctx,'pelat '+b+' × '+t,cx,y0+16,'#22d3ee',f10,'center');
@@ -171,8 +180,8 @@ function drawLubangMassa(){
   // Ponsel: pelat di tengah di bawah judul (ruang kiri-kanan untuk panah F), lalu angka, lalu batang ukur.
   const sk=Math.max(0.05,sempit?Math.min((W-92)/a,84/b):Math.min((W*0.5)/(a+20),(H-90)/(b+20)));
   const ox=sempit?(W-a*sk)/2:Math.max(W*0.06,38), oy=sempit?yJ+10:H*0.24, X=x=>ox+x*sk, Y=y=>oy+y*sk;
-  ctx.fillStyle='rgba(34,211,238,.16)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2; ctx.fillRect(X(0),Y(0),a*sk,b*sk); ctx.strokeRect(X(0),Y(0),a*sk,b*sk);
-  [0.25,0.5,0.75].forEach(f=>{if(d>0.1){ctx.beginPath(); ctx.arc(X(a*f),Y(b/2),d/2*sk,0,Math.PI*2); ctx.fillStyle='#0a101f'; ctx.fill(); ctx.strokeStyle='#a855f7'; ctx.lineWidth=1.8; ctx.stroke();
+  _cad10Logam(ctx,Y(0),Y(b),()=>ctx.rect(X(0),Y(0),a*sk,b*sk));
+  [0.25,0.5,0.75].forEach(f=>{if(d>0.1){ctx.beginPath(); ctx.arc(X(a*f),Y(b/2),d/2*sk,0,Math.PI*2); _lgAsli(ctx,()=>{ctx.fillStyle='#0b0b0c'; ctx.fill(); ctx.strokeStyle='#4d5157'; ctx.lineWidth=1.4; ctx.stroke();});
     const g=ctx.createRadialGradient(X(a*f),Y(b/2),d/2*sk,X(a*f),Y(b/2),d/2*sk+10); g.addColorStop(0,'rgba(239,68,68,'+Math.min(.8,sm/250)+')'); g.addColorStop(1,'rgba(239,68,68,0)'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(X(a*f),Y(b/2),d/2*sk+10,0,Math.PI*2); ctx.fill();}});
   // gaya tarik kiri-kanan
   _ttlGaris(ctx,X(0)-4,Y(b/2),X(0)-30,Y(b/2),'#f59e0b',1.8); _ttlGaris(ctx,X(a)+4,Y(b/2),X(a)+30,Y(b/2),'#f59e0b',1.8);
@@ -218,11 +227,10 @@ function drawIprofil(){
   const cx1=W*(sempit?0.27:sedang?0.15:0.17), cx2=W*(sempit?0.70:sedang?0.40:0.46), cy=sempit?yJ+6+tMaks/2*sk:H*(sedang?0.48:0.52);
   // profil I
   const p=[[-B/2,-Hh/2],[B/2,-Hh/2],[B/2,-Hh/2+tf],[tw/2,-Hh/2+tf],[tw/2,Hh/2-tf],[B/2,Hh/2-tf],[B/2,Hh/2],[-B/2,Hh/2],[-B/2,Hh/2-tf],[-tw/2,Hh/2-tf],[-tw/2,-Hh/2+tf],[-B/2,-Hh/2+tf]];
-  ctx.beginPath(); p.forEach((q,i)=>i?ctx.lineTo(cx1+q[0]*sk,cy+q[1]*sk):ctx.moveTo(cx1+q[0]*sk,cy+q[1]*sk)); ctx.closePath();
-  ctx.fillStyle='rgba(34,211,238,.18)'; ctx.fill(); ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2; ctx.stroke();
+  _cad10Logam(ctx,cy-Hh/2*sk,cy+Hh/2*sk,()=>p.forEach((q,i)=>i?ctx.lineTo(cx1+q[0]*sk,cy+q[1]*sk):ctx.moveTo(cx1+q[0]*sk,cy+q[1]*sk)));
   // persegi panjang lebar B, tinggi tumbuh sampai I sama
-  ctx.fillStyle='rgba(236,72,153,.16)'; ctx.strokeStyle='#ec4899'; ctx.fillRect(cx2-B/2*sk,cy-hNow/2*sk,B*sk,hNow*sk); ctx.strokeRect(cx2-B/2*sk,cy-hNow/2*sk,B*sk,hNow*sk);
-  _ttlGaris(ctx,cx1-B/2*sk-16,cy,cx2+B/2*sk+16,cy,'#ef4444',1,[8,3,2,3]);
+  _cad10Logam(ctx,cy-hNow/2*sk,cy+hNow/2*sk,()=>ctx.rect(cx2-B/2*sk,cy-hNow/2*sk,B*sk,hNow*sk),true);
+  _cad10Sumbu(ctx,cx1-B/2*sk-16,cy,cx2+B/2*sk+16,cy,'#ef4444',1,[8,3,2,3]);
   _cad10Teks(ctx,'X',cx2+B/2*sk+20,cy+4,'#ef4444',"bold 10px "+_C10F);
   // label penampang; di kanvas sempit/sedang dipecah bertingkat agar tidak saling menimpa
   const yL=cy+tMaks/2*sk+(sempit?15:18), pI='B '+B.toFixed(0)+' · H '+Hh.toFixed(0), pT='t<sub>f</sub> '+tf.toFixed(1)+' · t<sub>w</sub> '+tw.toFixed(1);
