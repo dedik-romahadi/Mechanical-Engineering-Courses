@@ -5,6 +5,7 @@ import math
 
 from pustaka import (py, AX, BOX, GRID, TX, anim_panel, arrow, bagian, box, cards, figure, formula,
                      fq, ind, kode, kotak, mc_block, pm_ref, svg, t, tabel)
+from foto import Foto
 
 NOMOR = 8
 PERTEMUAN = 9
@@ -64,21 +65,15 @@ def gambar1():
     kolom = [("SUTT 70 / 150 kV", "menara baja kisi 25–40 m", "1 konduktor/fasa, ACSR 150–340 mm²", "10–12 piring/rentengan", "60–200 km, 100–500 MW", "#22d3ee"),
              ("SUTET 275 / 500 kV", "menara 45–70 m, dua sirkit", "berkas 2–4 × ACSR 300–430 mm²", "18–26 piring", "100–500 km, 1000–3000 MW", "#f59e0b"),
              ("SKTT 150 kV (kabel)", "kabel XLPE 1 inti, ditanam/laut", "tembaga 630–2000 mm²", "isolasi padat, C besar", "5–40 km, kota padat/laut", "#a855f7")]
+    foto = [Foto(8, "sutt").di(120, 206, 0.44), Foto(8, "sutet").di(334, 206, 0.44), Foto(8, "sktt").pas(454, 82, 188, 96)]   # kedua menara berskala sama
     for i, (judul, a1, a2, a3, a4, c) in enumerate(kolom):
         x = 20 + i * 214
-        b += f'<rect x="{x}" y="20" width="200" height="196" rx="10" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>'
-        b += t(x + 100, 44, judul, 12.5, c, "middle", "700")
-        # ikon menara sederhana / kabel
-        if i < 2:
-            hh = 60 if i == 0 else 78
-            b += kawat(x + 100, 56, x + 100, 56 + hh, c, 2) + kawat(x + 100 - 22, 56 + hh, x + 100 + 22, 56 + hh, c, 2) + kawat(x + 100 - 14, 56 + hh * 0.55, x + 100 + 14, 56 + hh * 0.55, c, 1.6)
-            b += kawat(x + 78, 56 + hh * 0.55, x + 78, 56 + hh * 0.55 + 10, c, 1) + kawat(x + 122, 56 + hh * 0.55, x + 122, 56 + hh * 0.55 + 10, c, 1)
-        else:
-            b += f'<rect x="{x + 40}" y="70" width="120" height="14" rx="7" fill="none" stroke="{c}" stroke-width="2"/>' + f'<rect x="{x + 60}" y="74" width="80" height="6" rx="3" fill="{c}" fill-opacity=".5"/>' + kawat(x + 30, 110, x + 170, 110, "#7c5a3a", 3)
+        b += f'<rect x="{x}" y="20" width="200" height="266" rx="10" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>'
+        b += t(x + 100, 44, judul, 12.5, c, "middle", "700") + foto[i].svg()
         for j, baris in enumerate([a1, a2, a3, a4]):
-            b += t(x + 100, 150 + j * 15, baris, 9.5, AX if j else TX, "middle", "600" if not j else "")
-    b += t(330, 236, "Klasifikasi menurut tegangan dan konstruksi (SPLN/PLN): SUTT dan SUTET saluran udara, SKTT/SKLT kabel tanah/laut", 11, AX)
-    return svg(660, 246, b, "Gambar 1 — Klasifikasi saluran transmisi di Indonesia")
+            b += t(x + 100, 228 + j * 15, baris, 9.5, AX if j else TX, "middle", "600" if not j else "")
+    b += t(330, 306, "Klasifikasi menurut tegangan dan konstruksi (SPLN/PLN): SUTT dan SUTET saluran udara, SKTT/SKLT kabel tanah/laut", 11, AX)
+    return svg(660, 316, b, "Gambar 1 — Klasifikasi saluran transmisi di Indonesia")
 
 
 def gambar2():
@@ -102,15 +97,7 @@ def gambar2():
 
 def gambar3():
     b = t(150, 22, "Penampang ACSR 240/40", 12, TX, "middle", "700")
-    cx, cy = 150, 112
-    for r_, c in [(24, "#94a3b8"), (17, "#94a3b8")]:
-        pass
-    # untaian aluminium 2 lapis + inti baja 7 kawat
-    for ring, n, rad, c in [(2, 24, 27, "#cbd5e1"), (1, 14, 17, "#cbd5e1"), (0, 6, 8, "#64748b")]:
-        for i in range(n):
-            ang = 2 * math.pi * i / n
-            b += f'<circle cx="{cx + rad * math.cos(ang):.1f}" cy="{cy + rad * math.sin(ang):.1f}" r="4.6" fill="{c}" stroke="{BOX}" stroke-width="0.8"/>'
-    b += f'<circle cx="{cx}" cy="{cy}" r="4.6" fill="#64748b" stroke="{BOX}" stroke-width="0.8"/>'
+    b += Foto(8, "acsr").pas(12, 44, 176, 92).svg() + Foto(8, "penampang").pas(204, 48, 84, 84).svg()
     b += t(150, 160, "aluminium (penghantar) · inti baja (kekuatan tarik)", 10, AX)
     b += t(150, 178, f"R₂₀ = ρ·1000/A = {ind(R20, 4)} Ω/km", 10.5, "#22d3ee", "middle", "600")
     b += t(150, 194, f"R₇₅ = R₂₀(1 + α·55) = {ind(R75, 4)} Ω/km; R<sub>ac</sub> ≈ {ind(R_AC, 4)} Ω/km", 10.5, "#f59e0b", "middle", "600")
@@ -120,9 +107,11 @@ def gambar3():
     for rr, a in [(30, 0.55), (26, 0.35), (22, 0.18), (18, 0.08)]:
         b += f'<circle cx="400" cy="90" r="{rr}" fill="#22d3ee" fill-opacity="{a}"/>'
     b += t(400, 136, "kerapatan arus AC", 9.5, AX) + t(400, 149, "memusat di kulit", 9.5, AX) + t(400, 162, "R<sub>ac</sub>/R<sub>dc</sub> ≈ 1,02–1,05 (50 Hz)", 9.5, AX)
-    for (dx, dy) in [(-16, -16), (16, -16), (-16, 16), (16, 16)]:
-        b += f'<circle cx="{560 + dx}" cy="{90 + dy}" r="7" fill="#94a3b8" stroke="{BOX}" stroke-width="1"/>'
-    b += f'<circle cx="560" cy="90" r="34" fill="none" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="4 3"/>'
+    f = Foto(8, "berkas").pas(496, 27, 128, 99)
+    b += f.svg()
+    r_eq = 3 * (4 * R_KOR * 45 ** 3) ** 0.25                      # berkas 4, jarak 45 cm; foto berskala 3 satuan/cm
+    lingkar = " ".join("{:.1f},{:.1f}".format(*f.p(r_eq * math.cos(a * math.pi / 24), -150, r_eq * math.sin(a * math.pi / 24))) for a in range(48))
+    b += f'<polygon points="{lingkar}" fill="none" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="4 3"/>'
     b += t(560, 136, "berkas 4 × ACSR", 9.5, AX) + t(560, 149, "(SUTET 500 kV)", 9.5, AX) + t(560, 162, "r<sub>eq</sub> besar: korona & X<sub>L</sub> turun", 9.5, AX)
     b += t(330, 216, f"Kemampuan hantar arus ACSR 240 pada 75 °C ≈ {ind(I_TERMAL, 0)} A → {ind(P_TERMAL, 0)} MW pada 150 kV, pf 0,95;", 11, AX)
     b += t(330, 230, "PLTU 300 MW butuh 2 sirkit atau tegangan lebih tinggi", 11, AX)
@@ -131,18 +120,14 @@ def gambar3():
 
 def gambar4():
     b = ""
-    x0, ytop = 120, 30
+    x0, ytop = 120, 39
     dy = 34
-    vmax = max(V_ISO)
-    b += kawat(x0 - 40, ytop, x0 + 40, ytop, "#94a3b8", 4) + t(x0, ytop - 10, "lengan menara (0 V)", 10, AX)
+    b += Foto(8, "rentengan").di(x0, ytop + 1, dy / 29.2).svg() + t(x0, ytop - 21, "lengan menara (0 V)", 10, AX)
     for i in range(N_PIRING):
         idx = N_PIRING - 1 - i
-        y = ytop + dy * (i + 0.6)
-        rel = V_ISO[idx] / vmax
-        c = f"rgb({int(80 + 175 * rel)},{int(200 - 120 * rel)},120)"
-        b += f'<ellipse cx="{x0}" cy="{y:.1f}" rx="26" ry="10" fill="{c}"/>' + kawat(x0, y + 10, x0, y + dy * 0.6, "#94a3b8", 2)
+        y = ytop + dy * (i + 0.66)
         b += t(x0 + 36, y + 4, f"piring {idx + 1}: {ind(V_ISO[idx] / sum(V_ISO) * V_FASA_150, 2)} kV ({ind(V_ISO[idx] / sum(V_ISO) * 100, 1)} %)", 10, TX, "start", "600")
-    b += kawat(x0, ytop + dy * N_PIRING + 4, x0 + 70, ytop + dy * N_PIRING + 4, "#f59e0b", 3) + t(x0 + 76, ytop + dy * N_PIRING + 8, f"konduktor 150 kV ({ind(V_FASA_150, 1)} kV fasa)", 10, "#f59e0b", "start", "600")
+    b += t(x0 + 36, ytop + dy * N_PIRING + 25, f"konduktor 150 kV ({ind(V_FASA_150, 1)} kV fasa)", 10, "#f59e0b", "start", "600")
     # kanan: kapasitansi
     bx = 430
     b += t(bx + 80, 22, "Mengapa tidak merata?", 12, TX, "middle", "700")
@@ -153,30 +138,30 @@ def gambar4():
         b += kawat(bx + 40, y + 7, bx + 90, y + 7, "#94a3b8", 1.2) + f'<rect x="{bx + 90}" y="{y}" width="24" height="14" rx="3" fill="{BOX}" stroke="#a855f7" stroke-width="1.4"/>' + t(bx + 102, y + 11, "kC", 8.5, "#a855f7", "middle", "600") + kawat(bx + 114, y + 7, bx + 150, y + 7, "#94a3b8", 1.2)
     b += kawat(bx + 150, 40, bx + 150, 150, "#94a3b8", 3) + t(bx + 158, 100, "menara", 9.5, AX, "start")
     b += t(bx + 80, 176, "arus bocor lewat kC ke menara membuat", 9.5, AX) + t(bx + 80, 190, "arus C tidak sama: piring bawah paling terbebani", 9.5, AX)
-    b += t(330, 228, f"k = {ind(K_ISO, 2)}, {N_PIRING} piring: piring terdekat konduktor {ind(max(V_ISO) / sum(V_ISO) * 100, 1)} % vs rata-rata {ind(100 / N_PIRING, 0)} %;", 11, AX)
-    b += t(330, 242, f"efisiensi rentengan {ind(EFF_ISO, 1)} %; cincin perata (grading ring) menaikkannya", 11, AX)
-    return svg(660, 252, b, "Gambar 4 — Distribusi tegangan pada rentengan isolator piring")
+    b += t(330, 252, f"k = {ind(K_ISO, 2)}, {N_PIRING} piring: piring terdekat konduktor {ind(max(V_ISO) / sum(V_ISO) * 100, 1)} % vs rata-rata {ind(100 / N_PIRING, 0)} %;", 11, AX)
+    b += t(330, 266, f"efisiensi rentengan {ind(EFF_ISO, 1)} %; cincin perata (grading ring) menaikkannya", 11, AX)
+    return svg(660, 276, b, "Gambar 4 — Distribusi tegangan pada rentengan isolator piring")
 
 
 def gambar5():
     b = ""
-    x0, x1, y0 = 60, 600, 180
-    skY = 130 / (H_MENARA * 1.1)
+    x0, x1, y0 = 60, 600, 200
+    skY = 4.2                                                     # satuan gambar per meter tegak
     X = lambda x: x0 + x / SPAN * (x1 - x0)
     Y = lambda h: y0 - h * skY
     b += f'<rect x="{x0 - 30}" y="{y0}" width="{x1 - x0 + 60}" height="14" fill="#5a3f1e" fill-opacity=".5"/>' + kawat(x0 - 30, y0, x1 + 30, y0, "#b08050", 2)
     for x in (0, SPAN):
-        b += kawat(X(x), y0, X(x), Y(H_MENARA), "#94a3b8", 4) + kawat(X(x) - 14, Y(H_MENARA), X(x) + 14, Y(H_MENARA), "#94a3b8", 3)
+        b += Foto(8, "menara").di(X(x), y0, skY / 5).svg()             # model berskala 5 satuan/m; titik gantung pada H = 30 m
     for k, (S_, c, lab) in enumerate([(SAG, "#f59e0b", f"30 °C: S = {ind(SAG, 2)} m"), (SAG_PANAS, "#ef4444", f"75 °C (T turun): S = {ind(SAG_PANAS, 2)} m")]):
         pts = " ".join(f"{X(SPAN * i / 60):.1f},{Y(H_MENARA - 4 * S_ * (i / 60) * (1 - i / 60)):.1f}" for i in range(61))
         b += f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="2.2"/>' + t(X(SPAN / 2) + 8, Y(H_MENARA - max(SAG, SAG_PANAS)) + 16 + 14 * k, lab, 10.5, c, "start", "600")
     b += kawat(X(SPAN / 2), Y(H_MENARA), X(SPAN / 2), Y(0), "#22d3ee", 1.2)
     b += t(X(SPAN / 2) - 8, Y(H_MENARA - SAG / 2), "S", 11, "#22d3ee", "end", "700") + t(X(SPAN / 2) - 8, Y(BEBAS / 2), f"bebas {ind(BEBAS, 1)} m", 10.5, "#00e09e", "end", "600")
     b += t(X(SPAN / 2), Y(H_MENARA) - 10, f"gawang L = {ind(SPAN, 0)} m", 11, TX, "middle", "600")
-    b += t(x0 + 8, Y(H_MENARA / 2), f"H = {ind(H_MENARA, 0)} m", 10.5, AX, "start")
-    b += t(330, 214, f"S = wL²/(8T) = {ind(W_KOND, 0)}×{ind(SPAN, 0)}²/(8×{ind(T_TARIK / 1000, 0)} kN) = {ind(SAG, 2)} m; panjang konduktor {ind(PANJANG, 2)} m;", 11, AX)
-    b += t(330, 228, "jarak bebas minimum SUTT 150 kV: 8–9 m (jalan raya 15 m)", 11, AX)
-    return svg(660, 238, b, "Gambar 5 — Andongan konduktor, gaya tarik, dan jarak bebas")
+    b += t(x0 + 16, Y(H_MENARA / 2), f"H = {ind(H_MENARA, 0)} m", 10.5, AX, "start")
+    b += t(330, 234, f"S = wL²/(8T) = {ind(W_KOND, 0)}×{ind(SPAN, 0)}²/(8×{ind(T_TARIK / 1000, 0)} kN) = {ind(SAG, 2)} m; panjang konduktor {ind(PANJANG, 2)} m;", 11, AX)
+    b += t(330, 248, "jarak bebas minimum SUTT 150 kV: 8–9 m (jalan raya 15 m)", 11, AX)
+    return svg(660, 258, b, "Gambar 5 — Andongan konduktor, gaya tarik, dan jarak bebas")
 
 
 def gambar6():
@@ -756,23 +741,23 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
+  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height = W < 560 ? 220 : 180;
   const ctx = cv.getContext('2d');
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const P = 300e6, pf = 0.9, R = 0.12 * 120;
+  const P = 300e6, pf = 0.9, R = 0.12 * 120, sempit = W < 560, fmt = (v, d) => v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
   const kasus = [['150 kV · 1 sirkit · 1 × ACSR 240', 150, 1, 600], ['150 kV · 2 sirkit · 1 × ACSR 240', 150, 2, 600], ['275 kV · 1 sirkit · berkas 2 × 240', 275, 2, 1100]];
-  const padL = 250, padR = 20, padT = 22, barH = 28, gap = 16, plotW = W - padL - padR, maks = 90;
-  const X = (v) => padL + v / maks * plotW;
+  const padL = sempit ? 12 : 250, padT = sempit ? 26 : 22, barH = sempit ? 18 : 28, gap = sempit ? 38 : 16, maks = 75, plotW = sempit ? W - 24 : Math.max(90, W - padL - 330);
   kasus.forEach(([label, V, nk, amp], i) => {
-    const Ikond = P / (Math.sqrt(3) * V * 1e3 * pf) / nk, rugi = 3 * Ikond * Ikond * R * nk / 1e6, y = padT + i * (barH + gap);
-    const lewat = Ikond > amp;
-    ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'right'; ctx.fillText(label, padL - 8, y + barH / 2 + 4);
-    ctx.fillStyle = lewat ? 'rgba(239,68,68,.85)' : (rugi / 300 > 0.05 ? 'rgba(255,179,0,.85)' : 'rgba(0,224,158,.85)'); ctx.fillRect(padL, y, X(Math.min(rugi, maks)) - padL, barH);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText(rugi.toFixed(1) + ' MW (' + (rugi / 300 * 100).toFixed(1) + ' %) · ' + Ikond.toFixed(0) + ' A/konduktor' + (lewat ? ' ⚠ > ' + amp + ' A' : ' ✓ ≤ ' + amp + ' A'), X(Math.min(rugi, maks)) + 6, y + barH / 2 + 4);
+    const Ikond = P / (Math.sqrt(3) * V * 1e3 * pf) / nk, rugi = 3 * Ikond * Ikond * R * nk / 1e6, y = padT + i * (barH + gap), lebar = Math.min(rugi, maks) / maks * plotW;
+    const lewat = Ikond > amp, isi = [fmt(rugi, 1) + ' MW (' + fmt(rugi / 300 * 100, 1) + ' %)', fmt(Ikond, 0) + ' A/konduktor' + (lewat ? ' ⚠ > ' : ' ✓ ≤ ') + fmt(amp, 0) + ' A'];
+    ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = sempit ? 'left' : 'right'; ctx.fillText(label, sempit ? padL : padL - 8, sempit ? y - 6 : y + barH / 2 + 4);
+    ctx.fillStyle = lewat ? 'rgba(239,68,68,.85)' : (rugi / 300 > 0.05 ? 'rgba(255,179,0,.85)' : 'rgba(0,224,158,.85)'); ctx.fillRect(padL, y, lebar, barH);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText(isi.join(' · '), sempit ? padL : padL + lebar + 6, sempit ? y + barH + 13 : y + barH / 2 + 4);
   });
   ctx.fillStyle = 'rgba(148,163,184,.7)'; ctx.font = '9px JetBrains Mono'; ctx.textAlign = 'center';
-  ctx.fillText('rugi = 3I²R per sirkit dengan R = 0,12 Ω/km × 120 km; panjang batang = rugi (MW)', W / 2, H - 8);
+  if (sempit) { ctx.fillText('rugi = 3I²R per sirkit, R = 0,12 Ω/km × 120 km;', W / 2, H - 20); ctx.fillText('panjang batang = rugi (MW)', W / 2, H - 8); }
+  else ctx.fillText('rugi = 3I²R per sirkit dengan R = 0,12 Ω/km × 120 km; panjang batang = rugi (MW)', W / 2, H - 8);
 }
 // Resize handler — gambar ulang kanvas forum; animasi materi mengurus dirinya sendiri.
 window.addEventListener('resize', () => {
