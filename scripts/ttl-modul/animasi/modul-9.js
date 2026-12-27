@@ -5,8 +5,8 @@
 const _SQ3_9=Math.sqrt(3), _W50=2*Math.PI*50, _KC=0.05563;
 function _param9(D,r,n,s){
   // D jarak fasa berdekatan (m, susunan mendatar), r cm, n sub-konduktor, s cm
-  const GMD=D*Math.cbrt(2), GMR=0.7788*r/100, rm=r/100, sm=s/100;
-  const GMRb=n===1?GMR:Math.pow(n*GMR*Math.pow(sm,n-1),1/n), rb=n===1?rm:Math.pow(n*rm*Math.pow(sm,n-1),1/n);
+  const GMD=D*Math.cbrt(2), GMR=0.7788*r/100, rm=r/100, a=n>1?s/100/(2*Math.sin(Math.PI/n)):0;   // a = jari-jari lingkaran berkas
+  const GMRb=n===1?GMR:Math.pow(n*GMR*Math.pow(a,n-1),1/n), rb=n===1?rm:Math.pow(n*rm*Math.pow(a,n-1),1/n);
   const L=0.2*Math.log(GMD/GMRb), C=_KC/Math.log(GMD/rb);   // mH/km, µF/km
   const x=_W50*L/1000, b=_W50*C*1e-6, Zc=Math.sqrt(x/b), beta=Math.sqrt(x*b);
   return {GMD,GMRb,rb,L,C,x,b,Zc,beta};
@@ -130,7 +130,7 @@ function drawSIL(){
     ctx.fillStyle='#e2e8f0'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='left'; ctx.fillText('SIL '+h.SIL.toFixed(0)+' MW · Z<sub>c</sub> '+h.Zc.toFixed(0)+' Ω · x '+h.x.toFixed(3)+' Ω/km · Ferranti '+l+' km: +'+h.fer.toFixed(1)+' %',padL+plotW*h.SIL/maxSIL*fase+6>W-260?padL+8:padL+plotW*h.SIL/maxSIL*fase+6,y+barH/2+4);
   });
   ctx.fillStyle='rgba(148,163,184,.8)'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText('SIL = V²/Z<sub>c</sub> untuk 1–4 sub-konduktor (D = '+D+' m, r = '+r+' cm, s = 45 cm) pada '+VL+' kV',W/2,H-10);
-  _ttlTulis('silInfo',hasil.map(h=>h.n+'×: Z<sub>c</sub> = '+h.Zc.toFixed(1)+' Ω, SIL = '+h.SIL.toFixed(0)+' MW, b = '+(h.b*1e6).toFixed(2)+' µS/km, Ferranti '+l+' km = +'+h.fer.toFixed(2)+' %').join('   |   ')+'   |   berkas menurunkan x dan menaikkan b → Z<sub>c</sub> turun, SIL naik, tetapi arus pengisian dan Ferranti ikut naik');
+  _ttlTulis('silInfo',hasil.map(h=>h.n+'×: Z<sub>c</sub> = '+h.Zc.toFixed(1)+' Ω, SIL = '+h.SIL.toFixed(0)+' MW, b = '+(h.b*1e6).toFixed(2)+' µS/km, Ferranti '+l+' km = +'+h.fer.toFixed(2)+' %').join('   |   ')+'   |   berkas menurunkan x dan menaikkan b → Z<sub>c</sub> turun, SIL naik, tetapi arus pengisian ikut naik; Ferranti hampir tetap');
   if(_ttlJalan('sil')){_slFrame++; requestAnimationFrame(drawSIL);}
 }
 
