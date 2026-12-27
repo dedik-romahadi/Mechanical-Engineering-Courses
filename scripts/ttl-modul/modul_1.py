@@ -3,6 +3,7 @@
 # dan sengaja tidak sama dengan varian soal parametrik mana pun.
 import math
 
+from foto import Foto
 from pustaka import pecah_rumus  # noqa: E402  (titik patah baris rumus bernomor; Pedoman §2 butir (24))
 
 SQ3 = math.sqrt(3)
@@ -61,25 +62,29 @@ def figure(num, judul, keterangan, svg_markup):
 
 def gambar1():
     b = ""
-    w, h = 132, 52
-    atas = [("Pembangkit", "generator 13,8 kV", "#f97316"), ("Trafo penaik", "13,8 → 150 kV", "#a855f7"),
-            ("Transmisi", "SUTT/SUTET", "#22d3ee"), ("Gardu induk", "150 → 20 kV", "#0ea5e9")]
+    w, h, f = 132, 122, 74                                    # f = tinggi bidang foto (dipakai bersama Modul 2) di atas tulisan
+
+    def kotak_foto(x, y, a, s, c, foto):
+        return (box(x, y, w, h, [], c) + Foto(2, foto).pas(x + 8, y + 7, w - 16, f - 8).svg()
+                + t(x + w / 2, y + f + 20, a, 12.5, TX, weight="600") + t(x + w / 2, y + f + 36, s, 12, AX))
+    atas = [("Pembangkit", "generator 13,8 kV", "#f97316", "generator"), ("Trafo penaik", "13,8 → 150 kV", "#a855f7", "penaik"),
+            ("Transmisi", "SUTT/SUTET", "#22d3ee", "saluran"), ("Gardu induk", "150 → 20 kV", "#0ea5e9", "penurun")]
     xs = [24, 184, 344, 504]
-    for (a, s, c), x in zip(atas, xs):
-        b += box(x, 26, w, h, [a, s], c)
+    for (a, s, c, foto), x in zip(atas, xs):
+        b += kotak_foto(x, 16, a, s, c, foto)
     for i in range(3):
-        b += arrow(xs[i] + w, 52, xs[i + 1], 52)
-    bawah = [("Beban", "230/400 V", "#00e09e"), ("Trafo distribusi", "20 kV → 400 V", "#a855f7"), ("Distribusi", "penyulang 20 kV", "#22d3ee")]
+        b += arrow(xs[i] + w, 77, xs[i + 1], 77)
+    bawah = [("Beban", "230/400 V", "#00e09e", "beban"), ("Trafo distribusi", "20 kV → 400 V", "#a855f7", "distribusi"), ("Distribusi", "penyulang 20 kV", "#22d3ee", "penyulang")]
     xb = [184, 344, 504]
-    for (a, s, c), x in zip(bawah, xb):
-        b += box(x, 128, w, h, [a, s], c)
-    b += arrow(570, 78, 570, 128)
-    b += arrow(504, 154, 476, 154)
-    b += arrow(344, 154, 316, 154)
-    b += t(92, 150, "rugi di setiap tahap", 11.5, "#ef4444")
-    b += t(92, 166, "(Persamaan 2)", 11, AX)
-    b += t(330, 206, "Tegangan dinaikkan untuk menyalurkan, lalu diturunkan dekat pemakai", 12, AX)
-    return svg(660, 218, b, "Gambar 1 — Rantai sistem tenaga listrik")
+    for (a, s, c, foto), x in zip(bawah, xb):
+        b += kotak_foto(x, 172, a, s, c, foto)
+    b += arrow(570, 138, 570, 172)
+    b += arrow(504, 233, 476, 233)
+    b += arrow(344, 233, 316, 233)
+    b += t(92, 229, "rugi di setiap tahap", 11.5, "#ef4444")
+    b += t(92, 245, "(Persamaan 2)", 11, AX)
+    b += t(330, 320, "Tegangan dinaikkan untuk menyalurkan, lalu diturunkan dekat pemakai", 12, AX)
+    return svg(660, 334, b, "Gambar 1 — Rantai sistem tenaga listrik")
 
 
 def gambar2():

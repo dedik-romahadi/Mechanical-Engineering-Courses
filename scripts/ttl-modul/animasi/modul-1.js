@@ -272,18 +272,30 @@ function drawGen(){
   const f=p*n/120, nSinkron=6000/p;
   const cy=H/2, Rs=Math.min(H*0.40,W*0.15), cx=28+Rs, Rr=Rs*0.70;
   // stator
-  ctx.strokeStyle='rgba(148,163,184,.55)'; ctx.lineWidth=6; ctx.beginPath(); ctx.arc(cx,cy,Rs,0,Math.PI*2); ctx.stroke();
-  ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillRect(cx-7,cy-Rs-9,14,18);
-  ctx.font="10px 'JetBrains Mono',monospace"; ctx.fillText('kumparan',cx+12,cy-Rs-2);
+  // benda diarsir dengan warna logam asli (_lgAsli dari animasi/logam.js milik CAD); cahaya dari kiri atas
+  const bulat=(r,w)=>{const g=ctx.createLinearGradient(cx-r,cy-r,cx+r,cy+r); w.forEach((c,i)=>g.addColorStop(i/(w.length-1),c)); return g;};
+  _lgAsli(ctx,()=>{
+    const cincin=(r0,r1,w)=>{ctx.fillStyle=bulat(r1,w); ctx.beginPath(); ctx.arc(cx,cy,r1,0,Math.PI*2); ctx.arc(cx,cy,r0,0,Math.PI*2,true); ctx.fill();};
+    cincin(Rs,Rs+7,['#e6e9ec','#8d9298','#4b4f55']);                                  // rumah
+    cincin(Rr+4,Rs,['#6d7278','#4a4e54','#33363b']);                                  // inti stator
+    ctx.fillStyle='#17181a'; for(let i=0;i<24;i++){const a=i*Math.PI/12; ctx.save(); ctx.translate(cx,cy); ctx.rotate(a); ctx.fillRect(Rr+3,-Rs*0.035,(Rs-Rr)*0.5,Rs*0.07); ctx.restore();}   // alur
+    const kx=cx-Rs*0.05, ky=cy-Rr-4-(Rs-Rr)*0.5, g=ctx.createLinearGradient(kx,0,kx+Rs*0.1,0); [[0,'#8a5200'],[0.4,'#ffd772'],[1,'#a86a00']].forEach(q=>g.addColorStop(q[0],q[1])); ctx.fillStyle=g; ctx.fillRect(kx,ky,Rs*0.1,(Rs-Rr)*0.5);   // kumparan yang diamati
+  });
+  ctx.fillStyle='rgba(255,179,0,.95)';
+  ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText('kumparan',cx,cy-Rs-12); ctx.textAlign='left';
   // rotor
-  ctx.fillStyle='rgba(30,41,59,.9)'; ctx.beginPath(); ctx.arc(cx,cy,Rr*0.35,0,Math.PI*2); ctx.fill();
   const lebarSudut=Math.PI*2/p;
   for(let i=0;i<p;i++){
     const a=_geSudut+i*lebarSudut;
-    ctx.fillStyle=i%2===0?'rgba(239,68,68,.85)':'rgba(59,130,246,.85)';
-    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,Rr,a-lebarSudut*0.38,a+lebarSudut*0.38); ctx.closePath(); ctx.fill();
-    if(p<=12){ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.fillText(i%2===0?'U':'S',cx+Rr*0.72*Math.cos(a),cy+Rr*0.72*Math.sin(a)+4); ctx.textAlign='left';}
+    _lgAsli(ctx,()=>{
+      const u=lebarSudut*0.38, v=lebarSudut*0.2, U=i%2===0, r1=Rr*0.8;
+      ctx.fillStyle=bulat(Rr,['#c98a5a','#a05f38','#6d3c20']); ctx.beginPath(); ctx.arc(cx,cy,r1,a-v*1.45,a+v*1.45); ctx.arc(cx,cy,Rr*0.42,a+v*1.45,a-v*1.45,true); ctx.closePath(); ctx.fill();   // kumparan medan
+      ctx.fillStyle=bulat(Rr,['#a9adb2','#7c8086','#53575c']); ctx.beginPath(); ctx.arc(cx,cy,r1,a-v,a+v); ctx.arc(cx,cy,Rr*0.3,a+v,a-v,true); ctx.closePath(); ctx.fill();                          // badan kutub
+      ctx.fillStyle=bulat(Rr,U?['#ff9a90','#e5484d','#96262b']:['#9cc4ff','#3b82f6','#1e4f9e']); ctx.beginPath(); ctx.arc(cx,cy,Rr,a-u,a+u); ctx.arc(cx,cy,r1,a+u,a-u,true); ctx.closePath(); ctx.fill();    // sepatu kutub
+      if(p<=12){ctx.fillStyle='#fff'; ctx.font="700 "+Math.max(9,Math.min(12,Rr*0.17))+"px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText(U?'U':'S',cx+Rr*0.9*Math.cos(a),cy+Rr*0.9*Math.sin(a)+4);}
+    });
   }
+  _lgAsli(ctx,()=>{[[0.42,['#8f9499','#63676c','#3c4045']],[0.2,['#f0f2f4','#a4a9ae','#5a5f64']]].forEach(([r,w])=>{ctx.fillStyle=bulat(Rr*r,w); ctx.beginPath(); ctx.arc(cx,cy,Rr*r,0,Math.PI*2); ctx.fill();});});   // teras dan poros
   // gelombang tegangan kumparan (3 siklus, digeser mengikuti sudut rotor)
   const xs=cx+Rs+36, xe=W-18, amp=Rs*0.85, siklus=3;
   _ttlGaris(ctx,xs,cy,xe,cy,'rgba(148,163,184,.45)',1.2);
