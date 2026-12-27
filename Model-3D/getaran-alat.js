@@ -10,7 +10,7 @@ export * from './benda.js';
 /* ── Angka ── */
 /** Angka dengan paling banyak d desimal, tanpa nol di belakang koma. */
 export const angka = (v, d = 2) => { const s = koma(v, d); return d ? s.replace(/,?0+$/, '') : s; };
-export const { sin, cos, sqrt, PI, exp, abs, atan2, hypot, max, min } = Math;
+export const { sin, cos, sqrt, PI, exp, abs, atan2, hypot, max, min, floor } = Math;
 /** Pembesaran dinamis, transmisibilitas, dan beda fase (rad) sistem satu derajat kebebasan. */
 export const dmf = (r, z) => 1 / hypot(1 - r * r, 2 * z * r);
 export const trans = (r, z) => hypot(1, 2 * z * r) * dmf(r, z);
@@ -254,3 +254,30 @@ export function gedung({ X = 0, n = 5, a = 150, b = 100, h = 58, tebal = 12, bah
 /** Rangka geser seragam (massa m dan kekakuan tingkat k sama): ωⱼ/√(k/m) dan pola gerak φⱼ (panjang satu). Nomor mode dan lantai mulai 1. */
 export const geserOmega = (N, j) => 2 * sin((2 * j - 1) * PI / (2 * (2 * N + 1)));
 export function geserPola(N, j) { const f = [...Array(N)].map((_, i) => sin((2 * j - 1) * (i + 1) * PI / (2 * N + 1))), L = hypot(...f); return f.map((v) => v / L); }
+
+/* ── Rig perawatan: motor, kopling, poros, dua bantalan, cakram, dan sensor di atas alas berkaki karet ── */
+/** Garis-garis spektrum: puncak [[x mm, tinggi mm, warna]] di atas sumbu sepanjang L dari asal. */
+export function spektrum(G, asal, L, puncak) {
+  const [x, y, z] = asal; G.ruas([x, y, z], [x + L, y, z], 'a');
+  for (const [q, h, w = 'u'] of puncak) if (h > 0.4 && q <= L) for (const k of [-1.2, 0, 1.2]) G.ruas([x + q + k, y, z], [x + q + k, y, z + h], w);
+}
+export function rigPutar() {
+  const KK = 14, ZP = 112, XA = -14, XB = 134, XC = 60, HB = ZP - KK - 14, XS = XA;
+  const kaki = [-1, 1].flatMap((i) => [-1, 1].map((j) => mesh(geser(silinder(15, 0, KK, 1.5), i * 170, j * 52, 0), karet())));
+  const dasar = mesh(gabung([geser(pelatDasar(420, 150, 14), 0, 0, KK), geser(balok(118, 96, ZP - KK - 14 - 50, 4), -147, 0, KK + 14)]), cat()), mt = motor({ R: 34, L: 100, H: 50, r: 8 }), badan = mesh(geser(mt.badan, -95, 0, 0), cat(0x59636b));
+  const porosM = mesh(gabung([geser(mt.poros(11), -95, 0, 0), porosX(20, -84, 13)]), bajaPutar()), sisip = mesh(porosX(18.6, -71, 10, 0.4), karet({ color: 0xc98a12 }));
+  const poros = mesh(gabung([porosX(20, -61, 13), porosX(8, -48, 206), porosX(16, XC - 18, 36), cakramX(44, XC - 8, 16, lubangLingkar(8, 31, 4.6))]), bajaPutar()), rumah = mesh(gabung([XA, XB].map((x) => gabung([geser(rumahBantalan({ r: 8, R: 21, H: HB, t: 24, lebar: 88 }), x, 0, 0), geser(balok(18, 18, 5, 1.5), x, 0, 20.4)]))), cat());
+  const s = sensor({ s: 0.9, kabel: [[0, 0, 44], [6, 20, 56], [10, 60, 30], [12, 62, -70], [12, 62, -121]] }), badanS = mesh(geser(s.badan, XS, 0, 25.4), kuning()), konektor = mesh(geser(s.konektor, XS, 0, 25.4), bajaHitam()), kabel = mesh(geser(s.kabel, XS, 0, 25.4), karet());
+  return {
+    KK, ZP, XA, XB, XC, kaki, dasar, badan, porosM, sisip, poros, rumah, sensor: [badanS, konektor, kabel],
+    /** gerak(p) → {z, a, n, e}: angkat z mm, miring a rad (terhadap sumbu Y), sudut putar n rad, dan selisih sumbu motor e mm. */
+    benda(gerak, o = {}) {
+      const Y = { x: 0, y: 1, z: 0 }, Xs = { x: 1, y: 0, z: 0 }, taruh = (z0, ikutE, putar) => (p, pos, q) => { const g = gerak(p); pos.set(0, 0, z0 + g.z + (ikutE ? (g.e || 0) * ikutE : 0)); q.setFromAxisAngle(putar ? Xs : Y, putar ? -g.n : g.a || 0); if (putar && g.a) { const c = cos(g.a / 2), s2 = sin(g.a / 2), w = q.w, x = q.x; q.set(c * x, s2 * w, -s2 * x, c * w); } if (g.a) pos.set(sin(g.a) * z0, 0, z0 * cos(g.a) + g.z); };
+      return [
+        { id: 'kaki', nama: 'Kaki Karet', info: 'membuat seluruh rig dapat bergetar', mesh: kaki, pose: (p, pos) => { pos.set(0, 0, 0); const g = gerak(p); kaki.forEach((k, i) => { k.scale.z = max(0.2, 1 + min(0, g.z - (i < 2 ? -170 : 170) * sin(g.a || 0)) / KK + (g.lepas ? 0 : max(0, g.z - (i < 2 ? -170 : 170) * sin(g.a || 0)) / KK)); }); } },
+        { id: 'dasar', nama: 'Alas', info: o.dasar, mesh: [dasar], pose: taruh(0) }, { id: 'motor', nama: 'Motor', info: o.motor, mesh: [badan], pose: taruh(ZP, 1) }, { id: 'porosM', nama: 'Poros Motor dan Kopling', mesh: [porosM], pose: taruh(ZP, 1, true) }, { id: 'sisip', nama: 'Elemen Karet Kopling', mesh: [sisip], pose: taruh(ZP, 0.5, true) },
+        { id: 'rumah', nama: 'Rumah Bantalan', info: o.rumah, mesh: [rumah], pose: taruh(ZP) }, { id: 'poros', nama: 'Poros dan Cakram', info: o.poros, mesh: [poros, ...(o.ikutPoros || [])], pose: taruh(ZP, 0, true) }, { id: 'sensor', nama: 'Accelerometer', info: o.sensor || 'dipasang di rumah bantalan, arah radial', mesh: [badanS, konektor, kabel], pose: taruh(ZP) },
+      ];
+    },
+  };
+}

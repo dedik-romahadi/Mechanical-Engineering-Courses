@@ -2787,6 +2787,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong>📐 Persamaan (3)</strong> — Tanggapan frekuensi struktur setelah absorber terpasang: puncak tunggal berubah menjadi dua puncak yang lebih rendah dengan lembah dalam di antaranya.
     <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(H(\omega)\)</span><span>Fungsi tanggapan frekuensi</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(X(\omega)\)</span><span>Amplitudo respons struktur</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(F(\omega)\)</span><span>Amplitudo gaya eksitasi</span></span></div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <style>
+  .model-3d{margin:0 0 24px;border:1px solid #2a2a2e;border-radius:20px;overflow:hidden;background:#0f0f10}
+  .model-3d .m3-kepala{padding:15px 22px;font-weight:700;font-size:15px;color:#f5f5f5;border-bottom:1px solid #2a2a2e}
+  .model-3d .m3-diam{position:relative;background:#141416}
+  .model-3d .m3-diam img{display:block;width:100%;height:clamp(320px,56vw,500px);object-fit:contain}
+  .model-3d .m3-diam p{margin:0;padding:12px 22px;font-size:13px;color:#d6d6da}
+  .model-3d figcaption{padding:14px 22px 18px;font-size:14px;line-height:1.6;color:#d6d6da;border-top:1px solid #2a2a2e;text-align:left}
+  .model-3d [hidden]{display:none}
+  @media print{.model-3d{display:none}}
+  </style>
+  <figure class="model-3d" id="model-3d-getaran-10-tmd">
+    <div class="m3-kepala">Model 3D Interaktif — Absorber Tertala dengan Redaman Optimal</div>
+    <div class="m3-diam"><img src="../../Model-3D/getaran-10-tmd.webp" alt="Struktur satu lantai dengan absorber massa, pegas, dan peredam di atapnya serta rekaman simpangan keduanya" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Bandingkan struktur tanpa absorber, dengan absorber tanpa redaman, dan dengan redaman optimal. Penalaan f dan redaman ζ dihitung dari rasio massa μ dengan rumus Den Hartog.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-getaran-10-tmd'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (3) di halaman ini.'; }
+    function muat() {
+      import('../../Model-3D/getaran-10.js?v=f8fb9e6916').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'tmd'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 <!-- PERSAMAAN-STATIS:3:END -->
 
   <div class="cards reveal" style="margin-bottom:32px">
@@ -2988,6 +3020,28 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong>📐 Persamaan (6)</strong> — Peubah rancangan isolator: frekuensi kerja dan sasaran transmisibilitas menjadi masukan, sedangkan frekuensi pribadi dan defleksi statik menjadi keluarannya.
     <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(f_{excitation}\)</span><span>Frekuensi kerja mesin</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(TR_{target}\)</span><span>Sasaran transmisibilitas</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(f_n\)</span><span>Frekuensi pribadi isolator</span></span><span class="anim-var nw3"><span class="rumus-notasi">\(\delta_{static}\)</span><span>Defleksi statik isolator</span></span></div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <figure class="model-3d" id="model-3d-getaran-10-isolasi">
+    <div class="m3-kepala">Model 3D Interaktif — Merancang Isolator dari Sasaran TR</div>
+    <div class="m3-diam"><img src="../../Model-3D/getaran-10-isolasi.webp" alt="Kompresor di atas empat pegas isolator dengan lendutan statis pegas ditandai" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Tentukan sasaran TR dan putaran mesin, lalu baca rasio frekuensi, frekuensi pribadi, lendutan statis, dan kekakuan pegas yang diperlukan.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-getaran-10-isolasi'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (6) di halaman ini.'; }
+    function muat() {
+      import('../../Model-3D/getaran-10.js?v=f8fb9e6916').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'isolasi'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 <!-- PERSAMAAN-STATIS:6:END -->
 
   <div class="cards reveal" style="margin-bottom:32px">

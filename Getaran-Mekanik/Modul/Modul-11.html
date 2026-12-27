@@ -2656,6 +2656,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong>📐 Persamaan (1)</strong> — Gagasan inti analisis frekuensi: setiap sinyal berulang dapat diuraikan menjadi jumlahan gelombang sinus dengan frekuensi dan amplitudo tertentu.
     <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(x(t)\)</span><span>Sinyal dalam domain waktu</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(f_0\)</span><span>Frekuensi dasar</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(n\)</span><span>Nomor harmonik</span></span></div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <style>
+  .model-3d{margin:0 0 24px;border:1px solid #2a2a2e;border-radius:20px;overflow:hidden;background:#0f0f10}
+  .model-3d .m3-kepala{padding:15px 22px;font-weight:700;font-size:15px;color:#f5f5f5;border-bottom:1px solid #2a2a2e}
+  .model-3d .m3-diam{position:relative;background:#141416}
+  .model-3d .m3-diam img{display:block;width:100%;height:clamp(320px,56vw,500px);object-fit:contain}
+  .model-3d .m3-diam p{margin:0;padding:12px 22px;font-size:13px;color:#d6d6da}
+  .model-3d figcaption{padding:14px 22px 18px;font-size:14px;line-height:1.6;color:#d6d6da;border-top:1px solid #2a2a2e;text-align:left}
+  .model-3d [hidden]{display:none}
+  @media print{.model-3d{display:none}}
+  </style>
+  <figure class="model-3d" id="model-3d-getaran-11-spektrum">
+    <div class="m3-kepala">Model 3D Interaktif — Dari Getaran Mesin ke Spektrum</div>
+    <div class="m3-diam"><img src="../../Model-3D/getaran-11-spektrum.webp" alt="Rig motor, kopling, poros, dan cakram dengan accelerometer, layar sinyal waktu, dan layar spektrum" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Atur putaran dan besar tiga komponen getaran. Accelerometer merasakan jumlahnya, sedangkan spektrum memisahkannya kembali menurut frekuensi.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-getaran-11-spektrum'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (1) di halaman ini.'; }
+    function muat() {
+      import('../../Model-3D/getaran-11.js?v=1e097502c2').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'spektrum'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 <!-- PERSAMAAN-STATIS:1:END -->
 
   <div class="cards reveal" style="margin-bottom:32px">
@@ -2979,6 +3011,28 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <strong>📐 Persamaan (6)</strong> — Syarat Nyquist: laju sampling harus setidaknya dua kali frekuensi tertinggi yang ingin direkam, jika tidak komponen cepat menyamar menjadi frekuensi rendah palsu.
     <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(f_s\)</span><span>Laju sampling</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(f_{max}\)</span><span>Frekuensi tertinggi pada sinyal</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(f_s/2\)</span><span>Frekuensi Nyquist sebagai batas</span></span></div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <figure class="model-3d" id="model-3d-getaran-11-alias">
+    <div class="m3-kepala">Model 3D Interaktif — Aliasing pada Cakram yang Disampel</div>
+    <div class="m3-diam"><img src="../../Model-3D/getaran-11-alias.webp" alt="Dua cakram berputar, satu bergerak terus-menerus dan satu hanya tampak pada saat sampel diambil" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Bandingkan putaran sebenarnya dengan putaran yang terbaca dari hasil sampling, lalu naikkan laju sampling sampai keduanya sama.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-getaran-11-alias'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (6) di halaman ini.'; }
+    function muat() {
+      import('../../Model-3D/getaran-11.js?v=1e097502c2').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'alias'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 <!-- PERSAMAAN-STATIS:6:END -->
 
   <div class="cards reveal" style="margin-bottom:32px">
