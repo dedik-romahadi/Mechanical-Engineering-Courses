@@ -247,17 +247,17 @@ def _m2():
 
 # ═══════════════════════════ Modul 3 ═══════════════════════════
 def _m3():
+    from foto import Foto, pelat
     out = []
     # T1 move copy
     ox, oy, a, b, dx, dy = 60, 190, 130, 70, 110, 80
-    body = sumbu2d(ox, oy, 30, 30)
-    body += f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="rgba(34,211,238,.16)" stroke="{CY}" stroke-width="2"/>'
+    body = Foto(3, "tugas-1").di(ox, oy, 1).svg() + f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="none" stroke="{CY}" stroke-width="1.4"/>' + sumbu2d_foto(ox, oy, 30, 30)
     body += f'<rect x="{ox + dx}" y="{oy - b - dy}" width="{a}" height="{b}" fill="rgba(0,224,158,.12)" stroke="{GR}" stroke-width="1.8" stroke-dasharray="6 4"/>'
-    body += _panah(ox, oy, ox + dx, oy - dy, GR, 1.6)
+    body += alas((ox, oy), (ox + dx * 0.88, oy - dy * 0.88)) + _panah(ox, oy, ox + dx, oy - dy, GR, 1.6)
     # Label panah di pita kosong di atas kotak asal, di kiri ujung panah (bukan di dalam kotak).
     body += t(ox + dx - 10, oy - b - 14, "jarak = √(dx² + dy²)", 10, GR, "end", "600")
     body += dim_h(ox, ox + dx, oy + 18, "dx", atas=False) + dim_v(ox + dx + a + 14, oy - b - dy, oy - dy, "dy", kiri=False)
-    body += t(ox + a * 0.7, oy - b * 0.3 + 4, "a × b", 11, CY, "middle", "600") + dim_v(ox - 14, oy - b, oy, "b")
+    body += pelat(ox + a * 0.7, oy - b * 0.3, "a × b", CY, 11) + dim_v(ox - 14, oy - b, oy, "b")
     body += catatan(["Rectangle a × b di (0, 0)", "Draft Move, mode Copy,", "  vektor (dx, dy) relatif", "baca: jarak sudut asal ke sudut", "  salinan (Measure Distance)"], 350, 40)
     out.append(gambar_tugas(body, "Tugas 1 — Move (Copy) persegi panjang"))
     # T2 rotate copy
@@ -279,10 +279,11 @@ def _m3():
     cx0, cy0, R, k = 150, 125, 55, 1.6
     for rad, c, fill in [(R * k, AM, "none"), (R, CY, "rgba(34,211,238,.16)")]:
         pts = [(cx0 + rad * math.cos(math.pi / 2 + j * math.pi / 3), cy0 - rad * math.sin(math.pi / 2 + j * math.pi / 3)) for j in range(6)]
-        body_piece = poli(pts, fill, c, 2, "6 4" if c == AM else "")
+        body_piece = poli(pts, "none", c, 2 if c == AM else 1.6, "6 4" if c == AM else "")
         body = body_piece if c == AM else body + body_piece
-    body += f'<circle cx="{cx0}" cy="{cy0}" r="2.5" fill="{TX}"/>' + t(cx0 + 5, cy0 + 13, "(0, 0)", 9, AX, "start")
-    body += f'<line x1="{cx0}" y1="{cy0}" x2="{cx0}" y2="{cy0 - R}" stroke="{CY}" stroke-width="1"/>' + t(cx0 - 6, cy0 - R / 2, "R", 11, CY, "end", "600")
+    body = Foto(3, "heks-30").di(cx0, cy0, R / 40).svg() + body
+    body += alas((cx0, cy0), (cx0, cy0 - R), w=4) + f'<line x1="{cx0}" y1="{cy0}" x2="{cx0}" y2="{cy0 - R}" stroke="{CY}" stroke-width="1.4"/>' + pelat(cx0 - 14, cy0 - R / 2, "R", CY, 11)
+    body += f'<circle cx="{cx0}" cy="{cy0}" r="3" fill="{TX}" stroke="#0a101f" stroke-width="1"/>' + pelat(cx0 + 20, cy0 + 14, "(0, 0)", TX, 9)
     body += t(cx0 + R * k * 0.6, cy0 - R * k * 0.75, "k·R", 11, AM, "start", "600")
     body += catatan(["Polygon 6 sisi, inscribed,", "  radius R, pusat (0, 0), Make Face", "Draft Scale, Copy: pusat (0, 0),", "  faktor seragam k (Uniform)", "baca: Area heksagon hasil skala"], 330)
     out.append(gambar_tugas(body, "Tugas 3 — Scale (Copy) heksagon"))
@@ -290,13 +291,13 @@ def _m3():
     ox, oy, a, c, h, r = 60, 195, 240, 90, 130, 18
     A, B, C = (ox, oy), (ox + a, oy), (ox + c, oy - h)
     G = ((A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3)
-    body = sumbu2d(ox, oy, 30, 30)
-    body += poli([A, B, C], "rgba(34,211,238,.16)", CY, 2)
-    body += f'<circle cx="{G[0]:.1f}" cy="{G[1]:.1f}" r="{r}" fill="rgba(245,158,11,.2)" stroke="{AM}" stroke-width="2"/>'
-    body += f'<circle cx="{G[0]:.1f}" cy="{G[1]:.1f}" r="3" fill="{GR}"/>' + t(G[0], G[1] + r + 12, "G = titik berat", 9.5, GR, "middle", "600")
+    body = Foto(3, "tugas-4").di(ox, oy, a / 120).svg() + poli([A, B, C], "none", CY, 1.6) + sumbu2d_foto(ox, oy, 30, 30)
+    body += f'<circle cx="{G[0]:.1f}" cy="{G[1]:.1f}" r="{r}" fill="rgba(10,16,31,.35)" stroke="{AM}" stroke-width="2"/>'
+    body += pelat(G[0], G[1] + r + 11, "G = titik berat", GR, 9.5) + alas(C, G)
+    body += f'<circle cx="{G[0]:.1f}" cy="{G[1]:.1f}" r="3" fill="{GR}" stroke="#0a101f" stroke-width="1"/>'
     body += f'<line x1="{C[0]}" y1="{C[1]}" x2="{G[0]:.1f}" y2="{G[1]:.1f}" stroke="{GR}" stroke-width="1.4" stroke-dasharray="4 3"/>'
     body += t(B[0] + 6, B[1] + 14, "B (a, 0)", 9.5, AX, "end") + t(C[0], C[1] - 8, "C (c, h)", 9.5, AX, "middle") + t(A[0] + 6, A[1] + 26, "A", 9.5, AX, "end")
-    body += t(G[0] + r + 4, G[1] - 4, "r", 10.5, AM, "start", "600")
+    body += pelat(G[0] + r + 11, G[1] - 6, "r", AM, 10.5)
     body += catatan(["Draft Wire A–B–C tertutup, Make Face", "Circle radius r berpusat TEPAT di G", "  (Shape.CenterOfMass / rata-rata", "  A, B, C; atau Draft Point + snap)", "baca: jarak C ke pusat lingkaran"], 310, 40)
     out.append(gambar_tugas(body, "Tugas 4 — lingkaran di titik berat segitiga"))
     # T5 rotasi persegi panjang
@@ -304,9 +305,9 @@ def _m3():
     rad = math.radians(th)
     pts = [(0, 0), (a, 0), (a, b), (0, b)]
     rot = [(ox + x * math.cos(rad) - y * math.sin(rad), oy - (x * math.sin(rad) + y * math.cos(rad))) for x, y in pts]
-    body = sumbu2d(ox, oy, 30, 30)
-    body += f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="none" stroke="rgba(148,163,184,.4)" stroke-width="1" stroke-dasharray="5 4"/>'
-    body += poli(rot, "rgba(34,211,238,.16)", CY, 2)
+    body = Foto(3, "tugas-5").di(ox, oy, a / 120).svg() + alas((ox, oy), (ox, oy - b), (ox + a, oy - b), w=3.4) + sumbu2d_foto(ox, oy, 30, 30)
+    body += f'<rect x="{ox}" y="{oy - b}" width="{a}" height="{b}" fill="none" stroke="rgba(203,213,225,.75)" stroke-width="1" stroke-dasharray="5 4"/>'
+    body += poli(rot, "none", CY, 1.6)
     ymax = oy - (a * math.sin(rad) + b * math.cos(rad))
     xmin = ox - b * math.sin(rad)
     body += f'<line x1="{xmin - 20}" y1="{ymax:.1f}" x2="{ox + a * math.cos(rad) + 20:.1f}" y2="{ymax:.1f}" stroke="{GR}" stroke-width="1.2" stroke-dasharray="5 3"/>'
