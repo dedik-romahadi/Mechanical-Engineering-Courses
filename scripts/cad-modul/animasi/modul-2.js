@@ -142,6 +142,8 @@ function _cad2TulisBaris(ctx,baris,x,y,maxW,lh,ruas){
   });
   return yy;
 }
+// Garis di atas logam terang: jalur yang sama lebih dulu digambar gelap dan lebih tebal supaya tetap terbaca.
+function _cad2Alas(ctx,jalur){_lgAsli(ctx,()=>{ctx.setLineDash([]); ctx.strokeStyle='rgba(6,8,12,.8)'; ctx.lineWidth+=2.6; ctx.lineCap='round'; ctx.beginPath(); jalur(); ctx.stroke();}); ctx.beginPath(); jalur(); ctx.stroke();}
 
 // ════════════════════════════════════════════════════════════
 // ANIMASI 1 — Offset kontur: luas dan keliling mengikuti jarak t
@@ -163,11 +165,13 @@ function drawOffset(){
   // Kisi 150 mm tinggi (dulu 140): offset luar b + t sampai 120 mm tetap di bawah teks kepala.
   const {X,Y}=_cad2Kisi(ctx,W,H,220,150,52,34,30,30);
   // kontur asal
-  ctx.fillStyle='rgba(34,211,238,.12)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2; ctx.beginPath(); ctx.rect(X(0),Y(b),a*(X(1)-X(0)),b*(X(1)-X(0))); ctx.fill(); ctx.stroke();
+  const Pl=_lgProyeksi(0,90,X(1)-X(0),X(0),Y(0)), alas=_lgKotak(0,0,a,b);
+  _lgBayang(ctx,Pl,alas.map(p=>[p[0],p[1],0])); _lgBenda(ctx,Pl,_lgPrisma(alas,0,6,'baja'));
+  ctx.strokeStyle='#22d3ee'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.rect(X(0),Y(b),a*(X(1)-X(0)),b*(X(1)-X(0))); ctx.stroke();
   // offset luar (sudut lancip, seperti Draft Offset polyline)
-  ctx.strokeStyle='#f59e0b'; ctx.setLineDash([6,4]); ctx.beginPath(); ctx.rect(X(-t),Y(b+t),(a+2*t)*(X(1)-X(0)),(b+2*t)*(X(1)-X(0))); ctx.stroke();
+  ctx.strokeStyle='#f59e0b'; ctx.lineWidth=2; ctx.setLineDash([6,4]); ctx.beginPath(); ctx.rect(X(-t),Y(b+t),(a+2*t)*(X(1)-X(0)),(b+2*t)*(X(1)-X(0))); ctx.stroke();
   // offset dalam (bila masih mungkin)
-  if(t<Math.min(a,b)/2){ctx.strokeStyle='#a855f7'; ctx.beginPath(); ctx.rect(X(t),Y(b-t),(a-2*t)*(X(1)-X(0)),(b-2*t)*(X(1)-X(0))); ctx.stroke();}
+  if(t<Math.min(a,b)/2){ctx.strokeStyle='#a855f7'; ctx.lineWidth=1.6; _cad2Alas(ctx,()=>ctx.rect(X(t),Y(b-t),(a-2*t)*(X(1)-X(0)),(b-2*t)*(X(1)-X(0))));}
   ctx.setLineDash([]);
   // Dimensi t di atas sisi atas (di bawahnya bila terlalu dekat teks kepala). Teksnya di kanan offset luar, pada
   // tinggi garis dimensi (ruang bersih); bila tidak muat, di kiri sisi kanan persegi atau di atas garis dimensi.
@@ -246,13 +250,14 @@ function drawArray(){
   const cx=sempit?W*0.5:W*0.36, cy=sempit?14+rPx:H*0.52, sk=Math.max(0.05,rPx/(R+d));
   const putar=_ttlJalan('array')?_arFrame*0.004:0;
   // flens dan lingkaran jarak (PCD)
-  ctx.fillStyle='rgba(34,211,238,.08)'; ctx.strokeStyle='rgba(34,211,238,.6)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cx,cy,(R+d)*sk,0,Math.PI*2); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle='rgba(245,158,11,.6)'; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.arc(cx,cy,R*sk,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+  const Pl=_lgProyeksi(0,90,sk,cx,cy), tepi=_lgLingkar(0,0,R+d,96);
+  _lgBayang(ctx,Pl,tepi.map(p=>[p[0],p[1],0])); _lgBenda(ctx,Pl,_lgPrisma(tepi,0,10,'baja'));
+  ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.4; ctx.setLineDash([5,4]); _cad2Alas(ctx,()=>ctx.arc(cx,cy,R*sk,0,Math.PI*2)); ctx.setLineDash([]);
   const tampil=_ttlJalan('array')?Math.min(n,1+Math.floor((_arFrame/25)%(n+3))):n;
   const pusat=[];
   for(let i=0;i<n;i++){const th=putar+i*2*Math.PI/n; pusat.push([cx+R*sk*Math.cos(th),cy-R*sk*Math.sin(th)]);}
-  pusat.slice(0,tampil).forEach(([px,py],i)=>{ctx.fillStyle='#0a101f'; ctx.strokeStyle=i===0?'#00e09e':'#f59e0b'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(px,py,d/2*sk,0,Math.PI*2); ctx.fill(); ctx.stroke();});
-  if(tampil>=2){const [p0,p1]=pusat; ctx.strokeStyle='#00e09e'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(p0[0],p0[1]); ctx.lineTo(p1[0],p1[1]); ctx.stroke();}
+  pusat.slice(0,tampil).forEach(([px,py],i)=>{_lgLubang(ctx,Pl,(px-cx)/sk,(cy-py)/sk,d/2,10); ctx.strokeStyle=i===0?'#00e09e':'#f59e0b'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(px,py,d/2*sk,0,Math.PI*2); ctx.stroke();});
+  if(tampil>=2){const [p0,p1]=pusat; ctx.strokeStyle='#00e09e'; ctx.lineWidth=1.4; _cad2Alas(ctx,()=>{ctx.moveTo(p0[0],p0[1]); ctx.lineTo(p1[0],p1[1]);});}
   const jarak=2*R*Math.sin(Math.PI/n);
   ctx.textAlign='left';
   // Di layar lebar kolom keterangan di x = 0,7W, digeser ke kiri seperlunya bila baris terlebar akan melewati
@@ -288,14 +293,15 @@ function drawDimensi(){
   // miring, dan di atas agar garis bantunya pada H maksimum tidak naik ke teks kepala.
   const {X,Y}=_cad2Kisi(ctx,W,H,260,160,56,40,40,40);
   const pts=[[0,0],[Wp,0],[Wp-s,Hp],[0,Hp]];
-  ctx.fillStyle='rgba(34,211,238,.12)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2; ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]))); ctx.closePath(); ctx.fill(); ctx.stroke();
+  const Pl=_lgProyeksi(0,90,X(1)-X(0),X(0),Y(0)); _lgBayang(ctx,Pl,pts.map(p=>[p[0],p[1],0])); _lgBenda(ctx,Pl,_lgPrisma(pts,0,6,'baja'));
+  ctx.strokeStyle='#22d3ee'; ctx.lineWidth=1.4; ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]))); ctx.closePath(); ctx.stroke();
   const dW=_cad2Dim(ctx,X(0),Y(0),X(Wp),Y(0),Wp.toFixed(0),'#f59e0b',26);
   const dHp=_cad2Dim(ctx,X(0),Y(Hp),X(0),Y(0),Hp.toFixed(0),'#f59e0b',26);
   // Dimensi aligned di luar sisi miring: di dalam, garis bantunya turun ke bawah alas dan melintasi label sudut.
   const dAl=_cad2Dim(ctx,X(Wp),Y(0),X(Wp-s),Y(Hp),Math.hypot(s,Hp).toFixed(2),'#a855f7',14);
   // dimensi angular di sudut kanan-bawah: busur di antara alas (arah kiri) dan sisi miring (kiri-atas)
   const rad=Math.min(Wp,Hp)*0.35*(X(1)-X(0));
-  ctx.strokeStyle='#00e09e'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(X(Wp),Y(0),rad,Math.PI,Math.PI+th); ctx.stroke();
+  ctx.strokeStyle='#00e09e'; ctx.lineWidth=1.4; _cad2Alas(ctx,()=>ctx.arc(X(Wp),Y(0),rad,Math.PI,Math.PI+th));
   rek.selesai();
   // Label sudut di bawah alas (kiri atau kanan sudutnya); teks dimensi di luar garis dimensinya.
   const tS=thDeg.toFixed(3)+'°';

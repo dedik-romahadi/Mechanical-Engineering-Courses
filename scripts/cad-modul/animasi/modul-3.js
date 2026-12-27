@@ -20,6 +20,12 @@ function _cad3Poli(ctx,X,Y,pts,isi,garis,lebar,putus){
   ctx.fillStyle=isi; ctx.strokeStyle=garis; ctx.lineWidth=lebar||1.6; ctx.setLineDash(putus||[]);
   ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]))); ctx.closePath(); if(isi) ctx.fill(); ctx.stroke(); ctx.setLineDash([]);
 }
+// Pelat logam tampak atas dengan garis tepi berwarna; pts berlawanan arah jarum jam.
+function _cad3Logam(ctx,X,Y,pts,garis,m){
+  const P=_lgProyeksi(0,90,X(1)-X(0),X(0),Y(0)); _lgBayang(ctx,P,pts.map(p=>[p[0],p[1],0])); _lgBenda(ctx,P,_lgPrisma(pts,0,6,m||'baja')); _cad3Poli(ctx,X,Y,pts,null,garis,1.4);
+}
+// Garis di atas logam terang: jalur yang sama lebih dulu digambar gelap dan lebih tebal supaya tetap terbaca.
+function _cad3Alas(ctx,jalur){_lgAsli(ctx,()=>{ctx.setLineDash([]); ctx.strokeStyle='rgba(6,8,12,.8)'; ctx.lineWidth+=2.6; ctx.lineCap='round'; ctx.beginPath(); jalur(); ctx.stroke();}); ctx.beginPath(); jalur(); ctx.stroke();}
 function _cad3Titik(ctx,x,y,warna,r){ctx.fillStyle=warna; ctx.beginPath(); ctx.arc(x,y,r||3.5,0,Math.PI*2); ctx.fill();}
 // Memecah bagian-bagian teks menjadi baris selebar maksimal maxW (font ctx saat ini): bagian digabung
 // dengan pemisah sep (string, atau larik: sep[i] dipakai sebelum bagian[i]) selama masih muat.
@@ -67,7 +73,7 @@ function _cad3Tata(ctx,label,terpakai,batas,garis){
       if(luas<sisa){sisa=luas; pilih=[x,y,k];}
       if(!luas) break;
     }
-    terpakai.push(pilih[2]); ctx.fillStyle=L.warna; ctx.fillText(L.s,pilih[0],pilih[1]);
+    terpakai.push(pilih[2]); ctx.fillStyle=L.warna; if(L.pelat) _ttlLabel(ctx,L.s,pilih[0],pilih[1],{pad:2}); else ctx.fillText(L.s,pilih[0],pilih[1]);
   });
 }
 // Calon untuk _cad3Tata dari titik-titik pusat: awal garis dasar agar kotak tinta s (10 px) berpusat di tiap titik.
@@ -105,13 +111,13 @@ function drawBentuk(){
   const rBatas=sempit?rPx:Math.min(cy,H-cy)-4;
   const sk=Math.max(0.05,Math.min(rPx/(R*1.15),mode!==0?rBatas/Rc:Infinity));
   const putar=_ttlJalan('bentuk')?_btFrame*0.003:0;
-  ctx.strokeStyle='rgba(245,158,11,.75)'; ctx.lineWidth=1.4; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.arc(cx,cy,R*sk,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
   const poli=(rad)=>{const p=[]; for(let i=0;i<n;i++){const th=putar+Math.PI/2+i*2*Math.PI/n; p.push([cx+rad*sk*Math.cos(th),cy-rad*sk*Math.sin(th)]);} return p;};
-  const gambar=(p,isi,garis)=>{ctx.fillStyle=isi; ctx.strokeStyle=garis; ctx.lineWidth=2; ctx.beginPath(); p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])); ctx.closePath(); ctx.fill(); ctx.stroke();};
-  if(mode!==0){const pc=poli(Rc).map(([x,y])=>{const dx=x-cx,dy=y-cy,ang=Math.atan2(dy,dx)+Math.PI/n; const r=Math.hypot(dx,dy); return [cx+r*Math.cos(ang),cy+r*Math.sin(ang)];}); gambar(pc,'rgba(168,85,247,.10)','#a855f7');}
-  if(mode!==1) gambar(poli(R),'rgba(34,211,238,.16)','#22d3ee');
+  const gambar=(p,m,garis)=>_cad3Logam(ctx,x=>cx+x,y=>cy-y,p.map(q=>[q[0]-cx,cy-q[1]]),garis,m);
+  if(mode!==0){const pc=poli(Rc).map(([x,y])=>{const dx=x-cx,dy=y-cy,ang=Math.atan2(dy,dx)+Math.PI/n; const r=Math.hypot(dx,dy); return [cx+r*Math.cos(ang),cy+r*Math.sin(ang)];}); gambar(pc,mode===1?'baja':'gelap','#a855f7');}
+  if(mode!==1) gambar(poli(R),'baja','#22d3ee');
+  ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.4; ctx.setLineDash([5,4]); _cad3Alas(ctx,()=>ctx.arc(cx,cy,R*sk,0,Math.PI*2)); ctx.setLineDash([]);
+  ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.4; _cad3Alas(ctx,()=>{ctx.moveTo(cx,cy); ctx.lineTo(cx+R*sk*Math.cos(putar+Math.PI/2),cy-R*sk*Math.sin(putar+Math.PI/2));});
   _cad3Titik(ctx,cx,cy,'#f59e0b',3);
-  ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*sk*Math.cos(putar+Math.PI/2),cy-R*sk*Math.sin(putar+Math.PI/2)); ctx.stroke();
   const Ain=n*R*R*Math.sin(2*Math.PI/n)/2, Acirc=n*R*R*Math.tan(Math.PI/n);
   // Keterangan: [font, warna, teks, jarak y di layar lebar, jarak y di ponsel]. Di layar lebar kolomnya
   // digeser ke kiri seperlunya bila baris terlebar akan melewati tepi kanan (lebar 570).
@@ -162,18 +168,18 @@ function drawUkur(){
   // Semua garis (termasuk garis ukur fase lain) dicatat untuk dihindari label titik, sehingga label C dan G
   // tidak berpindah tempat antarfase.
   const garis=[_cad3Ruas([[X(-10),Y(0)],[X(190),Y(0)]],1.4),_cad3Ruas([[X(0),Y(yB)],[X(0),Y(120)]],1.4),_cad3Ruas([A,B,C,A].map(P),2)];
-  _cad3Poli(ctx,X,Y,[A,B,C],'rgba(34,211,238,.14)','#22d3ee',2);
+  _cad3Logam(ctx,X,Y,[A,B,C],'#22d3ee');
   // median ke titik berat
-  ctx.strokeStyle='rgba(148,163,184,.35)'; ctx.setLineDash([3,3]); ctx.lineWidth=1;
-  [[A,[(a+c)/2,h/2]],[B,[c/2,h/2]],[C,[a/2,0]]].forEach(([p,q])=>{ctx.beginPath(); ctx.moveTo(X(p[0]),Y(p[1])); ctx.lineTo(X(q[0]),Y(q[1])); ctx.stroke(); garis.push(_cad3Ruas([P(p),P(q)],1));}); ctx.setLineDash([]);
+  ctx.strokeStyle='rgba(203,213,225,.8)'; ctx.setLineDash([3,3]); ctx.lineWidth=1;
+  [[A,[(a+c)/2,h/2]],[B,[c/2,h/2]],[C,[a/2,0]]].forEach(([p,q])=>{_cad3Alas(ctx,()=>{ctx.moveTo(X(p[0]),Y(p[1])); ctx.lineTo(X(q[0]),Y(q[1]));}); garis.push(_cad3Ruas([P(p),P(q)],1));}); ctx.setLineDash([]);
   _cad3Titik(ctx,X(G[0]),Y(G[1]),'#00e09e',4.5);
   // |a − c|: bila C di kanan B (c > a) radius busur tidak boleh negatif (arc melempar galat).
   const rB=Math.min(Math.abs(a-c),40)*0.35*(X(1)-X(0));
   garis.push(_cad3Ruas([P(C),P(G)],1.6),_cad3Ruas([P(A),P(F)],1.6)); if(rB>0) garis.push(_cad3Busur(X(a),Y(0),rB,Math.PI,Math.PI+Math.atan2(h,a-c),1.2));
-  if(fase===0||fase===3){ctx.strokeStyle='#00e09e'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(X(c),Y(h)); ctx.lineTo(X(G[0]),Y(G[1])); ctx.stroke();}
-  if(fase===1||fase===3){ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(F[0]),Y(F[1])); ctx.stroke(); _cad3Titik(ctx,X(F[0]),Y(F[1]),'#f59e0b',3);}
+  if(fase===0||fase===3){ctx.strokeStyle='#00e09e'; ctx.lineWidth=1.6; _cad3Alas(ctx,()=>{ctx.moveTo(X(c),Y(h)); ctx.lineTo(X(G[0]),Y(G[1]));});}
+  if(fase===1||fase===3){ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.6; _cad3Alas(ctx,()=>{ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(F[0]),Y(F[1]));}); _cad3Titik(ctx,X(F[0]),Y(F[1]),'#f59e0b',3);}
   // Busur ∠B di antara BA (arah kiri) dan BC (ke atas); dulu tercermin ke bawah sumbu X.
-  if((fase===2||fase===3)&&rB>0){ctx.strokeStyle='#a855f7'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(X(a),Y(0),rB,Math.PI,Math.PI+Math.atan2(h,a-c)); ctx.stroke();}
+  if((fase===2||fase===3)&&rB>0){ctx.strokeStyle='#a855f7'; ctx.lineWidth=1.4; _cad3Alas(ctx,()=>ctx.arc(X(a),Y(0),rB,Math.PI,Math.PI+Math.atan2(h,a-c)));}
   // Label titik: A dan B di bawah sumbu X; C dan G dipilih dari calon di sekeliling titiknya yang tidak dicoret
   // sisi, median, sumbu, atau garis ukur (dulu C dicoret sumbu Y saat c = 0 dan G dicoret median).
   ctx.fillStyle='#e2e8f0'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='left';
@@ -185,7 +191,7 @@ function drawUkur(){
   _cad3Tata(ctx,[
     {s:'C',warna:'#e2e8f0',calon:[[pc[0]+4,pc[1]-5],[pc[0]-10,pc[1]-5],[pc[0]-3,pc[1]-9],[pc[0]+7,pc[1]+4],[pc[0]-13,pc[1]+4],...
       _cad3Pusat(ctx,'C',_cad3Cincin(pc,[11,16]))]},
-    {s:'G',warna:'#00e09e',calon:_cad3Pusat(ctx,'G',_cad3Cincin(pg,[11,15,20,26]))}],terpakai,[4,4,W-4,H-4],garis);
+    {s:'G',warna:'#00e09e',pelat:true,calon:_cad3Pusat(ctx,'G',_cad3Cincin(pg,[11,15,20,26]))}],terpakai,[4,4,W-4,H-4],garis);
   // Teks fase: di ponsel dipecah per bagian kalimat.
   ctx.fillStyle='rgba(226,232,240,.92)'; ctx.font=sempit?"10px 'JetBrains Mono',monospace":"11px 'JetBrains Mono',monospace";
   _cad3Baris(ctx,kp.baris,12,18,W-24,kp.lh);
@@ -269,13 +275,14 @@ function drawTransform(){
   const tata=_cad3Letak(W,H,300,180,wNilai,yLeg+2*kp.lh+6);
   const {X,Y}=_cad3Kisi(ctx,W,H,300,180,52,34,40,30,tata.sk);
   const asal=[[0,0],[a,0],[a,b],[0,b]];
-  _cad3Poli(ctx,X,Y,asal,'rgba(34,211,238,.16)','#22d3ee',2);
+  _cad3Logam(ctx,X,Y,asal,'#22d3ee');
+  const tepi=pts=>()=>{pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]))); ctx.closePath();};
   const pindah=asal.map(([x,y])=>[x+dx,y+dy]);
   const putar=asal.map(([x,y])=>[x*Math.cos(rad)-y*Math.sin(rad),x*Math.sin(rad)+y*Math.cos(rad)]);
   const skala=asal.map(([x,y])=>[x*kf,y*kf]);
-  if(fase===0||fase===3){_cad3Poli(ctx,X,Y,pindah,'rgba(0,224,158,.10)','#00e09e',1.6,[6,4]); ctx.strokeStyle='#00e09e'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(dx),Y(dy)); ctx.stroke();}
-  if(fase===1||fase===3){_cad3Poli(ctx,X,Y,putar,'rgba(245,158,11,.10)','#f59e0b',1.6); ctx.strokeStyle='rgba(245,158,11,.5)'; ctx.setLineDash([3,3]); ctx.strokeRect(X(xmin),Y(ymax),(a*Math.cos(rad)-xmin)*(X(1)-X(0)),ymax*(X(1)-X(0))); ctx.setLineDash([]);}
-  if(fase===2||fase===3){_cad3Poli(ctx,X,Y,skala,null,'#a855f7',1.6,[2,3]);}
+  if(fase===0||fase===3){_cad3Poli(ctx,X,Y,pindah,'rgba(0,224,158,.10)','#00e09e',1.6,[6,4]); ctx.strokeStyle='#00e09e'; ctx.lineWidth=1.4; _cad3Alas(ctx,()=>{ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(dx),Y(dy));});}
+  if(fase===1||fase===3){ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1.8; _cad3Alas(ctx,tepi(putar)); const x1=a*Math.cos(rad); ctx.strokeStyle='rgba(245,158,11,.8)'; ctx.lineWidth=1; ctx.setLineDash([3,3]); _cad3Alas(ctx,tepi([[xmin,0],[x1,0],[x1,ymax],[xmin,ymax]])); ctx.setLineDash([]);}
+  if(fase===2||fase===3){ctx.strokeStyle='#a855f7'; ctx.lineWidth=1.6; ctx.setLineDash([2,3]); _cad3Alas(ctx,tepi(skala)); ctx.setLineDash([]);}
   _cad3Titik(ctx,X(0),Y(0),'#e2e8f0',3);
   ctx.fillStyle='rgba(226,232,240,.92)'; ctx.textAlign='left';
   _cad3Baris(ctx,kp.baris,12,18,W-24,kp.lh);

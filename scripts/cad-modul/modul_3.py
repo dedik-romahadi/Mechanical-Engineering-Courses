@@ -11,7 +11,8 @@ SCR = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SCR))
 from pustaka import (AX, GRID, TX, anim_panel, arrow, bagian, box, cards, chip, figure, formula, fq, ind, kode, kotak,  # noqa: E402
                      mc_block, pm_ref, svg, t, tabel, teks2)
-from tugas_gambar import AM, CY, GN, GR, PK, RD, VI, _panah, dim_h, dim_v, ext  # noqa: E402
+from foto import Foto, pelat  # noqa: E402
+from tugas_gambar import _panah, alas, AM, CY, dim_h, dim_v, ext, GN, GR, PK, RD, VI  # noqa: E402
 
 NOMOR = 3
 JUDUL = "Bentuk Dasar 2D, Pengukuran, dan Transformasi Objek"
@@ -82,13 +83,15 @@ def gambar2():
     for k, (judul, mode, c) in enumerate([("inscribed (bawaan)", "in", "#22d3ee"), ("circumscribed", "circ", "#a855f7")]):
         cx, cy, R = 170 + k * 340, 128, 72
         b += t(cx, 28, f"DrawMode {judul}", 12, TX, "middle", "600")
-        b += f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5 4"/>'
         rad = R if mode == "in" else R / math.cos(math.pi / N_H)
         rot = math.pi / 2 if mode == "in" else math.pi / 2 + math.pi / N_H
         pts = " ".join(f"{cx + rad * math.cos(rot + kk * 2 * math.pi / N_H):.1f},{cy - rad * math.sin(rot + kk * 2 * math.pi / N_H):.1f}" for kk in range(N_H))
-        b += f'<polygon points="{pts}" fill="{c}" fill-opacity=".14" stroke="{c}" stroke-width="2"/>'
-        b += f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - R}" stroke="#f59e0b" stroke-width="1.2"/>'
-        b += t(cx + 8, cy - R / 2, f"R = {R_H}", 10.5, "#f59e0b", "start")
+        b += Foto(3, "heks-30" if mode == "in" else "heks-0").di(cx, cy, rad / R_H).svg() + f'<polygon points="{pts}" fill="none" stroke="{c}" stroke-width="1.6"/>'
+        if mode == "circ":
+            b += alas(*[(cx + R * math.cos(kk * math.pi / 40), cy - R * math.sin(kk * math.pi / 40)) for kk in range(81)], w=3.8)
+        b += f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5 4"/>'
+        b += alas((cx, cy), (cx, cy - R), w=4) + f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - R}" stroke="#f59e0b" stroke-width="1.4"/>'
+        b += pelat(cx + 32, cy - R / 2 + 4, f"R = {R_H}", "#f59e0b", 10.5)
         b += t(cx, cy + R + 26, "titik sudut pada lingkaran" if mode == "in" else "sisi menyinggung lingkaran", 10.5, AX)
         b += t(cx, cy + R + 44, f"A = {ind(A_IN, 2)} mm²" if mode == "in" else f"A = {ind(A_CIRC, 2)} mm²", 11, c, "middle", "600")
     b += t(340, 266, f"Untuk n = {N_H} dan R = {R_H}: luas circumscribed / inscribed = 1/cos²(30°) = {ind(A_CIRC / A_IN, 4)}", 11, AX)
@@ -127,11 +130,11 @@ def gambar3():
     b += arrow(X(0), Y(0), X(0), Y(118), "#22c55e", 1.6)
     b += t(X(270), Y(0) + 4, "X", 11, "#ef4444", "start", "700")
     b += t(X(0) - 6, Y(120), "Y", 11, "#22c55e", "end", "700")
-    b += f'<rect x="{X(0)}" y="{Y(bb)}" width="{a * s}" height="{bb * s}" fill="rgba(34,211,238,.16)" stroke="#22d3ee" stroke-width="2"/>'
+    b += Foto(3, "persegi").di(X(0), Y(0), s).svg() + f'<rect x="{X(0)}" y="{Y(bb)}" width="{a * s}" height="{bb * s}" fill="none" stroke="#22d3ee" stroke-width="1.4"/>'
     b += f'<rect x="{X(DX_C)}" y="{Y(bb + DY_C)}" width="{a * s}" height="{bb * s}" fill="rgba(0,224,158,.10)" stroke="#00e09e" stroke-width="1.6" stroke-dasharray="6 4"/>'
-    b += arrow(X(0), Y(0), X(DX_C), Y(DY_C), "#00e09e", 1.8)
+    b += alas((X(0), Y(0)), (X(DX_C * 0.88), Y(DY_C * 0.88)), w=4.6) + arrow(X(0), Y(0), X(DX_C), Y(DY_C), "#00e09e", 1.8)
     b += t(X(0) + 16, 26, f"Placement.Base bergeser v = ({DX_C}, {DY_C}) → |v| = √({DX_C}² + {DY_C}²) = {ind(PINDAH_C, 3)} mm", 11, "#00e09e", "start", "600")
-    b += t(*l1, "Base (0, 0, 0)", 10, TX, "end")
+    b += pelat(X(a) - 44, Y(9), "Base (0, 0, 0)", TX, 10)
     b += t(*l2, f"Base ({DX_C}, {DY_C}, 0)", 10, "#00e09e")
     b += teks2(340, 238, "Koordinat global diukur dari titik asal dokumen; koordinat relatif (Relative) diukur dari titik yang terakhir diklik", 11, AX, maks=70)
     return svg(680, 264, b, "Gambar 3 — Placement.Base dan vektor pindah Draft Move")
@@ -164,18 +167,20 @@ def gambar6():
         X = lambda x, ox=ox: ox + x * s
         Y = lambda y: oy - y * s
         b += t(ox + 80, 26, judul, 12, c, "middle", "700")
-        b += f'<rect x="{X(0)}" y="{Y(30)}" width="{80 * s}" height="{30 * s}" fill="rgba(34,211,238,.16)" stroke="#22d3ee" stroke-width="1.8"/>'
+        b += Foto(3, "persegi-kecil").di(X(0), Y(0), s).svg() + f'<rect x="{X(0)}" y="{Y(30)}" width="{80 * s}" height="{30 * s}" fill="none" stroke="#22d3ee" stroke-width="1.4"/>'
         if judul == "Move":
             b += f'<rect x="{X(60)}" y="{Y(30 + 60)}" width="{80 * s}" height="{30 * s}" fill="none" stroke="{c}" stroke-width="1.6" stroke-dasharray="5 3"/>'
-            b += arrow(X(0), Y(0), X(60), Y(60), c, 1.6)
+            b += alas((X(0), Y(0)), (X(50), Y(50)), w=4.4) + arrow(X(0), Y(0), X(60), Y(60), c, 1.6)
             b += t(X(0), Y(0) + 22, "titik acuan → tujuan", 9.5, c, "start")
         elif judul == "Rotate":
             th = math.radians(35)
             pts = [(0, 0), (80, 0), (80, 30), (0, 30)]
             rp = " ".join(f"{X(x * math.cos(th) - y * math.sin(th)):.1f},{Y(x * math.sin(th) + y * math.cos(th)):.1f}" for x, y in pts)
+            tepi = [(X(x * math.cos(th) - y * math.sin(th)), Y(x * math.sin(th) + y * math.cos(th))) for x, y in pts]
+            b += alas(*tepi, tepi[0], w=4) + alas(*[(X(40 * math.cos(th * k / 10)), Y(40 * math.sin(th * k / 10))) for k in range(11)], w=3.8)
             b += f'<polygon points="{rp}" fill="none" stroke="{c}" stroke-width="1.6" stroke-dasharray="5 3"/>'
             b += f'<path d="M {X(40)} {Y(0)} A 40 40 0 0 0 {X(40 * math.cos(th)):.1f} {Y(40 * math.sin(th)):.1f}" fill="none" stroke="{c}" stroke-width="1.2"/>'
-            b += t(X(46), Y(14), "θ", 11, c, "start", "700")
+            b += pelat(X(55), Y(13), "θ", c, 11)
             b += t(X(0) - 4, Y(0) + 12, "pusat", 9.5, c, "start")
         else:
             b += f'<rect x="{X(0)}" y="{Y(30 * 1.6)}" width="{80 * 1.6 * s}" height="{30 * 1.6 * s}" fill="none" stroke="{c}" stroke-width="1.6" stroke-dasharray="5 3"/>'
@@ -193,22 +198,23 @@ def gambar5():
     X = lambda x: ox + x * s
     Y = lambda y: oy - y * s
     A, B, C = (0, 0), (A_T, 0), (C_T, H_T)
-    b += f'<polygon points="{X(0)},{Y(0)} {X(A_T)},{Y(0)} {X(C_T)},{Y(H_T)}" fill="rgba(34,211,238,.14)" stroke="#22d3ee" stroke-width="2"/>'
+    b += Foto(3, "segitiga").di(X(0), Y(0), s).svg() + f'<polygon points="{X(0)},{Y(0)} {X(A_T)},{Y(0)} {X(C_T)},{Y(H_T)}" fill="none" stroke="#22d3ee" stroke-width="1.6"/>'
     for p, q in [((0, 0), ((A_T + C_T) / 2, H_T / 2)), ((A_T, 0), (C_T / 2, H_T / 2)), ((C_T, H_T), (A_T / 2, 0))]:
-        b += f'<line x1="{X(p[0])}" y1="{Y(p[1])}" x2="{X(q[0])}" y2="{Y(q[1])}" stroke="rgba(148,163,184,.4)" stroke-width="1" stroke-dasharray="3 3"/>'
+        b += alas((X(p[0]), Y(p[1])), (X(q[0]), Y(q[1])), w=2.8) + f'<line x1="{X(p[0])}" y1="{Y(p[1])}" x2="{X(q[0])}" y2="{Y(q[1])}" stroke="rgba(203,213,225,.75)" stroke-width="1" stroke-dasharray="3 3"/>'
     b += f'<circle cx="{X(G_T[0])}" cy="{Y(G_T[1])}" r="5" fill="#00e09e" stroke="#fff" stroke-width="1.2"/>'
-    b += f'<line x1="{X(C_T)}" y1="{Y(H_T)}" x2="{X(G_T[0])}" y2="{Y(G_T[1])}" stroke="#00e09e" stroke-width="1.6"/>'
-    b += f'<line x1="{X(G_T[0])}" y1="{Y(G_T[1])}" x2="{X(96)}" y2="{Y(44)}" stroke="#00e09e" stroke-width=".8" stroke-dasharray="3 2"/>'
+    b += alas((X(C_T), Y(H_T)), (X(G_T[0]), Y(G_T[1]))) + f'<line x1="{X(C_T)}" y1="{Y(H_T)}" x2="{X(G_T[0])}" y2="{Y(G_T[1])}" stroke="#00e09e" stroke-width="1.6"/>'
+    b += alas((X(G_T[0]), Y(G_T[1])), (X(77.8), Y(35.2)), w=3.4) + f'<line x1="{X(G_T[0])}" y1="{Y(G_T[1])}" x2="{X(96)}" y2="{Y(44)}" stroke="#00e09e" stroke-width=".8" stroke-dasharray="3 2"/>'
     b += t(X(98), Y(44) + 4, f"G ({ind(G_T[0], 3)}, {ind(G_T[1], 3)})", 10.5, "#00e09e", "start")
     bx, by = C_T - A_T, H_T
     tt = ((0 - A_T) * bx) / (bx * bx + by * by)
     F = (A_T + tt * bx, tt * by)
-    b += f'<line x1="{X(0)}" y1="{Y(0)}" x2="{X(F[0])}" y2="{Y(F[1])}" stroke="#f59e0b" stroke-width="1.6"/>'
-    b += t(X(29) + 18, Y(30) - 5, "d", 11, "#f59e0b", "middle", "700")        # kanan garis d, di atas median dari B
+    b += alas((X(0), Y(0)), (X(F[0]), Y(F[1]))) + f'<line x1="{X(0)}" y1="{Y(0)}" x2="{X(F[0])}" y2="{Y(F[1])}" stroke="#f59e0b" stroke-width="1.6"/>'
+    b += pelat(X(29) + 20, Y(30) - 6, "d", "#f59e0b", 11)        # kanan garis d, di atas median dari B
     rr = 26
     thB = math.atan2(H_T, A_T - C_T)
+    b += alas(*[(X(A_T) - rr * math.cos(thB * k / 10), Y(0) - rr * math.sin(thB * k / 10)) for k in range(11)], w=3.8)
     b += f'<path d="M {X(A_T) - rr} {Y(0)} A {rr} {rr} 0 0 0 {X(A_T) - rr * math.cos(thB):.1f} {Y(0) - rr * math.sin(thB):.1f}" fill="none" stroke="#a855f7" stroke-width="1.2"/>'
-    b += t(X(A_T) - rr - 28, Y(0) - 6, "∠B", 10.5, "#a855f7", "end", "700")   # di dalam sudut B, di antara AB dan median dari B
+    b += pelat(X(A_T) - rr - 38, Y(0) - 11, "∠B", "#a855f7", 10.5)   # di dalam sudut B, di antara AB dan median dari B
     b += t(X(0) - 10, Y(0) + 12, "A (0, 0)", 10, TX, "start")
     b += t(X(A_T) + 4, Y(0) + 12, f"B ({A_T}, 0)", 10, TX, "start")
     b += t(X(C_T), Y(H_T) - 8, f"C ({C_T}, {H_T})", 10, TX)
@@ -273,21 +279,25 @@ def gambar7():
     # panel = layer Konstruksi: abu-abu putus-putus, garis tipis
     sudut = [(X(0), Y(0)), (X(W_PNL), Y(0)), (X(W_PNL), Y(H_PNL)), (X(0), Y(H_PNL)), (X(0), Y(0))]
     b = f'<path d="{_putus(sudut, (7, 4))}" fill="none" stroke="{AX}" stroke-width="1"/>'
-    b += poli(h0, CY, ".16") + poli(h2, PK, ".12") + poli(h3, VI, ".10") + poli(h4, GR, ".12")
+    for nama, cx_, cy_, k_ in (("heks-0", PX_H, PY_H, 1), ("heks-30", rx, ry, 1), ("heks-0", sx, sy, K_H), ("heks-30", gx, gy, 1)):
+        b += Foto(3, nama).di(X(cx_), Y(cy_), s * k_).svg()
+    b += poli(h0, CY, "0", 1.8) + poli(h2, PK, "0", 1.8) + poli(h3, VI, "0", 1.8) + poli(h4, GR, "0", 1.8)
+    # alas gelap untuk garis bantu yang melintasi logam: dari pusat sampai tepi heksagon
+    dalam = R_H * math.cos(math.radians(30))
+    b += alas((X(PX_H) - 8, Y(PY_H)), (X(PX_H - R_H), Y(PY_H)), w=3.2) + alas((X(rx) - 8, Y(ry)), (X(rx - dalam), Y(ry)), w=3.2) + alas((X(rx), Y(ry) - 8), (X(rx), Y(ry + R_H)), w=3.2)
+    b += alas((X(sx), Y(sy) - 8), (X(sx), Y(sy + K_H * dalam)), w=3.2) + alas((X(sx) + 8, Y(sy)), (X(sx + K_H * R_H), Y(sy)), w=3.2)
     for cx_, cy_ in ((PX_H, PY_H), (rx, ry), (sx, sy), (gx, gy)):
-        b += f'<circle cx="{X(cx_):.1f}" cy="{Y(cy_):.1f}" r="2.3" fill="{TX}"/>'
+        b += f'<circle cx="{X(cx_):.1f}" cy="{Y(cy_):.1f}" r="2.6" fill="{TX}" stroke="#0a101f" stroke-width="1"/>'
     # nama objek di dalam heksagonnya
-    b += t(X(PX_H), Y(PY_H) - 10, "Induk", 10.5, CY, "middle", "700")
-    b += t(X(rx), Y(ry) + 20, f"Rotate {ROT_H}°", 10.5, PK, "middle", "700")
-    b += t(X(sx), Y(sy) + 20, f"Scale k = {ind(K_H, 1)}", 10.5, VI, "middle", "700")
-    b += t(X(gx), Y(gy) + 18, f"Rotate {ROT2_H}°", 10.5, GR, "middle", "700")
+    b += pelat(X(PX_H), Y(PY_H) - 15, "Induk", CY, 10.5) + pelat(X(rx), Y(ry) + 18, f"Rotate {ROT_H}°", PK, 10.5)
+    b += pelat(X(sx), Y(sy) + 18, f"Scale k = {ind(K_H, 1)}", VI, 10.5) + pelat(X(gx), Y(gy) + 16, f"Rotate {ROT2_H}°", GR, 10.5)
     b += t(10, Y(gy - R_H) + 20, f"salinan Move ({PX_H + DX_C}, {PY_H + DY_C})", 10.5, GR, "start", "600")
     b += t(10, Y(gy - R_H) + 35, "diputar terhadap (0, 0)", 10.5, GR, "start")
     b += t(10, Y(gy - R_H) + 50, f"→ pusat ({_bul(gx)}, {_bul(gy)})", 10.5, GR, "start")
     # radius induk: pusat → titik sudut 240° (inscribed: titik sudut pada lingkaran R_H)
     vx, vy = h0[4]
-    b += _panah(X(PX_H), Y(PY_H), vx, vy, AM, 1)
-    b += t(X(PX_H) + 9, (Y(PY_H) + vy) / 2 - 0.5, f"R{R_H}", 11, AM, "middle", "600")
+    b += alas((X(PX_H), Y(PY_H)), (vx, vy), w=4) + _panah(X(PX_H), Y(PY_H), vx, vy, AM, 1.3)
+    b += pelat(X(PX_H) + 12, (Y(PY_H) + vy) / 2 - 1, f"R{R_H}", AM, 11)
     # sudut Rotate: acuan mendatar dari pusat salinan → titik sudut pertamanya (ROT_H°)
     ra = (R_H + 14) * s
     P = lambda r_, a_: (X(rx) + r_ * math.cos(math.radians(a_)), Y(ry) - r_ * math.sin(math.radians(a_)))
@@ -795,28 +805,35 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W; const H = cv.height;
+  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W;
+  const sempit = W < 620, H = cv.height = sempit ? 230 : 240;
   if (W < 120) return;   // tab tersembunyi: digambar ulang saat resize/tab dibuka
   const ctx = cv.getContext('2d');
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const sk = Math.min((W - 40) / 1200, (H - 40) / 600), ox = (W - 1200 * sk) / 2, oy = H - (H - 600 * sk) / 2;
-  const X = (x) => ox + x * sk, Y = (y) => oy - y * sk;
-  ctx.strokeStyle = 'rgba(148,163,184,.5)'; ctx.lineWidth = 1.2; ctx.strokeRect(X(0), Y(600), 1200 * sk, 600 * sk);
+  const atas = sempit ? 44 : 28, sk = Math.min((W - 24) / 1200, (H - atas - 14) / 600), ox = (W - 1200 * sk) / 2, oy = atas + (H - atas - 14 + 600 * sk) / 2;
+  const X = (x) => ox + x * sk, Y = (y) => oy - y * sk, P = _lgProyeksi(0, 90, sk, ox, oy), papan = _lgKotak(0, 0, 1200, 600);
+  _lgBayang(ctx, P, papan.map(p => [p[0], p[1], 0])); _lgBenda(ctx, P, _lgPrisma(papan, 0, 12, 'kayu'));   // panel multipleks
   const pola = [[120, 120, 1, 0], [300, 400, 1.5, 15], [520, 160, 2, 30], [760, 420, 1, 30], [900, 150, 1.5, 0], [1080, 380, 2, 15], [560, 470, 1, 15]];
   const hex = (cx, cy, k, th) => { const p = []; for (let i = 0; i < 6; i++) { const a = (th + 90 + i * 60) * Math.PI / 180; p.push([cx + 40 * k * Math.cos(a), cy + 40 * k * Math.sin(a)]); } return p; };
+  const label = (teks, x, y, warna) => { ctx.fillStyle = warna; ctx.textAlign = 'center'; _ttlLabel(ctx, teks, x, y, { pad: 2 }); };
+  const [a, b] = [pola[0], pola[1]], tD = 'd = ' + Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(1) + ' mm';
   pola.forEach(([cx, cy, k, th], i) => {
     const p = hex(cx, cy, k, th);
-    ctx.fillStyle = i === 0 ? 'rgba(0,224,158,.22)' : 'rgba(34,211,238,.14)'; ctx.strokeStyle = i === 0 ? '#00e09e' : '#22d3ee'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); p.forEach((q, j) => j ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1]))); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = 'rgba(245,158,11,.9)'; ctx.beginPath(); ctx.arc(X(cx), Y(cy), 2.5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(226,232,240,.8)'; ctx.font = '9px JetBrains Mono'; ctx.textAlign = 'center'; ctx.fillText('k' + k + ' · ' + th + '°', X(cx), Y(cy) - 40 * k * sk - 5);
+    _lgBenda(ctx, P, [{ p: p.map(q => [q[0], q[1], 6]), n: [0, 0, 1], m: [70, 50, 32] }]);   // alur hasil router
+    ctx.strokeStyle = i === 0 ? '#00e09e' : '#22d3ee'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); p.forEach((q, j) => j ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1]))); ctx.closePath(); ctx.stroke();
   });
-  const [a, b] = [pola[0], pola[1]];
-  ctx.strokeStyle = '#00e09e'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = '#00e09e'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'left';
-  ctx.fillText('d = ' + Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(1) + ' mm', X((a[0] + b[0]) / 2) + 6, Y((a[1] + b[1]) / 2));
-  ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.fillText('■ induk (hijau) → salinan Move/Rotate/Scale · panel 1200 × 600', 14, 16);
+  ctx.strokeStyle = '#00e09e'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]); _cad3Alas(ctx, () => { ctx.moveTo(X(a[0]), Y(a[1])); ctx.lineTo(X(b[0]), Y(b[1])); }); ctx.setLineDash([]);
+  pola.forEach(([cx, cy, k, th], i) => {
+    ctx.fillStyle = 'rgba(245,158,11,.95)'; ctx.beginPath(); ctx.arc(X(cx), Y(cy), 2.5, 0, Math.PI * 2); ctx.fill();
+    ctx.font = (sempit ? 8 : 9) + 'px JetBrains Mono'; label('k' + k + ' · ' + th + '°', X(cx), sempit && i === 3 ? Y(cy) + 40 * k * sk + 11 : Y(cy) - 40 * k * sk - 5, 'rgba(226,232,240,.95)');
+  });
+  ctx.font = '10px JetBrains Mono';
+  if (!sempit) label(tD, X((a[0] + b[0]) / 2) + 40, Y((a[1] + b[1]) / 2) + 4, '#00e09e');
+  ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(226,232,240,.9)';
+  if (sempit) { ctx.fillText('■ induk (hijau) → salinan Move/Rotate/Scale', 14, 16); ctx.fillText('  panel 1200 × 600 · ' + tD, 14, 31); }
+  else ctx.fillText('■ induk (hijau) → salinan Move/Rotate/Scale · panel 1200 × 600', 14, 16);
 }
 // Resize handler — gambar ulang kanvas forum; animasi materi mengurus dirinya sendiri.
 window.addEventListener('resize', () => {

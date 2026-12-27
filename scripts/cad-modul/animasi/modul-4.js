@@ -14,6 +14,13 @@ function _cad4Kisi(ctx,W,H,lebarMm,tinggiMm,padL,padB,ox0,oy0){
   for(let y=-(oy0||0);y<=tinggiMm-(oy0||0);y+=10){ctx.beginPath(); ctx.moveTo(X(-(ox0||0)),Y(y)); ctx.lineTo(X(lebarMm-(ox0||0)),Y(y)); ctx.stroke();}
   return {X,Y,sk};
 }
+// Pelat logam tampak atas dengan garis tepi berwarna; pts berlawanan arah jarum jam (mm); hasilnya proyeksi untuk _lgLubang.
+function _cad4Logam(ctx,X,Y,pts,garis){
+  const P=_lgProyeksi(0,90,X(1)-X(0),X(0),Y(0)); _lgBayang(ctx,P,pts.map(p=>[p[0],p[1],0])); _lgBenda(ctx,P,_lgPrisma(pts,0,6,'baja'));
+  ctx.strokeStyle=garis; ctx.lineWidth=1.4; ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]))); ctx.closePath(); ctx.stroke(); return P;
+}
+// Garis di atas logam terang: jalur yang sama lebih dulu digambar gelap dan lebih tebal supaya tetap terbaca.
+function _cad4Alas(ctx,jalur){_lgAsli(ctx,()=>{ctx.setLineDash([]); ctx.strokeStyle='rgba(6,8,12,.8)'; ctx.lineWidth+=2.6; ctx.lineCap='round'; ctx.beginPath(); jalur(); ctx.stroke();}); ctx.beginPath(); jalur(); ctx.stroke();}
 // Mata panah terisi berujung di (x, y) dan menunjuk ke arah sudut ang (rad).
 function _cad4Panah(ctx,x,y,ang,warna,p){p=p||7; ctx.fillStyle=warna; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-p*Math.cos(ang)+p*0.35*Math.sin(ang),y-p*Math.sin(ang)-p*0.35*Math.cos(ang)); ctx.lineTo(x-p*Math.cos(ang)-p*0.35*Math.sin(ang),y-p*Math.sin(ang)+p*0.35*Math.cos(ang)); ctx.closePath(); ctx.fill();}
 // Dimensi linear antara dua titik layar, digeser tegak lurus sejauh ofs px. Angka ditulis sejajar garis dimensi,
@@ -80,10 +87,9 @@ function drawJenis(){
   const {X,Y}=_cad4Kisi(ctx,W,H,a+80,b+70,60,44,30,26);
   const sk=X(1)-X(0), f10="10px 'JetBrains Mono',monospace";
   const pts=[[0,0],[a,0],[a,b-c],[a-c,b],[0,b]];
-  ctx.fillStyle='rgba(34,211,238,.12)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2;
-  ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1]))); ctx.closePath(); ctx.fill(); ctx.stroke();
+  const Pl=_cad4Logam(ctx,X,Y,pts,'#22d3ee');
   const hx=X(a/2), hy=Y(b/2), hr=d/2*sk;
-  ctx.fillStyle='#0a101f'; ctx.beginPath(); ctx.arc(hx,hy,hr,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  _lgLubang(ctx,Pl,a/2,b/2,d/2,6); ctx.strokeStyle='#22d3ee'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(hx,hy,hr,0,Math.PI*2); ctx.stroke();
   const jenis=['linear','aligned','diameter','angular','radius'];
   const aktif=_ttlJalan('jenis')?Math.floor((_jnFrame/70)%5):5;
   const tampil=(j)=>aktif===5||jenis[aktif]===j;
@@ -101,7 +107,7 @@ function drawJenis(){
   const yDia=Y(b-c)+28<=Y(0)+6?Math.max(Y(b*0.3),Y(b-c)+28):Y(0)+22;
   if(tampil('diameter')){
     const xe=X(a)+12, ang=Math.atan2(yDia-hy,xe-hx), x0=hx+hr*Math.cos(ang), y0=hy+hr*Math.sin(ang);
-    ctx.strokeStyle='#a855f7'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(xe,yDia); ctx.stroke();
+    ctx.strokeStyle='#a855f7'; ctx.lineWidth=1; _cad4Alas(ctx,()=>{ctx.moveTo(x0,y0); ctx.lineTo(xe,yDia);});
     _cad4Panah(ctx,x0,y0,ang+Math.PI,'#a855f7');
     tulis('⌀'+d.toFixed(0),xe+3,yDia+3.5,'#a855f7');
   }
@@ -113,7 +119,7 @@ function drawJenis(){
   }
   if(tampil('radius')){
     const xe=X(0)-6, ye=Y(0)+14, ang=Math.atan2(ye-hy,xe-hx);
-    ctx.strokeStyle='#f97316'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(hx,hy); ctx.lineTo(xe,ye); ctx.stroke();
+    ctx.strokeStyle='#f97316'; ctx.lineWidth=1; _cad4Alas(ctx,()=>{ctx.moveTo(hx,hy); ctx.lineTo(xe,ye);});
     _cad4Panah(ctx,hx+hr*Math.cos(ang),hy+hr*Math.sin(ang),ang,'#f97316');
     tulis('R'+(d/2).toFixed(1),xe-3,ye+3.5,'#f97316','right');
   }
@@ -160,8 +166,8 @@ function drawChain(){
   ctx.strokeStyle='rgba(148,163,184,.10)'; ctx.lineWidth=1;
   for(let v=-10;v<=total+10;v+=langkah){const x=X(v); if(x<4||x>W-4) continue; ctx.beginPath(); ctx.moveTo(x,yK0); ctx.lineTo(x,yK1); ctx.stroke();}
   for(let y=yK1;y>=yK0;y-=langkah*sk){ctx.beginPath(); ctx.moveTo(Math.max(4,X(-10)),y); ctx.lineTo(Math.min(W-4,X(total+10)),y); ctx.stroke();}
-  const pelat=yA=>{ctx.strokeStyle='#22d3ee'; ctx.lineWidth=1.6; ctx.strokeRect(X(0),yA,total*sk,hP);
-    for(let i=1;i<n;i++){ctx.fillStyle='#0a101f'; ctx.beginPath(); ctx.arc(X(i*seg),yA+hP/2,rL,0,Math.PI*2); ctx.fill(); ctx.stroke();}};
+  const pelat=yA=>{const Pl=_cad4Logam(ctx,X,y=>yA+hP-y*sk,_lgKotak(0,0,total,hP/sk),'#22d3ee');
+    for(let i=1;i<n;i++) _lgLubang(ctx,Pl,i*seg,hP/2/sk,rL/sk,6);};
   pelat(yA1); pelat(yA2);
   for(let i=0;i<n;i++) _cad4Dim(ctx,X(i*seg),yA1,X((i+1)*seg),yA1,seg+'±'+t,'#f59e0b',-14,{font:9,panah:6,lebih:2,pelat:false,geser:selang&&i%2?11:0});
   for(let i=1;i<=n;i++){
@@ -209,22 +215,22 @@ function drawSektor(){
     cx=12+R*kiri; cy=yKep+20+R;
     ox=12+rr*sk2; oy=cy+54+rr*sk2;
   }
-  ctx.fillStyle='rgba(34,211,238,.14)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,R,0,-rad,true); ctx.closePath(); ctx.fill(); ctx.stroke();
+  const busur=(px,py,q,a0,a1,m)=>Array.from({length:m+1},(_,i)=>{const s=a0+(a1-a0)*i/m; return [px+q*Math.cos(s),py+q*Math.sin(s)];});
+  _cad4Logam(ctx,x=>cx+x*R/r,y=>cy-y*R/r,[[0,0],...busur(0,0,r,0,rad,48)],'#22d3ee');
   // R sektor: garis dari pusat pada garis bagi sudut, mata panah di busur, lalu keluar 8 px ke label di luar sektor
   const am=-rad/2, xe=cx+(R+8)*Math.cos(am), ye=cy+(R+8)*Math.sin(am);
-  ctx.strokeStyle='#f97316'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(xe,ye); ctx.stroke();
+  ctx.strokeStyle='#f97316'; ctx.lineWidth=1; _cad4Alas(ctx,()=>{ctx.moveTo(cx,cy); ctx.lineTo(xe,ye);});
   _cad4Panah(ctx,cx+R*Math.cos(am),cy+R*Math.sin(am),am,'#f97316',6);
   // sudut θ: busur kecil; angkanya di bawah jari-jari alas (di luar sektor), jadi tidak dicoret garis R
-  const ra=R*0.3; ctx.strokeStyle='#ec4899'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cx,cy,ra,0,-rad,true); ctx.stroke();
+  const ra=R*0.3; ctx.strokeStyle='#ec4899'; ctx.lineWidth=1.2; _cad4Alas(ctx,()=>ctx.arc(cx,cy,ra,0,-rad,true));
   // slot
-  ctx.fillStyle='rgba(0,224,158,.12)'; ctx.strokeStyle='#00e09e'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.moveTo(ox,oy-rr*sk2); ctx.lineTo(ox+L*sk2,oy-rr*sk2); ctx.arc(ox+L*sk2,oy,rr*sk2,-Math.PI/2,Math.PI/2); ctx.lineTo(ox,oy+rr*sk2); ctx.arc(ox,oy,rr*sk2,Math.PI/2,Math.PI*1.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+  _cad4Logam(ctx,x=>ox+x*sk2,y=>oy-y*sk2,[...busur(L,0,rr,-Math.PI/2,Math.PI/2,24),...busur(0,0,rr,Math.PI/2,Math.PI*1.5,24)],'#00e09e');
+  ctx.strokeStyle='#f59e0b'; ctx.lineWidth=1; _cad4Alas(ctx,()=>[ox,ox+L*sk2].forEach(x=>{ctx.moveTo(x,oy); ctx.lineTo(x,oy-rr*sk2);}));   // garis bantu di atas logam
   _cad4Dim(ctx,ox,oy,ox+L*sk2,oy,L.toFixed(0),'#f59e0b',-(rr*sk2+22),{font:9,panah:6,lebih:2});
   _cad4Dim(ctx,ox-rr*sk2,oy+rr*sk2,ox+(L+rr)*sk2,oy+rr*sk2,(L+d).toFixed(0),'#f59e0b',18,{font:9,panah:6,lebih:2});
   // R ujung slot: leader dari pusat busur kanan keluar slot, label di ujungnya (dulu menumpang garis tepi slot)
   const as=-0.6, xs=ox+L*sk2+(rr*sk2+10)*Math.cos(as), ys=oy+(rr*sk2+10)*Math.sin(as);
-  ctx.strokeStyle='#f97316'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(ox+L*sk2,oy); ctx.lineTo(xs,ys); ctx.stroke();
+  ctx.strokeStyle='#f97316'; ctx.lineWidth=1; _cad4Alas(ctx,()=>{ctx.moveTo(ox+L*sk2,oy); ctx.lineTo(xs,ys);});
   _cad4Panah(ctx,ox+L*sk2+rr*sk2*Math.cos(as),oy+rr*sk2*Math.sin(as),as,'#f97316',6);
   // label (sesudah semua garis)
   ctx.font=f10;
@@ -252,7 +258,7 @@ function drawFormat(){
   const nilai=120.4567;
   const {X,Y}=_cad4Kisi(ctx,W,H,200,110,52,34,20,20);
   const sk=X(1)-X(0);
-  ctx.fillStyle='rgba(34,211,238,.12)'; ctx.strokeStyle='#22d3ee'; ctx.lineWidth=2; ctx.strokeRect(X(0),Y(60),120.4567*sk,60*sk);
+  _cad4Logam(ctx,X,Y,_lgKotak(0,0,120.4567,60),'#22d3ee');
   // FontSize (mm kertas) → px layar: 2 mm = 8 px (batas terbaca), 3,5 mm = 11,2 px seperti semula, 7 mm ≈ 18,7 px.
   // Angka di atas garis dimensinya; bila lebih panjang daripada dimensinya (ponsel, FontSize besar), angka berpelat
   // sehingga garis bantu (ExtLines) terputus di belakangnya alih-alih mencoretnya.

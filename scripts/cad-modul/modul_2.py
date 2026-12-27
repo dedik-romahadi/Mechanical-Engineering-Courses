@@ -11,7 +11,8 @@ SCR = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SCR))
 from pustaka import (AX, GRID, TX, anim_panel, arrow, bagian, box, cards, chip, figure, formula, fq, ind, kode, kotak,  # noqa: E402
                      mc_block, pm_ref, svg, t, tabel, teks2)
-from tugas_gambar import AM, CY, GN, GR, RD, _panah, ext  # noqa: E402
+from foto import Foto, pelat  # noqa: E402
+from tugas_gambar import AM, CY, GN, GR, RD, _panah, alas, ext  # noqa: E402
 
 NOMOR = 2
 JUDUL = "Drafting dan Penyuntingan 2D"
@@ -89,9 +90,10 @@ def gambar3():
     b += f'<rect x="{X(-tt)}" y="{Y(bb + tt)}" width="{(a + 2 * tt) * s}" height="{(bb + 2 * tt) * s}" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="6 4"/>'
     rx = tt * s
     b += f'<path d="M {X(-tt) + rx} {Y(bb + tt)} H {X(a + tt) - rx} A {rx} {rx} 0 0 1 {X(a + tt)} {Y(bb + tt) + rx} V {Y(-tt) - rx} A {rx} {rx} 0 0 1 {X(a + tt) - rx} {Y(-tt)} H {X(-tt) + rx} A {rx} {rx} 0 0 1 {X(-tt)} {Y(-tt) - rx} V {Y(bb + tt) + rx} A {rx} {rx} 0 0 1 {X(-tt) + rx} {Y(bb + tt)} Z" fill="none" stroke="#ec4899" stroke-width="1.4" stroke-dasharray="2 3"/>'
-    b += f'<rect x="{X(0)}" y="{Y(bb)}" width="{a * s}" height="{bb * s}" fill="rgba(34,211,238,.14)" stroke="#22d3ee" stroke-width="2"/>'
+    b += Foto(2, "asal").di(X(0), Y(0), s).svg() + f'<rect x="{X(0)}" y="{Y(bb)}" width="{a * s}" height="{bb * s}" fill="none" stroke="#22d3ee" stroke-width="1.4"/>'
+    b += alas((X(tt), Y(tt)), (X(a - tt), Y(tt)), (X(a - tt), Y(bb - tt)), (X(tt), Y(bb - tt)), (X(tt), Y(tt)), w=4)
     b += f'<rect x="{X(tt)}" y="{Y(bb - tt)}" width="{(a - 2 * tt) * s}" height="{(bb - 2 * tt) * s}" fill="none" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="6 4"/>'
-    b += t(X(a / 2), Y(bb / 2) + 4, f"{a} × {bb}", 11.5, TX)
+    b += pelat(X(a / 2), Y(bb / 2), f"{a} × {bb}", TX, 11.5)
     b += arrow(X(a), Y(bb / 2), X(a + tt), Y(bb / 2), "#f59e0b", 1.6)
     b += t(X(a + tt) + 6, Y(bb / 2) + 4, f"t = {tt}", 10.5, "#f59e0b", "start")
     b += t(345, 40, "Offset luar, sudut lancip (Draft Offset):", 11, "#f59e0b", "start")
@@ -110,10 +112,10 @@ def gambar4():
     ox, oy = 30, 200
     s = 1.0
     b += t(150, 28, "OrthoArray 4 × 2", 12, TX, "middle", "600")
-    b += f'<rect x="{ox}" y="{oy - 90}" width="240" height="90" rx="4" fill="rgba(34,211,238,.10)" stroke="#22d3ee" stroke-width="1.6"/>'
+    b += Foto(2, "orto").di(ox, oy, 1.5).svg() + f'<rect x="{ox}" y="{oy - 90}" width="240" height="90" fill="none" stroke="#22d3ee" stroke-width="1.2"/>'
     for i in range(4):
         for j in range(2):
-            b += f'<circle cx="{ox + 48 * (i + 1)}" cy="{oy - 30 - 30 * j}" r="8" fill="#0a101f" stroke="#f59e0b" stroke-width="1.4"/>'
+            b += f'<circle cx="{ox + 48 * (i + 1)}" cy="{oy - 30 - 30 * j}" r="8" fill="none" stroke="#f59e0b" stroke-width="1.6"/>'
     b += arrow(ox + 48, oy + 14, ox + 96, oy + 14, "#f59e0b", 1.4)
     b += t(ox + 72, oy + 30, "interval X", 9.5, "#f59e0b")
     b += arrow(ox + 252, oy - 30, ox + 252, oy - 60, "#f59e0b", 1.4)
@@ -121,17 +123,18 @@ def gambar4():
     # polar array
     cx, cy = 500, 128
     b += t(cx, 28, f"PolarArray n = {N_AR}, R = {R_AR}", 12, TX, "middle", "600")
-    b += f'<circle cx="{cx}" cy="{cy}" r="82" fill="rgba(34,211,238,.10)" stroke="#22d3ee" stroke-width="1.6"/>'
+    b += Foto(2, "polar").di(cx, cy, 62 / R_AR).svg() + f'<circle cx="{cx}" cy="{cy}" r="82" fill="none" stroke="#22d3ee" stroke-width="1.2"/>'
+    b += alas(*[(cx + 62 * math.cos(k * math.pi / 40), cy - 62 * math.sin(k * math.pi / 40)) for k in range(81)], w=3.6)
     b += f'<circle cx="{cx}" cy="{cy}" r="62" fill="none" stroke="#f59e0b" stroke-width="1" stroke-dasharray="5 4"/>'
     pts = []
     for k in range(N_AR):
         th = 2 * math.pi * k / N_AR
         px, py = cx + 62 * math.cos(th), cy - 62 * math.sin(th)
         pts.append((px, py))
-        b += f'<circle cx="{px:.1f}" cy="{py:.1f}" r="7" fill="#0a101f" stroke="{"#00e09e" if k < 2 else "#f59e0b"}" stroke-width="1.4"/>'
-    b += f'<line x1="{pts[0][0]:.1f}" y1="{pts[0][1]:.1f}" x2="{pts[1][0]:.1f}" y2="{pts[1][1]:.1f}" stroke="#00e09e" stroke-width="1.4"/>'
+        b += f'<circle cx="{px:.1f}" cy="{py:.1f}" r="7" fill="#0a101f" stroke="{"#00e09e" if k < 2 else "#f59e0b"}" stroke-width="1.6"/>'
+    b += alas(pts[0], pts[1], w=4) + f'<line x1="{pts[0][0]:.1f}" y1="{pts[0][1]:.1f}" x2="{pts[1][0]:.1f}" y2="{pts[1][1]:.1f}" stroke="#00e09e" stroke-width="1.4"/>'
     b += t(cx + 62, cy - 62, f"2R·sin(π/n) = {ind(JARAK_AR, 3)}", 10, "#00e09e", "start")   # di luar lingkaran, di atas pasangan lubang hijau
-    b += t(cx, cy + 4, "360°/n", 10, "#f59e0b")
+    b += pelat(cx, cy, "360°/n", "#f59e0b", 10)
     b += t(340, 252, "Array adalah satu objek parametrik: mengubah jumlah atau interval memperbarui seluruh salinan", 11, AX)
     return svg(680, 264, b, "Gambar 4 — Pola salinan: OrthoArray dan PolarArray")
 
@@ -211,14 +214,14 @@ def gambar7():
     def P(r_px, sudut):                          # titik pada jari-jari r_px (px), sudut dari sumbu +X berlawanan jarum jam
         return cx + r_px * math.cos(math.radians(sudut)), cy - r_px * math.sin(math.radians(sudut))
     rl, rj, rp, rb, L = R_LUAR_AR * s, R_AR * s, R_POROS_AR * s, D_AR / 2 * s, L_SUMBU_AR * s
-    b = f'<circle cx="{cx}" cy="{cy}" r="{rl:.1f}" fill="{CY}" fill-opacity=".12" stroke="{CY}" stroke-width="2"/>'
-    b += f'<circle cx="{cx}" cy="{cy}" r="{rp:.1f}" fill="#0a101f" stroke="{CY}" stroke-width="2"/>'
+    b = Foto(2, "flens").di(cx, cy, s).svg() + "".join(f'<circle cx="{cx}" cy="{cy}" r="{r:.1f}" fill="none" stroke="{CY}" stroke-width="1.4"/>' for r in (rl, rp))
     for k in range(N_AR):
         hx, hy = P(rj, 360 * k / N_AR)
-        b += f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="{rb:.1f}" fill="#0a101f" stroke="{GR if k == 0 else CY}" stroke-width="2"/>'
+        b += f'<circle cx="{hx:.1f}" cy="{hy:.1f}" r="{rb:.1f}" fill="none" stroke="{GR if k == 0 else CY}" stroke-width="1.8"/>'
     # geometri konstruksi (langkah 2): lingkaran jarak dan garis sumbu X, Y dari −L sampai +L
     lingkar = [P(rj, 3 * k) for k in range(121)]
     kons = _putus(lingkar) + " " + _putus([(cx - L, cy), (cx + L - 7, cy)]) + " " + _putus([(cx, cy + L), (cx, cy - L + 7)])
+    b += alas(*lingkar, w=3.4) + "".join(alas((cx + i * rp, cy + j * rp), (cx + i * rl, cy + j * rl), w=3.4) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
     b += f'<path d="{kons}" fill="none" stroke="{AX}" stroke-width="1"/>'
     b += _panah(cx + L - 8, cy, cx + L, cy, RD, 1.4) + _panah(cx, cy - L + 8, cx, cy - L, GN, 1.4)
     b += t(cx + L + 7, cy + 5, "X", 11, RD, "start", "700") + t(cx + 8, cy - L + 9, "Y", 11, GN, "start", "700")
@@ -233,12 +236,12 @@ def gambar7():
         qx, qy = P(rl + 22, sudut)
         kiri = math.cos(math.radians(sudut)) < 0
         ux = qx - 12 if kiri else qx + 12
-        return (_panah(qx, qy, px, py, AM, 1) + f'<line x1="{qx:.1f}" y1="{qy:.1f}" x2="{ux:.1f}" y2="{qy:.1f}" stroke="{AM}" stroke-width="1"/>'
+        return ((alas(P(rl, sudut), (px, py), w=3.6) if r_px < rl else "") + _panah(qx, qy, px, py, AM, 1.2) + f'<line x1="{qx:.1f}" y1="{qy:.1f}" x2="{ux:.1f}" y2="{qy:.1f}" stroke="{AM}" stroke-width="1"/>'
                 + t(ux - 4 if kiri else ux + 4, qy + 4, label, 11, AM, "end" if kiri else "start", "600"))
     b += jari(rl, 112.5, f"R{R_LUAR_AR}") + jari(rj, 157.5, f"R{R_AR}") + jari(rp, 202.5, f"R{R_POROS_AR}")
     # sudut antara dua sumbu lubang bertetangga (langkah 6); sumbu lubang 0° berimpit dengan garis sumbu X
     a1, ra = 360 / N_AR, rl + 20
-    b += ext(*P(rj + rb + 3, a1), *P(ra + 6, a1))
+    b += alas(P(rj + rb + 3, a1), P(rl, a1), w=3.6) + ext(*P(rj + rb + 3, a1), *P(ra + 6, a1))
     (x0, y0), (x1, y1) = P(ra, 0), P(ra, a1)
     b += f'<path d="M {x0:.1f} {y0:.1f} A {ra:.1f} {ra:.1f} 0 0 0 {x1:.1f} {y1:.1f}" fill="none" stroke="{AM}" stroke-width="1"/>'
     d7 = math.degrees(7 / ra)
@@ -251,12 +254,12 @@ def gambar7():
     # lubang baut: satu keterangan untuk seluruh pola (langkah 3)
     hx, hy = P(rj, -a1)
     (px, py), (qx, qy) = (hx + rb * math.cos(math.radians(-a1)), hy - rb * math.sin(math.radians(-a1))), P(rl + 26, -a1)
-    b += _panah(qx, qy, px, py, AM, 1) + f'<line x1="{qx:.1f}" y1="{qy:.1f}" x2="{qx + 14:.1f}" y2="{qy:.1f}" stroke="{AM}" stroke-width="1"/>'
+    b += alas(P(rl, -a1), (px, py), w=3.6) + _panah(qx, qy, px, py, AM, 1.2) + f'<line x1="{qx:.1f}" y1="{qy:.1f}" x2="{qx + 14:.1f}" y2="{qy:.1f}" stroke="{AM}" stroke-width="1"/>'
     b += t(qx + 18, qy + 4, f"{N_AR}× ⌀{D_AR} pada PCD {2 * R_AR}", 11, AM, "start", "600")
     b += t(qx + 18, qy + 24, f"PolarArray: {N_AR} salinan, 360°, pusat (0, 0, 0)", 10.5, AX, "start")
     # lubang induk yang disalin PolarArray
     ix, iy = P(rj, 0)
-    b += f'<circle cx="{ix:.1f}" cy="{iy:.1f}" r="2" fill="{GR}"/>'
+    b += alas((ix + 2, iy + 2), (ix + 0.94 * (rl - rj), iy + 0.94 * (rl - rj) * 29 / (rl - rj + 4)), w=3.4) + f'<circle cx="{ix:.1f}" cy="{iy:.1f}" r="2" fill="{GR}"/>'
     b += f'<line x1="{ix + 2:.1f}" y1="{iy + 2:.1f}" x2="{cx + rl + 6:.1f}" y2="{cy + 31:.1f}" stroke="{GR}" stroke-width="1"/>'
     b += t(cx + rl + 9, cy + 35, f"({R_AR}, 0)", 10.5, GR, "start", "600")
     # keterangan layer dan PolarArray
@@ -784,35 +787,35 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W; const H = cv.height;
+  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W;
+  const sempit = W < 620, H = cv.height = sempit ? 470 : 240;   // ponsel: dua gambar bersusun ke bawah
   if (W < 120) return;   // tab tersembunyi: digambar ulang saat resize/tab dibuka
   const ctx = cv.getContext('2d');
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const Rl = 95, Rp = 25, Rpcd = 50, d = 10, n = 8;
-  const sk = (H - 40) / (2 * Rl);
-  [[W * 0.27, false], [W * 0.73, true]].forEach(([cx, anot]) => {
-    const cy = H / 2 + 6;
-    ctx.fillStyle = 'rgba(34,211,238,.10)'; ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(cx, cy, Rl * sk, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#020812'; ctx.beginPath(); ctx.arc(cx, cy, Rp * sk, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    for (let i = 0; i < n; i++) {
-      const th = i * 2 * Math.PI / n;
-      ctx.beginPath(); ctx.arc(cx + Rpcd * sk * Math.cos(th), cy - Rpcd * sk * Math.sin(th), d / 2 * sk, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    }
+  const tb = sempit ? H / 2 : H, sk = (tb - 82) / (2 * Rl);
+  [[sempit ? W / 2 : W * 0.27, 0, false], [sempit ? W / 2 : W * 0.73, sempit ? tb : 0, true]].forEach(([cx, atas, anot]) => {
+    const cy = atas + 50 + Rl * sk, P = _lgProyeksi(0, 90, sk, cx, cy), tepi = _lgLingkar(0, 0, Rl, 96);
+    const baut = Array.from({ length: n }, (_, i) => [Rpcd * Math.cos(i * 2 * Math.PI / n), Rpcd * Math.sin(i * 2 * Math.PI / n)]);
+    _lgBayang(ctx, P, tepi.map(p => [p[0], p[1], 0])); _lgBenda(ctx, P, _lgPrisma(tepi, 0, 10, 'baja'));
+    [[0, 0, Rp], ...baut.map(([x, y]) => [x, y, d / 2])].forEach(([x, y, r]) => _lgLubang(ctx, P, x, y, r, 10));
+    ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.6;
+    [[0, 0, Rl], [0, 0, Rp], ...baut.map(([x, y]) => [x, y, d / 2])].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(cx + x * sk, cy - y * sk, r * sk, 0, Math.PI * 2); ctx.stroke(); });
+    ctx.textAlign = 'center'; ctx.font = '10px JetBrains Mono';
     if (anot) {
-      ctx.strokeStyle = 'rgba(239,68,68,.8)'; ctx.lineWidth = 1; ctx.setLineDash([8, 3, 2, 3]);
-      ctx.beginPath(); ctx.moveTo(cx - (Rl + 8) * sk, cy); ctx.lineTo(cx + (Rl + 8) * sk, cy); ctx.moveTo(cx, cy - (Rl + 8) * sk); ctx.lineTo(cx, cy + (Rl + 8) * sk); ctx.stroke();
-      ctx.strokeStyle = 'rgba(245,158,11,.8)'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.arc(cx, cy, Rpcd * sk, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
-      ctx.strokeStyle = '#00e09e'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx - Rl * sk, cy - (Rl + 14) * sk); ctx.lineTo(cx + Rl * sk, cy - (Rl + 14) * sk); ctx.stroke();
-      ctx.fillStyle = '#00e09e'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'center';
-      ctx.fillText('⌀190', cx, cy - (Rl + 16) * sk - 3); ctx.fillText('PCD ⌀100 · 8 × ⌀10', cx, cy + (Rl + 8) * sk + 14);
-      ctx.fillText('45°', cx + Rpcd * sk * 0.55, cy - Rpcd * sk * 0.35);
-      ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.fillText('gambar QC: layer Kontur + Sumbu + Dimensi', cx, 16);
-    } else {
-      ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'center';
-      ctx.fillText('DXF laser: layer Kontur saja', cx, 16);
+      const L = (Rl + 6) * sk, yd = cy - Rl * sk - 10;
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 1; ctx.setLineDash([8, 3, 2, 3]);
+      _cad2Alas(ctx, () => { ctx.moveTo(cx - L, cy); ctx.lineTo(cx + L, cy); ctx.moveTo(cx, cy - L); ctx.lineTo(cx, cy + L); });
+      ctx.strokeStyle = '#f59e0b'; ctx.setLineDash([5, 4]); _cad2Alas(ctx, () => ctx.arc(cx, cy, Rpcd * sk, 0, Math.PI * 2)); ctx.setLineDash([]);
+      baut.forEach(([x, y]) => { _lgLubang(ctx, P, x, y, d / 2, 10); ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(cx + x * sk, cy - y * sk, d / 2 * sk, 0, Math.PI * 2); ctx.stroke(); });
+      ctx.strokeStyle = '#00e09e'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx - Rl * sk, yd); ctx.lineTo(cx + Rl * sk, yd);
+      [-1, 1].forEach(k => { ctx.moveTo(cx + k * Rl * sk, cy); ctx.lineTo(cx + k * Rl * sk, yd - 4); }); ctx.stroke();
+      _cad2Panah(ctx, cx - Rl * sk, yd, -1, 0, '#00e09e', 7); _cad2Panah(ctx, cx + Rl * sk, yd, 1, 0, '#00e09e', 7);
+      ctx.fillStyle = '#00e09e'; ctx.fillText('⌀190', cx, yd - 5); ctx.fillText('PCD ⌀100 · 8 × ⌀10', cx, cy + Rl * sk + 20);
+      _ttlLabel(ctx, '45°', cx + (Rpcd + 24) * sk * Math.cos(Math.PI / 8), cy - (Rpcd + 24) * sk * Math.sin(Math.PI / 8) + 3, { pad: 2 });
     }
+    ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.fillText(anot ? 'gambar QC: layer Kontur + Sumbu + Dimensi' : 'DXF laser: layer Kontur saja', cx, atas + 16);
   });
   ctx.textAlign = 'left';
 }

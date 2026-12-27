@@ -11,7 +11,8 @@ SCR = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(SCR))
 from pustaka import (AX, GRID, TX, anim_panel, arrow, bagian, box, cards, chip, figure, formula, fq, ind, kode, kotak,  # noqa: E402
                      mc_block, pm_ref, svg, t, tabel, teks2)
-from tugas_gambar import AM, CY, GN, RD, _panah, dim_h, dim_v, ext, tugas_gambar_html  # noqa: E402
+from foto import Foto, pelat  # noqa: E402
+from tugas_gambar import AM, CY, GN, RD, _panah, alas, dim_h, dim_v, ext, tugas_gambar_html  # noqa: E402
 
 NOMOR = 1
 JUDUL = "Pengenalan FreeCAD dan Menggambar 2D"
@@ -110,36 +111,32 @@ def gambar3():
     return svg(670, 208, b, "Gambar 3 — Workbench yang dipakai sepanjang mata kuliah")
 
 
-def _iso(x, y, z, cx=330, cy=150, s=1.35):
-    # proyeksi isometrik sederhana untuk gambar statis
-    return cx + (x - y) * math.cos(math.radians(30)) * s, cy + (x + y) * math.sin(math.radians(30)) * s - z * s
-
-
 def gambar4():
+    """Tiga bidang kerja dilihat dari sudut (+X, +Y, +Z); aturan tangan kanan: X ke kiri-bawah, Y ke kanan-bawah."""
     b = ""
     L = 90
+    f = Foto(1, "bidang").di(330, 150, 1.6534)
 
     def poly(pts, fill, stroke):
-        p = " ".join(f"{px:.1f},{py:.1f}" for px, py in pts)
+        p = " ".join(f"{px:.1f},{py:.1f}" for px, py in (f.p(*q) for q in pts))
         return f'<polygon points="{p}" fill="{fill}" stroke="{stroke}" stroke-width="1.4"/>'
-    b += poly([_iso(0, 0, 0), _iso(L, 0, 0), _iso(L, L, 0), _iso(0, L, 0)], "rgba(34,211,238,.16)", "#22d3ee")
-    b += poly([_iso(0, 0, 0), _iso(L, 0, 0), _iso(L, 0, L), _iso(0, 0, L)], "rgba(249,115,22,.10)", "#f97316")
-    b += poly([_iso(0, 0, 0), _iso(0, L, 0), _iso(0, L, L), _iso(0, 0, L)], "rgba(168,85,247,.10)", "#a855f7")
-    a, bb = 60, 36
-    b += poly([_iso(12, 12, 0), _iso(12 + a, 12, 0), _iso(12 + a, 12 + bb, 0), _iso(12, 12 + bb, 0)], "rgba(0,224,158,.35)", "#00e09e")
+    b += poly([(0, 0, 0), (L, 0, 0), (L, L, 0), (0, L, 0)], "rgba(34,211,238,.16)", "#22d3ee")
+    b += poly([(0, 0, 0), (L, 0, 0), (L, 0, L), (0, 0, L)], "rgba(249,115,22,.10)", "#f97316")
+    b += poly([(0, 0, 0), (0, L, 0), (0, L, L), (0, 0, L)], "rgba(168,85,247,.10)", "#a855f7")
     for v, c, n in [((130, 0, 0), "#ef4444", "X"), ((0, 130, 0), "#22c55e", "Y"), ((0, 0, 92), "#3b82f6", "Z")]:
-        x2, y2 = _iso(*v)
-        x1, y1 = _iso(0, 0, 0)
+        (x1, y1), (x2, y2) = f.p(0, 0, 0), f.p(*v)
         b += arrow(x1, y1, x2, y2, c, 1.8)
-        b += t(x2 + (8 if n != "Y" else -10), y2 + (4 if n != "Z" else -6), n, 12, c, "middle", "700")
-    tx, ty = _iso(L, 0, 0)                     # di bawah sudut kanan bidang Top, di antara tepi bidang dan sumbu X
+        b += t(x2 + (8 if n != "X" else -10), y2 + (4 if n != "Z" else -6), n, 12, c, "middle", "700")
+    b += f.svg()
+    tx, ty = f.p(0, L, 0)                      # di bawah sudut kanan bidang Top, di antara tepi bidang dan sumbu Y
     b += t(tx - 12, ty + 30, "Top (XY)", 11, "#22d3ee", "start")
-    tx, ty = _iso(L, 0, L)
-    b += t(tx + 8, ty, "Front (XZ)", 11, "#f97316", "start")
-    tx, ty = _iso(0, L, L)
-    b += t(tx - 8, ty, "Side (YZ)", 11, "#a855f7", "end")
-    tx, ty = _iso(12 + a, 12 + bb, 0)          # label di bawah persegi hijau, di dalam bidang Top (bebas dari tepi bidang)
-    b += t(_iso(0, 0, 0)[0], ty + 12, "(12, 12) pada Top", 10, "#00e09e", "middle")
+    tx, ty = f.p(L, 0, L)
+    b += t(tx - 8, ty, "Front (XZ)", 11, "#f97316", "end")
+    tx, ty = f.p(0, L, L)
+    b += t(tx + 8, ty, "Side (YZ)", 11, "#a855f7", "start")
+    tx, ty = f.p(12, 12, 4)                    # sudut (12, 12) pelat; labelnya di bawah pelat, di dalam bidang Top
+    b += f'<circle cx="{tx:.1f}" cy="{ty:.1f}" r="3" fill="#00e09e" stroke="#0a101f" stroke-width="1"/>'
+    b += t(f.p(0, 0, 0)[0], f.p(72, 48, 0)[1] + 16, "(12, 12) pada Top", 10, "#00e09e", "middle")
     b += teks2(330, 288, "Koordinat (u, v) yang diketik di Draft ditafsirkan pada bidang kerja aktif; Placement menyimpan posisi dan rotasinya di ruang global", 11, AX)
     return svg(660, 314, b, "Gambar 4 — Sistem koordinat global dan tiga bidang kerja Draft")
 
@@ -177,12 +174,13 @@ def gambar5():
     X = lambda x: ox + x * s
     Y = lambda y: oy - y * s
     pts = [(0, 0), (W_L, 0), (W_L, T_L), (T_L, T_L), (T_L, H_L), (0, H_L)]
-    b += '<polygon points="' + " ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in pts) + '" fill="rgba(34,211,238,.14)" stroke="#22d3ee" stroke-width="2"/>'
-    b += f'<rect x="{X(0)}" y="{Y(T_L)}" width="{W_L * s}" height="{T_L * s}" fill="rgba(249,115,22,.18)" stroke="#f97316" stroke-dasharray="5 3"/>'
-    b += f'<rect x="{X(0)}" y="{Y(H_L)}" width="{T_L * s}" height="{(H_L - T_L) * s}" fill="rgba(168,85,247,.18)" stroke="#a855f7" stroke-dasharray="5 3"/>'
-    b += f'<circle cx="{X(W_L / 2)}" cy="{Y(T_L / 2)}" r="4" fill="#f97316"/>'
-    b += t(X(W_L / 2) + 8, Y(T_L / 2) + 4, f"A₁ = {ind(A1_L, 0)} mm²", 10, "#f97316", "start")
-    b += f'<circle cx="{X(T_L / 2)}" cy="{Y((H_L + T_L) / 2)}" r="4" fill="#a855f7"/>'
+    b += '<polygon points="' + " ".join(f"{X(x):.1f},{Y(y):.1f}" for x, y in pts) + '" fill="rgba(34,211,238,.14)" stroke="none"/>'
+    b += Foto(1, "profil-l").di(X(0), Y(0), s).svg()
+    b += f'<rect x="{X(0)}" y="{Y(T_L)}" width="{W_L * s}" height="{T_L * s}" fill="none" stroke="#f97316" stroke-dasharray="5 3"/>'
+    b += f'<rect x="{X(0)}" y="{Y(H_L)}" width="{T_L * s}" height="{(H_L - T_L) * s}" fill="none" stroke="#a855f7" stroke-dasharray="5 3"/>'
+    b += f'<circle cx="{X(W_L / 2)}" cy="{Y(T_L / 2)}" r="4" fill="#f97316" stroke="#0a101f" stroke-width="1.4"/>'
+    b += pelat(X(W_L / 2) + 8, Y(T_L / 2) + 4, f"A₁ = {ind(A1_L, 0)} mm²", "#f97316", 10, rata="start")
+    b += f'<circle cx="{X(T_L / 2)}" cy="{Y((H_L + T_L) / 2)}" r="4" fill="#a855f7" stroke="#0a101f" stroke-width="1.4"/>'
     b += t(X(T_L) + 8, Y((H_L + T_L) / 2) + 4, f"A₂ = {ind(A2_L, 0)} mm²", 10.5, "#a855f7", "start")
     b += f'<circle cx="{X(XB_L)}" cy="{Y(YB_L)}" r="5.5" fill="#00e09e" stroke="#fff" stroke-width="1.2"/>'
     b += t(X(XB_L) + 10, Y(YB_L) - 8, f"titik berat ({ind(XB_L, 2)}, {ind(YB_L, 2)})", 11, "#00e09e", "start", "600")
@@ -234,12 +232,14 @@ def gambar7():
     rp = D_CONTOH / 2 * s                       # jari-jari lubang (px)
     lubang = [(A_CONTOH // 4, B_CONTOH // 2), (3 * A_CONTOH // 4, B_CONTOH // 2)]
     (x1, yl), (x2, _) = lubang
-    b = f'<rect x="{X(0):.1f}" y="{Y(B_CONTOH):.1f}" width="{A_CONTOH * s:.1f}" height="{B_CONTOH * s:.1f}" fill="{CY}" fill-opacity=".12" stroke="{CY}" stroke-width="2"/>'
+    b = Foto(1, "pelat").di(X(0), Y(0), s).svg()
+    b += f'<rect x="{X(0):.1f}" y="{Y(B_CONTOH):.1f}" width="{A_CONTOH * s:.1f}" height="{B_CONTOH * s:.1f}" fill="none" stroke="{CY}" stroke-width="1.4"/>'
     for cx, cy in lubang:
-        b += f'<circle cx="{X(cx):.1f}" cy="{Y(cy):.1f}" r="{rp:.1f}" fill="#0a101f" stroke="{CY}" stroke-width="2"/>'
+        b += f'<circle cx="{X(cx):.1f}" cy="{Y(cy):.1f}" r="{rp:.1f}" fill="none" stroke="{CY}" stroke-width="1.4"/>'
+        b += alas((X(cx) - rp - 6, Y(cy)), (X(cx) + rp + 6, Y(cy)), w=3.6) + alas((X(cx), Y(cy) - rp - 5), (X(cx), Y(cy) + rp + 6), w=3.6)
         sumbu = _putus([(X(cx) - rp - 6, Y(cy)), (X(cx) + rp + 6, Y(cy))]) + " " + _putus([(X(cx), Y(cy) - rp - 5), (X(cx), Y(cy) + rp + 6)])
         b += f'<path d="{sumbu}" fill="none" stroke="{RD}" stroke-width=".8"/>'
-        b += t(X(cx), Y(cy) - rp - 13, f"({cx}, {cy})", 10.5, CY, "middle", "600")
+        b += pelat(X(cx), Y(cy) - rp - 13, f"({cx}, {cy})", CY, 10.5)
     # ukuran pelat (langkah 3)
     b += ext(X(0), Y(B_CONTOH) - 4, X(0), Y(B_CONTOH) - 30) + ext(X(A_CONTOH), Y(B_CONTOH) - 4, X(A_CONTOH), Y(B_CONTOH) - 30)
     b += dim_h(X(0), X(A_CONTOH), Y(B_CONTOH) - 24, f"{A_CONTOH}")
@@ -247,6 +247,7 @@ def gambar7():
     b += dim_v(X(A_CONTOH) + 26, Y(B_CONTOH), Y(0), f"{B_CONTOH}", kiri=False)
     # pusat lubang diukur dari titik asal (langkah 4)
     b += ext(X(0), Y(0) + 4, X(0), Y(0) + 62)
+    b += "".join(alas((X(x), Y(yl) + rp + 7), (X(x), Y(0)), w=3) for x in (x1, x2)) + alas((X(0), Y(yl)), (X(x1) - rp - 7, Y(yl)), w=3)
     b += ext(X(x1), Y(yl) + rp + 7, X(x1), Y(0) + 36) + ext(X(x2), Y(yl) + rp + 7, X(x2), Y(0) + 62)
     b += dim_h(X(0), X(x1), Y(0) + 30, f"{x1}") + dim_h(X(0), X(x2), Y(0) + 56, f"{x2}")
     b += ext(X(x1) - rp - 7, Y(yl), X(0) - 32, Y(yl)) + ext(X(0) - 4, Y(0), X(0) - 32, Y(0))
@@ -255,11 +256,12 @@ def gambar7():
     ca = math.cos(math.radians(45))
     px, py = X(x2) + rp * ca, Y(yl) - rp * ca
     qx, qy = X(x2) + (rp + 24) * ca, Y(yl) - (rp + 24) * ca
-    b += _panah(qx, qy, px, py, AM, 1) + f'<line x1="{qx:.1f}" y1="{qy:.1f}" x2="{qx + 12:.1f}" y2="{qy:.1f}" stroke="{AM}" stroke-width="1"/>'
-    b += t(qx + 16, qy + 4, f"2× R{D_CONTOH / 2:g}", 11, AM, "start", "600")
+    b += alas((px, py), (qx, qy), (qx + 12, qy)) + _panah(qx, qy, px, py, AM, 1) + f'<line x1="{qx:.1f}" y1="{qy:.1f}" x2="{qx + 12:.1f}" y2="{qy:.1f}" stroke="{AM}" stroke-width="1"/>'
+    b += pelat(qx + 12, qy + 4, f"2× R{D_CONTOH / 2:g}", AM, rata="start")
     # titik asal dan arah sumbu (langkah 3: sudut pertama 0, 0, 0)
+    b += alas((X(0), Y(0) - 40), (X(0), Y(0)), (X(0) + 40, Y(0)))
     b += _panah(X(0), Y(0), X(0) + 40, Y(0), RD, 1.6) + _panah(X(0), Y(0), X(0), Y(0) - 40, GN, 1.6)
-    b += t(X(0) + 44, Y(0) - 6, "X", 11, RD, "start", "700") + t(X(0) + 7, Y(0) - 42, "Y", 11, GN, "start", "700")
+    b += pelat(X(0) + 52, Y(0) - 5, "X", RD) + pelat(X(0) + 14, Y(0) - 38, "Y", GN)
     b += f'<circle cx="{X(0):.1f}" cy="{Y(0):.1f}" r="3" fill="{TX}"/>' + t(X(0) - 8, Y(0) + 17, "(0, 0)", 10.5, TX, "end", "600")
     b += t(664, 22, "Satuan: mm", 10.5, AX, "end") + t(664, 334, "Pandangan atas, bidang Top (XY)", 10.5, AX, "end")
     return svg(680, 346, b, f"Gambar 7 — Gambar kerja pelat {A_CONTOH} × {B_CONTOH} dengan dua lubang")
@@ -868,28 +870,32 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W; const H = cv.height;
+  const W = cv.clientWidth || cv.width; if (cv.clientWidth > 0) cv.width = W;
+  const sempit = W < 620, H = cv.height = sempit ? 440 : 220;   // ponsel: tiga varian bersusun ke bawah
   if (W < 120) return;   // tab tersembunyi: digambar ulang saat resize/tab dibuka
   const ctx = cv.getContext('2d');
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const varian = [120, 150, 180], b = 60, d = 10;
-  const kolom = W / 3, sk = Math.min((kolom - 40) / 190, (H - 70) / 80);
+  const varian = [120, 150, 180], b = 60, d = 10, h = 8;
+  const kolom = sempit ? W : W / 3, atas = sempit ? 40 : 26, tb = sempit ? (H - atas) / 3 : H - atas;
+  // azimut 0: ukuran mendatar tetap sebanding dengan a; pelat dimiringkan ke belakang agar tebalnya terlihat
+  const el = 52, se = Math.sin(el * Math.PI / 180), ce = Math.cos(el * Math.PI / 180), sk = Math.min((kolom - 50) / 180, (tb - 52) / (b * se + h * ce));
   varian.forEach((a, i) => {
-    const ox = i * kolom + (kolom - a * sk) / 2, oy = H - 34;
-    ctx.fillStyle = 'rgba(34,211,238,.14)'; ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.rect(ox, oy - b * sk, a * sk, b * sk); ctx.fill(); ctx.stroke();
+    const cx = sempit ? W / 2 : (i + 0.5) * kolom, dasar = atas + tb * (sempit ? i + 1 : 1) - 26;
+    const P = _lgProyeksi(0, el, sk, cx - a * sk / 2, dasar), alas = _lgKotak(0, 0, a, b);
+    _lgBayang(ctx, P, alas.map(p => [p[0], p[1], 0])); _lgBenda(ctx, P, _lgPrisma(alas, 0, h, 'baja'));
     [a / 4, 3 * a / 4].forEach((x) => {
-      ctx.fillStyle = '#020812'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.arc(ox + x * sk, oy - b / 2 * sk, d / 2 * sk, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      _lgLubang(ctx, P, x, b / 2, d / 2, h);
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 1.5; ctx.beginPath(); _lgLingkar(x, b / 2, d / 2).map(q => P([q[0], q[1], h])).forEach((q, k) => k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.stroke();
     });
-    ctx.fillStyle = 'rgba(245,158,11,.95)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'center';
-    ctx.fillText('a = ' + a + ' mm', ox + a * sk / 2, oy - b * sk - 8);
-    ctx.fillStyle = 'rgba(148,163,184,.85)';
-    ctx.fillText('lubang di a/4 dan 3a/4  ·  luas ' + (a * b - 2 * Math.PI * d * d / 4).toFixed(0) + ' mm²', ox + a * sk / 2, oy + 16);
+    ctx.fillStyle = 'rgba(245,158,11,.95)'; ctx.font = 'bold 11px JetBrains Mono'; ctx.textAlign = 'center';
+    ctx.fillText('a = ' + a + ' mm', cx, P([0, b, h])[1] - 7);
+    ctx.fillStyle = 'rgba(148,163,184,.9)'; ctx.font = '10px JetBrains Mono';
+    ctx.fillText('lubang di a/4 dan 3a/4  ·  luas ' + (a * b - 2 * Math.PI * d * d / 4).toFixed(0) + ' mm²', cx, dasar + 17);
   });
   ctx.fillStyle = 'rgba(0,224,158,.95)'; ctx.font = '11px JetBrains Mono'; ctx.textAlign = 'left';
-  ctx.fillText('■ satu model .FCStd → tiga varian: ubah Length, lubang mengikuti', 14, 18);
+  if (sempit) { ctx.fillText('■ satu model .FCStd → tiga varian:', 14, 18); ctx.fillText('  ubah Length, lubang mengikuti', 14, 32); }
+  else ctx.fillText('■ satu model .FCStd → tiga varian: ubah Length, lubang mengikuti', 14, 18);
 }
 // Resize handler — gambar ulang kanvas forum; animasi materi mengurus dirinya sendiri.
 window.addEventListener('resize', () => {
