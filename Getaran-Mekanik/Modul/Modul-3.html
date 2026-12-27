@@ -2655,6 +2655,38 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["cyan (ζ=0.2", "putih (
     <strong>📐 Persamaan (1)</strong> — Persamaan gerak bebas teredam beserta bentuk bakunya; membaginya dengan massa memisahkan pengaruh redaman dari pengaruh kekakuan.
     <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(m\)</span><span>Massa</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(c\)</span><span>Koefisien redaman</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(k\)</span><span>Kekakuan</span></span><span class="anim-var nw3"><span class="rumus-notasi">\(\zeta\)</span><span>Rasio redaman</span></span><span class="anim-var nw4"><span class="rumus-notasi">\(\omega_n\)</span><span>Frekuensi pribadi</span></span></div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <style>
+  .model-3d{margin:0 0 24px;border:1px solid #2a2a2e;border-radius:20px;overflow:hidden;background:#0f0f10}
+  .model-3d .m3-kepala{padding:15px 22px;font-weight:700;font-size:15px;color:#f5f5f5;border-bottom:1px solid #2a2a2e}
+  .model-3d .m3-diam{position:relative;background:#141416}
+  .model-3d .m3-diam img{display:block;width:100%;height:clamp(320px,56vw,500px);object-fit:contain}
+  .model-3d .m3-diam p{margin:0;padding:12px 22px;font-size:13px;color:#d6d6da}
+  .model-3d figcaption{padding:14px 22px 18px;font-size:14px;line-height:1.6;color:#d6d6da;border-top:1px solid #2a2a2e;text-align:left}
+  .model-3d [hidden]{display:none}
+  @media print{.model-3d{display:none}}
+  </style>
+  <figure class="model-3d" id="model-3d-getaran-03-viskos">
+    <div class="m3-kepala">Model 3D Interaktif — Isi Sebuah Peredam Viskos</div>
+    <div class="m3-diam"><img src="../../Model-3D/getaran-03-viskos.webp" alt="Tabung peredam terbuka berisi minyak dengan torak kuning berlubang delapan" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Inilah asal suku cẋ pada Persamaan (1). Gaya redaman bergantung pada kecepatan, bukan pada letak torak.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-getaran-03-viskos'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (1) dan animasi di halaman ini.'; }
+    function muat() {
+      import('../../Model-3D/getaran-03.js?v=ece74829ac').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'viskos'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 <!-- PERSAMAAN-STATIS:1:END -->
 
   <div class="cards reveal" style="margin-bottom:32px">
@@ -2814,6 +2846,28 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["cyan (ζ=0.2", "putih (
     <strong>📐 Persamaan (3)</strong> — Rasio redaman menjadi satu-satunya penentu golongan respons, sehingga cukup satu bilangan untuk menebak bentuk kurvanya.
     <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(\zeta\)</span><span>Rasio redaman</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(\zeta < 1\)</span><span>Berayun dengan amplitudo mengecil</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(\zeta \ge 1\)</span><span>Kembali tanpa berayun</span></span></div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <figure class="model-3d" id="model-3d-getaran-03-regim">
+    <div class="m3-kepala">Model 3D Interaktif — Empat Regim Redaman Dilepas Bersama</div>
+    <div class="m3-diam"><img src="../../Model-3D/getaran-03-regim.webp" alt="Empat massa tergantung pada satu rangka dengan pegas sama dan peredam berbeda" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Keempat sistem memiliki m dan k yang sama (ωₙ = 4 rad/s, seperti Animasi 2). Hanya ζ yang membedakan geraknya.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-getaran-03-regim'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (3) dan animasi di halaman ini.'; }
+    function muat() {
+      import('../../Model-3D/getaran-03.js?v=ece74829ac').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'regim'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 <!-- PERSAMAAN-STATIS:3:END -->
 
   <div class="cards reveal" style="margin-bottom:32px">
@@ -2948,6 +3002,28 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": [["cyan (ζ=0.2", "putih (
     <strong>📐 Persamaan (4)</strong> — Logaritma perbandingan dua puncak berurutan memberi angka redaman langsung dari kurva terukur, tanpa perlu tahu massa maupun kekakuannya.
     <div class="anim-var-list" aria-label="Arti tiap notasi"><span class="anim-var nw0"><span class="rumus-notasi">\(\delta\)</span><span>Logarithmic decrement</span></span><span class="anim-var nw1"><span class="rumus-notasi">\(x_n\)</span><span>Amplitudo puncak ke-n</span></span><span class="anim-var nw2"><span class="rumus-notasi">\(x_{n+1}\)</span><span>Amplitudo puncak berikutnya</span></span><span class="anim-var nw3"><span class="rumus-notasi">\(\zeta\)</span><span>Rasio redaman hasil hitungan</span></span></div>
   </div>
+<!-- MODEL-3D:BLOK BEGIN v1 -->
+  <figure class="model-3d" id="model-3d-getaran-03-dekremen">
+    <div class="m3-kepala">Model 3D Interaktif — Mengukur ζ dari Dua Puncak</div>
+    <div class="m3-diam"><img src="../../Model-3D/getaran-03-dekremen.webp" alt="Sistem massa-pegas-peredam dengan layar rekam yang menandai dua puncak getaran berurutan" loading="lazy" decoding="async"><p>Memuat model 3D…</p></div>
+    <div class="m3-hidup" hidden></div>
+    <figcaption>Sistemnya sama dengan Animasi 4 (m = 5 kg, k = 2000 N/m). Nilai ζ yang dihitung dari dua puncak harus kembali ke nilai yang Anda pilih pada penggeser.</figcaption>
+  </figure>
+  <script>
+  (function () {
+    var f = document.getElementById('model-3d-getaran-03-dekremen'), diam = f.querySelector('.m3-diam'), hidup = f.querySelector('.m3-hidup');
+    function gagal() { hidup.hidden = true; diam.hidden = false; diam.querySelector('p').textContent = 'Model 3D tidak bisa ditampilkan di perangkat atau jaringan ini. Pakai Persamaan (4) dan animasi di halaman ini.'; }
+    function muat() {
+      import('../../Model-3D/getaran-03.js?v=ece74829ac').then(function (mod) {
+        hidup.hidden = false; mod.pasang(hidup, Object.assign({'jenis':'dekremen'}, { gagal: gagal })); diam.hidden = true;
+      }).catch(function (e) { console.warn('[Model 3D]', e); gagal(); });
+    }
+    if (!('IntersectionObserver' in window)) { muat(); return; }
+    var io = new IntersectionObserver(function (k) { if (k.some(function (x) { return x.isIntersecting; })) { io.disconnect(); muat(); } }, { rootMargin: '600px 0px' });
+    io.observe(f);
+  })();
+  </script>
+<!-- MODEL-3D:BLOK END v1 -->
 <!-- PERSAMAAN-STATIS:4:END -->
 
   <div class="cards reveal" style="margin-bottom:32px">
@@ -4538,6 +4614,162 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()</
      SCRIPTS
 ═══════════════════════════════════════════════════════════ -->
 <script>
+// LOGAM KANVAS — arsiran benda 3D untuk animasi dan kanvas forum (sumber: scripts/cad-modul/animasi/logam.js)
+// Benda = daftar muka {p:[[x,y,z],…], n:[nx,ny,nz], m:'baja'}; _lgBenda membuang muka yang membelakangi pembaca,
+// mengurutkan dari yang terjauh, lalu mengarsir menurut arah cahaya. Proyeksi: ortografis azimut az, elevasi el (derajat).
+const _LG_RONA={baja:[176,182,190],gelap:[92,96,102],kuning:[255,190,30],merah:[224,72,62],tembaga:[205,120,72],biru:[92,150,205],kayu:[186,142,92],putih:[226,228,232],hitam:[38,39,42]};
+function _lgProyeksi(az,el,sk,cx,cy){
+  const a=az*Math.PI/180, e=el*Math.PI/180, ca=Math.cos(a), sa=Math.sin(a), ce=Math.cos(e), se=Math.sin(e);
+  const P=p=>[cx+sk*(p[0]*ca-p[1]*sa), cy-sk*(p[2]*ce+(p[0]*sa+p[1]*ca)*se)];
+  P.f=[-sa*ce,-ca*ce,se]; P.sk=sk;
+  // cahaya utama dari kiri atas pembaca, cahaya pengisi dari kanan
+  const u=[-ca*0.55-sa*0.35*ce,sa*0.55-ca*0.35*ce,0.78], v=[ca*0.8-sa*0.5,-sa*0.8-ca*0.5,0.25], N=w=>{const L=Math.hypot(...w); return w.map(x=>x/L);};
+  P.l=N(u); P.l2=N(v); P.h=N([P.l[0]+P.f[0],P.l[1]+P.f[1],P.l[2]+P.f[2]]); return P;
+}
+const _lgDot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+function _lgWarna(P,n,m,k){
+  const c=_LG_RONA[m]||m||_LG_RONA.baja, d=Math.max(0,_lgDot(n,P.l)), d2=Math.max(0,_lgDot(n,P.l2)), s=Math.pow(Math.max(0,_lgDot(n,P.h)),26);
+  const t=(0.2+0.92*d+0.24*d2)*(k||1), g=70*s*(k||1); return 'rgb('+c.map(x=>Math.min(255,Math.round(x*t+g))).join(',')+')';
+}
+// Warna logam sudah bertema: selama menggambar, pemetaan warna kanvas tema-premium dimatikan (mode 'asli').
+function _lgAsli(ctx,gambar){const c=ctx.canvas, m=c.__tpMode; c.__tpMode='asli'; ctx.save(); try{gambar();} finally{ctx.restore(); c.__tpMode=m;}}
+function _lgMuka(ctx,P,q){
+  const pts=q.p.map(P); let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9; pts.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);});
+  ctx.beginPath(); pts.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1])); ctx.closePath();
+  if(q.halus){ctx.fillStyle=ctx.strokeStyle=_lgWarna(P,q.n,q.m);}      // ruas permukaan lengkung: warna rata, tanpa garis sambungan
+  else{const g=ctx.createLinearGradient(x0,y0,x1*0.6+x0*0.4,y1); g.addColorStop(0,_lgWarna(P,q.n,q.m,1.07)); g.addColorStop(1,_lgWarna(P,q.n,q.m,0.87)); ctx.fillStyle=g; ctx.strokeStyle=_lgWarna(P,q.n,q.m,1.22);}
+  ctx.lineJoin='round'; ctx.lineWidth=q.halus?0.9:0.7; ctx.fill(); ctx.stroke();
+}
+function _lgBenda(ctx,P,muka){
+  _lgAsli(ctx,()=>muka.filter(q=>_lgDot(q.n,P.f)>1e-6).map(q=>[q.p.reduce((s,v)=>s+_lgDot(v,P.f),0)/q.p.length+(q.atas||0),q]).sort((a,b)=>a[0]-b[0]).forEach(([,q])=>_lgMuka(ctx,P,q)));
+}
+// Proyeksi yang membuat semua muka pas dan terpusat di kotak layar x0,y0–x1,y1 (skala paling besar `maks`).
+function _lgMuat(muka,az,el,x0,y0,x1,y1,maks){
+  const p=[].concat(...muka.map(q=>q.p)).map(_lgProyeksi(az,el,1,0,0)), X=p.map(q=>q[0]), Y=p.map(q=>q[1]), a=Math.min(...X), b=Math.max(...X), c=Math.min(...Y), d=Math.max(...Y), sk=Math.max(0.05,Math.min((x1-x0)/(b-a),(y1-y0)/(d-c),maks||1e9));
+  return _lgProyeksi(az,el,sk,(x0+x1-sk*(a+b))/2,(y0+y1-sk*(c+d))/2);
+}
+// Bayangan lembut di bawah benda: titik = tapak benda pada lantai (model), digambar sebelum benda.
+function _lgBayang(ctx,P,titik,kuat){
+  const q=titik.map(P); _lgAsli(ctx,()=>{ctx.shadowColor='rgba(0,0,0,'+(kuat||0.75)+')'; ctx.shadowBlur=16; ctx.shadowOffsetX=7; ctx.shadowOffsetY=7; ctx.fillStyle='#050505';
+  ctx.beginPath(); q.forEach((v,i)=>i?ctx.lineTo(v[0],v[1]):ctx.moveTo(v[0],v[1])); ctx.closePath(); ctx.fill();});
+}
+// ── pembentuk benda ──
+// Prisma tegak: bentuk = [[x,y],…] berlawanan jarum jam; ruas yang berarah hampir sama dengan tetangganya (lengkung) digambar halus.
+function _lgPrisma(bentuk,z0,z1,m,taruh){
+  const T=taruh||(p=>p), O=T([0,0,0]), V=v=>T(v).map((x,i)=>x-O[i]), n=bentuk.length, out=[], arah=bentuk.map((a,i)=>{const b=bentuk[(i+1)%n]; return Math.atan2(b[1]-a[1],b[0]-a[0]);});
+  const beda=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+  bentuk.forEach((a,i)=>{const b=bentuk[(i+1)%n], L=Math.hypot(b[0]-a[0],b[1]-a[1]); if(L<1e-9) return;
+    const halus=[(i+1)%n,(i+n-1)%n].some(j=>beda(arah[i],arah[j])<0.4&&beda(arah[i],arah[j])>1e-6)&&n>10;
+    out.push({p:[[a[0],a[1],z0],[b[0],b[1],z0],[b[0],b[1],z1],[a[0],a[1],z1]].map(T),n:V([(b[1]-a[1])/L,-(b[0]-a[0])/L,0]),m,halus});});
+  out.push({p:bentuk.map(p=>T([p[0],p[1],z1])),n:V([0,0,1]),m,atas:1e3},{p:bentuk.map(p=>T([p[0],p[1],z0])).reverse(),n:V([0,0,-1]),m,atas:1e3}); return out;
+}
+function _lgLingkar(x,y,r,n){return Array.from({length:n||40},(_,i)=>{const t=i/(n||40)*2*Math.PI; return [x+r*Math.cos(t),y+r*Math.sin(t)];});}
+function _lgKotak(x0,y0,a,b,f,miring){      // persegi a × b; f = jari-jari fillet, atau panjang chamfer bila miring
+  if(!f) return [[x0,y0],[x0+a,y0],[x0+a,y0+b],[x0,y0+b]]; const o=[], k=miring?1:9;
+  [[a-f,f,-1],[a-f,b-f,0],[f,b-f,1],[f,f,2]].forEach(([x,y,q])=>{for(let i=0;i<=k;i++){const t=(q+i/k)*Math.PI/2; o.push([x0+x+f*Math.cos(t),y0+y+f*Math.sin(t)]);}}); return o;
+}
+// Benda putar terhadap sumbu Z: profil = [[r,z],…] berlawanan jarum jam pada bidang r-z; sudut phi derajat; ruas n per putaran.
+function _lgPutar(profil,phi,m,n){
+  const k=Math.max(2,Math.round((n||72)*phi/360)), out=[], R=(p,t)=>[p[0]*Math.cos(t),p[0]*Math.sin(t),p[1]];
+  profil.forEach((a,i)=>{const b=profil[(i+1)%profil.length], L=Math.hypot(b[0]-a[0],b[1]-a[1]); if(L<1e-9||(a[0]<1e-9&&b[0]<1e-9)) return; const nr=(b[1]-a[1])/L, nz=-(b[0]-a[0])/L;
+    for(let j=0;j<k;j++){const t0=j/k*phi*Math.PI/180, t1=(j+1)/k*phi*Math.PI/180, t=(t0+t1)/2; out.push({p:[R(a,t0),R(b,t0),R(b,t1),R(a,t1)],n:[nr*Math.cos(t),nr*Math.sin(t),nz],m,halus:true});}});
+  if(phi<360){const e=phi*Math.PI/180; out.push({p:profil.map(p=>R(p,0)),n:[0,-1,0],m:'kuning'},{p:profil.map(p=>R(p,e)).reverse(),n:[-Math.sin(e),Math.cos(e),0],m:'kuning'});} return out;
+}
+// Batang berpenampang lingkaran jari-jari r sepanjang garis pusat titik = [[x,y,z],…].
+function _lgPipa(titik,r,m){
+  const out=[], K=20, S=(a,b,k=1)=>a.map((x,i)=>x+k*b[i]), X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]], N=a=>{const L=Math.hypot(...a)||1; return a.map(x=>x/L);};
+  let u=null; const cincin=titik.map((c,i)=>{const t=N(S(titik[Math.min(i+1,titik.length-1)],titik[Math.max(i-1,0)],-1)); if(!u) u=N(X(t,Math.abs(t[2])<0.9?[0,0,1]:[1,0,0])); u=N(S(u,t,-_lgDot(u,t))); const v=X(t,u);
+    return Array.from({length:K},(_,j)=>{const q=j/K*2*Math.PI, d=u.map((x,w)=>x*Math.cos(q)+v[w]*Math.sin(q)); return [S(c,d,r),d,t];});});
+  for(let i=0;i+1<cincin.length;i++) for(let j=0;j<K;j++){const a=cincin[i],b=cincin[i+1],l=(j+1)%K; out.push({p:[a[j][0],a[l][0],b[l][0],b[j][0]],n:N(S(a[j][1],a[l][1])),m,halus:true});}
+  const A=cincin[0], B=cincin[cincin.length-1]; out.push({p:A.map(q=>q[0]),n:A[0][2].map(x=>-x),m},{p:B.map(q=>q[0]),n:B[0][2],m}); return out;
+}
+// Lubang tegak tembus dari muka z = h sampai z = 0; dipanggil sesudah bendanya digambar.
+function _lgLubang(ctx,P,x,y,r,h,m){
+  const c=_lgLingkar(x,y,r,48), jalur=z=>{ctx.beginPath(); c.forEach((p,i)=>{const q=P([p[0],p[1],z]); i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);}); ctx.closePath();};
+  _lgAsli(ctx,()=>{jalur(h); ctx.clip(); ctx.fillStyle='#070707'; ctx.fill();
+  _lgBenda(ctx,P,c.map((a,i)=>{const b=c[(i+1)%48], t=(i+0.5)/48*2*Math.PI; return {p:[[a[0],a[1],0],[b[0],b[1],0],[b[0],b[1],h],[a[0],a[1],h]],n:[-Math.cos(t),-Math.sin(t),0],m:m||'gelap',halus:true};}));
+  }); _lgAsli(ctx,()=>{jalur(h); ctx.strokeStyle='rgba(20,20,22,.8)'; ctx.lineWidth=0.9; ctx.stroke();});
+}
+// ALAT GETARAN KANVAS — massa, pegas, peredam, dan rotor berarsir logam (sumber: scripts/getaran-modul/kanvas.js; memakai logam.js)
+// Muka depan setiap benda sama persis dengan persegi yang diberikan; ketebalannya (d) condong ke kanan atas.
+const _GT_DX=0.75, _GT_DY=0.5;
+function _gtRona(m,k){const c=_LG_RONA[m]||m||_LG_RONA.baja; return 'rgb('+c.map(x=>Math.max(0,Math.min(255,Math.round(k>1?x+(255-x)*(k-1):x*k)))).join(',')+')';}
+// Gradien melintang silinder dari (x0,y0) ke (x1,y1).
+function _gtSilinder(ctx,x0,y0,x1,y1,m){const g=ctx.createLinearGradient(x0,y0,x1,y1); [[0,0.42],[0.28,1.42],[0.42,1.05],[0.78,0.55],[1,0.34]].forEach(([t,k])=>g.addColorStop(t,_gtRona(m,k))); return g;}
+function _gtTeks(ctx,teks,x,y,uk,m){ctx.fillStyle=m==='gelap'||m==='hitam'||m==='merah'?'#ffffff':'#111111'; ctx.font='bold '+uk+'px JetBrains Mono'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(teks,x,y+1);}
+// Balok: o = {m bahan, d tebal, arsir, teks, uk ukuran huruf}.
+function _gtBalok(ctx,x,y,w,h,o){
+  o=o||{}; const d=o.d===undefined?Math.min(16,Math.max(5,Math.min(w,h)*0.3)):o.d, u=d*_GT_DX, v=d*_GT_DY, m=o.m||'baja';
+  const muka=(t,c)=>{ctx.beginPath(); t.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.fillStyle=c; ctx.strokeStyle=c; ctx.lineWidth=0.6; ctx.lineJoin='round'; ctx.fill(); ctx.stroke();};
+  _lgAsli(ctx,()=>{
+    ctx.globalAlpha=1; ctx.setLineDash([]); ctx.save(); ctx.shadowColor='rgba(0,0,0,.55)'; ctx.shadowBlur=9; ctx.shadowOffsetX=4; ctx.shadowOffsetY=5; muka([[x,y],[x+u,y-v],[x+w+u,y-v],[x+w+u,y+h-v],[x+w,y+h],[x,y+h]],_gtRona(m,0.5)); ctx.restore();
+    let g=ctx.createLinearGradient(x+w,y,x+w+u,y+h); g.addColorStop(0,_gtRona(m,0.62)); g.addColorStop(1,_gtRona(m,0.38)); muka([[x+w,y],[x+w+u,y-v],[x+w+u,y+h-v],[x+w,y+h]],g);
+    g=ctx.createLinearGradient(x,y,x+w,y); g.addColorStop(0,_gtRona(m,1.45)); g.addColorStop(1,_gtRona(m,1.18)); muka([[x,y],[x+u,y-v],[x+w+u,y-v],[x+w,y]],g);
+    g=ctx.createLinearGradient(x,y,x+w*0.7,y+h); g.addColorStop(0,_gtRona(m,1.12)); g.addColorStop(1,_gtRona(m,0.74)); muka([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],g);
+    if(o.arsir){ctx.save(); ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip(); ctx.strokeStyle='rgba(20,22,25,.26)'; ctx.lineWidth=1.4; ctx.beginPath(); for(let q=x-h;q<x+w;q+=8){ctx.moveTo(q,y+h); ctx.lineTo(q+h,y);} ctx.stroke(); ctx.restore();}
+    ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=0.8; ctx.beginPath(); ctx.moveTo(x,y+h); ctx.lineTo(x,y); ctx.lineTo(x+w,y); ctx.lineTo(x+w,y+h); ctx.stroke();
+    if(o.teks) _gtTeks(ctx,o.teks,x+w/2,y+h/2,o.uk||14,m);
+  });
+}
+// Titik tengah muka atas balok: tempat duduk pegas atau batang di atasnya.
+function _gtAtas(x,y,d){return [x+d*_GT_DX/2,y-d*_GT_DY/2];}
+// Batang silinder berjari-jari r dari a ke b.
+function _gtBatang(ctx,x0,y0,x1,y1,r,m){
+  const L=Math.hypot(x1-x0,y1-y0); if(L<0.5) return;
+  _lgAsli(ctx,()=>{ctx.globalAlpha=1; ctx.setLineDash([]); ctx.translate(x0,y0); ctx.rotate(Math.atan2(y1-y0,x1-x0)); ctx.fillStyle=_gtSilinder(ctx,0,-r,0,r,m||'baja'); ctx.fillRect(0,-r,L,2*r);});
+}
+// Pegas ulir dari a ke b: r jari-jari kumparan, n lilitan; belakang gelap, depan terang; kedua ujung menempel.
+function _gtPegas(ctx,x0,y0,x1,y1,r,n,m,w){
+  const L=Math.hypot(x1-x0,y1-y0); if(L<4) return; n=n||8; w=w||Math.max(1.8,r*0.26);
+  _lgAsli(ctx,()=>{
+    ctx.globalAlpha=1; ctx.setLineDash([]); ctx.translate(x0,y0); ctx.rotate(Math.atan2(y1-y0,x1-x0)); ctx.lineCap='round'; ctx.lineJoin='round';
+    const K=Math.min(5,L*0.08), X=t=>K+(L-2*K)*t/n, garis=(depan,lebar,k,geser)=>{ctx.strokeStyle=_gtRona(m||'baja',k); ctx.lineWidth=lebar; ctx.beginPath();
+      for(let i=0;i<n;i++){for(let j=0;j<=12;j++){const t=i+(depan?0:0.5)+j/24, y=-r*Math.cos(2*Math.PI*t)*1; const px=X(Math.min(n,t)); j?ctx.lineTo(px,y+geser):ctx.moveTo(px,y+geser);}} ctx.stroke();};
+    garis(false,w,0.42,0); garis(true,w+1.2,0.3,0); garis(true,w,1,0); garis(true,w*0.35,1.65,-w*0.2);
+    ctx.strokeStyle=_gtRona(m||'baja',0.9); ctx.lineWidth=w; ctx.beginPath(); ctx.moveTo(0,-r); ctx.lineTo(0,r); ctx.moveTo(0,-r); ctx.lineTo(X(0),-r); ctx.moveTo(L,-r); ctx.lineTo(L,r); ctx.moveTo(L,-r); ctx.lineTo(X(n),-r); ctx.stroke();
+  });
+}
+// Peredam dari a (sisi tabung) ke b (sisi batang): tabung melekat di a, torak kuning terlihat lewat jendela tabung. T = panjang tabung.
+function _gtPeredam(ctx,x0,y0,x1,y1,r,T,m){
+  const L=Math.hypot(x1-x0,y1-y0); if(L<8) return; T=Math.min(T||L*0.55,L*0.86);
+  _lgAsli(ctx,()=>{
+    ctx.globalAlpha=1; ctx.setLineDash([]); ctx.translate(x0,y0); ctx.rotate(Math.atan2(y1-y0,x1-x0));
+    const e=Math.min(6,T*0.14), q=r*0.62, s=Math.max(e+4,Math.min(T-10,L-T*0.92));       // letak torak: batang sepanjang 0,92 T
+    ctx.fillStyle=_gtSilinder(ctx,0,-r,0,r,m||'baja'); ctx.fillRect(0,-r,T,2*r);
+    ctx.fillStyle='#17181b'; ctx.fillRect(e,-q,T-2*e,2*q); ctx.fillStyle='rgba(214,150,30,.34)'; ctx.fillRect(e,-q,T-2*e,2*q);
+    ctx.fillStyle=_gtSilinder(ctx,0,-r*0.24,0,r*0.24,'baja'); ctx.fillRect(s,-r*0.24,L-s,r*0.48);
+    ctx.fillStyle=_gtSilinder(ctx,0,-q,0,q,'kuning'); ctx.fillRect(s-2,-q,6,2*q);
+    ctx.fillStyle=_gtSilinder(ctx,0,-r,0,r,m||'baja'); ctx.fillRect(T-e,-r,e,2*r);
+  });
+}
+// Bola berjari-jari r.
+function _gtBola(ctx,x,y,r,m,teks,uk){
+  _lgAsli(ctx,()=>{ctx.globalAlpha=1; ctx.setLineDash([]); const g=ctx.createRadialGradient(x-r*0.38,y-r*0.42,r*0.06,x-r*0.1,y-r*0.12,r*1.15); g.addColorStop(0,_gtRona(m,1.75)); g.addColorStop(0.3,_gtRona(m,1.08)); g.addColorStop(0.8,_gtRona(m,0.55)); g.addColorStop(1,_gtRona(m,0.32));
+    ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI); ctx.fill(); if(teks) _gtTeks(ctx,teks,x,y,uk||11,m);});
+}
+// Cakram bubut menghadap pembaca: tebal d ke kanan atas, naf, dan lubang peringan yang ikut berputar sebesar `putar` rad.
+function _gtCakram(ctx,x,y,r,o){
+  o=o||{}; const m=o.m||'baja', d=o.d===undefined?r*0.3:o.d;
+  _lgAsli(ctx,()=>{
+    ctx.globalAlpha=1; ctx.setLineDash([]); const lap=Math.max(1,Math.ceil(d*1.2)); for(let i=lap;i>0;i--){const t=i/lap*d; ctx.fillStyle=_gtRona(m,0.36+0.16*(1-i/lap)); ctx.beginPath(); ctx.arc(x+t*_GT_DX,y-t*_GT_DY,r,0,2*Math.PI); ctx.fill();}
+    const g=ctx.createLinearGradient(x-r*0.8,y-r*0.8,x+r*0.8,y+r*0.8); [[0,1.4],[0.3,0.86],[0.5,1.15],[0.72,0.68],[1,0.92]].forEach(([t,k])=>g.addColorStop(t,_gtRona(m,k))); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI); ctx.fill();
+    ctx.strokeStyle='rgba(255,255,255,.4)'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y,r-0.7,0,2*Math.PI); ctx.stroke();
+    const n=o.lubang||0; for(let i=0;i<n;i++){const a=(o.putar||0)+(i+0.5)/n*2*Math.PI, X=x+r*0.58*Math.cos(a), Y=y+r*0.58*Math.sin(a), q=r*0.13; ctx.fillStyle='#0c0c0e'; ctx.beginPath(); ctx.arc(X,Y,q,0,2*Math.PI); ctx.fill(); ctx.strokeStyle=_gtRona(m,0.45); ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(X,Y,q,0.1*Math.PI,1.1*Math.PI); ctx.stroke();}
+    if(o.naf!==0){const q=r*(o.naf||0.26); ctx.fillStyle=_gtRona(m,0.42); ctx.beginPath(); ctx.arc(x+1.4,y+1.4,q,0,2*Math.PI); ctx.fill(); const h=ctx.createLinearGradient(x-q,y-q,x+q,y+q); h.addColorStop(0,_gtRona(m,1.6)); h.addColorStop(1,_gtRona(m,0.6)); ctx.fillStyle=h; ctx.beginPath(); ctx.arc(x,y,q,0,2*Math.PI); ctx.fill();}
+  });
+}
+// Kolom atau bilah melengkung sepanjang titik [[x,y],…], tebal w.
+function _gtBilah(ctx,titik,w,m){
+  _lgAsli(ctx,()=>{ctx.globalAlpha=1; ctx.setLineDash([]); ctx.lineJoin='round'; ctx.lineCap='butt'; [[w,0.42,0],[w*0.72,0.95,-w*0.08],[w*0.26,1.5,-w*0.2]].forEach(([l,k,g])=>{ctx.strokeStyle=_gtRona(m||'baja',k); ctx.lineWidth=l; ctx.beginPath(); titik.forEach((p,i)=>i?ctx.lineTo(p[0]+g,p[1]+g):ctx.moveTo(p[0]+g,p[1]+g)); ctx.stroke();});});
+}
+// Kolom gedung berbentuk S (kedua ujung dijepit lantai) dari (x0,y0) ke (x1,y1).
+function _gtKolom(ctx,x0,y0,x1,y1,w,m){const t=[]; for(let i=0;i<=12;i++){const s=i/12; t.push([x0+(x1-x0)*s*s*(3-2*s),y0+(y1-y0)*s]);} _gtBilah(ctx,t,w,m);}
+// Roda: ban karet dan pelek.
+function _gtRoda(ctx,x,y,r){
+  _lgAsli(ctx,()=>{ctx.globalAlpha=1; ctx.setLineDash([]); ctx.fillStyle='#0d0d0f'; ctx.beginPath(); ctx.arc(x+r*0.2,y-r*0.13,r,0,2*Math.PI); ctx.fill(); const g=ctx.createRadialGradient(x-r*0.3,y-r*0.3,r*0.2,x,y,r); g.addColorStop(0,'#55585d'); g.addColorStop(1,'#1d1e21'); ctx.fillStyle=g; ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI); ctx.fill(); ctx.strokeStyle='#6b6f75'; ctx.lineWidth=0.8; ctx.stroke();});
+  _gtCakram(ctx,x,y,r*0.56,{m:'putih',d:0,naf:0.3,lubang:5});
+}
+// AKHIR ALAT GETARAN KANVAS
 // ── HERO WAVE ANIMATIONS — SVG path animation matching Modul-Getaran.html ──
 (function initHeroWaves() {
   const sets = [
@@ -6676,45 +6908,11 @@ function drawRegimes(){
     ctx.fillText(s.subtitle, cx, 32);
     
     // Top fixed bracket
-    ctx.fillStyle = 'rgba(148,163,184,.3)';
-    ctx.fillRect(cx - 30, padTop + 38, 60, 5);
-    ctx.strokeStyle = 'rgba(148,163,184,.5)'; ctx.lineWidth = 1;
-    for (let j = 0; j < 5; j++) {
-      ctx.beginPath();
-      ctx.moveTo(cx - 27 + j*12, padTop + 43);
-      ctx.lineTo(cx - 21 + j*12, padTop + 49);
-      ctx.stroke();
-    }
-    
-    // Spring (zigzag)
-    const spTop = padTop + 43;
-    const spBot = massY;
-    const coils = 10;
-    ctx.strokeStyle = s.color; ctx.globalAlpha = 0.7;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(cx, spTop);
-    for (let j = 0; j < coils; j++) {
-      const yy = spTop + (j + 0.5) * (spBot - spTop) / coils;
-      const xx = cx + (j % 2 === 0 ? -8 : 8);
-      ctx.lineTo(xx, yy);
-    }
-    ctx.lineTo(cx, spBot);
-    ctx.stroke();
-    ctx.globalAlpha = 1;
-    
-    // Mass
-    const massSize = 32;
-    ctx.fillStyle = s.color;
-    ctx.globalAlpha = 0.8;
-    ctx.fillRect(cx - massSize/2, massY, massSize, massSize);
-    ctx.globalAlpha = 1;
-    ctx.strokeStyle = s.color; ctx.lineWidth = 2;
-    ctx.strokeRect(cx - massSize/2, massY, massSize, massSize);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 11px JetBrains Mono';
-    ctx.textAlign = 'center';
-    ctx.fillText('m', cx, massY + 20);
+    _gtBalok(ctx, cx - 30, padTop + 36, 60, 7, {m:'gelap', d:10});
+    // Massa, lalu pegas yang duduk di muka atasnya
+    const massSize = 32, [atX, atY] = _gtAtas(cx, massY, 11);
+    _gtBalok(ctx, cx - massSize/2, massY, massSize, massSize, {m:['kuning','putih','baja','baja'][i], d:11, arsir:i === 3, teks:'m', uk:12});
+    _gtPegas(ctx, atX, padTop + 43, atX, atY, 9, 9);
     
     // Rest line
     ctx.strokeStyle = 'rgba(255,255,255,.2)';
@@ -6879,47 +7077,12 @@ function drawDrop(){
   const massY = restY + xPx;
   
   // Top bracket
-  ctx.fillStyle = 'rgba(148,163,184,.3)';
-  ctx.fillRect(cx - 40, restY - 100, 80, 6);
-  
-  // Spring
-  ctx.strokeStyle = 'rgba(168,85,247,.7)'; ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ctx.moveTo(cx, restY - 94);
-  const coils = 10;
-  for (let j = 0; j < coils; j++) {
-    const yy = (restY - 94) + (j + 0.5) * (massY - (restY-94)) / coils;
-    const xx = cx + (j % 2 === 0 ? -10 : 10);
-    ctx.lineTo(xx, yy);
-  }
-  ctx.lineTo(cx, massY);
-  ctx.stroke();
-  
-  // Damper indicator (parallel)
-  ctx.strokeStyle = 'rgba(249,115,22,.7)'; ctx.lineWidth = 2;
-  const dpX = cx + 30;
-  ctx.beginPath();
-  ctx.moveTo(dpX, restY - 94); ctx.lineTo(dpX, massY);
-  ctx.stroke();
-  // Damper cylinder visual
-  const dpMid = (restY - 94 + massY) / 2;
-  ctx.strokeRect(dpX - 6, dpMid - 12, 12, 18);
-  ctx.fillStyle = 'rgba(249,115,22,.15)';
-  ctx.fillRect(dpX - 6, dpMid - 12, 12, 18);
-  ctx.fillStyle = 'rgba(249,115,22,.6)';
-  ctx.fillRect(dpX - 5, dpMid - 1, 10, 3);
-  
-  // Mass
-  const mSize = 40;
-  ctx.fillStyle = warna; ctx.globalAlpha = 0.5;
-  ctx.fillRect(cx - mSize/2, massY, mSize, mSize);
-  ctx.globalAlpha = 1;
-  ctx.strokeStyle = warna; ctx.lineWidth = 2;
-  ctx.strokeRect(cx - mSize/2, massY, mSize, mSize);
-  ctx.fillStyle = '#fff';
-  ctx.font = 'bold 14px JetBrains Mono';
-  ctx.textAlign = 'center';
-  ctx.fillText('m', cx, massY + 25);
+  _gtBalok(ctx, cx - 40, restY - 102, 80, 8, {m:'gelap', d:13});
+  // Massa, pegas, dan peredam; bahan massa mengikuti warna kelas redaman
+  const mSize = 40, atasBalok = restY - 94;
+  { const [ax, ay] = _gtAtas(0, massY, 13);
+    _gtBalok(ctx, cx - 28, massY, 56, mSize, {m:zeta === 0 ? 'kuning' : zeta < 1 ? 'putih' : 'baja', d:13, arsir:zeta >= 1 && kelas === 'Overdamped', teks:'m', uk:15});
+    if (massY - atasBalok > 24) { _gtPegas(ctx, cx - 14 + ax, atasBalok, cx - 14 + ax, ay, 9, 7); _gtPeredam(ctx, cx + 14 + ax, atasBalok, cx + 14 + ax, ay, 8, 60); } }
   
   // Rest line
   ctx.strokeStyle = 'rgba(255,255,255,.2)';
@@ -7914,38 +8077,14 @@ function drawForumCanvas() {
     });
     
     // Pivot bracket (ceiling)
-    ctx.fillStyle = 'rgba(148,163,184,.5)';
-    ctx.fillRect(cx - 30, boxY + 4, 60, 6);
-    for (let h = 0; h < 5; h++) {
-      ctx.beginPath();
-      ctx.moveTo(cx - 27 + h*12, boxY + 10);
-      ctx.lineTo(cx - 21 + h*12, boxY + 14);
-      ctx.strokeStyle = 'rgba(148,163,184,.4)'; ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-    // Pivot dot
-    ctx.fillStyle = '#fff';
-    ctx.beginPath(); ctx.arc(cx, cy, 3, 0, Math.PI*2); ctx.fill();
+    const bahan = ['kuning', 'putih', 'baja'][i];
+    _gtBalok(ctx, cx - 30, cy - 9, 60, 7, {m:'gelap', d:12});
     
     // Pendulum rod
     const bobX = cx + pendL * Math.sin(theta);
     const bobY = cy + pendL * Math.cos(theta);
-    ctx.strokeStyle = s.color; ctx.lineWidth = 2.5;
-    ctx.shadowColor = s.color; ctx.shadowBlur = 4;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(bobX, bobY);
-    ctx.stroke();
-    ctx.shadowBlur = 0;
-    
-    // Pendulum bob
-    const bobR = 12;
-    ctx.fillStyle = s.color;
-    ctx.shadowColor = s.color; ctx.shadowBlur = 8;
-    ctx.beginPath(); ctx.arc(bobX, bobY, bobR, 0, Math.PI*2); ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.arc(bobX, bobY, bobR, 0, Math.PI*2); ctx.stroke();
+    _gtBatang(ctx, cx, cy, bobX, bobY, 2.2, 'baja'); _gtBola(ctx, cx, cy, 4, 'putih');
+    _gtBola(ctx, bobX, bobY, 13, bahan);
     
     // Reference vertical line (rest position)
     ctx.strokeStyle = 'rgba(255,255,255,.15)'; ctx.lineWidth = 1;
@@ -7955,10 +8094,11 @@ function drawForumCanvas() {
     
     // Header label inside box
     ctx.fillStyle = s.color; ctx.font = 'bold 11px JetBrains Mono';
-    ctx.textAlign = 'center';
-    ctx.fillText(`${s.name}`, cx, boxY + 25);
+    ctx.textAlign = 'left';
+    ctx.fillText(`${s.name}`, boxX + 10, boxY + 16);
     ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.font = '9px JetBrains Mono';
-    ctx.fillText(`ζ = ${s.zeta.toFixed(2)}`, cx, boxY + 38);
+    ctx.fillText(`ζ = ${s.zeta.toFixed(2)}`, boxX + 10, boxY + 29);
+    ctx.textAlign = 'center';
     
     // Angle indicator
     ctx.fillStyle = s.color; ctx.font = '9px JetBrains Mono';
