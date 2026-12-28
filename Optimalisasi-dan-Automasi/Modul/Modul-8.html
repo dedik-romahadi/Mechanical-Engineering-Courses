@@ -4057,8 +4057,8 @@ from scipy.optimize import linprog
   </div>
   <div class="hero-content">
     <div class="hero-eyebrow"><div class="pulse-dot"></div>Forum Diskusi · Pertemuan 9 · Linear Programming</div>
-    <h1 class="hero-title" style="font-size:clamp(36px,5vw,60px)">Pabrik Bracket Otomotif —<br><em>Bottleneck di Lini Welding</em></h1>
-    <p class="hero-sub">Analisis kasus pabrik komponen otomotif memproduksi 4 jenis bracket. Profit per unit, kapasitas mesin, dan kontrak demand sudah terdata. Solver LP memberi solusi optimal, tetapi shadow price menunjukkan welding sebagai bottleneck dominan. Bagaimana keputusan investasi: tambah jam lembur welding, beli mesin baru, atau outsource? Manfaatkan dual values dan sensitivity analysis untuk justifikasi keputusan ke manajemen.</p>
+    <h1 class="hero-title" style="font-size:clamp(36px,5vw,60px)">Pabrik Bracket Otomotif —<br><em>Bottleneck di Mesin CNC</em></h1>
+    <p class="hero-sub">Analisis kasus pabrik komponen otomotif memproduksi 4 jenis bracket. Profit per unit, kapasitas mesin, dan kontrak demand sudah terdata. Solver LP memberi solusi optimal, tetapi shadow price menunjukkan mesin CNC sebagai bottleneck. Bagaimana keputusan investasi: tambah jam lembur CNC, beli mesin baru, atau outsource? Manfaatkan dual values dan sensitivity analysis untuk justifikasi keputusan ke manajemen.</p>
   </div>
 </div>
 
@@ -4075,18 +4075,18 @@ from scipy.optimize import linprog
     </p>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:16px">
       <div style="background:rgba(0,224,158,.05);border:1px solid rgba(0,224,158,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)">Profit (Rp k/unit): B1=30, B2=50, B3=40, B4=60</div>
-      <div style="background:rgba(255,64,129,.05);border:1px solid rgba(255,64,129,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)">CNC: 200 jam/minggu (kapasitas penuh)</div>
-      <div style="background:rgba(168,85,247,.05);border:1px solid rgba(168,85,247,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)">Welding: 150 jam/minggu (BOTTLENECK!)</div>
+      <div style="background:rgba(255,64,129,.05);border:1px solid rgba(255,64,129,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)">CNC: 200 jam/minggu (BOTTLENECK!)</div>
+      <div style="background:rgba(168,85,247,.05);border:1px solid rgba(168,85,247,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--violet)">Welding: 150 jam/minggu (terpakai 133.3 jam)</div>
       <div style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)">Painting: 120 jam/minggu, Material: 800 kg/minggu</div>
       <div style="background:rgba(14,165,233,.05);border:1px solid rgba(14,165,233,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--cyan)">Demand kontrak: B2 ≥ 5 unit, B4 ≤ 30 unit/minggu</div>
-      <div style="background:rgba(0,224,158,.05);border:1px solid rgba(0,224,158,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)">Solver LP: Z* ≈ Rp 2,737k/minggu</div>
+      <div style="background:rgba(0,224,158,.05);border:1px solid rgba(0,224,158,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green)">Solver LP: Z* ≈ Rp 3,333k/minggu</div>
     </div>
-    <p style="margin-top:14px;font-size:14px;color:var(--muted)">Pertanyaan kritis: hasil LP menunjukkan x = (0, 18.75, 0, 30) dengan B1 dan B3 = 0 unit (tidak diproduksi sama sekali). <strong style="color:var(--amber)">Shadow price welding</strong> adalah Rp 16k/jam (terbesar di antara semua kendala), tambahan 1 jam welding akan menaikkan profit Rp 16k. Pilihan investasi: <em>(A)</em> overtime welding 20 jam/minggu @ Rp 8k/jam tambahan biaya, <em>(B)</em> beli mesin welding kedua (Rp 800 juta, +60 jam/minggu kapasitas), <em>(C)</em> outsource sebagian welding ke vendor @ Rp 12k/jam. Bagaimana keputusan? Apakah B1 dan B3 harus tetap dihentikan secara permanen? Bagaimana memvalidasi asumsi linieritas profit yang mungkin runtuh saat skala tinggi (volume discount pelanggan)?</p>
+    <p style="margin-top:14px;font-size:14px;color:var(--muted)">Pertanyaan kritis: hasil LP menunjukkan x = (0, 66.67, 0, 0): hanya B2 yang diproduksi, sedangkan B1, B3, dan B4 = 0 unit. <strong style="color:var(--amber)">Shadow price CNC</strong> adalah Rp 16.67k/jam (satu-satunya kendala kapasitas yang binding), tambahan 1 jam CNC akan menaikkan profit Rp 16.67k. Pilihan investasi: <em>(A)</em> overtime CNC 20 jam/minggu @ Rp 8k/jam tambahan biaya, <em>(B)</em> beli mesin CNC kedua (Rp 800 juta, +60 jam/minggu kapasitas), <em>(C)</em> outsource sebagian pekerjaan CNC ke vendor @ Rp 12k/jam. Bagaimana keputusan? Apakah B1, B3, dan B4 harus dihentikan secara permanen? Bagaimana memvalidasi asumsi linieritas profit yang mungkin runtuh saat skala tinggi (volume discount pelanggan)?</p>
   </div>
 
   <!-- Canvas Animasi Forum — Linear Programming Feature Dashboard -->
   <canvas id="cvForum" height="360" style="margin-bottom:12px;border-radius:12px"></canvas>
-  <p style="font-size:13px;color:var(--muted);margin-bottom:40px;font-family:'JetBrains Mono',monospace;text-align:center">— Kiri: kontribusi profit tiap bracket pada mix yang dilaporkan solver. Kanan: tambahan biaya per jam welding dibandingkan dengan shadow price pada skenario</p>
+  <p style="font-size:13px;color:var(--muted);margin-bottom:40px;font-family:'JetBrains Mono',monospace;text-align:center">— Kiri: profit tiap bracket per jam CNC, sumber daya yang menjadi bottleneck; B2 tertinggi sehingga hanya B2 yang diproduksi. Kanan: tambahan biaya per jam CNC dibandingkan dengan shadow price CNC</p>
 
   <!-- Pertanyaan Diskusi -->
   <div class="section-label reveal">Pertanyaan Diskusi</div>
@@ -4096,31 +4096,32 @@ from scipy.optimize import linprog
   <div class="fq-card reveal" id="fq1">
     <div class="fq-head" onclick="toggleFQ('fq1')">
       <div class="fq-num" style="background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.2);color:var(--cyan)">01</div>
-      <h3>Interpretasi: Mengapa B1 dan B3 sama sekali tidak diproduksi (x₁ = x₃ = 0) padahal profitnya positif?</h3>
+      <h3>Interpretasi: Mengapa B1, B3, dan B4 sama sekali tidak diproduksi (x₁ = x₃ = x₄ = 0) padahal profitnya positif?</h3>
       <span class="fq-arrow">›</span>
     </div>
     <div class="fq-body">
       <div class="fq-inner">
-        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Solver LP memberi solusi optimal x = (0, 18.75, 0, 30), produk B1 dan B3 tidak diproduksi sama sekali. Apakah ini kesalahan formulasi? Atau memang B2 dan B4 dominan secara <em>opportunity cost</em> di tiap kendala? Analisis dari perspektif <strong>reduced cost</strong> atau "rasio profit per pemakaian sumber daya bottleneck (welding)".</p>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Solver LP memberi solusi optimal x = (0, 66.67, 0, 0), produk B1, B3, dan B4 tidak diproduksi sama sekali, padahal B4 punya profit per unit tertinggi. Apakah ini kesalahan formulasi? Atau memang B2 dominan secara <em>opportunity cost</em>? Analisis dari perspektif <strong>reduced cost</strong> atau "rasio profit per pemakaian sumber daya bottleneck (CNC)".</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.18);color:var(--cyan);padding:6px 12px;border-radius:8px;">profit B1=30, welding B1=1 → rasio 30</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.18);color:var(--cyan);padding:6px 12px;border-radius:8px;">profit B2=50, welding B2=2 → rasio 25</span>
-          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.18);color:var(--cyan);padding:6px 12px;border-radius:8px;">profit B4=60, welding B4=3 → rasio 20</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.18);color:var(--cyan);padding:6px 12px;border-radius:8px;">profit B1=30, CNC B1=2 jam → rasio 15</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.18);color:var(--cyan);padding:6px 12px;border-radius:8px;">profit B2=50, CNC B2=3 jam → rasio 16.67</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.18);color:var(--cyan);padding:6px 12px;border-radius:8px;">profit B3=40, CNC B3=2.5 jam → rasio 16</span>
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(14,165,233,.07);border:1px solid rgba(14,165,233,.18);color:var(--cyan);padding:6px 12px;border-radius:8px;">profit B4=60, CNC B4=4 jam → rasio 15</span>
         </div>
 
         <div class="poll">
-          <div class="poll-q">QUICK CHECK — Alasan utama B1 dan B3 tidak diproduksi adalah...</div>
+          <div class="poll-q">QUICK CHECK — Alasan utama B1, B3, dan B4 tidak diproduksi adalah...</div>
           <div class="poll-opts" id="fp1">
-            <div class="p-opt" onclick="voteForum(1,this,0)"><div class="p-circle"></div>B1 dan B3 tidak menguntungkan secara absolut</div>
-            <div class="p-opt" onclick="voteForum(1,this,1)"><div class="p-circle"></div>LP optimal di vertex daerah feasibel, di vertex tersebut beberapa variabel = 0; B1/B3 efek "dominated" oleh kendala demand B2 ≥ 5 dan B4 ≤ 30 yang membuat jam welding tersisa terbaik dipakai untuk B2/B4</div>
-            <div class="p-opt" onclick="voteForum(1,this,2)"><div class="p-circle"></div>B1 dan B3 punya profit per unit terendah</div>
+            <div class="p-opt" onclick="voteForum(1,this,0)"><div class="p-circle"></div>B1, B3, dan B4 tidak menguntungkan secara absolut</div>
+            <div class="p-opt" onclick="voteForum(1,this,1)"><div class="p-circle"></div>LP optimal di vertex daerah feasibel, di vertex tersebut beberapa variabel = 0; jam CNC adalah bottleneck dan B2 memberi profit tertinggi per jam CNC, sehingga reduced cost B1, B3, dan B4 negatif</div>
+            <div class="p-opt" onclick="voteForum(1,this,2)"><div class="p-circle"></div>B1, B3, dan B4 punya profit per unit terendah</div>
             <div class="p-opt" onclick="voteForum(1,this,3)"><div class="p-circle"></div>Solver scipy ada bug, hasilnya salah</div>
           </div>
-          <div class="p-fb r" id="fp1r">✅ Tepat! Karakteristik penting LP: solusi optimal selalu di <strong>vertex (titik sudut)</strong> daerah feasibel, dan di vertex umumnya <em>banyak variabel bernilai 0</em> (kendala equality + non-negativity yang aktif). Jadi solusi pecah hanya di sebagian variabel, bukan kombinasi semua produk. <strong>Reduced cost</strong> untuk B1 (= profit aktual − contribution dari sumber daya yang dipakai, dievaluasi dengan dual) adalah negatif, artinya menambah 1 unit B1 akan <em>menurunkan</em> Z optimal dari (0, 18.75, 0, 30). Semua jam welding yang tersedia (150) habis untuk B2 (2·18.75 = 37.5) dan B4 (3·30 = 90). Sisa welding 22.5 tidak cukup untuk B1/B3 plus B2/B4 secara bersamaan tanpa menurunkan Z. <strong>Action manajerial</strong>: bicarakan ulang kontrak B1/B3, apakah profitnya bisa naik agar masuk mix? Atau diskontinuasi formal kalau memang permanen tidak optimal.</div>
-          <div class="p-fb w" id="fp1w">❌ Periksa kembali. B1 punya profit 30 (positif), bahkan B1 punya rasio profit/welding tertinggi (30). Tetapi tidak masuk mix optimal, alasannya bukan profit absolut, tetapi <em>opportunity cost</em> di kombinasi semua kendala. Inilah kekuatan LP: ia menyelesaikan kompromi multi-kendala yang tidak intuitif kalau dilihat per produk saja.</div>
+          <div class="p-fb r" id="fp1r">✅ Tepat! Karakteristik penting LP: solusi optimal selalu di <strong>vertex (titik sudut)</strong> daerah feasibel, dan di vertex umumnya <em>banyak variabel bernilai 0</em> (kendala equality + non-negativity yang aktif). Semua 200 jam CNC habis untuk B2 (3·66.67 = 200), sedangkan welding, painting, dan material masih bersisa. <strong>Reduced cost</strong> (= profit − pemakaian CNC × shadow price 16.67) bernilai negatif: B1 = 30 − 2·16.67 = −3.33, B3 = 40 − 2.5·16.67 = −1.67, B4 = 60 − 4·16.67 = −6.67. Artinya, memproduksi 1 unit B1 <em>menurunkan</em> Z sebesar Rp 3.33k, karena jam CNC-nya diambil dari B2. B4 paling jauh dari mix walaupun profit per unitnya tertinggi, sebab memakai CNC paling lama. <strong>Action manajerial</strong>: B3 paling dekat untuk masuk mix, cukup profitnya naik lebih dari Rp 1.67k/unit atau waktu CNC-nya dipersingkat. Diskontinuasi formal baru layak kalau kondisi ini permanen.</div>
+          <div class="p-fb w" id="fp1w">❌ Periksa kembali. B1, B3, dan B4 semuanya punya profit positif, bahkan B4 punya profit per unit tertinggi (60). Tetapi ketiganya tidak masuk mix optimal: alasannya bukan profit absolut, tetapi <em>opportunity cost</em> jam CNC yang diambil dari B2. Inilah kekuatan LP: ia menyelesaikan kompromi multi-kendala yang tidak intuitif kalau dilihat per produk saja.</div>
         </div>
 
-        <textarea class="fq-textarea" id="ans-fq1" placeholder="Tulis interpretasi Anda di sini (minimal 30 kata)...&#10;&#10;Petunjuk: (1) Karakteristik solusi LP di vertex (banyak variabel = 0). (2) Konsep reduced cost / opportunity cost terhadap kendala welding. (3) Mengapa B2 + B4 dominan dalam mix optimal. (4) Implikasi manajerial: apakah B1/B3 didiskontinu, di-renegotiate kontraknya, atau ditemukan pasar baru." oninput="checkForumReady()"></textarea>
+        <textarea class="fq-textarea" id="ans-fq1" placeholder="Tulis interpretasi Anda di sini (minimal 30 kata)...&#10;&#10;Petunjuk: (1) Karakteristik solusi LP di vertex (banyak variabel = 0). (2) Konsep reduced cost / opportunity cost terhadap kendala CNC. (3) Mengapa B2 dominan dalam mix optimal. (4) Implikasi manajerial: apakah B1/B3/B4 didiskontinu, di-renegotiate kontraknya, atau ditemukan pasar baru." oninput="checkForumReady()"></textarea>
         <div id="wc-fq1" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:6px;text-align:right;">0 / min 30 kata</div>
       </div>
     </div>
@@ -4130,29 +4131,29 @@ from scipy.optimize import linprog
   <div class="fq-card reveal" id="fq2">
     <div class="fq-head" onclick="toggleFQ('fq2')">
       <div class="fq-num" style="background:rgba(255,64,129,.1);border:1px solid rgba(255,64,129,.2);color:var(--amber)">02</div>
-      <h3>Keputusan Investasi: shadow price welding Rp 16k/jam — pilih opsi (A) overtime, (B) mesin baru, (C) outsource? Justifikasi dengan break-even analysis.</h3>
+      <h3>Keputusan Investasi: shadow price CNC Rp 16.67k/jam — pilih opsi (A) overtime, (B) mesin baru, (C) outsource? Justifikasi dengan break-even analysis.</h3>
       <span class="fq-arrow">›</span>
     </div>
     <div class="fq-body">
       <div class="fq-inner">
-        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Sensitivity analysis menunjukkan welding adalah bottleneck dengan shadow price Rp 16k/jam. Pertimbangkan tiga opsi: <strong>(A)</strong> overtime 20 jam/minggu @ Rp 8k/jam (premi lembur); <strong>(B)</strong> beli mesin welding kedua, capex Rp 800 juta, +60 jam/minggu kapasitas, lifespan 8 tahun; <strong>(C)</strong> outsource ke vendor @ Rp 12k/jam, tanpa batas atas. Analisis break-even time, NPV ke depan, dan risiko (kualitas, dependensi vendor).</p>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Sensitivity analysis menunjukkan CNC adalah bottleneck dengan shadow price Rp 16.67k/jam, berlaku sampai kapasitas 225 jam/minggu. Pertimbangkan tiga opsi: <strong>(A)</strong> overtime 20 jam/minggu @ Rp 8k/jam (premi lembur); <strong>(B)</strong> beli mesin CNC kedua, capex Rp 800 juta, +60 jam/minggu kapasitas, lifespan 8 tahun; <strong>(C)</strong> outsource ke vendor @ Rp 12k/jam, tanpa batas atas. Analisis break-even time, NPV ke depan, dan risiko (kualitas, dependensi vendor).</p>
         <div style="background:rgba(255,64,129,.04);border:1px solid rgba(255,64,129,.18);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--muted);margin-bottom:12px">
-          💬 <em>Petunjuk: marginal benefit per jam welding = shadow price = Rp 16k. Untuk overtime: marginal cost Rp 8k → marginal profit Rp 8k/jam, langsung positif. Untuk mesin baru: marginal benefit 60 jam · 50 minggu · Rp 16k = Rp 48 juta/tahun, payback period \(= 800 / 48 \approx 16.7\) tahun (≫ lifespan 8 tahun!), kecuali demand naik signifikan. Untuk outsource: marginal cost Rp 12k → marginal profit Rp 4k/jam, lebih kecil dari overtime, tetapi tidak ada commitment jangka panjang.</em>
+          💬 <em>Petunjuk: marginal benefit per jam CNC = shadow price = Rp 16.67k. Untuk overtime: marginal cost Rp 8k → marginal profit Rp 8.67k/jam, langsung positif. Untuk mesin baru: marginal benefit paling tinggi 60 jam · 50 minggu · Rp 16.67k = Rp 50 juta/tahun, payback period paling cepat \(= 800 / 50 = 16\) tahun (≫ lifespan 8 tahun!). Kenyataannya lebih lama, karena sesudah +25 jam welding ikut binding dan shadow price CNC turun. Untuk outsource: marginal cost Rp 12k → marginal profit Rp 4.67k/jam, lebih kecil dari overtime, tetapi tidak ada commitment jangka panjang.</em>
         </div>
 
         <div class="poll">
           <div class="poll-q">QUICK CHECK — Keputusan paling rasional berdasarkan data saat ini adalah...</div>
           <div class="poll-opts" id="fp2">
             <div class="p-opt" onclick="voteForum(2,this,0)"><div class="p-circle"></div>(B) Beli mesin baru, modernisasi pabrik selalu bagus untuk reputasi</div>
-            <div class="p-opt" onclick="voteForum(2,this,1)"><div class="p-circle"></div>(A) Overtime dulu (marginal profit positif Rp 8k/jam, no commitment), monitor demand growth, pertimbangkan (B) hanya jika demand naik 2× atau lebih dalam 1–2 tahun ke depan</div>
+            <div class="p-opt" onclick="voteForum(2,this,1)"><div class="p-circle"></div>(A) Overtime dulu (marginal profit positif Rp 8.67k/jam, no commitment), monitor demand growth, pertimbangkan (B) hanya jika demand naik 2× atau lebih dalam 1–2 tahun ke depan</div>
             <div class="p-opt" onclick="voteForum(2,this,2)"><div class="p-circle"></div>(C) Outsource karena yang termurah secara fixed cost</div>
-            <div class="p-opt" onclick="voteForum(2,this,3)"><div class="p-circle"></div>Tidak ada perubahan, Z = Rp 2,737k sudah optimal, jangan diganggu</div>
+            <div class="p-opt" onclick="voteForum(2,this,3)"><div class="p-circle"></div>Tidak ada perubahan, Z = Rp 3,333k sudah optimal, jangan diganggu</div>
           </div>
-          <div class="p-fb r" id="fp2r">✅ Tepat! <strong>Strategi bertahap (staged investment)</strong> adalah pendekatan optimal di bawah ketidakpastian. Overtime (A) memberi marginal profit Rp 8k/jam dengan komitmen rendah dan reversibel, kemudian coba selama 1–3 bulan, validasi asumsi linieritas (apakah profit per unit B2/B4 konstan saat volume naik?), dan kumpulkan data demand growth. Mesin baru (B) capex Rp 800 juta vs marginal benefit Rp 48 juta/tahun → payback 16.7 tahun, <em>tidak feasible</em> kecuali demand future naik 2-3× lipat. Outsource (C) marginal profit Rp 4k/jam (lebih rendah dari overtime A) tetapi tidak ada modal awal. Untuk peak demand musiman atau saat overtime sudah maksimal, outsource bisa menjadi <em>complement</em>. <strong>Caveat:</strong> shadow price hanya valid dalam rentang sensitivity (lihat <code>res.ineqlin.marginals</code> dan range b yang preserve basis); kalau kapasitas welding ditambah terlalu banyak, kendala lain (CNC, painting, material) bisa menjadi bottleneck baru, re-solve LP.</div>
-          <div class="p-fb w" id="fp2w">❌ Periksa kembali. Modernisasi pabrik (B) hanya bagus jika finansial-nya bagus, payback 16.7 tahun &gt; lifespan 8 tahun mesin = NPV negatif. Outsource (C) marginal profit 4k vs overtime (A) yang 8k, jadi (A) lebih dulu menguntungkan. "Tidak berubah" adalah meninggalkan profit di meja: shadow price Rp 16k berarti SETIAP jam welding tambahan worth Rp 16k untuk perusahaan.</div>
+          <div class="p-fb r" id="fp2r">✅ Tepat! <strong>Strategi bertahap (staged investment)</strong> adalah pendekatan optimal di bawah ketidakpastian. Overtime (A) memberi marginal profit Rp 8.67k/jam (20 jam ≈ Rp 173k/minggu) dengan komitmen rendah dan reversibel, kemudian coba selama 1–3 bulan, validasi asumsi linieritas (apakah profit per unit B2 konstan saat volume naik?), dan kumpulkan data demand growth. Mesin baru (B) capex Rp 800 juta; bila LP diselesaikan ulang dengan 260 jam CNC, tambahan profitnya Rp 767k/minggu atau sekitar Rp 38.3 juta/tahun → payback 20.9 tahun, <em>tidak layak</em> untuk mesin berumur 8 tahun. Outsource (C) marginal profit Rp 4.67k/jam (lebih rendah dari overtime A) tetapi tidak ada modal awal. Untuk peak demand musiman atau saat overtime sudah maksimal, outsource bisa menjadi <em>complement</em>. <strong>Caveat:</strong> shadow price hanya valid dalam rentang sensitivity (lihat <code>res.ineqlin.marginals</code> dan range b yang preserve basis); di kasus ini hanya sampai 225 jam. Di atas itu welding ikut menjadi bottleneck dan shadow price CNC turun dari Rp 16.67k ke Rp 10k/jam, jadi re-solve LP.</div>
+          <div class="p-fb w" id="fp2w">❌ Periksa kembali. Modernisasi pabrik (B) hanya bagus jika finansial-nya bagus, payback lebih dari 16 tahun &gt; lifespan 8 tahun mesin = NPV negatif. Outsource (C) marginal profit 4.67k vs overtime (A) yang 8.67k, jadi (A) lebih dulu menguntungkan. "Tidak berubah" adalah meninggalkan profit di meja: shadow price Rp 16.67k berarti setiap jam CNC tambahan, sampai 225 jam, bernilai Rp 16.67k untuk perusahaan.</div>
         </div>
 
-        <textarea class="fq-textarea" id="ans-fq2" placeholder="Tulis analisis investasi Anda di sini (minimal 30 kata)...&#10;&#10;Petunjuk: (1) Hitung marginal profit per jam welding untuk tiap opsi (= shadow price − tambahan biaya). (2) Hitung payback period mesin baru (capex / annual marginal benefit). (3) Bandingkan komitmen jangka panjang vs fleksibilitas. (4) Identifikasi asumsi yang harus divalidasi (linieritas profit, sensitivity range shadow price). (5) Rekomendasi: opsi mana, dengan trigger kapan upgrade ke level berikutnya." oninput="checkForumReady()"></textarea>
+        <textarea class="fq-textarea" id="ans-fq2" placeholder="Tulis analisis investasi Anda di sini (minimal 30 kata)...&#10;&#10;Petunjuk: (1) Hitung marginal profit per jam CNC untuk tiap opsi (= shadow price − tambahan biaya). (2) Hitung payback period mesin baru (capex / annual marginal benefit). (3) Bandingkan komitmen jangka panjang vs fleksibilitas. (4) Identifikasi asumsi yang harus divalidasi (linieritas profit, sensitivity range shadow price). (5) Rekomendasi: opsi mana, dengan trigger kapan upgrade ke level berikutnya." oninput="checkForumReady()"></textarea>
         <div id="wc-fq2" style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:6px;text-align:right;">0 / min 30 kata</div>
       </div>
     </div>
@@ -4167,7 +4168,7 @@ from scipy.optimize import linprog
     </div>
     <div class="fq-body">
       <div class="fq-inner">
-        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">LP mengasumsikan <em>linearitas, divisibility, dan certainty</em>. Di pabrik nyata, asumsi ini sering runtuh: profit per unit turun saat volume tinggi (volume discount pelanggan), biaya overtime naik <em>kuadratik</em> setelah jam tertentu (kelelahan operator), unit produksi harus integer (tidak bisa 18.75 unit B2, harus 18 atau 19), demand fluktuatif minggu-ke-minggu. Diskusi: di kasus pabrik bracket ini, kapan LP biasa mulai memberikan keputusan menyesatkan? Bagaimana mengetahui itu? Tools mana yang harus digunakan setelah LP "rusak"?</p>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">LP mengasumsikan <em>linearitas, divisibility, dan certainty</em>. Di pabrik nyata, asumsi ini sering runtuh: profit per unit turun saat volume tinggi (volume discount pelanggan), biaya overtime naik <em>kuadratik</em> setelah jam tertentu (kelelahan operator), unit produksi harus integer (tidak bisa 66.67 unit B2, sedangkan 67 unit butuh 201 jam CNC dan melewati kapasitas 200 jam), demand fluktuatif minggu-ke-minggu. Diskusi: di kasus pabrik bracket ini, kapan LP biasa mulai memberikan keputusan menyesatkan? Bagaimana mengetahui itu? Tools mana yang harus digunakan setelah LP "rusak"?</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(0,224,158,.07);border:1px solid rgba(0,224,158,.18);color:var(--green);padding:6px 12px;border-radius:8px;">linieritas: profit/unit konstan?</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(0,224,158,.07);border:1px solid rgba(0,224,158,.18);color:var(--green);padding:6px 12px;border-radius:8px;">divisibility: x harus integer?</span>
@@ -6274,20 +6275,20 @@ function buildForumHtml() {
 
   <table cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;background:#f0f4ff;border-left:4px solid #a855f7;margin-top:2px;">
     <tr><td style="padding:16px 28px;">
-      <div style="font-weight:700;color:#5b35d0;margin-bottom:8px;font-size:15px;">&#128203; Skenario: Pabrik Bracket Otomotif &mdash; Bottleneck di Lini Welding</div>
+      <div style="font-weight:700;color:#5b35d0;margin-bottom:8px;font-size:15px;">&#128203; Skenario: Pabrik Bracket Otomotif &mdash; Bottleneck di Mesin CNC</div>
       <div style="font-size:.88rem;color:#475569;margin-bottom:10px;line-height:1.65;">Pabrik komponen otomotif Tier-1 di Cikarang memproduksi 4 jenis bracket (B1&ndash;B4) untuk supply ke OEM. Operations manager menggunakan LP untuk menentukan mix produksi mingguan optimal:</div>
       <div style="margin-top:10px;line-height:2.2;"><div style="display:inline-block;margin:2px 6px 2px 0;background:#dbeafe;border:1px solid #93c5fd;color:#1d4ed8;padding:3px 10px;border-radius:12px;font-size:.78rem;font-family:monospace;;margin-bottom:4px;">Profit (Rpk): 30, 50, 40, 60</div>
-      <div style="display:inline-block;margin:2px 6px 2px 0;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:3px 10px;border-radius:12px;font-size:.78rem;font-family:monospace;;margin-bottom:4px;">Welding 150 jam = BOTTLENECK</div>
-      <div style="display:inline-block;margin:2px 6px 2px 0;background:#fce7f3;border:1px solid #f9a8d4;color:#be185d;padding:3px 10px;border-radius:12px;font-size:.78rem;font-family:monospace;;margin-bottom:4px;">x* = (0, 18.75, 0, 30)</div>
-      <div style="display:inline-block;margin:2px 6px 2px 0;background:#ede9fe;border:1px solid #c4b5fd;color:#5b35d0;padding:3px 10px;border-radius:12px;font-size:.78rem;font-family:monospace;;margin-bottom:4px;">Z* &asymp; Rp 2,737k/minggu</div>
+      <div style="display:inline-block;margin:2px 6px 2px 0;background:#fef3c7;border:1px solid #fde68a;color:#92400e;padding:3px 10px;border-radius:12px;font-size:.78rem;font-family:monospace;;margin-bottom:4px;">CNC 200 jam = BOTTLENECK</div>
+      <div style="display:inline-block;margin:2px 6px 2px 0;background:#fce7f3;border:1px solid #f9a8d4;color:#be185d;padding:3px 10px;border-radius:12px;font-size:.78rem;font-family:monospace;;margin-bottom:4px;">x* = (0, 66.67, 0, 0)</div>
+      <div style="display:inline-block;margin:2px 6px 2px 0;background:#ede9fe;border:1px solid #c4b5fd;color:#5b35d0;padding:3px 10px;border-radius:12px;font-size:.78rem;font-family:monospace;;margin-bottom:4px;">Z* &asymp; Rp 3,333k/minggu</div>
     </td></tr>
   </table>
   </div>
 
   <table cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #e2e8f0;margin-top:8px;">
     <tr><td style="padding:20px 28px;">
-      <h3 style="margin:0 0 10px 0;font-size:15px;color:#1e293b;line-height:1.55;font-weight:700;"><span style="display:inline-block;background:#a855f7;color:#fff;padding:3px 12px;border-radius:6px;font-weight:700;font-size:13px;margin-right:8px;">1</span>Interpretasi: Mengapa B1 dan B3 sama sekali tidak diproduksi (x&#8321; = x&#8323; = 0) padahal profit-nya positif?</h3>
-      <div style="font-size:.82rem;color:#64748b;margin-bottom:14px;padding-left:40px;font-style:italic;">Karakteristik solusi LP di vertex daerah feasibel (banyak variabel = 0). Konsep reduced cost / opportunity cost. Mengapa B2+B4 mendominasi mix optimal. Implikasi manajerial: didiskontinu, renegotiate kontrak, atau cari pasar baru.</div>
+      <h3 style="margin:0 0 10px 0;font-size:15px;color:#1e293b;line-height:1.55;font-weight:700;"><span style="display:inline-block;background:#a855f7;color:#fff;padding:3px 12px;border-radius:6px;font-weight:700;font-size:13px;margin-right:8px;">1</span>Interpretasi: Mengapa B1, B3, dan B4 sama sekali tidak diproduksi (x&#8321; = x&#8323; = x&#8324; = 0) padahal profit-nya positif?</h3>
+      <div style="font-size:.82rem;color:#64748b;margin-bottom:14px;padding-left:40px;font-style:italic;">Karakteristik solusi LP di vertex daerah feasibel (banyak variabel = 0). Konsep reduced cost / opportunity cost. Mengapa B2 mendominasi mix optimal. Implikasi manajerial: didiskontinu, renegotiate kontrak, atau cari pasar baru.</div>
       <div style="margin-left:40px;margin-top:10px;">
         <div style="font-size:.7rem;font-weight:700;color:#a855f7;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">&#9998; JAWABAN</div>
         <div style="background:#f8f5ff;border:1px solid #c4b5fd;border-radius:8px;padding:14px 16px;font-size:.88rem;color:#1e293b;line-height:1.75;min-height:48px;">${ans1}</div>
@@ -6297,7 +6298,7 @@ function buildForumHtml() {
 
   <table cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;background:#ffffff;border:1px solid #e2e8f0;margin-top:4px;">
     <tr><td style="padding:20px 28px;">
-      <h3 style="margin:0 0 10px 0;font-size:15px;color:#1e293b;line-height:1.55;font-weight:700;"><span style="display:inline-block;background:#0ea5e9;color:#fff;padding:3px 12px;border-radius:6px;font-weight:700;font-size:13px;margin-right:8px;">2</span>Keputusan investasi: shadow price welding Rp 16k/jam &mdash; pilih (A) overtime, (B) mesin baru, atau (C) outsource? Justifikasi dengan break-even.</h3>
+      <h3 style="margin:0 0 10px 0;font-size:15px;color:#1e293b;line-height:1.55;font-weight:700;"><span style="display:inline-block;background:#0ea5e9;color:#fff;padding:3px 12px;border-radius:6px;font-weight:700;font-size:13px;margin-right:8px;">2</span>Keputusan investasi: shadow price CNC Rp 16.67k/jam &mdash; pilih (A) overtime, (B) mesin baru, atau (C) outsource? Justifikasi dengan break-even.</h3>
       <div style="font-size:.82rem;color:#64748b;margin-bottom:14px;padding-left:40px;font-style:italic;">Hitung marginal profit per opsi (= shadow price &minus; tambahan biaya). Payback period mesin baru. Komitmen jangka panjang vs fleksibilitas. Asumsi yang harus divalidasi (linieritas profit, sensitivity range). Rekomendasi opsi + trigger upgrade.</div>
       <div style="margin-left:40px;margin-top:10px;">
         <div style="font-size:.7rem;font-weight:700;color:#0ea5e9;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;">&#9998; JAWABAN</div>
@@ -7142,7 +7143,7 @@ setTimeout(_hpbTick, 800);
 
 // ════════════════════════════════════════════════════════════
 // FORUM CANVAS — Mix Produksi Empat Bracket
-// Kiri: profit per produk = unit × profit per unit pada mix (0; 18.75; 0; 30); kanan: biaya per jam welding tambahan dan shadow price
+// Kiri: profit per unit dibagi jam CNC per unit; kanan: biaya per jam CNC tambahan dan shadow price 50/3
 // ════════════════════════════════════════════════════════════
 let _forumAnim = { t: 0, raf: null };
 const _FF = "px 'JetBrains Mono', monospace";
@@ -7210,31 +7211,29 @@ function drawForumCanvas() {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
 
   ctx.fillStyle = '#facc15'; ctx.font = 'bold ' + 13 + _FF;
-  ctx.fillText('MIX PRODUKSI BRACKET' + (lebar ? ': dari mana profit mingguan berasal?' : ''), 12, 22);
-  _fLegenda(ctx, 12, 42, [['#facc15', null, 'profit produk'], ['#0ea5e9', [6, 4], 'jumlah']]);
-  const mix = [['B1', 0, 30], ['B2', 18.75, 50], ['B3', 0, 40], ['B4', 30, 60]], Z = mix.reduce((s, m) => s + m[1] * m[2], 0);
-  const p = _fBidang(ctx, 28, kiri.y, kiri.x + kiri.w - 28, 186, { x0: 0, x1: 5, y0: 0, y1: 3200, xt: [], yt: [0], judul: 'Profit (Rp ribu/minggu)' });
-  let kum = 0;
-  mix.concat([['Total', 1, Z]]).forEach(([nama, u, c], i) => {
-    const g = Math.max(0, Math.min(1, bagian * 5 - i)), v = u * c * g, teks = u * c, dasar = i < 4 ? kum : 0, x = p.X(i + 0.2), l = p.X(i + 0.8) - x;
-    ctx.fillStyle = i < 4 ? '#facc15' : '#0ea5e9'; ctx.fillRect(x, p.Y(dasar + v), l, Math.max(2, p.Y(dasar) - p.Y(dasar + v)));
-    ctx.textAlign = 'center'; ctx.font = 'bold ' + 12 + _FF; if (g > 0) ctx.fillText(teks.toFixed(teks % 1 ? 1 : 0), x + l / 2, p.Y(dasar + v) - 7);
+  ctx.fillText('MIX PRODUKSI BRACKET' + (lebar ? ': mengapa hanya B2 yang diproduksi?' : ''), 12, 22);
+  _fLegenda(ctx, 12, 42, [['#facc15', null, 'diproduksi'], ['#00e09e', null, 'tidak diproduksi']]);
+  const mix = [['B1', 30, 2], ['B2', 50, 3], ['B3', 40, 2.5], ['B4', 60, 4]];
+  const p = _fBidang(ctx, 28, kiri.y, kiri.x + kiri.w - 28, 186, { x0: 0, x1: 4, y0: 0, y1: 20, xt: [], yt: [0], judul: 'Profit (Rp ribu/jam CNC)' });
+  mix.forEach(([nama, c, jam], i) => {
+    const r = c / jam, v = r * Math.max(0, Math.min(1, bagian * 4 - i)), x = p.X(i + 0.2), l = p.X(i + 0.8) - x;
+    ctx.fillStyle = nama === 'B2' ? '#facc15' : '#00e09e'; ctx.fillRect(x, p.Y(v), l, Math.max(2, p.Y(0) - p.Y(v)));
+    ctx.textAlign = 'center'; ctx.font = 'bold ' + 12 + _FF; if (v > 0) ctx.fillText(r.toFixed(r % 1 ? 2 : 0), x + l / 2, p.Y(v) - 7);
     ctx.fillStyle = '#cbd5e1'; ctx.font = 11 + _FF; ctx.fillText(nama, x + l / 2, p.Y(0) + 15);
-    if (i < 4) { ctx.fillStyle = '#94a3b8'; ctx.fillText(u + (lebar ? ' unit' : ''), x + l / 2, p.Y(0) + 30); kum += v; }
-    if (i < 4 && g === 1) _fGaris(ctx, x + l, p.Y(kum), p.X(i + 1.2), p.Y(kum), 'rgba(148,163,184,.7)', 1.2, [3, 3]);
+    ctx.fillStyle = '#94a3b8'; ctx.fillText(c + '/' + jam, x + l / 2, p.Y(0) + 30);
     ctx.textAlign = 'left';
   });
   if (lebar) {
-    const k = _fBidang(ctx, kanan.x, kanan.y, kanan.w, 186, { x0: 0, x1: 2, y0: 0, y1: 20, xt: [], yt: [0], judul: 'Rp Ribu per Jam Welding' });
+    const k = _fBidang(ctx, kanan.x, kanan.y, kanan.w, 186, { x0: 0, x1: 2, y0: 0, y1: 20, xt: [], yt: [0], judul: 'Biaya (Rp ribu/jam CNC)' });
     [['Lembur', '(A)', 8], ['Outsource', '(C)', 12]].forEach(([a, b, v], i) => {
       const x = k.X(i + 0.25), l = k.X(i + 0.75) - x, y = k.Y(v * Math.min(1, bagian * 4)); ctx.fillStyle = '#00e09e'; ctx.fillRect(x, y, l, k.Y(0) - y);
       ctx.textAlign = 'center'; ctx.font = 'bold ' + 12 + _FF; ctx.fillStyle = '#0ea5e9'; ctx.fillText(v, x + l / 2, y - 7);
       ctx.fillStyle = '#cbd5e1'; ctx.font = 11 + _FF; ctx.fillText(a, x + l / 2, k.Y(0) + 15); ctx.fillText(b, x + l / 2, k.Y(0) + 30); ctx.textAlign = 'left';
     });
-    _fGaris(ctx, kanan.x, k.Y(16), kanan.x + kanan.w, k.Y(16), '#facc15', 2.2, [8, 4]);
-    ctx.fillStyle = '#facc15'; ctx.font = 'bold ' + 11 + _FF; ctx.fillText('shadow price 16', kanan.x + 6, k.Y(16) - 7);
+    _fGaris(ctx, kanan.x, k.Y(50 / 3), kanan.x + kanan.w, k.Y(50 / 3), '#facc15', 2.2, [8, 4]);
+    ctx.fillStyle = '#facc15'; ctx.font = 'bold ' + 11 + _FF; ctx.fillText('shadow price 16.67', kanan.x + 6, k.Y(50 / 3) - 7);
   }
-  const nilai = [['B2', '18.75 unit', '#facc15', 1], ['B4', '30 unit', '#facc15', 1], ['Z dilaporkan', 'Rp 2,737k', '#0ea5e9', 1], ['Welding', '150 jam', '#00e09e'], ['Opsi (B)', 'Rp 800 jt', '#00e09e']];
+  const nilai = [['B2', '66.67 unit', '#facc15', 1], ['CNC', '200/200 jam', '#facc15', 1], ['Z optimal', 'Rp 3,333k', '#0ea5e9', 1], ['Welding', '133/150 jam', '#00e09e'], ['Opsi (B)', 'Rp 800 jt', '#00e09e']];
   // Strip nilai di bawah grafik
   const isi = lebar ? nilai : nilai.filter(n => n[3]), lb = (W - 16) / isi.length;
   ctx.fillStyle = 'rgba(13,21,32,.9)'; ctx.fillRect(8, H - 48, W - 16, 42);
