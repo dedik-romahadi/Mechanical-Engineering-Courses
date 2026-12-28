@@ -4255,10 +4255,10 @@ import pandas as pd
     <div class="comp-card comp-hard reveal">
       <div class="comp-header">
         <div class="comp-num">C11</div>
-        <div class="comp-q"><strong>HysteresisAlarm Class, Anti-Chattering Demo</strong>: implementasi class HysteresisAlarm dengan \(T_{\text{on}}\)=2.8, \(T_{\text{off}}\)=2.6. Generate sinyal RMS noisy: <code>np.random.seed(42); rms = 2.7 + 0.15 * np.random.randn(500)</code>. Apply class ke seluruh sinyal. Print <strong>jumlah transitions</strong> (state change). Hysteresis bertujuan menekan jumlah transisi (anti-chattering) sehingga hasilnya relatif rendah.</div>
+        <div class="comp-q"><strong>HysteresisAlarm Class, Anti-Chattering Demo</strong>: implementasi class HysteresisAlarm dengan \(T_{\text{on}}\)=2.8, \(T_{\text{off}}\)=2.6. Generate sinyal RMS noisy: <code>np.random.seed(42); rms = 2.7 + 0.15 * np.random.randn(500)</code>. Apply class ke seluruh sinyal. Print <strong>jumlah transitions</strong> (state change). Hysteresis bertujuan menekan jumlah transisi (anti-chattering) dibandingkan threshold tunggal.</div>
         <div class="comp-pts">4 poin</div>
       </div>
-      <div class="comp-hint">💡 Implementasikan class dengan dua threshold (T<sub>on</sub>/T<sub>off</sub>); margin hysteresis yang lebih besar dari std noise membuat jumlah transition kecil. Hitung berapa kali state berubah di seluruh sinyal.</div>
+      <div class="comp-hint">💡 Implementasikan class dengan dua threshold (T<sub>on</sub>/T<sub>off</sub>); ON saat nilai di atas T<sub>on</sub>, OFF saat nilai di bawah T<sub>off</sub>. Margin di sini hanya sedikit lebih besar dari std noise, jadi transisi berkurang tetapi tidak hilang. Hitung berapa kali state berubah di seluruh sinyal.</div>
       <div class="comp-code-wrap">
         <div class="input-label"><span class="col-badge col-badge-code" style="background:rgba(236,72,153,.2);color:var(--pink)">Python — Hard</span> Kode Jupyter Notebook — <span style="color:var(--muted);font-size:10px">print() <strong style="color:var(--pink)">jumlah transitions</strong></span></div>
         <textarea class="code-textarea" id="code-c11" rows="14" placeholder="Paste kode HysteresisAlarm, lalu klik ▶ Run & Validasi" oninput="onCodeInput('c11')"></textarea>
@@ -4272,10 +4272,10 @@ import pandas as pd
     <div class="comp-card comp-hard reveal">
       <div class="comp-header">
         <div class="comp-num">C12</div>
-        <div class="comp-q"><strong>FSM Monitoring Pipeline, RMS Streaming dengan Tier Alarm</strong>: bangun FSM dengan 4 state (NORMAL, WARNING, ALERT, CRITICAL), thresholds (1.4, 2.8, 4.5), debounce N=3. Apply ke sinyal RMS sintetis: <code>np.random.seed(42); rms = 0.7 + np.linspace(0, 4.0, 1000) + 0.2 * np.random.randn(1000)</code>. Print <strong>jumlah state transitions</strong> total.</div>
+        <div class="comp-q"><strong>FSM Monitoring Pipeline, RMS Streaming dengan Tier Alarm</strong>: bangun FSM dengan 4 state (NORMAL, WARNING, ALERT, CRITICAL), thresholds (1.4, 2.8, 4.5), debounce N=3, dan hysteresis 0.2 saat turun (state turun hanya bila nilai &lt; threshold state saat ini − 0.2 selama 3 sampel berturut-turut). Apply ke sinyal RMS sintetis: <code>np.random.seed(42); rms = 0.7 + np.linspace(0, 4.0, 1000) + 0.2 * np.random.randn(1000)</code>. Print <strong>jumlah state transitions</strong> total.</div>
         <div class="comp-pts">4 poin</div>
       </div>
-      <div class="comp-hint">💡 Bangun FSM 4-state dengan thresholds dan debounce N; sinyal yang naik bertahap akan melewati tiap tier. Hitung jumlah transition state di seluruh sinyal.</div>
+      <div class="comp-hint">💡 Bangun FSM 4-state dengan thresholds, debounce N, dan hysteresis seperti class <code>MonitoringFSM</code> di Cell 3; sinyal yang naik bertahap akan melewati tiap tier. Hitung jumlah transition state di seluruh sinyal.</div>
       <div class="comp-code-wrap">
         <div class="input-label"><span class="col-badge col-badge-code" style="background:rgba(236,72,153,.2);color:var(--pink)">Python — Hard</span> Kode Jupyter Notebook — <span style="color:var(--muted);font-size:10px">print() <strong style="color:var(--pink)">jumlah transitions</strong></span></div>
         <textarea class="code-textarea" id="code-c12" rows="16" placeholder="Paste kode FSM tier alarm, lalu klik ▶ Run & Validasi" oninput="onCodeInput('c12')"></textarea>
