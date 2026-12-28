@@ -4158,10 +4158,10 @@ F, p = stats.f_oneway(group1, group2, group3)
     <div class="comp-card comp-hard reveal">
       <div class="comp-header">
         <div class="comp-num">C13</div>
-        <div class="comp-q"><strong>Tukey HSD Post-Hoc + Asumsi Check, Heat Treatment</strong>: 4 level temperatur (450, 500, 550, 600 °C), 5 spesimen/level, target HRC: {450:52, 500:58, 550:62, 600:55} ± 2. seed=42. (1) Cek normality (Shapiro per grup), (2) cek equal variance (Levene), (3) Run ANOVA, (4) Run <code>pairwise_tukeyhsd</code>. Print <strong>jumlah pasangan signifikan</strong> (reject column = True) dari Tukey HSD.</div>
+        <div class="comp-q"><strong>Tukey HSD Post-Hoc + Asumsi Check, Heat Treatment</strong>: 4 level temperatur (450, 500, 550, 600 °C), 5 spesimen/level, mean HRC: {450:52, 500:58, 550:62, 600:55}, std 2. Set <code>np.random.seed(42)</code> sekali, lalu bangkitkan tiap level berurutan dengan <code>np.random.normal(mean, 2, 5)</code>. (1) Cek normality (Shapiro per grup), (2) cek equal variance (Levene), (3) Run ANOVA, (4) bandingkan semua pasangan dengan Tukey HSD pada α=0.05: pasangan signifikan bila selisih mean-nya lebih besar dari <code>HSD = q*np.sqrt(MSE/5)</code>, dengan <code>q = qsturng(0.95, 4, 16)</code> dari <code>statsmodels.stats.libqsturng</code>. Fungsi <code>pairwise_tukeyhsd</code> tidak dapat dijalankan di halaman ini. Print <strong>jumlah pasangan signifikan</strong>.</div>
         <div class="comp-pts">4 poin</div>
       </div>
-      <div class="comp-hint">💡 Jalankan <code>pairwise_tukeyhsd</code>, lalu hitung berapa baris dengan kolom <code>reject == True</code> (pasangan yang berbeda signifikan); 4 level menghasilkan C(4,2) = 6 pasangan.</div>
+      <div class="comp-hint">💡 MSE = SS<sub>within</sub> ÷ df<sub>within</sub> dari tabel ANOVA. Hitung selisih mean untuk C(4,2) = 6 pasangan, lalu hitung berapa yang melebihi HSD. Di Jupyter, hasilnya bisa dicocokkan dengan <code>pairwise_tukeyhsd</code>.</div>
       <div class="comp-code-wrap">
         <div class="input-label"><span class="col-badge col-badge-code" style="background:rgba(236,72,153,.2);color:var(--pink)">Python — Hard</span> Kode Jupyter Notebook — <span style="color:var(--muted);font-size:10px">print() jumlah <strong style="color:var(--pink)">pasangan signifikan</strong></span></div>
         <textarea class="code-textarea" id="code-c13" rows="16" placeholder="Paste kode Tukey HSD + asumsi, lalu klik ▶ Run & Validasi" oninput="onCodeInput('c13')"></textarea>
@@ -4175,10 +4175,10 @@ F, p = stats.f_oneway(group1, group2, group3)
     <div class="comp-card comp-hard reveal">
       <div class="comp-header">
         <div class="comp-num">C14</div>
-        <div class="comp-q"><strong>Power Analysis ANOVA</strong>: gunakan <code>statsmodels.stats.power.FTestAnovaPower</code> untuk hitung sample size <em>per grup</em> yang dibutuhkan untuk deteksi effect size <code>f = 0.4 (large effect by Cohen)</code> dengan k=4 grup, α=0.05, power=0.80. <code>solve_power(effect_size=0.4, alpha=0.05, power=0.80, k_groups=4)</code>. Print <strong>n per grup</strong> (round ke int).</div>
+        <div class="comp-q"><strong>Power Analysis ANOVA</strong>: gunakan <code>statsmodels.stats.power.FTestAnovaPower</code> untuk hitung sample size <em>per grup</em> yang dibutuhkan untuk deteksi effect size <code>f = 0.4 (large effect by Cohen)</code> dengan k=4 grup, α=0.05, power=0.80. <code>solve_power(effect_size=0.4, alpha=0.05, power=0.80, k_groups=4)</code> menghasilkan jumlah sampel <em>total</em> semua grup, jadi bagi dengan k=4. Print <strong>n per grup</strong> (dibulatkan ke atas).</div>
         <div class="comp-pts">4 poin</div>
       </div>
-      <div class="comp-hint">💡 Gunakan <code>FTestAnovaPower().solve_power(effect_size, alpha, power, k_groups)</code> dengan parameter dari soal, lalu bulatkan ke atas dengan <code>np.ceil</code> untuk n per grup.</div>
+      <div class="comp-hint">💡 Gunakan <code>FTestAnovaPower().solve_power(effect_size, alpha, power, k_groups)</code> dengan parameter dari soal, bagi hasilnya dengan jumlah grup, lalu bulatkan ke atas dengan <code>np.ceil</code>.</div>
       <div class="comp-code-wrap">
         <div class="input-label"><span class="col-badge col-badge-code" style="background:rgba(236,72,153,.2);color:var(--pink)">Python — Hard</span> Kode Jupyter Notebook — <span style="color:var(--muted);font-size:10px">print() nilai <strong style="color:var(--pink)">n per grup</strong></span></div>
         <textarea class="code-textarea" id="code-c14" rows="14" placeholder="Paste kode Power Analysis, lalu klik ▶ Run & Validasi" oninput="onCodeInput('c14')"></textarea>
