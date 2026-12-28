@@ -3485,7 +3485,7 @@ function _akFader(ctx,cx,cy,s,d){
     <code>f(t) = +1 untuk 0 ≤ t &lt; π; −1 untuk π ≤ t &lt; 2π</code>. Diskontinu di t=0, π, 2π.<br>
     Di titik kontinu (mis. t=π/4): deret Fourier <code>(4/π)·[sin(π/4) + sin(3π/4)/3 + …] → 1</code> (≈ 0.99 setelah 50 term).<br>
     Di t=π (diskontinu): nilai f tidak terdefinisi unik, tetapi deret Fourier = <code>(4/π)·[sin(π) + sin(3π)/3 + …] = 0</code> = (1+(−1))/2 ✓.<br>
-    Dekat t=π (mis. t=π−0.01): muncul Gibbs overshoot, deret terpotong N=50 memberi nilai <em>melebihi</em> 1 (sekitar 1.089) sebelum stabil ke 1. Overshoot 8.9% adalah konstanta Gibbs (independen N).
+    Dekat t=π (mis. t=π−0.031): muncul Gibbs overshoot, deret terpotong N=50 harmonik ganjil mencapai puncak yang <em>melebihi</em> 1 (sekitar 1.179), lalu kembali mendekati 1. Kelebihan 0.179 itu 8.9% dari tinggi lompatan (2), berapa pun N-nya; puncaknya hanya bergeser makin dekat ke π.
   </div>
 
   <div class="info-box reveal">
@@ -3971,11 +3971,11 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     val = square_synthesis(np.<span class="fn">array</span>([np.pi/<span class="nm">4</span>]), N)[<span class="nm">0</span>]
     <span class="fn">print</span>(<span class="st">f"  N={N}: S(π/4) = {val:.4f} (target = 1)"</span>)
 
-<span class="fn">print</span>(<span class="st">"\nFenomena Gibbs di sekitar t = π−ε:"</span>)
-t_near = np.pi - <span class="nm">0.01</span>
+<span class="fn">print</span>(<span class="st">"\nFenomena Gibbs, puncak di t = π − π/(2N):"</span>)
 <span class="kw">for</span> N <span class="kw">in</span> [<span class="nm">10</span>, <span class="nm">50</span>, <span class="nm">100</span>, <span class="nm">500</span>]:
-    val = square_synthesis(np.<span class="fn">array</span>([t_near]), N)[<span class="nm">0</span>]
-    <span class="fn">print</span>(<span class="st">f"  N={N}: S(π-0.01) = {val:.4f} (overshoot ≈ 9% tetap)"</span>)</pre>
+    val = square_synthesis(np.<span class="fn">array</span>([np.pi - np.pi/(<span class="nm">2</span>*N)]), N)[<span class="nm">0</span>]
+    persen = (val - <span class="nm">1</span>)/<span class="nm">2</span>*<span class="nm">100</span>   <span class="cm"># terhadap tinggi lompatan 2</span>
+    <span class="fn">print</span>(<span class="st">f"  N={N}: puncak = {val:.4f} (overshoot {persen:.1f}% dari lompatan)"</span>)</pre>
   </div>
 
   <div class="code-wrap reveal">
