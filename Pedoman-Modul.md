@@ -1125,9 +1125,9 @@ Gambar benda, gambar acuan tugas, animasi, dan gambar forum memakai foto render 
 
 Gambar benda nyata di `*/Modul-Word/*.docx` (Matematika 4, Getaran, Optimalisasi, Sistem Kendali Cerdas) dirender Three.js; teks, grafik, dan rumusnya lapisan matplotlib pada ukuran cetak sebenarnya (300 dpi, huruf minimal 7 pt). Gambar CAD dan TTL memakai render dari generatornya sendiri.
 
-- **Berkas** (`scripts/model-3d/cetak/`): `adegan.js` (benda), `alat.js` (bahan dan bentuk), `perender.js` + `cetak.mjs` (render latar transparan), `susun_word.py` (tata letak dan teks), `daftar-word.json` (nomor gambar → berkas dan media), `pasang_word.py` (mengganti media di docx).
+- **Berkas** (`scripts/model-3d/cetak/`): `adegan.js` (benda), `alat.js` (bahan dan bentuk), `perender.js` + `cetak.mjs` (render latar transparan), `susun_word.py` (gambar benda: tata letak dan teks), `susun_2d.py` (diagram posisi, donat bobot, diagram alur, dan grafik; pemakaiannya sama), `daftar-word.json` (nomor gambar → berkas dan media), `pasang_word.py` (mengganti media di docx).
 - **Urutan:** `node scripts/model-3d/cetak/cetak.mjs <render>` → `python scripts/model-3d/cetak/susun_word.py <render> <gambar> [nomor…]` → `python scripts/model-3d/cetak/pasang_word.py <gambar> [nomor…]` → `python scripts/docx-ke-pdf.py <docx…>` → `python scripts/gabung-pdf-modul.py`. Folder kerja di luar repo.
-- **Pemeriksaan:** `susun_word.py` melaporkan teks yang bertumpuk atau keluar bidang; tetap lihat gambarnya. Jumlah halaman PDF tidak boleh berubah. Warna dan garis yang disebut di teks modul harus cocok dengan gambar.
+- **Pemeriksaan:** kedua penyusun melaporkan teks yang bertumpuk, keluar bidang atau kotaknya, dan garis data yang menembus teks; tetap lihat gambarnya. Jumlah halaman PDF tidak boleh berubah. Warna dan garis yang disebut di teks modul harus cocok dengan gambar.
 - **Tetap 2D:** grafik, rumus, diagram blok, dan diagram alur.
 
 ### 6.11 Sampul 3D (percontohan)

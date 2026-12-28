@@ -7,6 +7,7 @@ keluar kanvas dilaporkan. Memasang ke docx: pasang_word.py.
 """
 import json, os, sys
 import numpy as np
+from matplotlib.text import Text
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -23,7 +24,7 @@ RENDER = KELUAR = None
 class Papan:
     """Kanvas bersatuan mm, titik nol di kiri bawah."""
     def __init__(s, w, h, judul=None, sub=None):
-        s.w, s.h = w, h
+        s.w, s.h, s.kotak = w, h, []
         s.f = plt.figure(figsize=(w / 25.4, h / 25.4), dpi=DPI, facecolor='white')
         s.a = s.f.add_axes([0, 0, 1, 1]); s.a.set_xlim(0, w); s.a.set_ylim(0, h); s.a.axis('off'); s.a.set_zorder(5); s.a.patch.set_alpha(0)
         s.b = s.f.add_axes([0, 0, 1, 1]); s.b.set_xlim(0, w); s.b.set_ylim(0, h); s.b.axis('off'); s.b.set_zorder(-5)
@@ -69,15 +70,28 @@ class Papan:
     def simpan(s, nomor):
         s.f.canvas.draw(); r = s.f.canvas.get_renderer(); W, H = s.f.bbox.width, s.f.bbox.height; kotak = []
         for ax in s.f.axes:
-            T = list(ax.texts) + [ax.title, ax.xaxis.label, ax.yaxis.label] + ([q for S, (lo, hi) in ((ax.xaxis, ax.get_xlim()), (ax.yaxis, ax.get_ylim())) for v, q in zip(S.get_ticklocs(), S.get_ticklabels()) if lo <= v <= hi] if ax.axison else []) + (ax.get_legend().get_texts() if ax.get_legend() else [])
+            T = list(ax.texts) + [ax.title, ax.xaxis.label, ax.yaxis.label] + ([q for S, (lo, hi) in ((ax.xaxis, ax.get_xlim()), (ax.yaxis, ax.get_ylim())) for v, q in zip(S.get_ticklocs(), S.get_ticklabels()) if lo <= v <= hi and S.get_visible()] if ax.axison else []) + (ax.get_legend().get_texts() if ax.get_legend() else [])
             for t in T:
                 if t.get_text().strip() and t.get_visible():
-                    b = t.get_window_extent(r); kotak.append((t.get_text().replace('\n', ' ')[:40], b))
+                    b = Text.get_window_extent(t, r); kotak.append((t.get_text().replace('\n', ' ')[:40], b))
                     if t.get_fontsize() < 7: print(f'  {nomor}: huruf {t.get_fontsize()} pt: {t.get_text()}')
         for i, (a, p) in enumerate(kotak):
             if p.x0 < 2 or p.y0 < 2 or p.x1 > W - 2 or p.y1 > H - 2: print(f'  {nomor}: keluar kanvas: {a}')
             for c, q in kotak[i + 1:]:
                 if min(p.x1, q.x1) - max(p.x0, q.x0) > 1 and min(p.y1, q.y1) - max(p.y0, q.y0) > 2: print(f'  {nomor}: teks menimpa: {a!r} × {c!r}')
+        for t, (x, y, w, h) in s.kotak:  # teks harus tinggal di dalam kotaknya
+            b = Text.get_window_extent(t, r); q = s.a.transData.transform([(x + 1.9, y + 0.4), (x + w - 1.9, y + h - 0.4)])
+            if b.x0 < q[0][0] or b.y0 < q[0][1] or b.x1 > q[1][0] or b.y1 > q[1][1]: print(f'  {nomor}: keluar kotak: {t.get_text()!r}')
+        for ax in s.f.axes:  # garis data tidak boleh menembus teks
+            if ax is s.b: continue
+            D = [q for l in ax.lines if len(l.get_xdata()) > 1 and l.get_visible() and l.get_linestyle() not in ('None', '') for q in [l.get_transform().transform(np.column_stack([np.asarray(l.get_xdata(), float), np.asarray(l.get_ydata(), float)]))]]
+            for t in list(ax.texts) + (ax.get_legend().get_texts() if ax.get_legend() else []):
+                if not t.get_text().strip(): continue
+                B = ax.bbox
+                b = Text.get_window_extent(t, r)
+                for q in D:
+                    q = q[np.isfinite(q).all(1)]; q = np.c_[np.clip(q[:, 0], B.x0, B.x1), np.clip(q[:, 1], B.y0, B.y1)]; a, c = q[:-1], q[1:]; k = np.linspace(0, 1, 60)[:, None, None]; z = (a + (c - a) * k).reshape(-1, 2) if len(a) < 400 else q
+                    if ((z[:, 0] > b.x0 + 2) & (z[:, 0] < b.x1 - 2) & (z[:, 1] > b.y0 + 3) & (z[:, 1] < b.y1 - 3)).any(): print(f'  {nomor}: garis menembus: {t.get_text()[:40]!r}'); break
         f = os.path.join(KELUAR, f'{nomor}.png'); s.f.savefig(f, dpi=DPI, facecolor='white'); plt.close(s.f)
         im = Image.open(f).convert('RGB'); im.save(f, optimize=True, dpi=(DPI, DPI))
 
@@ -389,7 +403,7 @@ def _(p):
 
 # ── Grafik dan diagram 2D yang teksnya dahulu bertumpuk ────────────────────
 def kotak_alur(p, x, y, w, h, teks, isi='#EAF1FA', tepi=BIRU, h_pt=8.5):
-    p.a.add_patch(FancyBboxPatch((x + 1, y + 1), w - 2, h - 2, boxstyle='round,pad=0,rounding_size=1.6', fc=isi, ec=tepi, lw=1.1, zorder=6)); p.t(x + w / 2, y + h / 2, teks, h_pt, b=True)
+    p.a.add_patch(FancyBboxPatch((x + 1, y + 1), w - 2, h - 2, boxstyle='round,pad=0,rounding_size=1.6', fc=isi, ec=tepi, lw=1.1, zorder=6)); p.kotak.append((p.t(x + w / 2, y + h / 2, teks, h_pt, b=True), (x, y, w, h)))
 
 @nomor(22, 145, 117)
 def _(p):
@@ -481,7 +495,11 @@ def _(p):
     for i, n in enumerate(('ikon-bracket', 'ikon-mobil', 'mat07-sayap', 'ikon-jembatan', 'ikon-menara')): p.render(n, 16 + (p.w - 19) * (i + 0.5) / 5 - 12, 62.5, 24, 16)
 
 
-if __name__ == '__main__':
-    RENDER, KELUAR = sys.argv[1:3]; os.makedirs(KELUAR, exist_ok=True); mau = [int(x) for x in sys.argv[3:]] or sorted(G)
-    for n in mau: f, w, h = G[n]; p = Papan(w, h); f(p); p.simpan(n)
+def utama(isi=None):
+    global RENDER, KELUAR
+    RENDER, KELUAR = sys.argv[1:3]; os.makedirs(KELUAR, exist_ok=True); isi = isi or G; mau = [int(x) for x in sys.argv[3:]] or sorted(isi)
+    for n in mau: f, w, h = isi[n]; p = Papan(w, h); f(p); p.simpan(n)
     print(len(mau), 'gambar')
+
+
+if __name__ == '__main__': utama()
