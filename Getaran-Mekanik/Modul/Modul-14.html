@@ -3122,7 +3122,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     <div class="card">
       <div class="card-icon">📏</div>
       <h3>Threshold-Based RUL</h3>
-      <p>Approach simple: track satu feature key (mis. RMS velocity), set threshold critical (mis. zone D = 4.5 mm/s), extrapolate trend ke threshold. RUL = waktu sampai trend reach threshold.<br>Pros: simple, interpretable. Cons: assume linear trend (often non-linear).</p>
+      <p>Approach simple: track satu feature key (mis. RMS velocity), set threshold critical (mis. masuk zone D pada 4.5 mm/s, ISO 10816-3 Group 2 fondasi rigid), extrapolate trend ke threshold. RUL = waktu sampai trend reach threshold.<br>Pros: simple, interpretable. Cons: assume linear trend (often non-linear).</p>
       <div class="formula">\(\text{RUL} = (\text{threshold - current}) / \text{slope}\)</div>
     </div>
     <div class="card">
@@ -3166,7 +3166,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
 <div class="section" id="m-visualisasi">
   <div class="section-label reveal cyan-label">Visualisasi</div>
   <h2 class="section-title reveal">Bearing Degradation Trend<br>RMS Velocity + ISO 10816 Zones</h2>
-  <p class="section-desc reveal">Trend RMS velocity selama 60 hari untuk 4 stage degradation. Healthy stay di zone A. Stage 3 menunjukkan exponential growth menuju zone D. Lima animasi: (1) sensor signal, (2) <strong>slider</strong> degradation rate, (3) <strong>toggle</strong> reactive vs predictive, (4) <strong>radio</strong> fault types, (5) <strong>dropdown</strong> CM tools.</p>
+  <p class="section-desc reveal">Trend RMS velocity selama 60 hari untuk 4 stage degradation. Healthy tetap di zone A. Batas zona memakai ISO 10816-3 Group 2 (15–300 kW) pada fondasi rigid: 1.4, 2.8, dan 4.5 mm/s. Stage 3 menunjukkan exponential growth menuju zone D. Lima animasi: (1) sensor signal, (2) <strong>slider</strong> degradation rate, (3) <strong>toggle</strong> reactive vs predictive, (4) <strong>radio</strong> fault types, (5) <strong>dropdown</strong> CM tools.</p>
 
   <div class="reveal" style="background:#020812;border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:24px">
     <canvas id="cv-m14" height="280" style="width:100%;display:block;background:#020812;border-radius:10px"></canvas>
@@ -3177,7 +3177,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
       <button onclick="window._m14set(3)" id="btn-m14-3" style="padding:9px 18px;border-radius:8px;font-family:'JetBrains Mono',monospace;font-size:12px;cursor:pointer;border:1px solid rgba(127,29,29,.5);background:rgba(127,29,29,.18);color:#7f1d1d">Stage 3</button>
     </div>
     <div id="anim-info" style="text-align:center;margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)">
-      RMS velocity (mm/s) trend selama 60 hari + ISO 10816 thresholds + RUL projection
+      RMS velocity (mm/s) trend selama 60 hari + batas ISO 10816-3 (Group 2, rigid) + RUL projection
     </div>
   </div>
 
@@ -3328,21 +3328,21 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     // Threshold lines
     ctx.strokeStyle = 'rgba(0,224,158,0.3)';
     ctx.setLineDash([4, 4]);
-    const yA = H - 30 - (H - 60) * 1.12 / maxY;
+    const yA = H - 30 - (H - 60) * 1.4 / maxY;
     ctx.beginPath(); ctx.moveTo(40, yA); ctx.lineTo(W - 20, yA); ctx.stroke();
     ctx.fillStyle = '#16a34a';
     ctx.font = '10px monospace';
-    ctx.fillText('Zone A (1.12)', W - 80, yA - 3);
+    ctx.textAlign = 'right'; ctx.fillText('Zone A/B (1.4)', W - 20, yA - 3); ctx.textAlign = 'left';
     ctx.strokeStyle = 'rgba(255,179,0,0.4)';
     const yB = H - 30 - (H - 60) * 2.8 / maxY;
     ctx.beginPath(); ctx.moveTo(40, yB); ctx.lineTo(W - 20, yB); ctx.stroke();
     ctx.fillStyle = '#fbbf24';
-    ctx.fillText('Zone B (2.8)', W - 80, yB - 3);
+    ctx.fillText('Zone B/C (2.8)', 46, yB - 3);
     ctx.strokeStyle = 'rgba(220,38,38,0.4)';
     const yC = H - 30 - (H - 60) * 4.5 / maxY;
     ctx.beginPath(); ctx.moveTo(40, yC); ctx.lineTo(W - 20, yC); ctx.stroke();
     ctx.fillStyle = '#dc2626';
-    ctx.fillText('Zone C/D (4.5)', W - 80, yC - 3);
+    ctx.fillText('Zone C/D (4.5)', 46, yC - 3);
     ctx.setLineDash([]);
     // Axes
     ctx.strokeStyle = 'rgba(148,163,184,0.3)';
@@ -3367,7 +3367,7 @@ window.__tpGambar = {"asli": [], "makna": [], "teks": []};
     ctx.stroke();
     // Status
     const lastV = data[data.length - 1];
-    const zone = lastV <= 1.12 ? 'A (Excellent)' :
+    const zone = lastV <= 1.4 ? 'A (Excellent)' :
                  lastV <= 2.8 ? 'B (Acceptable)' :
                  lastV <= 4.5 ? 'C (Unsatisfactory)' : 'D (DAMAGING)';
     document.getElementById('anim-info').textContent =
@@ -3487,7 +3487,7 @@ rms_trend = np.<span class="fn">array</span>([f[<span class="st">'rms'</span>] <
 bpfo_trend = np.<span class="fn">array</span>([f[<span class="st">'bpfo_amp'</span>] <span class="kw">for</span> f <span class="kw">in</span> features_log])
 kurt_trend = np.<span class="fn">array</span>([f[<span class="st">'kurtosis'</span>] <span class="kw">for</span> f <span class="kw">in</span> features_log])
 
-<span class="cm"># Define alarm thresholds (ISO 10816 + envelope-specific)</span>
+<span class="cm"># Define alarm thresholds (ISO 10816-3 Group 2 rigid + envelope)</span>
 RMS_ALARM = <span class="nm">2.8</span>        <span class="cm"># zone B-C boundary (mm/s)</span>
 BPFO_ALARM = <span class="nm">0.5</span>       <span class="cm"># envelope threshold</span>
 KURT_ALARM = <span class="nm">8.0</span>       <span class="cm"># impulsive defect</span>
@@ -3513,7 +3513,7 @@ alarms = {
       <button class="code-copy" onclick="cpC(this)">📋 Copy</button>
     </div>
     <pre><span class="cm"># Simple RUL: linear regression terakhir 14 hari, extrapolate ke critical threshold</span>
-RUL_THRESHOLD = <span class="nm">4.5</span>    <span class="cm"># zone D RMS</span>
+RUL_THRESHOLD = <span class="nm">4.5</span>    <span class="cm"># batas zone C/D (mm/s)</span>
 recent_days = days[-<span class="nm">14</span>:]
 recent_rms = rms_trend[-<span class="nm">14</span>:]
 slope, intercept = np.<span class="fn">polyfit</span>(recent_days, recent_rms, <span class="nm">1</span>)
@@ -3878,10 +3878,10 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="comp-card reveal">
       <div class="comp-header">
         <div class="comp-num">C2</div>
-        <div class="comp-q">Untuk RMS velocity = 3.5 mm/s pada Class II, return integer zone (A=1, B=2, C=3, D=4). Thresholds: A≤1.12, B≤2.8, C≤4.5.</div>
+        <div class="comp-q">Untuk RMS velocity = 3.5 mm/s pada mesin ISO 10816-3 Group 2 (15–300 kW, fondasi rigid), return integer zone (A=1, B=2, C=3, D=4). Thresholds: A≤1.4, B≤2.8, C≤4.5.</div>
         <div class="comp-pts">2 poin</div>
       </div>
-      <div class="comp-hint">💡 Bandingkan RMS dengan ambang ISO (1.12, 2.8, 4.5) secara bertingkat untuk menentukan kode zone (1–4).</div>
+      <div class="comp-hint">💡 Bandingkan RMS dengan ambang ISO (1.4, 2.8, 4.5) secara bertingkat untuk menentukan kode zone (1–4).</div>
       <div class="comp-code-wrap">
         <div class="input-label"><span class="col-badge col-badge-code">Python</span> Kode Jupyter Notebook — <span style="color:var(--muted);font-size:10px">print() <strong style="color:var(--amber)">jawaban</strong></span></div>
         <textarea class="code-textarea" id="code-c2" placeholder="Paste kode Python dari Jupyter Notebook Anda di sini, lalu klik ▶ Run & Validasi" oninput="onCodeInput('c2')"></textarea>
@@ -3946,7 +3946,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     <div class="comp-card reveal">
       <div class="comp-header">
         <div class="comp-num">C6</div>
-        <div class="comp-q">Threshold logic: trigger alarm jika RMS &gt; 2.8 mm/s (Class II zone C). Untuk array trend <code>rms_t = [1.5, 2.0, 2.5, 3.0, 3.5]</code>, return jumlah day yang trigger alarm.</div>
+        <div class="comp-q">Threshold logic: trigger alarm jika RMS &gt; 2.8 mm/s (masuk zone C). Untuk array trend <code>rms_t = [1.5, 2.0, 2.5, 3.0, 3.5]</code>, return jumlah day yang trigger alarm.</div>
         <div class="comp-pts">2 poin</div>
       </div>
       <div class="comp-hint">💡 Hitung berapa elemen array yang melebihi ambang 2.8 (mis. boolean mask lalu <code>np.sum</code>, atau comprehension).</div>
@@ -4193,7 +4193,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)">RMS baseline = 2.0 mm/s</div>
       <div style="background:rgba(249,115,22,.05);border:1px solid rgba(249,115,22,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--amber)">RMS sekarang = 4.5 mm/s</div>
       <div style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)">Slope = +0.5 mm/s/minggu</div>
-      <div style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)">Trip ISO C/D = 7.1 mm/s</div>
+      <div style="background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.15);border-radius:10px;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--pink)">Trip ISO C/D = 7.1 mm/s (Group 1, rigid)</div>
     </div>
     <p style="margin-top:14px;font-size:14px;color:var(--muted)">Maintenance strategies: <strong>Reactive</strong> (jalan sampai rusak) → mahal, downtime panjang. <strong>Preventive</strong> (jadwal kalender, mis. tiap 6 bulan) → kemungkinan over-maintenance atau missed-failure. <strong>Predictive (PdM)</strong> → berbasis kondisi aktual, intervensi tepat waktu. P-F interval = waktu dari awal failure terdeteksi (P-point pada P-F curve) sampai functional failure (F-point); PdM aim: maksimalkan window decision di interval ini.</p>
   </div>
@@ -4257,7 +4257,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
       <div class="fq-inner">
         <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Susun pipeline: data raw → pre-processing (filter DC offset, anti-alias) → time-domain features (RMS, Peak, CF, Kurtosis) + frequency-domain features (FFT peak amplitudes pada 1×, 2×, BPFI/BPFO, GMF) + envelope features → trending database → threshold decision. Strategi threshold: <strong>statistical</strong> (μ + k·σ dari periode baseline; k=3 untuk alarm, k=4.5 untuk trip), <strong>ISO-based</strong> (zona A/B/C/D), atau <strong>hybrid</strong>.</p>
         <div style="background:rgba(249,115,22,.04);border:1px solid rgba(249,115,22,.18);border-radius:10px;padding:14px 16px;font-size:13px;color:var(--muted);margin-bottom:12px">
-          💬 <em>Hint: Praktis industri terbaik adalah <strong>HYBRID</strong>. Statistical (baseline + n·σ) tangkap perubahan dari kondisi normal MESIN INI SPESIFIK (sensitif lebih awal). ISO-based memberi reference universal untuk severity. Setting tipikal: <strong>warning</strong> = max(baseline + 3σ, ISO B/C boundary), <strong>alarm</strong> = max(baseline + 4.5σ, ISO C/D boundary), <strong>trip</strong> = ISO D limit atau 2× baseline (mana yang lebih kecil). Untuk compressor zona D-equivalent (Group I/II/III ISO 10816): Class III (rigid mount, large machinery &gt; 300 kW) trip 11.0 mm/s.</em>
+          💬 <em>Hint: Praktis industri terbaik adalah <strong>HYBRID</strong>. Statistical (baseline + n·σ) tangkap perubahan dari kondisi normal MESIN INI SPESIFIK (sensitif lebih awal). ISO-based memberi reference universal untuk severity. Setting tipikal: <strong>warning</strong> = max(baseline + 3σ, ISO B/C boundary), <strong>alarm</strong> = max(baseline + 4.5σ, ISO C/D boundary), <strong>trip</strong> = ISO D limit atau 2× baseline (mana yang lebih kecil). Compressor 2 MW termasuk ISO 10816-3 Group 1 (&gt; 300 kW): batas C/D 7.1 mm/s pada fondasi rigid (kasus ini) dan 11.0 mm/s pada fondasi fleksibel.</em>
         </div>
 
         <div class="poll">
@@ -4268,7 +4268,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
             <div class="p-opt" onclick="voteForum(2,this,2)"><div class="p-circle"></div>ISO selalu lebih bagus karena standar internasional</div>
             <div class="p-opt" onclick="voteForum(2,this,3)"><div class="p-circle"></div>Hybrid hanya gimmick, tidak ada perbedaan praktis</div>
           </div>
-          <div class="p-fb r" id="fp2r">✅ Tepat! Mesin baru/sehat mungkin punya baseline = 0.5 mm/s. Threshold statistical 3σ mungkin = 1.5 mm/s, sangat sensitif terhadap perubahan kondisi DALAM mesin tersebut. Tetapi ISO B (≤4.5) masih dianggap acceptable secara absolut. Jika mesin lain di plant punya baseline 4.0 mm/s, threshold statistical mungkin mengizinkannya naik ke 7+ tanpa alarm, padahal sudah masuk zona D. Hybrid: ambil minimum yang masuk akal, sensitif untuk gradual changes (statistical) tapi tetap aman terhadap absolute level (ISO).</div>
+          <div class="p-fb r" id="fp2r">✅ Tepat! Mesin baru/sehat mungkin punya baseline = 0.5 mm/s. Threshold statistical 3σ mungkin = 1.5 mm/s, sangat sensitif terhadap perubahan kondisi DALAM mesin tersebut. Tetapi ISO zona B (≤ 4.5 untuk Group 1 rigid) masih dianggap acceptable secara absolut. Jika mesin lain di plant punya baseline 4.0 mm/s, threshold statistical mungkin mengizinkannya naik ke 7+ tanpa alarm, padahal sudah masuk zona D. Hybrid: ambil minimum yang masuk akal, sensitif untuk gradual changes (statistical) tapi tetap aman terhadap absolute level (ISO).</div>
           <div class="p-fb w" id="fp2w">❌ Statistical sensitif terhadap perubahan tetapi blind terhadap absolute risk. ISO memberi safety cap universal. Kombinasi keduanya optimal.</div>
         </div>
 
@@ -4287,7 +4287,7 @@ plt.<span class="fn">tight_layout</span>(); plt.<span class="fn">show</span>()
     </div>
     <div class="fq-body">
       <div class="fq-inner">
-        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Baseline = 2.0 mm/s, sekarang RMS = 4.5 mm/s, slope = +0.5 mm/s per minggu. Hitung: (a) sudah berapa minggu sejak baseline? (b) berapa lama sampai mencapai alarm ISO B/C boundary 4.5 (sudah!), (c) berapa lama lagi sampai trip 7.1 mm/s (Class II)? Ini adalah <strong>RUL estimate</strong> sederhana berbasis linear regression. Untuk model lebih canggih: exponential degradation, Kalman filter, atau ML-based prognostics (LSTM, particle filter).</p>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:12px">Baseline = 2.0 mm/s, sekarang RMS = 4.5 mm/s, slope = +0.5 mm/s per minggu. Hitung: (a) sudah berapa minggu sejak baseline? (b) berapa lama sampai mencapai alarm ISO B/C boundary 4.5 (sudah!), (c) berapa lama lagi sampai trip 7.1 mm/s (ISO 10816-3 Group 1, fondasi rigid)? Ini adalah <strong>RUL estimate</strong> sederhana berbasis linear regression. Untuk model lebih canggih: exponential degradation, Kalman filter, atau ML-based prognostics (LSTM, particle filter).</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(0,224,158,.07);border:1px solid rgba(0,224,158,.18);color:var(--green);padding:6px 12px;border-radius:8px;">RUL = (trip − current) / slope</span>
           <span style="font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(0,224,158,.07);border:1px solid rgba(0,224,158,.18);color:var(--green);padding:6px 12px;border-radius:8px;">P-F window = critical asset</span>
@@ -5616,7 +5616,7 @@ async function exportTugasHtml() {
   // Comp E/M definitions (c1..c10)
   const compEzDefs = [
     { id:'c1',   label:'RMS velocity (mm/s)', q:'' },
-    { id:'c2',   label:'ISO 10816 Class II zone', q:'' },
+    { id:'c2',   label:'ISO 10816-3 Group 2 zone', q:'' },
     { id:'c3',   label:'Integrasi accel → velocity', q:'' },
     { id:'c4',   label:'Crest Factor', q:'' },
     { id:'c5',   label:'Health Index sederhana', q:'' },
@@ -6494,7 +6494,7 @@ function buildForumHtml() {
   <table cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;background:#f0f4ff;border-left:4px solid #a855f7;margin-top:2px;">
     <tr><td style="padding:16px 28px;">
       <div style="font-weight:700;color:#5b35d0;margin-bottom:8px;font-size:15px;">&#128203; Skenario: PdM Compressor Gas Plant &mdash; Sensor, Pipeline, RUL</div>
-      <div style="font-size:.88rem;color:#475569;margin-bottom:10px;line-height:1.65;">Centrifugal compressor 2 MW, 3000 rpm di gas plant (downtime cost Rp 2 M/hari). Rancang program PdM: sensor selection (API 670: proximity probes X-Y + axial + keyphasor + accelerometer); feature pipeline (time+freq+envelope); threshold strategy hybrid (statistical + ISO); estimasi RUL. Data: baseline 2.0 mm/s, sekarang 4.5 mm/s, slope +0.5/minggu, ISO trip 7.1.</div>
+      <div style="font-size:.88rem;color:#475569;margin-bottom:10px;line-height:1.65;">Centrifugal compressor 2 MW, 3000 rpm di gas plant (downtime cost Rp 2 M/hari). Rancang program PdM: sensor selection (API 670: proximity probes X-Y + axial + keyphasor + accelerometer); feature pipeline (time+freq+envelope); threshold strategy hybrid (statistical + ISO); estimasi RUL. Data: baseline 2.0 mm/s, sekarang 4.5 mm/s, slope +0.5/minggu, ISO trip 7.1 (Group 1, fondasi rigid).</div>
       <div style="margin-top:10px;line-height:2.2;"><div style="display:inline-block;margin:2px 6px 2px 0;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:3px 10px;border-radius:12px;font-size:.78rem;font-family:monospace;;margin-bottom:4px;">Compressor: 2 MW, 3000 rpm</div>
       <div style="display:inline-block;margin:2px 6px 2px 0;background:#fef3c7;border:1px solid #fde68a;color:#b45309;padding:3px 10px;border-radius:12px;font-size:.78rem;font-family:monospace;;margin-bottom:4px;">Downtime cost: Rp 2 M/hari</div>
       <div style="display:inline-block;margin:2px 6px 2px 0;background:#dbeafe;border:1px solid #93c5fd;color:#1d4ed8;padding:3px 10px;border-radius:12px;font-size:.78rem;font-family:monospace;;margin-bottom:4px;">RMS baseline = 2.0 mm/s</div>
