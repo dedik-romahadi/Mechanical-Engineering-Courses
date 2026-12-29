@@ -36,7 +36,7 @@ const FC_VERSI = (readFileSync(join(ROOT, "scripts", "cad-modul", "modul_1.py"),
 const RPS_URL = "https://dedik-romahadi.github.io/Mechanical-Engineering-Courses/Unduhan-Gabungan/RPS-Pemodelan-Computer-Aided-Design.pdf";
 
 // ---------- konfigurasi yang berubah dari pekan ke pekan ----------
-export const PUBLISHED = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]; // nomor modul yang halamannya sudah terbit
+export const PUBLISHED = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]; // nomor modul yang halamannya sudah terbit
 export const EXAM_PUBLISHED = { UTS: true, UAS: false };
 // Jadwal resmi ujian menurut web SIA (dosen, 12 Okt 2026) dan durasi pengerjaan (keputusan dosen, 12 Okt 2026).
 // Ujian yang tidak ada di sini (UAS) tetap menulis "mengikuti jadwal resmi di web SIA" dan durasi 120 + 120 menit
@@ -49,7 +49,7 @@ export const JADWAL_UJIAN = {
 // Pertemuan yang belum ada di sini memakai tombol nonaktif "Google Meet belum dibuka".
 // Tombol tambahan deck slide (Pemodelan-Computer-Aided-Design/Slides) per pertemuan — permintaan dosen 15 Des 2026.
 export const SLIDE_URL = { 13: { href: `${BASE}/Slides/materi-modul-8-10/`, teks: "Slide Ringkasan Modul 8–10" } };
-export const MEET_URL = { 1: "https://meet.google.com/nbb-etyg-pho", 3: "https://meet.google.com/qno-rehc-efb", 5: "https://meet.google.com/idm-ejrj-sbp", 7: "https://meet.google.com/fyq-vefm-rgh", 9: "https://meet.google.com/wsx-dnwt-ugw", 11: "https://meet.google.com/tpo-dypw-ixj", 13: "https://meet.google.com/moa-ajrv-iox" };
+export const MEET_URL = { 1: "https://meet.google.com/nbb-etyg-pho", 3: "https://meet.google.com/qno-rehc-efb", 5: "https://meet.google.com/idm-ejrj-sbp", 7: "https://meet.google.com/fyq-vefm-rgh", 9: "https://meet.google.com/wsx-dnwt-ugw", 11: "https://meet.google.com/tpo-dypw-ixj", 13: "https://meet.google.com/moa-ajrv-iox", 15: "https://meet.google.com/dna-bjup-ysy" };
 export const WA_URL = "https://chat.whatsapp.com/Dr6Jsi67Ey3Cb9jRHYUZGu"; // grup WhatsApp kelas CAD (dosen, 21 Sep 2026); null = tombol tidak ditampilkan
 export const HARI_KULIAH = "Selasa";
 export const JAM = "19:30–22:00 WIB";
