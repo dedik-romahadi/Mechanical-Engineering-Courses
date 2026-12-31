@@ -26,7 +26,7 @@ function drawKurvaBeban(){
   for(let h=0;h<24;h++){const r=nR*dR*_PROF_RUMAH[h], kk=nK*dK*_PROF_RUKO[h], i=pI*_PROF_IND[h]; jam.push([r,kk,i]); const s=r+kk+i; tot.push(s); e+=s; if(s>pmax){pmax=s;hmax=h;}}
   const terhubung=nR*dR*2.4+nK*dK*1.8+pI*1.3; // beban terhubung ≈ beberapa kali kebutuhan maksimum
   const sumIndiv=nR*dR+nK*dK+pI; // Σ kebutuhan maksimum kelompok (bila tiap unit puncak sendiri)
-  const lf=e/(pmax*24), lossf=0.3*lf+0.7*lf*lf, df=pmax/terhubung, fd=sumIndiv/pmax;
+  const lf=e/(pmax*24)||0, lossf=0.3*lf+0.7*lf*lf, df=pmax/terhubung||0, fd=sumIndiv/pmax||0; // semua beban nol → 0, bukan NaN
   const padL=56,padR=170,padT=20,padB=32,plotW=W-padL-padR,plotH=H-padT-padB;
   const ymax=Math.max(10,Math.ceil(pmax/50)*50*1.1);
   const X=h=>padL+h/24*plotW, Y=v=>padT+plotH-v/ymax*plotH;
@@ -44,9 +44,9 @@ function drawKurvaBeban(){
   const hj=(_kbFrame*0.08)%24; const hi=Math.floor(hj);
   const a=0.6+0.4*Math.sin(_kbFrame*0.15); ctx.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')'; ctx.beginPath(); ctx.arc(X(hj),Y(tot[hi]),5,0,Math.PI*2); ctx.fill();
   ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace";
-  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('P<sub>maks</sub> '+pmax.toFixed(0)+' kW @ '+hmax+':00',padL+6,Y(pmax)-6);
+  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('P<sub>maks</sub> '+pmax.toFixed(0)+' kW @ '+hmax+':00',padL+6,Y(pmax)-6-(Y(e/24)-Y(pmax)<14?14:0));
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('P<sub>rata</sub> '+(e/24).toFixed(0)+' kW',padL+6,Y(e/24)-6);
-  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillText(hi+':00 → '+tot[hi].toFixed(0)+' kW',X(hj)+8,Y(tot[hi])-8);
+  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillText(hi+':00 → '+tot[hi].toFixed(0)+' kW',Math.min(X(hj)+8,padL+plotW-96),Y(tot[hi])-8);
   // legenda & kotak faktor
   const lx=padL+plotW+14; nama.forEach((n,i)=>{ctx.fillStyle=warna[i]; ctx.fillRect(lx,padT+i*15,10,10); ctx.fillStyle='rgba(226,232,240,.9)'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.fillText(n,lx+14,padT+9+i*15);});
   const baris=[['faktor beban',lf.toFixed(3)],['faktor rugi',lossf.toFixed(3)],['faktor kebutuhan',df.toFixed(2)],['faktor keragaman',fd.toFixed(2)],['energi/hari',(e/1000).toFixed(1)+' MWh']];
@@ -165,9 +165,9 @@ function drawKeandalan(){
     ctx.fillStyle='rgba(148,163,184,.25)'; ctx.fillRect(x0,Y(v0*grow),bw*0.3,padT+plotH-Y(v0*grow));
     ctx.fillStyle=warna; ctx.fillRect(x0+bw*0.35,Y(v*grow),bw*0.3,padT+plotH-Y(v*grow));
     ctx.fillStyle='rgba(226,232,240,.95)'; ctx.textAlign='center'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText(n,x0+bw*0.35,padT+plotH+14); ctx.font="9px 'JetBrains Mono',monospace"; ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText(sat,x0+bw*0.35,padT+plotH+26);
-    ctx.fillStyle=warna; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText(v.toFixed(2),x0+bw*0.5,Y(v*grow)-5); ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText(v0.toFixed(2),x0+bw*0.3,Y(v0*grow)-5);});
+    ctx.fillStyle=warna; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText(v.toFixed(2),x0+bw*0.5,Y(v*grow)-5); ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText(v0.toFixed(2),x0+bw*0.12,Y(v0*grow)-5);});
   const lx=padL+plotW+16; ctx.textAlign='left'; ctx.font="10px 'JetBrains Mono',monospace";
-  ctx.fillStyle='rgba(148,163,184,.4)'; ctx.fillRect(lx,padT,10,10); ctx.fillStyle='rgba(226,232,240,.9)'; ctx.fillText('radial 1 seksi (pembanding)',lx+14,padT+9);
+  ctx.fillStyle='rgba(148,163,184,.4)'; ctx.fillRect(lx,padT,10,10); ctx.fillStyle='rgba(226,232,240,.9)'; ctx.fillText('radial 1 seksi (acuan)',lx+14,padT+9);
   ctx.fillStyle='rgba(255,179,0,.9)'; ctx.fillRect(lx,padT+16,10,10); ctx.fillText(nSeksi+' seksi'+(loop?' + loop':' radial'),lx+14,padT+25);
   const baris=[['ASAI',(asai*100).toFixed(4)+' %'],['plg-jam padam',pelJam.toFixed(0)],['isolasi',tIso+' jam'],['beban rata',pAvg+' MW'],['target PLN kota','SAIDI < 5 jam']];
   baris.forEach(([n,v],i)=>{ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText(n,lx,padT+52+i*15); ctx.fillStyle='rgba(0,229,255,.95)'; ctx.textAlign='right'; ctx.fillText(v,lx+170,padT+52+i*15); ctx.textAlign='left';});

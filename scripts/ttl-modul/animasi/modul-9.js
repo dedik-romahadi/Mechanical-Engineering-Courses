@@ -71,7 +71,7 @@ function drawABCD(){
   // panel bawah: B
   const yB0=padT+2*plotH+16, YB=v=>yB0-v/(x*lmax*1.05)*plotH;
   _ttlGaris(ctx,padL,yA0+16,padL,yB0,'rgba(148,163,184,.45)',1.2); _ttlGaris(ctx,padL,yB0,padL+plotW,yB0,'rgba(148,163,184,.45)',1.2);
-  ctx.textAlign='right'; ctx.fillStyle='rgba(148,163,184,.7)'; ctx.fillText('|B| Ω',padL-4,yA0+28); ctx.fillText((x*lmax).toFixed(0),padL-4,YB(x*lmax)+4);
+  ctx.textAlign='right'; ctx.fillStyle='rgba(148,163,184,.7)'; ctx.fillText('|B| Ω',padL-4,yA0+10); ctx.fillText((x*lmax).toFixed(0),padL-4,YB(x*lmax)+4);
   kurva(Blong,'rgba(0,229,255,.95)',YB); kurva(Bpi,'rgba(168,85,247,.95)',YB,[5,4]);
   ctx.textAlign='left'; ctx.fillStyle='rgba(0,229,255,.95)'; ctx.fillText('|B| tersebar = Z<sub>c</sub> sin(βℓ)',padL+6,yA0+28); ctx.fillStyle='rgba(168,85,247,.95)'; ctx.fillText('|B| nominal = xℓ',padL+190,yA0+28);
   ctx.textAlign='center'; ctx.fillStyle='rgba(148,163,184,.7)'; for(let i=0;i<=6;i++) ctx.fillText((lmax*i/6).toFixed(0)+' km',X(lmax*i/6),yB0+16);

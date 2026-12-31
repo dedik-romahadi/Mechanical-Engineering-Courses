@@ -47,8 +47,8 @@ function drawNodal(){
   _ttlPartikel(ctx,[[xR,yB],[xR,yT],[xM,yT]],I2,_ndFrame,'rgba(249,115,22,.95)');
   _ttlPartikel(ctx,[[xM,yT],[xM,yB]],I3,_ndFrame,'rgba(0,224,158,.95)');
   ctx.font="11px 'JetBrains Mono',monospace"; ctx.textAlign='left'; ctx.fillStyle='rgba(226,232,240,.9)';
-  ctx.fillText('I₁ = '+I1.toFixed(3)+' A'+(I1<0?' (masuk ke E₁: diisi)':''),xL+8,yT+18);
-  ctx.textAlign='right'; ctx.fillText('I₂ = '+I2.toFixed(3)+' A'+(I2<0?' (masuk ke E₂: diisi)':''),xR-8,yT+18);
+  ctx.fillText('I₁ = '+I1.toFixed(3)+' A'+(I1<0?' (masuk ke E₁: diisi)':''),xL+8,yT+(I1<0?36:18));
+  ctx.textAlign='right'; ctx.fillText('I₂ = '+I2.toFixed(3)+' A'+(I2<0?' (masuk ke E₂: diisi)':''),xR-8,yT+(I2<0?36:18));
   ctx.textAlign='left'; ctx.fillText('I₃ = '+I3.toFixed(3)+' A',xM+12,(yT+yB)/2+40);
   _ttlTulis('nodalInfo','V = (E₁/R₁ + E₂/R₂)/(1/R₁ + 1/R₂ + 1/R₃) = '+V.toFixed(4)+' V   |   I₁ = '+I1.toFixed(3)+' A, I₂ = '+I2.toFixed(3)+' A, I₃ = '+I3.toFixed(3)+' A   |   KCL: I₁ + I₂ − I₃ = '+(I1+I2-I3).toFixed(4)+'   |   P₁ = '+(E1*I1).toFixed(2)+' W, P₂ = '+(E2*I2).toFixed(2)+' W, P<sub>R3</sub> = '+(V*I3).toFixed(2)+' W');
   if(_ttlJalan('nodal')){_ndFrame++; requestAnimationFrame(drawNodal);}

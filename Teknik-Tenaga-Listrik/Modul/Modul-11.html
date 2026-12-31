@@ -1398,12 +1398,17 @@ window.jalankanDenganMuat = async function (el, label, fn) {
   #page-modul .ilustrasi{overflow-x:auto;overscroll-behavior-x:contain}
   #page-modul .ilustrasi>svg{width:640px;max-width:none}
   #page-modul .ilustrasi>figcaption{position:sticky;left:0}
+  .ttl-geser{overflow-x:auto;overscroll-behavior-x:contain}
+  .ttl-geser>canvas{width:700px;max-width:none}
+  .ttl-geser::before{content:"Geser animasi ke samping ↔";display:block;position:sticky;left:0;width:max-content;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
   #page-modul .ilustrasi:has(>svg)::before{content:"Geser gambar ke samping ↔";display:block;position:sticky;left:0;width:max-content;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
 }
 @media print{
   #page-modul .ilustrasi{overflow:visible}
   #page-modul .ilustrasi>svg{width:100%}
-  #page-modul .ilustrasi:has(>svg)::before{display:none}
+  #page-modul .ilustrasi:has(>svg)::before,.ttl-geser::before{display:none}
+  .ttl-geser{overflow:visible}
+  .ttl-geser>canvas{width:100%}
 }
 </style><!-- TTL-GAYA:END -->
 <!-- RAPIKAN-PONSEL:START v5 -->
@@ -2948,7 +2953,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 1 — Kurva Beban Harian Gabungan: Faktor Beban, Rugi, Kebutuhan, dan Keragaman</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvKurvaBeban" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvKurvaBeban" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>Jumlah rumah (1,3 kW puncak) — <span class="ctrl-val" id="v_kb_rumah">120</span></label>
@@ -3052,7 +3057,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 2 — Konfigurasi Radial, Loop, dan Spindle saat Gangguan: Isolasi Seksi dan Pemulihan</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvKonfigurasi" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvKonfigurasi" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>Konfigurasi (0 radial, 1 loop, 2 spindle) — <span class="ctrl-val" id="v_kf_mode">radial</span></label>
@@ -3081,7 +3086,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 3 — Indeks Keandalan: SAIFI, SAIDI, CAIDI, ASAI, dan ENS terhadap Seksi dan Pasokan Alternatif</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvKeandalan" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvKeandalan" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>Gangguan per tahun — <span class="ctrl-val" id="v_kd_freq">6</span></label>
@@ -3367,7 +3372,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 4 — Profil Tegangan dan Rugi Jaringan Tegangan Rendah: Panjang, Arus, Penampang, dan Sebaran Beban</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvProfilJTR" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvProfilJTR" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>Panjang jurusan (m) — <span class="ctrl-val" id="v_jt_l">300</span></label>
@@ -4208,7 +4213,7 @@ A = np.<span class="fn">sqrt</span>(<span class="nm">3</span>)*I3*pf3*rho*L3/dv_
   </div>
 
   <!-- Canvas Animasi Forum -->
-  <canvas id="cvForum" height="180" style="margin-bottom:12px;border-radius:12px"></canvas>
+  <div class="ttl-geser"><canvas id="cvForum" height="180" style="margin-bottom:12px;border-radius:12px"></canvas></div><!-- ttl-geser -->
   <p style="font-size:13px;color:var(--muted);margin-bottom:40px;font-family:'JetBrains Mono',monospace;text-align:center">Denah pasokan kawasan: penyulang 20 kV → gardu 250 kVA → 4 jurusan JTR; profil tegangan jurusan terpanjang (320 m, beban merata) untuk kabel 50 dan 70 mm²</p>
 
   <!-- Pertanyaan Diskusi -->
@@ -13215,10 +13220,19 @@ function _ttlRumus(ctx,s,x,y){
   for(const p of pot){ctx.font=p.font; P.fillText.call(ctx,p.t,x+s0+p.x,y+dyA+p.g);}
   ctx.__rumus=0; ctx.font=f; ctx.textAlign=al; ctx.textBaseline=bl;
 }
+// Teks yang keluar tepi kanvas digeser masuk (4 px dari tepi); teks yang diputar atau diskalakan dibiarkan.
+function _ttlMasuk(ctx,t,x,y){
+  const M=ctx.getTransform(); if(M.a!==1||M.b||M.c||M.d!==1) return [x,y];
+  const m=ctx.measureText(t), W=ctx.canvas.width, H=ctx.canvas.height;
+  const ki=x+M.e-m.actualBoundingBoxLeft, ka=x+M.e+m.actualBoundingBoxRight, at=y+M.f-m.actualBoundingBoxAscent, ba=y+M.f+m.actualBoundingBoxDescent;
+  if(ki<4) x+=4-ki; else if(ka>W-4) x-=Math.min(ka-W+4,ki-4);
+  if(at<2) y+=2-at; else if(ba>H-2) y-=ba-H+2;
+  return [x,y];
+}
 function _ttlRumusKtx(ctx){
   if(!ctx||ctx.__ttlRumus) return ctx;
   const P=CanvasRenderingContext2D.prototype; ctx.__ttlRumus=true;
-  ctx.fillText=function(t,x,y,w){if(_ttlAdaRumus(t)) return _ttlRumus(this,t,x,y); return w===undefined?P.fillText.call(this,t,x,y):P.fillText.call(this,t,x,y,w);};
+  ctx.fillText=function(t,x,y,w){[x,y]=_ttlMasuk(this,t,x,y); if(_ttlAdaRumus(t)) return _ttlRumus(this,t,x,y); return w===undefined?P.fillText.call(this,t,x,y):P.fillText.call(this,t,x,y,w);};
   ctx.measureText=function(t){return _ttlAdaRumus(t)?_ttlRumusUkur(this,t):P.measureText.call(this,t);};
   return ctx;
 }
@@ -13290,7 +13304,7 @@ function drawKurvaBeban(){
   for(let h=0;h<24;h++){const r=nR*dR*_PROF_RUMAH[h], kk=nK*dK*_PROF_RUKO[h], i=pI*_PROF_IND[h]; jam.push([r,kk,i]); const s=r+kk+i; tot.push(s); e+=s; if(s>pmax){pmax=s;hmax=h;}}
   const terhubung=nR*dR*2.4+nK*dK*1.8+pI*1.3; // beban terhubung ≈ beberapa kali kebutuhan maksimum
   const sumIndiv=nR*dR+nK*dK+pI; // Σ kebutuhan maksimum kelompok (bila tiap unit puncak sendiri)
-  const lf=e/(pmax*24), lossf=0.3*lf+0.7*lf*lf, df=pmax/terhubung, fd=sumIndiv/pmax;
+  const lf=e/(pmax*24)||0, lossf=0.3*lf+0.7*lf*lf, df=pmax/terhubung||0, fd=sumIndiv/pmax||0; // semua beban nol → 0, bukan NaN
   const padL=56,padR=170,padT=20,padB=32,plotW=W-padL-padR,plotH=H-padT-padB;
   const ymax=Math.max(10,Math.ceil(pmax/50)*50*1.1);
   const X=h=>padL+h/24*plotW, Y=v=>padT+plotH-v/ymax*plotH;
@@ -13308,9 +13322,9 @@ function drawKurvaBeban(){
   const hj=(_kbFrame*0.08)%24; const hi=Math.floor(hj);
   const a=0.6+0.4*Math.sin(_kbFrame*0.15); ctx.fillStyle='rgba(255,255,255,'+a.toFixed(2)+')'; ctx.beginPath(); ctx.arc(X(hj),Y(tot[hi]),5,0,Math.PI*2); ctx.fill();
   ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace";
-  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('P<sub>maks</sub> '+pmax.toFixed(0)+' kW @ '+hmax+':00',padL+6,Y(pmax)-6);
+  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('P<sub>maks</sub> '+pmax.toFixed(0)+' kW @ '+hmax+':00',padL+6,Y(pmax)-6-(Y(e/24)-Y(pmax)<14?14:0));
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('P<sub>rata</sub> '+(e/24).toFixed(0)+' kW',padL+6,Y(e/24)-6);
-  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillText(hi+':00 → '+tot[hi].toFixed(0)+' kW',X(hj)+8,Y(tot[hi])-8);
+  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillText(hi+':00 → '+tot[hi].toFixed(0)+' kW',Math.min(X(hj)+8,padL+plotW-96),Y(tot[hi])-8);
   // legenda & kotak faktor
   const lx=padL+plotW+14; nama.forEach((n,i)=>{ctx.fillStyle=warna[i]; ctx.fillRect(lx,padT+i*15,10,10); ctx.fillStyle='rgba(226,232,240,.9)'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.fillText(n,lx+14,padT+9+i*15);});
   const baris=[['faktor beban',lf.toFixed(3)],['faktor rugi',lossf.toFixed(3)],['faktor kebutuhan',df.toFixed(2)],['faktor keragaman',fd.toFixed(2)],['energi/hari',(e/1000).toFixed(1)+' MWh']];
@@ -13429,9 +13443,9 @@ function drawKeandalan(){
     ctx.fillStyle='rgba(148,163,184,.25)'; ctx.fillRect(x0,Y(v0*grow),bw*0.3,padT+plotH-Y(v0*grow));
     ctx.fillStyle=warna; ctx.fillRect(x0+bw*0.35,Y(v*grow),bw*0.3,padT+plotH-Y(v*grow));
     ctx.fillStyle='rgba(226,232,240,.95)'; ctx.textAlign='center'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText(n,x0+bw*0.35,padT+plotH+14); ctx.font="9px 'JetBrains Mono',monospace"; ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText(sat,x0+bw*0.35,padT+plotH+26);
-    ctx.fillStyle=warna; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText(v.toFixed(2),x0+bw*0.5,Y(v*grow)-5); ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText(v0.toFixed(2),x0+bw*0.3,Y(v0*grow)-5);});
+    ctx.fillStyle=warna; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText(v.toFixed(2),x0+bw*0.5,Y(v*grow)-5); ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText(v0.toFixed(2),x0+bw*0.12,Y(v0*grow)-5);});
   const lx=padL+plotW+16; ctx.textAlign='left'; ctx.font="10px 'JetBrains Mono',monospace";
-  ctx.fillStyle='rgba(148,163,184,.4)'; ctx.fillRect(lx,padT,10,10); ctx.fillStyle='rgba(226,232,240,.9)'; ctx.fillText('radial 1 seksi (pembanding)',lx+14,padT+9);
+  ctx.fillStyle='rgba(148,163,184,.4)'; ctx.fillRect(lx,padT,10,10); ctx.fillStyle='rgba(226,232,240,.9)'; ctx.fillText('radial 1 seksi (acuan)',lx+14,padT+9);
   ctx.fillStyle='rgba(255,179,0,.9)'; ctx.fillRect(lx,padT+16,10,10); ctx.fillText(nSeksi+' seksi'+(loop?' + loop':' radial'),lx+14,padT+25);
   const baris=[['ASAI',(asai*100).toFixed(4)+' %'],['plg-jam padam',pelJam.toFixed(0)],['isolasi',tIso+' jam'],['beban rata',pAvg+' MW'],['target PLN kota','SAIDI < 5 jam']];
   baris.forEach(([n,v],i)=>{ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText(n,lx,padT+52+i*15); ctx.fillStyle='rgba(0,229,255,.95)'; ctx.textAlign='right'; ctx.fillText(v,lx+170,padT+52+i*15); ctx.textAlign='left';});

@@ -30,21 +30,21 @@ function drawFasorSaluran(){
   const VRv=[I*R*Math.cos(-phi),I*R*Math.sin(-phi)], VXv=[-I*X*Math.sin(-phi),I*X*Math.cos(-phi)];
   const VS=[VR+VRv[0]+VXv[0],VRv[1]+VXv[1]];
   const dV=I*(R*pf+X*Math.sin(phi));
-  const ox=40, oy=H*0.62, sk=(W*0.6-60)/Math.max(Math.hypot(VS[0],VS[1]),VR)*0.98;
+  const ox=40, oy=H*0.62, sk=Math.min((W*0.6-60)/Math.max(Math.hypot(VS[0],VS[1]),VR)*0.98,(oy-24)/Math.max(VS[1],1));
   const P2=(v)=>[ox+v[0]*sk,oy-v[1]*sk];
   const pR=P2([VR,0]), pRv=P2([VR+VRv[0],VRv[1]]), pS=P2(VS);
   _ttlPanah6(ctx,ox,oy,pR[0],pR[1],'rgba(0,229,255,.95)',2.6);
   _ttlPanah6(ctx,pR[0],pR[1],pRv[0],pRv[1],'rgba(255,179,0,.95)',2.2);
   _ttlPanah6(ctx,pRv[0],pRv[1],pS[0],pS[1],'rgba(168,85,247,.95)',2.2);
   _ttlPanah6(ctx,ox,oy,pS[0],pS[1],'rgba(0,224,158,.95)',2.8);
-  const skI=VR*sk/Math.max(I,1)*0.45; const pI=[ox+Ir[0]*skI,oy-Ir[1]*skI];
+  const skI=Math.min(VR*sk/Math.max(I,1)*0.45,(H-oy-26)/Math.max(-Ir[1],1e-6)); const pI=[ox+Ir[0]*skI,oy-Ir[1]*skI];
   _ttlPanah6(ctx,ox,oy,pI[0],pI[1],'rgba(239,68,68,.9)',2);
   ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.textAlign='left';
   ctx.fillStyle='rgba(0,229,255,.95)'; ctx.fillText('V<sub>R</sub> = '+(VR/1000).toFixed(2)+' kV/fasa',pR[0]-120,pR[1]+16);
   ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('I·R',pRv[0]+4,pRv[1]+12);
   ctx.fillStyle='rgba(168,85,247,.95)'; ctx.fillText('j·I·X',pS[0]+6,pS[1]+2);
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('V<sub>S</sub> = '+(Math.hypot(VS[0],VS[1])/1000).toFixed(2)+' kV/fasa ∠'+(Math.atan2(VS[1],VS[0])/_RAD6).toFixed(1)+'°',ox+10,pS[1]-8);
-  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('I = '+I.toFixed(0)+' A ∠−'+(phi/_RAD6).toFixed(1)+'°',pI[0]+6,pI[1]+12);
+  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('I = '+I.toFixed(0)+' A ∠−'+(phi/_RAD6).toFixed(1)+'°',pI[0]+6,pI[1]+(phi/_RAD6<12?-8:12));
   // panel kanan: batang jatuh tegangan
   const bx=W*0.66, bw=W-bx-20, by=30, bh=H-70;
   ctx.fillStyle='rgba(148,163,184,.85)'; ctx.font="600 11px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText('Tegangan antar-saluran (kV)',bx+bw/2,by-10);
@@ -122,7 +122,7 @@ function drawTransfer(){
   const kurva=(Pm,warna,lebar)=>{ctx.strokeStyle=warna; ctx.lineWidth=lebar; ctx.beginPath(); for(let i=0;i<=180;i++){const p=Pm*Math.sin(i*_RAD6); i?ctx.lineTo(Xd(i),Yp(p)):ctx.moveTo(Xd(i),Yp(p));} ctx.stroke();};
   kurva(Pm0,'rgba(148,163,184,.8)',1.8); kurva(Pm1,'rgba(0,224,158,.95)',2.6);
   _ttlGaris(ctx,padL,Yp(Pop),padL+plotW,Yp(Pop),'rgba(255,179,0,.9)',1.6,[5,4]);
-  ctx.textAlign='left'; ctx.fillStyle='rgba(148,163,184,.9)'; ctx.fillText('tanpa kompensasi: P<sub>maks</sub> = '+Pm0.toFixed(0)+' MW',Xd(92),Yp(Pm0)-6);
+  ctx.textAlign='left'; ctx.fillStyle='rgba(148,163,184,.9)'; ctx.fillText('tanpa kompensasi: P<sub>maks</sub> = '+Pm0.toFixed(0)+' MW',Xd(92),Yp(Pm0)+(Yp(Pm0)-Yp(Pm1)<14?14:-6));
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText('kompensasi '+kc.toFixed(0)+' %: P<sub>maks</sub> = '+Pm1.toFixed(0)+' MW',Xd(92),Yp(Pm1)-6);
   ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('P beban = '+Pop.toFixed(0)+' MW',padL+6,Yp(Pop)-6);
   // titik operasi berayun kecil di sekitar δ operasi

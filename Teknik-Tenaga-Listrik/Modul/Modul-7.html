@@ -1398,12 +1398,17 @@ window.jalankanDenganMuat = async function (el, label, fn) {
   #page-modul .ilustrasi{overflow-x:auto;overscroll-behavior-x:contain}
   #page-modul .ilustrasi>svg{width:640px;max-width:none}
   #page-modul .ilustrasi>figcaption{position:sticky;left:0}
+  .ttl-geser{overflow-x:auto;overscroll-behavior-x:contain}
+  .ttl-geser>canvas{width:700px;max-width:none}
+  .ttl-geser::before{content:"Geser animasi ke samping ↔";display:block;position:sticky;left:0;width:max-content;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
   #page-modul .ilustrasi:has(>svg)::before{content:"Geser gambar ke samping ↔";display:block;position:sticky;left:0;width:max-content;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
 }
 @media print{
   #page-modul .ilustrasi{overflow:visible}
   #page-modul .ilustrasi>svg{width:100%}
-  #page-modul .ilustrasi:has(>svg)::before{display:none}
+  #page-modul .ilustrasi:has(>svg)::before,.ttl-geser::before{display:none}
+  .ttl-geser{overflow:visible}
+  .ttl-geser>canvas{width:100%}
 }
 </style><!-- TTL-GAYA:END -->
 <!-- RAPIKAN-PONSEL:START v5 -->
@@ -2886,7 +2891,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 1 — Arus Hubung Singkat Generator: \(X''\), \(X'\), \(X_s\) dan Konstanta Waktunya</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvHubungSingkat" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvHubungSingkat" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>X″ (pu) — <span class="ctrl-val" id="v_hs_x2">0.18</span></label>
@@ -3086,7 +3091,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 2 — Sistem Per Unit: Basis, \(Z_{base}\), \(I_{base}\), dan Konversi Ohm ↔ pu</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvPerUnit" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvPerUnit" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>S<sub>base</sub> (MVA) — <span class="ctrl-val" id="v_pu_s">100</span></label>
@@ -3198,7 +3203,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 3 — Transformasi Bintang ↔ Segitiga dengan Pemeriksaan Terminal</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvYDelta" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvYDelta" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>Z<sub>a</sub> (Ω) — <span class="ctrl-val" id="v_yd_a">3.0</span></label>
@@ -3414,7 +3419,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 4 — Reduksi Jaringan: Generator Paralel, Trafo, Saluran → \(X_{th}\) dan MVA Hubung Singkat Tiap Rel</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvReduksi" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvReduksi" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>X″ G1 (pu, 100 MVA) — <span class="ctrl-val" id="v_rd_g1">0.18</span></label>
@@ -4249,7 +4254,7 @@ plt.<span class="fn">xlabel</span>(<span class="st">'t (s)'</span>); plt.<span c
   </div>
 
   <!-- Canvas Animasi Forum -->
-  <canvas id="cvForum" height="180" style="margin-bottom:12px;border-radius:12px"></canvas>
+  <div class="ttl-geser"><canvas id="cvForum" height="180" style="margin-bottom:12px;border-radius:12px"></canvas></div><!-- ttl-geser -->
   <p style="font-size:13px;color:var(--muted);margin-bottom:40px;font-family:'JetBrains Mono',monospace;text-align:center">Arus hubung singkat rel 400 V (batang) terhadap kapasitas PMT 50 kA: satu trafo dan dua trafo paralel; teks memuat jatuh tegangan start motor pada tiap keadaan</p>
 
   <!-- Pertanyaan Diskusi -->
@@ -13252,10 +13257,19 @@ function _ttlRumus(ctx,s,x,y){
   for(const p of pot){ctx.font=p.font; P.fillText.call(ctx,p.t,x+s0+p.x,y+dyA+p.g);}
   ctx.__rumus=0; ctx.font=f; ctx.textAlign=al; ctx.textBaseline=bl;
 }
+// Teks yang keluar tepi kanvas digeser masuk (4 px dari tepi); teks yang diputar atau diskalakan dibiarkan.
+function _ttlMasuk(ctx,t,x,y){
+  const M=ctx.getTransform(); if(M.a!==1||M.b||M.c||M.d!==1) return [x,y];
+  const m=ctx.measureText(t), W=ctx.canvas.width, H=ctx.canvas.height;
+  const ki=x+M.e-m.actualBoundingBoxLeft, ka=x+M.e+m.actualBoundingBoxRight, at=y+M.f-m.actualBoundingBoxAscent, ba=y+M.f+m.actualBoundingBoxDescent;
+  if(ki<4) x+=4-ki; else if(ka>W-4) x-=Math.min(ka-W+4,ki-4);
+  if(at<2) y+=2-at; else if(ba>H-2) y-=ba-H+2;
+  return [x,y];
+}
 function _ttlRumusKtx(ctx){
   if(!ctx||ctx.__ttlRumus) return ctx;
   const P=CanvasRenderingContext2D.prototype; ctx.__ttlRumus=true;
-  ctx.fillText=function(t,x,y,w){if(_ttlAdaRumus(t)) return _ttlRumus(this,t,x,y); return w===undefined?P.fillText.call(this,t,x,y):P.fillText.call(this,t,x,y,w);};
+  ctx.fillText=function(t,x,y,w){[x,y]=_ttlMasuk(this,t,x,y); if(_ttlAdaRumus(t)) return _ttlRumus(this,t,x,y); return w===undefined?P.fillText.call(this,t,x,y):P.fillText.call(this,t,x,y,w);};
   ctx.measureText=function(t){return _ttlAdaRumus(t)?_ttlRumusUkur(this,t):P.measureText.call(this,t);};
   return ctx;
 }
