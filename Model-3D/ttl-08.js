@@ -210,10 +210,10 @@ function andongan(host, opsi) {
       const k = [p.L, p.T, p.H], s = S(p); ganti(kondA, k, () => pipa(lengkung(p, -Y * V, p.H, s), 1, 10)); ganti(kondB, k, () => gabung([pipa(lengkung(p, Y * V, p.H, s), 0.8, 10), pipa(lengkung(p, Y * V, p.H + 4.2, s), 0.8, 10)])); ganti(tanah, k, () => pipa(lengkung(p, 0, p.H + ISO + 9, s * 0.8), 0.5, 8));
     },
     arah: { iso: [0.28, -1, 0.2] }, batas: (p) => ({ min: [-72 - tepi(host, 40), -30, 0], max: [p.L + 24, 30, (p.H + 12) * V + 26 + tepi(host, 110)] }),
-    garis(p, G) { const y = -Y * V; G.putus([0, y, p.H * V], [p.L, y, p.H * V], 'a', 40); G.putus([0, y, 8 * V], [p.L, y, 8 * V], bebas(p) < 8 ? 'm' : 'p', 40); },
+    garis(p, G) { const y = -Y * V; G.putus([0, y, p.H * V], [p.L, y, p.H * V], 'a', 40); G.putus([0, y, 8.5 * V], [p.L, y, 8.5 * V], bebas(p) < 8.5 ? 'm' : 'p', 40); },
     ukuran: (p) => { const y = -Y * V, x = p.L / 2; return [[[x, y, (p.H - S(p)) * V], [x, y, p.H * V], [0.01, 0, 0], `S = ${koma(S(p), 2)} m`, { dx: 52 }], [[x, y, 0], [x, y, (p.H - S(p)) * V], [0.01, 0, 0], `Bebas ${koma(bebas(p), 2)} m`, { dx: 62, dy: -10 }], [[0, y, 0], [0, y, p.H * V], [-24, 0, 0], `H = ${Math.round(p.H)} m`, { dx: -34 }], [[0, y, 0], [p.L, y, 0], [0, -26, 0], `L = ${Math.round(p.L)} m`, { dy: 0 }]]; },
     label: (p) => [{ t: 'Batas 8 m', p: [p.L * 0.8, -Y * V, 8 * V], dy: -12 }],
-    nilai: (p) => { const s = S(p), b = bebas(p); return [['S = wL²/8T', `${koma(s, 3)} m`], ['Panjang Konduktor', `${koma(p.L + 8 * s * s / (3 * p.L), 2)} m`], ['Jarak Bebas', `${koma(b, 2)} m ${b >= 8 ? '✓' : '✗'}`, b >= 8 ? '' : 'awas']]; },
+    nilai: (p) => { const s = S(p), b = bebas(p); return [['S = wL²/8T', `${koma(s, 3)} m`], ['Panjang Konduktor', `${koma(p.L + 8 * s * s / (3 * p.L), 2)} m`], ['Jarak Bebas', `${koma(b, 2)} m ${b >= 8.5 ? '✓' : '✗'}`, b >= 8.5 ? '' : 'awas']]; },
     atas: tombol('Suhu konduktor', 'suhu', ['30 °C · T = 25 kN', '75 °C · T = 21 kN']), ...kel,
     ket: 'Berat konduktor w = 9 N/m. Panjangkan gawang dari 350 ke 450 m: andongan bertambah 65 %, sama dengan tabel. Pada 75 °C tarikan turun menjadi 21 kN dan andongan menjadi 6,56 m. Arah tegak digambar 5 × lebih besar daripada arah mendatar.',
   });
