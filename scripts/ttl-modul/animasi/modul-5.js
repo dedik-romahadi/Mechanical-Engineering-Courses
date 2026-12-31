@@ -65,7 +65,7 @@ function drawImpedansi(){
   ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.textAlign='left';
   ctx.fillStyle='rgba(0,229,255,.95)'; ctx.fillText('R = '+R.toFixed(1)+' Ω',ox+R*skala/2-20,oy+14);
   ctx.fillStyle='rgba(255,179,0,.9)'; ctx.fillText('X<sub>L</sub> = '+XL.toFixed(2)+' Ω',ox+R*skala+14,oy-XL*skala/2);
-  ctx.fillStyle='rgba(168,85,247,.9)'; ctx.fillText('X<sub>C</sub> = '+XC.toFixed(2)+' Ω',ox+R*skala+14,oy-XL*skala+XC*skala/2+12);
+  ctx.fillStyle='rgba(168,85,247,.9)'; ctx.fillText('X<sub>C</sub> = '+XC.toFixed(2)+' Ω',ox+R*skala+14,oy-XL*skala+XC*skala/2+12+(X>=0&&Math.abs(XC*skala/2-XL*skala+X*skala+20)<14?12:0));
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('|Z| = '+Z.toFixed(2)+' Ω ∠'+(phi/_RAD).toFixed(1)+'°',ox+6,oy-X*skala-8-(X<0?-26:0));
   // kanan: fasor V dan I berputar
   const cx=W*0.42+Math.min(120,W*0.12)+60, cy=H/2, r=Math.min(H/2-24,110);
@@ -114,9 +114,9 @@ function drawSegitiga(){
   ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.textAlign='left';
   ctx.fillStyle='rgba(0,229,255,.95)'; ctx.fillText('P = '+P.toFixed(0)+' kW',ox+P*sk/2-24,oy+16);
   ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('S₁ = '+S1.toFixed(1)+' kVA  (φ₁ = '+(Math.acos(pf1)/_RAD).toFixed(1)+'°)',ox+8,oy-Q1*sk-8);
-  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('S₂ = '+S2.toFixed(1)+' kVA  (φ₂ = '+(Math.acos(Math.min(pf2,1))/_RAD).toFixed(1)+'°)',ox+P*sk*0.35,oy-Q2*sk-8);
+  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('S₂ = '+S2.toFixed(1)+' kVA  (φ₂ = '+(Math.acos(Math.min(pf2,1))/_RAD).toFixed(1)+'°)',ox+P*sk*0.35,Math.abs(Q1-Q2)*sk<14?oy-Q1*sk+8:oy-Q2*sk-8);
   ctx.fillStyle='rgba(168,85,247,.95)'; ctx.fillText('Q<sub>C</sub> = '+Qc.toFixed(1)+' kVAR',ox+P*sk+30,oy-Q1*sk+Qc*sk/2+4);
-  ctx.fillStyle='rgba(239,68,68,.85)'; ctx.fillText('Q₁ = '+Q1.toFixed(1),ox+P*sk-70,oy-Q1*sk/2+4);
+  ctx.fillStyle='rgba(239,68,68,.85)'; ctx.fillText('Q₁ = '+Q1.toFixed(1),ox+P*sk+30,oy+16);
   // kanan: batang arus saluran
   const bx=W*0.62, bw=W-bx-20, by=40, bh=H-80, maks=Math.max(I1,1)*1.15;
   ctx.fillStyle='rgba(148,163,184,.85)'; ctx.font="600 11px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText('Arus saluran pada '+VL+' V tiga fasa',bx+bw/2,by-14);

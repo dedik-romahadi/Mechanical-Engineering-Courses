@@ -19,8 +19,9 @@ function drawAliranDaya(){
   _ttlTulis('v_ad_bus',nBus.toFixed(0)); _ttlTulis('v_ad_p',pBus.toFixed(2)); _ttlTulis('v_ad_pf',pf.toFixed(2)); _ttlTulis('v_ad_l',Lr.toFixed(1)); _ttlTulis('v_ad_iter',iter.toFixed(0));
   const r=0.4*Lr, x=0.35*Lr, V1=20.0, Q=pBus*Math.tan(Math.acos(pf));
   // backward/forward sweep (MW, MVAR, kV, Ω)
-  let V=Array(nBus+1).fill(V1); let Pflow=[],Qflow=[],rugi=[];
-  for(let it=0;it<iter;it++){
+  let V,Pflow,Qflow,rugi;
+  const sapu=n=>{V=Array(nBus+1).fill(V1); Pflow=[]; Qflow=[]; rugi=[];
+  for(let it=0;it<n;it++){
     Pflow=Array(nBus+1).fill(0); Qflow=Array(nBus+1).fill(0); rugi=Array(nBus+1).fill(0);
     for(let b=nBus;b>=1;b--){ // backward: aliran masuk bus b = beban b + aliran ke bus b+1 + rugi ruas b→b+1
       const Pd=pBus+(b<nBus?Pflow[b+1]:0), Qd=Q+(b<nBus?Qflow[b+1]:0);
@@ -28,7 +29,17 @@ function drawAliranDaya(){
       Pflow[b]=Pd+pl; Qflow[b]=Qd+ql; rugi[b]=pl;
     }
     for(let b=1;b<=nBus;b++){ V[b]=V[b-1]-(Pflow[b]*r+Qflow[b]*x)/V[b-1]; } // forward
+  }};
+  // beban di atas daya maksimum penyulang: iterasi tidak pernah menetap (tegangan runtuh), jadi angkanya tidak ditampilkan
+  sapu(200); const akhir=V[nBus]; sapu(201);
+  if(!(V[nBus]>0.3*V1&&V.every(v=>v>0&&v<=V1)&&Math.abs(V[nBus]-akhir)<1e-3)){
+    ctx.textAlign='center'; ctx.fillStyle='rgba(239,68,68,.95)'; ctx.font="600 14px 'JetBrains Mono',monospace"; ctx.fillText('Tegangan runtuh: iterasi tidak konvergen',W/2,H/2-12);
+    ctx.fillStyle='rgba(226,232,240,.9)'; ctx.font="11px 'JetBrains Mono',monospace"; ctx.fillText('beban '+(nBus*pBus).toFixed(2)+' MW melampaui daya maksimum penyulang '+(nBus*Lr).toFixed(1)+' km',W/2,H/2+10); ctx.fillText('kurangi beban, jumlah bus, atau panjang ruas',W/2,H/2+28);
+    _ttlTulis('aliranDayaInfo',nBus+' bus × '+pBus.toFixed(2)+' MW pf '+pf.toFixed(2)+', ruas '+Lr.toFixed(1)+' km   |   ⚠ tidak ada titik kerja: beban melampaui daya maksimum yang dapat disalurkan, sehingga backward–forward sweep tidak konvergen');
+    if(_ttlJalan('alirandaya')){_adFrame++; requestAnimationFrame(drawAliranDaya);}
+    return;
   }
+  sapu(iter);
   const totRugi=rugi.reduce((a,c)=>a+c,0), Psrc=Pflow[1], Qsrc=Qflow[1];
   const padL=60,padR=30,padT=22,padB=70,plotW=W-padL-padR,plotH=H-padT-padB;
   const vmin=Math.min(0.85,Math.floor(V[nBus]/V1*20)/20), vmax=1.01;
@@ -42,9 +53,9 @@ function drawAliranDaya(){
   // panah aliran (backward sweep berjalan dari ujung ke pangkal, forward sebaliknya)
   const fase=(_adFrame%200)/200; const arah=fase<0.5; const pos=arah?1-fase*2:(fase-0.5)*2; const xb=padL+pos*plotW;
   const a=0.5+0.5*Math.sin(_adFrame*0.2); ctx.fillStyle=arah?'rgba(255,179,0,'+a.toFixed(2)+')':'rgba(0,229,255,'+a.toFixed(2)+')'; ctx.beginPath(); ctx.moveTo(xb+(arah?8:-8),padT+10); ctx.lineTo(xb-(arah?6:-6),padT+4); ctx.lineTo(xb-(arah?6:-6),padT+16); ctx.closePath(); ctx.fill();
-  ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillStyle=arah?'rgba(255,179,0,.95)':'rgba(0,229,255,.95)'; ctx.fillText(arah?'backward sweep: jumlahkan arus/daya + rugi dari ujung ke GI':'forward sweep: hitung tegangan bus dari GI ke ujung',padL+6,padT+14);
+  ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillStyle=arah?'rgba(255,179,0,.95)':'rgba(0,229,255,.95)'; ctx.fillText(arah?'backward sweep: jumlahkan arus/daya + rugi dari ujung ke GI':'forward sweep: hitung tegangan bus dari GI ke ujung',padL+6,padT-8);
   // rugi tiap ruas di bawah
-  for(let b=1;b<=nBus;b++){ctx.fillStyle='rgba(239,68,68,.85)'; ctx.textAlign='center'; ctx.font="9px 'JetBrains Mono',monospace"; ctx.fillText('ruas '+(b)+': '+Pflow[b].toFixed(2)+' MW, rugi '+(rugi[b]*1000).toFixed(0)+' kW',(X(b-1)+X(b))/2,padT+plotH+44);}
+  for(let b=1;b<=nBus;b++){ctx.fillStyle='rgba(239,68,68,.85)'; ctx.textAlign='center'; ctx.font="9px 'JetBrains Mono',monospace"; const xr=(X(b-1)+X(b))/2, p=Pflow[b].toFixed(2)+' MW', g='rugi '+(rugi[b]*1000).toFixed(0)+' kW'; if(plotW/nBus<165) ['ruas '+b,p,g].forEach((t,i)=>ctx.fillText(t,xr,padT+plotH+41+i*11)); else ctx.fillText('ruas '+b+': '+p+', '+g,xr,padT+plotH+44);}
   _ttlTulis('aliranDayaInfo',nBus+' bus × '+pBus.toFixed(2)+' MW pf '+pf.toFixed(2)+' (Q '+Q.toFixed(3)+' MVAR/bus), ruas '+Lr.toFixed(1)+' km (r '+r.toFixed(2)+', x '+x.toFixed(2)+' Ω), '+iter+' iterasi   |   GI memasok '+Psrc.toFixed(3)+' MW + j'+Qsrc.toFixed(3)+' MVAR; beban total '+(nBus*pBus).toFixed(2)+' MW; rugi total '+(totRugi*1000).toFixed(1)+' kW ('+(totRugi/Psrc*100).toFixed(2)+' %)   |   tegangan ujung '+V[nBus].toFixed(3)+' kV ('+((1-V[nBus]/V1)*100).toFixed(2)+' %)'+(V[nBus]/V1<0.95?' ⚠ di bawah 19 kV':'')+'   |   iterasi 1 memakai V nominal untuk rugi; iterasi berikutnya mengoreksi dengan tegangan sebenarnya');
   if(_ttlJalan('alirandaya')){_adFrame++; requestAnimationFrame(drawAliranDaya);}
 }
@@ -145,7 +156,7 @@ function drawPeramalan(){
   ctx.strokeStyle='rgba(239,68,68,.95)'; ctx.lineWidth=2.6; ctx.beginPath(); for(let n=0;n<=nTahun;n++){if(n>grow) break; const yy=Y(beban[n]); n?ctx.lineTo(X(n),yy):ctx.moveTo(X(n),yy);} ctx.stroke();
   penambahan.forEach(n=>{if(n<=grow){ctx.fillStyle='rgba(255,179,0,.95)'; ctx.beginPath(); ctx.arc(X(n),Y(kapasitas[n]),5,0,Math.PI*2); ctx.fill(); ctx.textAlign='center'; ctx.font="9px 'JetBrains Mono',monospace"; ctx.fillText('+'+tahap+' MVA',X(n),Y(kapasitas[n])-9);}});
   ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace";
-  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('beban: '+s0.toFixed(1)+' MVA × (1 + '+(g*100).toFixed(0)+' %)ⁿ → th 10: '+beban[10].toFixed(2)+', th 20: '+beban[20].toFixed(2)+' MVA',padL+6,padT+12);
+  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('beban: '+s0.toFixed(1)+' MVA × (1 + '+(g*100).toFixed(0)+' %)ⁿ → th 10: '+beban[10].toFixed(2)+', th 20: '+beban[20].toFixed(2)+' MVA',padL+6,padT-7);
   ctx.fillStyle='rgba(0,229,255,.95)'; ctx.fillText('kapasitas (tangga) dan batas '+(batas*100).toFixed(0)+' % (putus); pengembangan pada th '+(penambahan.length?penambahan.join(', '):'—'),padL+6,padT+26);
   ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('tahun jenuh pertama n = ln('+(batas*cap).toFixed(1)+'/'+s0.toFixed(1)+')/ln(1,'+(g*100).toFixed(0).padStart(2,'0')+') = '+(nJenuh>0?nJenuh.toFixed(2):'sudah terlampaui'),padL+6,padT+40);
   _ttlTulis('peramalanInfo','S₀ = '+s0.toFixed(1)+' MVA, g = '+(g*100).toFixed(0)+' %/tahun (waktu ganda ≈ '+(Math.log(2)/Math.log(1+g)).toFixed(1)+' tahun), kapasitas awal '+cap+' MVA, batas '+(batas*100).toFixed(0)+' %, tiap tahap +'+tahap+' MVA   |   beban th 5: '+beban[5].toFixed(2)+', th 10: '+beban[10].toFixed(2)+', th 20: '+beban[20].toFixed(2)+' MVA   |   pengembangan diperlukan '+penambahan.length+' kali dalam 20 tahun (tahun '+(penambahan.length?penambahan.join(', '):'—')+'); kapasitas akhir '+capNow+' MVA   |   tahap kecil dan sering menghemat modal awal tetapi menambah biaya proyek; tahap besar sebaliknya (economy of scale vs modal menganggur)');

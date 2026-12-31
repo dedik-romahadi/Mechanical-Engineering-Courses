@@ -91,13 +91,14 @@ function drawGaussSeidel(){
     let I2=[0,0]; for(let j=0;j<3;j++) I2=_c14.add(I2,_c14.mul(Y[1][j],V[j])); const S2c=_c14.mul(V[1],_c14.conj(I2)); mism.push(Math.abs(S2c[0]-S[1][0]));
   }
   const padL=60,padR=190,padT=24,padB=34,plotW=W-padL-padR,plotH=H-padT-padB;
-  const vmin=Math.min(0.85,Math.floor(Math.min(...hist.map(h=>Math.min(h[0],h[1])))*20)/20), vmax=1.01;
-  const X=i=>padL+i/nIter*plotW, Y2=v=>padT+plotH-(v-vmin)/(vmax-vmin)*plotH;
+  const vmin=Math.min(0.85,Math.floor(Math.min(...hist.map(h=>Math.min(h[0],h[1])))*20)/20), puncak=Math.max(...hist.map(h=>Math.max(h[0],h[1])));
+  const vmax=puncak>1.01?Math.min(2,Math.ceil(puncak*20)/20):1.01; // α > 1 dapat melampaui 1 pu; di atas 2 pu digambar di tepi atas
+  const X=i=>padL+i/nIter*plotW, Y2=v=>padT+plotH-(Math.min(vmax,v)-vmin)/(vmax-vmin)*plotH;
   _sumbu14(ctx,padL,padT,plotW,plotH);
   ctx.textAlign='right'; for(let i=0;i<=4;i++){const v=vmin+(vmax-vmin)*i/4; _ttlGaris(ctx,padL,Y2(v),padL+plotW,Y2(v),'rgba(148,163,184,.12)',1); ctx.fillText(v.toFixed(3),padL-4,Y2(v)+4);}
   ctx.textAlign='center'; for(let i=0;i<=nIter;i+=Math.max(1,Math.round(nIter/6))) ctx.fillText('it '+i,X(i),padT+plotH+16);
   const tampil=Math.min(nIter,Math.floor((_gsFrame/25)%(nIter+8)));
-  [[0,'rgba(0,229,255,.95)','|V₂|'],[1,'rgba(255,179,0,.95)','|V₃|']].forEach(([idx,w,l])=>{ctx.strokeStyle=w; ctx.lineWidth=2.2; ctx.beginPath(); for(let i=0;i<=tampil;i++){const yy=Y2(Math.max(vmin,hist[i][idx])); i?ctx.lineTo(X(i),yy):ctx.moveTo(X(i),yy);} ctx.stroke(); for(let i=0;i<=tampil;i++){ctx.fillStyle=w; ctx.beginPath(); ctx.arc(X(i),Y2(Math.max(vmin,hist[i][idx])),3,0,Math.PI*2); ctx.fill();} ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillStyle=w; ctx.fillText(l+' → '+hist[tampil][idx].toFixed(5),X(Math.min(tampil,nIter))+6,Y2(Math.max(vmin,hist[tampil][idx]))+(idx?12:-6));});
+  [[0,'rgba(0,229,255,.95)','|V₂|'],[1,'rgba(255,179,0,.95)','|V₃|']].forEach(([idx,w,l])=>{ctx.strokeStyle=w; ctx.lineWidth=2.2; ctx.beginPath(); for(let i=0;i<=tampil;i++){const yy=Y2(Math.max(vmin,hist[i][idx])); i?ctx.lineTo(X(i),yy):ctx.moveTo(X(i),yy);} ctx.stroke(); for(let i=0;i<=tampil;i++){ctx.fillStyle=w; ctx.beginPath(); ctx.arc(X(i),Y2(Math.max(vmin,hist[i][idx])),3,0,Math.PI*2); ctx.fill();} ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillStyle=w; ctx.fillText(l+' → '+hist[tampil][idx].toFixed(5),Math.min(X(Math.min(tampil,nIter))+6,padL+plotW-92),Y2(Math.max(vmin,hist[tampil][idx]))+(idx?12:-6));});
   // panel kanan: mismatch log
   const lx=padL+plotW+16; ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillStyle='rgba(226,232,240,.95)'; ctx.fillText('|ΔP₂| tiap iterasi',lx,padT+4);
   ctx.font="10px 'JetBrains Mono',monospace"; const mulai=Math.max(0,tampil-9); for(let i=mulai;i<tampil;i++){ctx.fillStyle=mism[i]<1e-4?'rgba(0,224,158,.95)':'rgba(148,163,184,.85)'; ctx.fillText('it '+(i+1)+': '+mism[i].toExponential(2),lx,padT+20+(i-mulai)*15);}

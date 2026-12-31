@@ -1398,12 +1398,17 @@ window.jalankanDenganMuat = async function (el, label, fn) {
   #page-modul .ilustrasi{overflow-x:auto;overscroll-behavior-x:contain}
   #page-modul .ilustrasi>svg{width:640px;max-width:none}
   #page-modul .ilustrasi>figcaption{position:sticky;left:0}
+  .ttl-geser{overflow-x:auto;overscroll-behavior-x:contain}
+  .ttl-geser>canvas{width:700px;max-width:none}
+  .ttl-geser::before{content:"Geser animasi ke samping ↔";display:block;position:sticky;left:0;width:max-content;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
   #page-modul .ilustrasi:has(>svg)::before{content:"Geser gambar ke samping ↔";display:block;position:sticky;left:0;width:max-content;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
 }
 @media print{
   #page-modul .ilustrasi{overflow:visible}
   #page-modul .ilustrasi>svg{width:100%}
-  #page-modul .ilustrasi:has(>svg)::before{display:none}
+  #page-modul .ilustrasi:has(>svg)::before,.ttl-geser::before{display:none}
+  .ttl-geser{overflow:visible}
+  .ttl-geser>canvas{width:100%}
 }
 </style><!-- TTL-GAYA:END -->
 <!-- RAPIKAN-PONSEL:START v5 -->
@@ -2975,7 +2980,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 1 — Menyusun Y<sub>bus</sub> Tiga Bus dengan Aturan Inspeksi</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvYbus" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvYbus" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>X saluran 1–2 (pu) — <span class="ctrl-val" id="v_yb_x12">0.10</span></label>
@@ -3084,7 +3089,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 2 — Persamaan Aliran Daya Dua Bus: P, Q, dan Rugi terhadap Sudut δ</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvDuaBus" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvDuaBus" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>|V₂| (pu) — <span class="ctrl-val" id="v_db_v2">0.96</span></label>
@@ -3191,7 +3196,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 3 — Iterasi Gauss–Seidel pada Sistem Tiga Bus Contoh</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvGaussSeidel" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvGaussSeidel" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>Beban P₂ (pu) — <span class="ctrl-val" id="v_gs_p2">0.80</span></label>
@@ -3303,7 +3308,7 @@ window._vmBagikan = function (btn) {
       <span class="anim-title">Animasi 4 — Newton–Raphson vs Iterasi Titik-Tetap pada Masalah Dua Bus</span>
     </div>
     <div class="anim-body">
-      <canvas id="cvNewton" height="280"></canvas>
+      <div class="ttl-geser"><canvas id="cvNewton" height="280"></canvas></div><!-- ttl-geser -->
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label>P terjadwal (pu) — <span class="ctrl-val" id="v_nr_p">1.20</span></label>
@@ -4220,7 +4225,7 @@ I = (V1 - V2)/Z; <span class="kw">print</span>(<span class="st">f"I = {I:.4f} pu
   </div>
 
   <!-- Canvas Animasi Forum -->
-  <canvas id="cvForum" height="180" style="margin-bottom:12px;border-radius:12px"></canvas>
+  <div class="ttl-geser"><canvas id="cvForum" height="180" style="margin-bottom:12px;border-radius:12px"></canvas></div><!-- ttl-geser -->
   <p style="font-size:13px;color:var(--muted);margin-bottom:40px;font-family:'JetBrains Mono',monospace;text-align:center">Jaringan tiga bus kawasan industri dengan Y<sub>bus</sub>-nya; kanan: tegangan bus hasil Gauss–Seidel sebelum dan sesudah kapasitor 0,4 pu di pabrik A</p>
 
   <!-- Pertanyaan Diskusi -->
@@ -13228,10 +13233,19 @@ function _ttlRumus(ctx,s,x,y){
   for(const p of pot){ctx.font=p.font; P.fillText.call(ctx,p.t,x+s0+p.x,y+dyA+p.g);}
   ctx.__rumus=0; ctx.font=f; ctx.textAlign=al; ctx.textBaseline=bl;
 }
+// Teks yang keluar tepi kanvas digeser masuk (4 px dari tepi); teks yang diputar atau diskalakan dibiarkan.
+function _ttlMasuk(ctx,t,x,y){
+  const M=ctx.getTransform(); if(M.a!==1||M.b||M.c||M.d!==1) return [x,y];
+  const m=ctx.measureText(t), W=ctx.canvas.width, H=ctx.canvas.height;
+  const ki=x+M.e-m.actualBoundingBoxLeft, ka=x+M.e+m.actualBoundingBoxRight, at=y+M.f-m.actualBoundingBoxAscent, ba=y+M.f+m.actualBoundingBoxDescent;
+  if(ki<4) x+=4-ki; else if(ka>W-4) x-=Math.min(ka-W+4,ki-4);
+  if(at<2) y+=2-at; else if(ba>H-2) y-=ba-H+2;
+  return [x,y];
+}
 function _ttlRumusKtx(ctx){
   if(!ctx||ctx.__ttlRumus) return ctx;
   const P=CanvasRenderingContext2D.prototype; ctx.__ttlRumus=true;
-  ctx.fillText=function(t,x,y,w){if(_ttlAdaRumus(t)) return _ttlRumus(this,t,x,y); return w===undefined?P.fillText.call(this,t,x,y):P.fillText.call(this,t,x,y,w);};
+  ctx.fillText=function(t,x,y,w){[x,y]=_ttlMasuk(this,t,x,y); if(_ttlAdaRumus(t)) return _ttlRumus(this,t,x,y); return w===undefined?P.fillText.call(this,t,x,y):P.fillText.call(this,t,x,y,w);};
   ctx.measureText=function(t){return _ttlAdaRumus(t)?_ttlRumusUkur(this,t):P.measureText.call(this,t);};
   return ctx;
 }
@@ -13368,13 +13382,14 @@ function drawGaussSeidel(){
     let I2=[0,0]; for(let j=0;j<3;j++) I2=_c14.add(I2,_c14.mul(Y[1][j],V[j])); const S2c=_c14.mul(V[1],_c14.conj(I2)); mism.push(Math.abs(S2c[0]-S[1][0]));
   }
   const padL=60,padR=190,padT=24,padB=34,plotW=W-padL-padR,plotH=H-padT-padB;
-  const vmin=Math.min(0.85,Math.floor(Math.min(...hist.map(h=>Math.min(h[0],h[1])))*20)/20), vmax=1.01;
-  const X=i=>padL+i/nIter*plotW, Y2=v=>padT+plotH-(v-vmin)/(vmax-vmin)*plotH;
+  const vmin=Math.min(0.85,Math.floor(Math.min(...hist.map(h=>Math.min(h[0],h[1])))*20)/20), puncak=Math.max(...hist.map(h=>Math.max(h[0],h[1])));
+  const vmax=puncak>1.01?Math.min(2,Math.ceil(puncak*20)/20):1.01; // α > 1 dapat melampaui 1 pu; di atas 2 pu digambar di tepi atas
+  const X=i=>padL+i/nIter*plotW, Y2=v=>padT+plotH-(Math.min(vmax,v)-vmin)/(vmax-vmin)*plotH;
   _sumbu14(ctx,padL,padT,plotW,plotH);
   ctx.textAlign='right'; for(let i=0;i<=4;i++){const v=vmin+(vmax-vmin)*i/4; _ttlGaris(ctx,padL,Y2(v),padL+plotW,Y2(v),'rgba(148,163,184,.12)',1); ctx.fillText(v.toFixed(3),padL-4,Y2(v)+4);}
   ctx.textAlign='center'; for(let i=0;i<=nIter;i+=Math.max(1,Math.round(nIter/6))) ctx.fillText('it '+i,X(i),padT+plotH+16);
   const tampil=Math.min(nIter,Math.floor((_gsFrame/25)%(nIter+8)));
-  [[0,'rgba(0,229,255,.95)','|V₂|'],[1,'rgba(255,179,0,.95)','|V₃|']].forEach(([idx,w,l])=>{ctx.strokeStyle=w; ctx.lineWidth=2.2; ctx.beginPath(); for(let i=0;i<=tampil;i++){const yy=Y2(Math.max(vmin,hist[i][idx])); i?ctx.lineTo(X(i),yy):ctx.moveTo(X(i),yy);} ctx.stroke(); for(let i=0;i<=tampil;i++){ctx.fillStyle=w; ctx.beginPath(); ctx.arc(X(i),Y2(Math.max(vmin,hist[i][idx])),3,0,Math.PI*2); ctx.fill();} ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillStyle=w; ctx.fillText(l+' → '+hist[tampil][idx].toFixed(5),X(Math.min(tampil,nIter))+6,Y2(Math.max(vmin,hist[tampil][idx]))+(idx?12:-6));});
+  [[0,'rgba(0,229,255,.95)','|V₂|'],[1,'rgba(255,179,0,.95)','|V₃|']].forEach(([idx,w,l])=>{ctx.strokeStyle=w; ctx.lineWidth=2.2; ctx.beginPath(); for(let i=0;i<=tampil;i++){const yy=Y2(Math.max(vmin,hist[i][idx])); i?ctx.lineTo(X(i),yy):ctx.moveTo(X(i),yy);} ctx.stroke(); for(let i=0;i<=tampil;i++){ctx.fillStyle=w; ctx.beginPath(); ctx.arc(X(i),Y2(Math.max(vmin,hist[i][idx])),3,0,Math.PI*2); ctx.fill();} ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillStyle=w; ctx.fillText(l+' → '+hist[tampil][idx].toFixed(5),Math.min(X(Math.min(tampil,nIter))+6,padL+plotW-92),Y2(Math.max(vmin,hist[tampil][idx]))+(idx?12:-6));});
   // panel kanan: mismatch log
   const lx=padL+plotW+16; ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillStyle='rgba(226,232,240,.95)'; ctx.fillText('|ΔP₂| tiap iterasi',lx,padT+4);
   ctx.font="10px 'JetBrains Mono',monospace"; const mulai=Math.max(0,tampil-9); for(let i=mulai;i<tampil;i++){ctx.fillStyle=mism[i]<1e-4?'rgba(0,224,158,.95)':'rgba(148,163,184,.85)'; ctx.fillText('it '+(i+1)+': '+mism[i].toExponential(2),lx,padT+20+(i-mulai)*15);}

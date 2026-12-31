@@ -21,11 +21,11 @@ function drawSLD(){
   const xth=[Xg,Xg+Xt,Xg+Xt+Xl][bus-1], vb=[13.8,150,150][bus-1], ib=S*1e6/(_SQ3_13*vb*1e3);
   const isc=1/xth, iscA=isc*ib, ssc=S/xth;
   // baris atas: SLD
-  const y1=54, xs=[60,200,340,480,620];
+  const y1=54, xs=[60,200,340,480,620].map(x=>x+Math.max(0,(W-690)/2)); // rangkaian di tengah kanvas
   ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.textAlign='center';
   ctx.fillStyle='rgba(226,232,240,.9)'; ctx.fillText('SINGLE LINE DIAGRAM',W/2,18);
   // generator
-  ctx.strokeStyle='rgba(0,224,158,.95)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(xs[0],y1,16,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('G',xs[0],y1+4); ctx.fillText(sg+' MVA 13,8 kV X\'\''+xg.toFixed(2),xs[0],y1+34);
+  ctx.strokeStyle='rgba(0,224,158,.95)'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(xs[0],y1,16,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('G',xs[0],y1+4); ctx.fillText(sg+' MVA · 13,8 kV',xs[0],y1+34); ctx.fillText('X″ = '+xg.toFixed(2),xs[0],y1+47);
   _ttlGaris(ctx,xs[0]+16,y1,xs[1]-4,y1,'rgba(148,163,184,.8)',2);
   // bus 1
   _ttlGaris(ctx,xs[1],y1-16,xs[1],y1+16,bus===1?'rgba(239,68,68,1)':'rgba(226,232,240,.9)',4); ctx.fillStyle='rgba(226,232,240,.9)'; ctx.fillText('rel 1 · 13,8 kV',xs[1],y1+34);
@@ -39,7 +39,7 @@ function drawSLD(){
   // baris bawah: diagram reaktansi pu
   const y2=170; ctx.fillStyle='rgba(226,232,240,.9)'; ctx.fillText('DIAGRAM REAKTANSI (dasar 100 MVA; 13,8 kV | 150 kV)',W/2,y2-46);
   const kotak=(x,w,label,warna)=>{ctx.strokeStyle=warna; ctx.lineWidth=1.8; ctx.strokeRect(x,y2-12,w,24); ctx.fillStyle=warna; ctx.fillText(label,x+w/2,y2+4);};
-  ctx.strokeStyle='rgba(0,224,158,.95)'; ctx.beginPath(); ctx.arc(xs[0],y2,14,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('E=1∠0',xs[0],y2+4);
+  ctx.strokeStyle='rgba(0,224,158,.95)'; ctx.beginPath(); ctx.arc(xs[0],y2,14,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('E',xs[0],y2+4); ctx.fillText('1∠0 pu',xs[0],y2+30);
   _ttlGaris(ctx,xs[0]+14,y2,xs[0]+40,y2,'rgba(148,163,184,.8)',2); kotak(xs[0]+40,90,'jX<sub>g</sub> '+Xg.toFixed(4),'rgba(0,224,158,.95)'); _ttlGaris(ctx,xs[0]+130,y2,xs[1],y2,'rgba(148,163,184,.8)',2);
   _ttlGaris(ctx,xs[1],y2-14,xs[1],y2+14,bus===1?'rgba(239,68,68,1)':'rgba(226,232,240,.9)',4);
   _ttlGaris(ctx,xs[1],y2,xs[1]+25,y2,'rgba(148,163,184,.8)',2); kotak(xs[1]+25,90,'jX<sub>t</sub> '+Xt.toFixed(4),'rgba(168,85,247,.95)'); _ttlGaris(ctx,xs[1]+115,y2,xs[2],y2,'rgba(148,163,184,.8)',2);
@@ -71,7 +71,7 @@ function drawPerUnit(){
   ctx.fillStyle='rgba(226,232,240,.95)'; ctx.fillText('KONVERSI',20,150);
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.fillText('saluran '+zohm+' Ω → '+zohm+'/'+zb.toFixed(1)+' = '+zpu.toFixed(4)+' pu',20,170);
   ctx.fillStyle='rgba(168,85,247,.95)'; ctx.fillText('generator X '+xOwn.toFixed(2)+' pu @ '+sOwn+' MVA → '+xOwn.toFixed(2)+'×'+sb+'/'+sOwn+' = '+xNew.toFixed(4)+' pu',20,188);
-  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('arus 1 pu = '+ib.toFixed(0)+' A; tegangan 1 pu = '+vb+' kV; 1 pu × 1 pu = '+sb+' MVA',20,206);
+  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('arus 1 pu = '+ib.toFixed(0)+' A; tegangan 1 pu = '+vb+' kV',20,206); ctx.fillText('1 pu × 1 pu = '+sb+' MVA',20,224);
   // kanan: batang Z_pu saluran terhadap S_base (kurva) — invarian: Z_pu ∝ S_base/V_base²
   const padL=W*0.55,padT=30,padR=20,padB=34,plotW=W-padL-padR,plotH=H-padT-padB;
   _sumbu13(ctx,padL,padT,plotW,plotH);
@@ -81,8 +81,8 @@ function drawPerUnit(){
   ctx.textAlign='center'; for(const s of [0,100,200,300,400,500]) ctx.fillText(s+' MVA',X(s),padT+plotH+16);
   ctx.strokeStyle='rgba(0,224,158,.9)'; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(sMax),Y(zohm/(vb*vb/sMax))); ctx.stroke();
   const a=0.5+0.5*Math.sin(_puFrame*0.15); ctx.fillStyle='rgba(255,179,0,'+(0.5+0.5*a).toFixed(2)+')'; ctx.beginPath(); ctx.arc(X(sb),Y(zpu),6,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText('Z<sub>pu</sub> saluran '+zohm+' Ω vs S<sub>base</sub> (V<sub>base</sub> '+vb+' kV)',padL+6,padT+12);
-  ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('S<sub>base</sub> '+sb+' → '+zpu.toFixed(4)+' pu',X(sb)+8,Y(zpu)-6);
+  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText('Z<sub>pu</sub> saluran '+zohm+' Ω vs S<sub>base</sub> (V<sub>base</sub> '+vb+' kV)',padL+6,padT-10);
+  ctx.fillStyle='rgba(255,179,0,.95)'; ctx.textAlign=sb>sMax*0.45?'right':'left'; ctx.fillText('S<sub>base</sub> '+sb+' → '+zpu.toFixed(4)+' pu',X(sb)+(sb>sMax*0.45?-10:8),Y(zpu)+(sb>sMax*0.45?-2:Math.min(14,Y(0)-Y(zpu)-6))); ctx.textAlign='left';
   _ttlTulis('perUnitInfo','Dasar '+sb+' MVA, '+vb+' kV → Z<sub>base</sub> = '+zb.toFixed(3)+' Ω, I<sub>base</sub> = '+ib.toFixed(1)+' A   |   saluran '+zohm+' Ω = '+zpu.toFixed(4)+' pu; generator '+xOwn.toFixed(2)+' pu @ '+sOwn+' MVA = '+xNew.toFixed(4)+' pu @ '+sb+' MVA   |   Z<sub>pu</sub> ∝ S<sub>base</sub>/V<sub>base</sub>²: menggandakan S<sub>base</sub> menggandakan semua Z<sub>pu</sub>, tetapi hasil akhir dalam ampere dan volt tetap sama   |   pilih S<sub>base</sub> bulat (100 MVA) dan V<sub>base</sub> = tegangan pengenal tiap tingkat agar trafo ideal hilang');
   if(_ttlJalan('perunit')){_puFrame++; requestAnimationFrame(drawPerUnit);}
 }
@@ -112,7 +112,7 @@ function drawThevenin(){
   });
   _ttlGaris(ctx,xr,30,xr,190,'rgba(226,232,240,.95)',4);
   const a=0.5+0.5*Math.sin(_thFrame*0.25); ctx.strokeStyle='rgba(239,68,68,'+a.toFixed(2)+')'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(xr+10,yb-20); ctx.lineTo(xr+22,yb-6); ctx.lineTo(xr+14,yb-4); ctx.lineTo(xr+28,yb+12); ctx.stroke();
-  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.textAlign='left'; ctx.fillText('gangguan 3φ di rel '+vb+' kV',xr+34,yb+4);
+  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.textAlign='left'; ctx.fillText('gangguan 3φ',xr+34,yb-2); ctx.fillText('di rel '+vb+' kV',xr+34,yb+11);
   // kanan: batang sumbangan
   const padL=W*0.62,padT=30,plotW=W-padL-20,plotH=H-padT-40;
   const items=[['A',ia,'rgba(0,224,158,.95)'],['B',ibb,'rgba(0,229,255,.95)'],['M',im,'rgba(255,179,0,.95)'],['total',isc,'rgba(239,68,68,.95)']];
@@ -139,16 +139,16 @@ function drawJatuhPU(){
   const reg=(Vs-1)*100;
   // fasor kiri
   const ox=W*0.28, oy=H*0.62, sk=Math.min(W*0.22,H*0.5)/Math.max(1.05,Vs);
-  const vek=(x,y,w,label,dx,dy)=>{ctx.strokeStyle=w; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ox+x*sk,oy-y*sk); ctx.stroke(); const ang=Math.atan2(-y,x); ctx.fillStyle=w; ctx.beginPath(); ctx.moveTo(ox+x*sk,oy-y*sk); ctx.lineTo(ox+x*sk-9*Math.cos(ang-0.4),oy-y*sk-9*Math.sin(ang-0.4)); ctx.lineTo(ox+x*sk-9*Math.cos(ang+0.4),oy-y*sk-9*Math.sin(ang+0.4)); ctx.closePath(); ctx.fill(); ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.textAlign='left'; ctx.fillText(label,ox+x*sk+dx,oy-y*sk+dy);};
+  const vek=(x,y,w,label,dx,dy)=>{ctx.strokeStyle=w; ctx.lineWidth=2.2; ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ox+x*sk,oy-y*sk); ctx.stroke(); const ang=Math.atan2(-y,x); ctx.fillStyle=w; ctx.beginPath(); ctx.moveTo(ox+x*sk,oy-y*sk); ctx.lineTo(ox+x*sk-9*Math.cos(ang-0.4),oy-y*sk-9*Math.sin(ang-0.4)); ctx.lineTo(ox+x*sk-9*Math.cos(ang+0.4),oy-y*sk-9*Math.sin(ang+0.4)); ctx.closePath(); ctx.fill(); ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.textAlign='left'; ctx.fillText(label,12,dy);}; // nilai fasor di kiri atas, sewarna dengan panahnya
   _ttlGaris(ctx,ox-20,oy,ox+sk*1.3,oy,'rgba(148,163,184,.3)',1); _ttlGaris(ctx,ox,oy+20,ox,oy-sk*0.7,'rgba(148,163,184,.3)',1);
-  vek(1,0,'rgba(0,224,158,.95)','V<sub>r</sub> = 1∠0',6,-6);
+  vek(1,0,'rgba(0,224,158,.95)','V<sub>r</sub> = 1∠0',0,22);
   const a=0.5+0.5*Math.sin(_jpFrame*0.1);
-  vek(Ir*0.9,Ii*0.9,'rgba(255,179,0,.95)','I = '+I.toFixed(2)+'∠'+(phi*180/Math.PI).toFixed(1)+'°',6,12);
+  vek(Ir*0.9,Ii*0.9,'rgba(255,179,0,.95)','I = '+I.toFixed(2)+'∠'+(phi*180/Math.PI).toFixed(1)+'°',0,54);
   // IR dan IX
   ctx.strokeStyle='rgba(239,68,68,.8)'; ctx.lineWidth=1.6; ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(ox+1*sk,oy); ctx.lineTo(ox+(1+Ir*R)*sk,oy-(Ir*X)*sk*0+0); ctx.stroke(); ctx.setLineDash([]);
   ctx.strokeStyle='rgba(239,68,68,.8)'; ctx.beginPath(); ctx.moveTo(ox+1*sk,oy); ctx.lineTo(ox+(1+Ir*R-Ii*X)*sk,oy-(Ir*X+Ii*R)*sk); ctx.stroke();
-  vek(1+dVr,dVi,'rgba(0,229,255,'+(0.7+0.3*a).toFixed(2)+')','V<sub>s</sub> = '+Vs.toFixed(4)+'∠'+dlt.toFixed(2)+'°',6,-8);
-  ctx.fillStyle='rgba(239,68,68,.9)'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='left'; ctx.fillText('I·Z = '+Math.hypot(dVr,dVi).toFixed(4)+' pu',ox+(1+dVr/2)*sk+6,oy-(dVi/2)*sk-4);
+  vek(1+dVr,dVi,'rgba(0,229,255,'+(0.7+0.3*a).toFixed(2)+')','V<sub>s</sub> = '+Vs.toFixed(4)+'∠'+dlt.toFixed(2)+'°',0,38);
+  ctx.fillStyle='rgba(239,68,68,.9)'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='left'; ctx.fillText('I·Z = '+Math.hypot(dVr,dVi).toFixed(4)+' pu',12,70);
   // kanan: kurva V_s terhadap pf (tertinggal → mendahului)
   const padL=W*0.6,padT=26,plotW=W-padL-20,plotH=H-padT-40;
   _sumbu13(ctx,padL,padT,plotW,plotH);
