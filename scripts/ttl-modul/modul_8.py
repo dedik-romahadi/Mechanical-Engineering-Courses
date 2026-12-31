@@ -99,7 +99,7 @@ def gambar2():
         b += t(xb + 40, Y(loss) - 8, f"{ind(loss, 1)} MW ({ind(loss / P_EX * 100, 1)} %)", 10.5, TX, "middle", "600")
         b += t(xb + 40, y0 + 16, f"{ind(V, 0)} kV", 11, AX) + t(xb + 40, y0 + 30, f"I = {ind(I, 0)} A", 10, AX)
     b += f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y0}" stroke="{AX}" stroke-width="1.2"/>'
-    b += t(330, 244, f"PLTU {ind(P_EX, 0)} MW, {ind(L_EX, 0)} km, ACSR 240 (R = {ind(R_KM, 2)} Ω/km): rugi 3I²R ∝ 1/V²;", 11, AX)
+    b += t(330, 244, f"PLTU {ind(P_EX, 0)} MW, {ind(L_EX, 0)} km, ACSR 400 (R = {ind(R_KM, 2)} Ω/km): rugi 3I²R ∝ 1/V²;", 11, AX)
     b += t(330, 258, "70 dan 150 kV bahkan melampaui kemampuan termal satu konduktor", 11, AX)
     return svg(660, 270, b, "Gambar 2 — Rugi daya terhadap tingkat tegangan untuk daya dan konduktor yang sama")
 
@@ -123,7 +123,7 @@ def gambar3():
     b += f'<polygon points="{lingkar}" fill="none" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="4 3"/>'
     b += t(560, 136, "berkas 4 × ACSR", 9.5, AX) + t(560, 149, "(SUTET 500 kV)", 9.5, AX) + t(560, 162, "r<sub>eq</sub> besar: korona & X<sub>L</sub> turun", 9.5, AX)
     b += t(330, 216, f"Kemampuan hantar arus ACSR 240 pada 75 °C ≈ {ind(I_TERMAL, 0)} A → {ind(P_TERMAL, 0)} MW pada 150 kV, pf 0,95;", 11, AX)
-    b += t(330, 230, "PLTU 300 MW butuh 2 sirkit atau tegangan lebih tinggi", 11, AX)
+    b += t(330, 230, "PLTU 300 MW butuh 3 sirkit, konduktor lebih besar, atau tegangan lebih tinggi", 11, AX)
     return svg(660, 240, b, "Gambar 3 — Konduktor ACSR: penampang, resistansi, efek kulit, dan berkas")
 
 
@@ -169,7 +169,7 @@ def gambar5():
     b += t(X(SPAN / 2), Y(H_MENARA) - 10, f"gawang L = {ind(SPAN, 0)} m", 11, TX, "middle", "600")
     b += t(x0 + 16, Y(H_MENARA / 2), f"H = {ind(H_MENARA, 0)} m", 10.5, AX, "start")
     b += t(330, 234, f"S = wL²/(8T) = {ind(W_KOND, 0)}×{ind(SPAN, 0)}²/(8×{ind(T_TARIK / 1000, 0)} kN) = {ind(SAG, 2)} m; panjang konduktor {ind(PANJANG, 2)} m;", 11, AX)
-    b += t(330, 248, "jarak bebas minimum SUTT 150 kV: 8–9 m (jalan raya 15 m)", 11, AX)
+    b += t(330, 248, "jarak bebas minimum SUTT 150 kV: 8,5 m (jalan raya 9 m)", 11, AX)
     return svg(660, 258, b, "Gambar 5 — Andongan konduktor, gaya tarik, dan jarak bebas")
 
 
@@ -291,7 +291,7 @@ def materi():
     # 01 — klasifikasi
     isi = figure(1, "Klasifikasi saluran transmisi di Indonesia", "SUTT 70/150 kV menghubungkan gardu induk dan pembangkit menengah; SUTET 275/500 kV menjadi tulang punggung Jawa–Bali dan Sumatera; SKTT (kabel) dipakai di kota padat dan penyeberangan laut.", gambar1())
     isi += formula(1, "Rugi Daya dan Tegangan Transmisi", r"I = \dfrac{P}{\sqrt{3}\,V_L\cos\varphi}, \qquad P_{rugi} = 3I^2R = \dfrac{P^2 R}{V_L^2\cos^2\varphi} \;\propto\; \dfrac{1}{V_L^2}",
-                   rf"PLTU {ind(P_EX, 0)} MW, {ind(L_EX, 0)} km, ACSR 240 (R = {ind(R_EX, 1)} Ω): pada 150 kV \(I = {ind(HASIL[150.0][0], 0)}\) A dan rugi \({ind(HASIL[150.0][1], 1)}\) MW ({ind(HASIL[150.0][1] / P_EX * 100, 1)} %); pada 275 kV \({ind(HASIL[275.0][1], 1)}\) MW; pada 500 kV \({ind(HASIL[500.0][1], 1)}\) MW ({ind(HASIL[500.0][1] / P_EX * 100, 1)} %). Setiap penggandaan tegangan membagi rugi empat.",
+                   rf"PLTU {ind(P_EX, 0)} MW, {ind(L_EX, 0)} km, ACSR 400 (R = {ind(R_EX, 1)} Ω): pada 150 kV \(I = {ind(HASIL[150.0][0], 0)}\) A dan rugi \({ind(HASIL[150.0][1], 1)}\) MW ({ind(HASIL[150.0][1] / P_EX * 100, 1)} %); pada 275 kV \({ind(HASIL[275.0][1], 1)}\) MW; pada 500 kV \({ind(HASIL[500.0][1], 1)}\) MW ({ind(HASIL[500.0][1] / P_EX * 100, 1)} %). Setiap penggandaan tegangan membagi rugi empat.",
                    "Alasan seluruh klasifikasi ini adalah Persamaan (1): daya besar dan jarak jauh memaksa tegangan tinggi, karena rugi dan jatuh tegangan turun kuadratis terhadap tegangan sementara biaya menara dan isolasi naik jauh lebih lambat. Modul 1 memperkenalkannya; modul ini menghitung akibatnya pada perangkat keras.",
                    [("V_L", "Tegangan antar-saluran (V)"), ("R", "Resistansi total per fasa (Ω)"), ("P", "Daya yang disalurkan (W)")])
     isi += cards([
@@ -304,7 +304,7 @@ def materi():
     ])
     isi += tabel(["Kelas", "Tegangan (kV)", "Daya khas per sirkit", "Jarak khas", "Konduktor/fasa", "Contoh Indonesia"], [
         ["SUTT", "70", "20–60 MW", "20–80 km", "1 × ACSR 150–240", "sub-transmisi Jawa Tengah, Sulawesi"],
-        ["SUTT", "150", "100–300 MW", "40–200 km", "1 × ACSR 240–340", "seluruh Indonesia"],
+        ["SUTT", "150", "50–150 MW", "40–200 km", "1 × ACSR 240–340", "seluruh Indonesia"],
         ["SUTET", "275", "400–800 MW", "100–400 km", "2 × ACSR 240–340", "Sumatera (Sumbagut–Sumbagsel)"],
         ["SUTET", "500", "1000–3000 MW", "150–500 km", "4 × ACSR 340–430", "Jawa–Bali (Suralaya–Paiton)"],
         ["SKTT", "150", "100–250 MW", "5–40 km", "1 × Cu 630–2000 (XLPE)", "Jakarta, kabel laut Jawa–Bali"],
@@ -334,7 +334,7 @@ def materi():
         ["Hawk 240/40", "242 / 39", "21,8", ind(0.0282 * 1000 / 242, 4), ind(0.0282 * 1000 / 242 * 1.2217 * 1.02, 4), "600", "0,98"],
         ["Zebra 400/50", "429 / 56", "28,6", ind(0.0282 * 1000 / 429, 4), ind(0.0282 * 1000 / 429 * 1.2217 * 1.03, 4), "830", "1,62"],
         ["Drake 403/65", "403 / 66", "28,1", ind(0.0282 * 1000 / 403, 4), ind(0.0282 * 1000 / 403 * 1.2217 * 1.03, 4), "900", "1,63"],
-        ["Dove 327/43", "328 / 43", "23,5", ind(0.0282 * 1000 / 328, 4), ind(0.0282 * 1000 / 328 * 1.2217 * 1.02, 4), "730", "1,23"],
+        ["Dove 282/46", "282 / 46", "23,5", ind(0.0282 * 1000 / 282, 4), ind(0.0282 * 1000 / 282 * 1.2217 * 1.02, 4), "730", "1,14"],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> resistansi turun berbanding terbalik penampang, tetapi ampacity naik lebih lambat karena permukaan pendinginan hanya tumbuh sebanding diameter. Itulah alasan saluran besar memakai berkas beberapa konduktor sedang, bukan satu konduktor raksasa. Soal C3, C4, C10, dan C12 memakai Persamaan (2).")
     m += bagian(2, "m-konduktor", "Konduktor:<br>ACSR, Resistansi, dan Ampacity",
@@ -344,14 +344,14 @@ def materi():
     # 03 — menara & isolator
     isi = figure(4, "Distribusi tegangan pada rentengan isolator piring", f"Kapasitansi tiap piring ke menara mengalirkan sebagian arus bocor sehingga tegangan tidak terbagi rata: pada {N_PIRING} piring dengan k = {ind(K_ISO, 2)}, piring terdekat konduktor memikul {ind(max(V_ISO) / sum(V_ISO) * 100, 1)} % tegangan, bukan {ind(100 / N_PIRING, 0)} %.", gambar4())
     isi += formula(3, "Distribusi Tegangan dan Efisiensi Rentengan", r"V_{m+1} = (1 + k)\,V_m + k\sum_{j \lt m} V_j, \qquad \eta_{string} = \dfrac{V_{string}}{n\,V_{maks}}\times100\%, \qquad k = \dfrac{C_{menara}}{C_{piring}}",
-                   rf"Contoh {N_PIRING} piring, k = {ind(K_ISO, 2)}, saluran 150 kV (\(V_{{fasa}} = {ind(V_FASA_150, 1)}\) kV): tegangan dari piring terjauh ke terdekat konduktor {', '.join(ind(v / sum(V_ISO) * V_FASA_150, 2) for v in V_ISO)} kV; efisiensi \({ind(V_FASA_150, 1)}/({N_PIRING}\times{ind(max(V_ISO) / sum(V_ISO) * V_FASA_150, 2)}) = {ind(EFF_ISO, 1)}\%\). Pada rentengan panjang (24 piring, 500 kV) efisiensi jatuh ke 50–60 % tanpa cincin perata.",
+                   rf"Contoh {N_PIRING} piring, k = {ind(K_ISO, 2)}, saluran 150 kV (\(V_{{fasa}} = {ind(V_FASA_150, 1)}\) kV): tegangan dari piring terjauh ke terdekat konduktor {', '.join(ind(v / sum(V_ISO) * V_FASA_150, 2) for v in V_ISO)} kV; efisiensi \({ind(V_FASA_150, 1)}/({N_PIRING}\times{ind(max(V_ISO) / sum(V_ISO) * V_FASA_150, 2)}) = {ind(EFF_ISO, 1)}\%\). Pada rentengan panjang (24 piring, 500 kV) efisiensi jatuh ke sekitar 15 % (k = 0,1) menurut model ini bila tanpa cincin perata.",
                    "Piring terdekat konduktor selalu paling terbebani; ia yang lebih dulu tembus atau berkorona. Cincin perata (grading/corona ring) di ujung konduktor menambah kapasitansi ke konduktor sehingga arus bocor ke menara terimbangi dan distribusi merata. Isolator komposit (polimer) berkapasitansi lebih kecil dan lebih ringan, tetapi rentengan piring kaca/keramik tetap dominan karena mudah diperiksa piring demi piring.",
                    [("V_m", "Tegangan piring ke-m (m = 1 terjauh dari konduktor)"), ("k", "Perbandingan kapasitansi ke menara terhadap kapasitansi piring (0,08–0,15)"), ("n", "Jumlah piring")])
     isi += cards([
         ("🗼", "Menara Kisi (Lattice)", "Baja siku galvanis berbaut; ringan per meter tinggi, mudah diangkut ke medan sulit. Jenis: suspension (gantung, 80–90 % jalur), tension (tarik, di sudut dan ujung), transposition, dan menara sungai (sampai 120 m).", None),
         ("🏗️", "Tiang Baja Monopole", "Tiang bulat tunggal untuk kawasan padat dengan tapak sempit; lebih mahal per menara tetapi izin lahan lebih mudah. Umum di SUTT 150 kV perkotaan.", None),
         ("⚡", "Kawat Tanah", "Satu–dua kawat baja/OPGW di puncak menara memayungi konduktor dari petir (sudut perisai ≤ 30°); OPGW sekaligus serat optik telekomunikasi. Pentanahan menara < 10 Ω.", None),
-        ("🍽️", "Isolator Piring", "Kaca (toughened) atau porselen, 146 × 255 mm, tegangan tembus 11 kV wet per piring; 150 kV memakai 10–12, 500 kV 24–26 (lebih banyak di daerah polusi/pantai).", None),
+        ("🍽️", "Isolator Piring", "Kaca (toughened) atau porselen, 146 × 255 mm, tegangan kerja ± 11 kV per piring (lompatan basah ± 50 kV); 150 kV memakai 10–12, 500 kV 24–26 (lebih banyak di daerah polusi/pantai).", None),
         ("🧪", "Polusi dan Jarak Rambat", "Debu garam dan industri membentuk lapisan konduktif saat lembap; jarak rambat (creepage) 16–31 mm/kV menurut kelas polusi menambah jumlah piring atau memakai piring anti-kabut.", r"\(L_{creep} \ge 25\ \text{mm/kV}\)"),
         ("🔩", "Perangkat Keras", "Klem gantung, klem tarik, peredam getaran (Stockbridge), spacer berkas, dan bola tanda; kegagalan mekanik sering bermula di sini, bukan di konduktor.", None),
     ])
@@ -361,7 +361,7 @@ def materi():
         ["275 kV", "16–18", "20–22", "2,7 m", "2,5 m", "40–50 m"],
         ["500 kV", "24–26", "28–32", "3,9 m", "3,8 m", "50–70 m"],
     ])
-    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> jumlah piring tidak sebanding tegangan karena distribusi tak merata dan syarat jarak rambat; itulah sebabnya 500 kV memerlukan lebih dari 3,3 kali piring 150 kV. Soal C5, C6, dan C13 memakai Persamaan (3).")
+    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> jumlah piring tidak sebanding tegangan. Dari 150 ke 500 kV tegangan naik 3,3 kali, tetapi jumlah piring (bersih) hanya naik sekitar 2,2 kali, karena pada tegangan yang lebih rendah jumlah piring lebih ditentukan oleh surja petir dan cadangan piring rusak. Polusi berat menambah jumlah piring karena syarat jarak rambat. Soal C5, C6, dan C13 memakai Persamaan (3).")
     isi += anim_panel(1, "amber", r"Distribusi Tegangan pada Rentengan Isolator \(V_{m+1} = (1+k)V_m + k\sum V_j\)", "cvIsolator",
                       [("sl_is_n", "v_is_n", "Jumlah piring n", 3, 12, 1, 5, "5"), ("sl_is_k", "v_is_k", "Rasio kapasitansi k", 0.02, 0.3, 0.01, 0.11, "0.11"), ("sl_is_v", "v_is_v", "Tegangan saluran (kV)", 70, 500, 5, 150, "150")],
                       "btnIsolator", "toggleIsolator", "isolatorInfo",
@@ -371,13 +371,13 @@ def materi():
                 isi, "MENARA DAN ISOLATOR")
 
     # 04 — andongan
-    isi = figure(5, "Andongan konduktor, gaya tarik, dan jarak bebas", f"Konduktor {ind(W_KOND, 0)} N/m pada gawang {ind(SPAN, 0)} m dengan tarikan {ind(T_TARIK / 1000, 0)} kN melengkung {ind(SAG, 2)} m di tengah; saat panas tarikan turun dan andongan bertambah ke {ind(SAG_PANAS, 2)} m, mendekati batas jarak bebas.", gambar5())
+    isi = figure(5, "Andongan konduktor, gaya tarik, dan jarak bebas", f"Konduktor {ind(W_KOND, 0)} N/m pada gawang {ind(SPAN, 0)} m dengan tarikan {ind(T_TARIK / 1000, 0)} kN melengkung {ind(SAG, 2)} m di tengah; saat panas tarikan turun dan andongan bertambah ke {ind(SAG_PANAS, 2)} m, sehingga jarak bebasnya berkurang, tetapi masih jauh di atas minimum 8,5 m.", gambar5())
     isi += formula(4, "Andongan Parabola, Panjang Konduktor, dan Jarak Bebas", r"S = \dfrac{w\,L^2}{8\,T}, \qquad \ell \approx L + \dfrac{8S^2}{3L}, \qquad h_{bebas} = H - S \ \ge\ h_{min}",
-                   rf"Gambar 5: \(S = {ind(W_KOND, 0)}\times{ind(SPAN, 0)}^2/(8\times{ind(T_TARIK, 0)}) = {ind(SAG, 3)}\) m; panjang konduktor \({ind(SPAN, 0)} + 8\times{ind(SAG, 2)}^2/(3\times{ind(SPAN, 0)}) = {ind(PANJANG, 2)}\) m; jarak bebas \({ind(H_MENARA, 0)} - {ind(SAG, 2)} = {ind(BEBAS, 2)}\) m terhadap syarat 8–9 m (SUTT 150 kV di atas tanah biasa). Pendekatan parabola berlaku bila S ≪ L; untuk gawang sungai > 1 km dipakai kurva katenari.",
+                   rf"Gambar 5: \(S = {ind(W_KOND, 0)}\times{ind(SPAN, 0)}^2/(8\times{ind(T_TARIK, 0)}) = {ind(SAG, 3)}\) m; panjang konduktor \({ind(SPAN, 0)} + 8\times{ind(SAG, 2)}^2/(3\times{ind(SPAN, 0)}) = {ind(PANJANG, 2)}\) m; jarak bebas \({ind(H_MENARA, 0)} - {ind(SAG, 2)} = {ind(BEBAS, 2)}\) m terhadap minimum 8,5 m (SUTT 150 kV di lapangan terbuka; 9 m di atas jalan raya). Pendekatan parabola berlaku bila S ≪ L; untuk gawang sungai > 1 km dipakai kurva katenari.",
                    "Andongan adalah persoalan mekanika: konduktor adalah kabel lentur yang beratnya sendiri, ditambah es atau tekanan angin, ditahan gaya tarik horizontal T. Makin kencang (T besar) makin kecil andongan, tetapi tegangan tarik konduktor dibatasi ±20–25 % kekuatan putusnya (EDS, everyday stress) agar tahan getaran aeolian. Suhu naik → konduktor memuai → T turun → S bertambah: keadaan suhu maksimum menentukan jarak bebas, keadaan suhu minimum/angin menentukan tarikan maksimum.",
                    [("w", "Berat konduktor per satuan panjang (N/m), termasuk es/angin"), ("L", "Panjang gawang (m)"), ("T", "Gaya tarik horizontal (N)"), ("H", "Tinggi titik gantung (m)"), ("h_{min}", "Jarak bebas minimum (m)")])
     isi += cards([
-        ("📏", "Jarak Bebas Minimum", "SNI/PLN: SUTT 150 kV ≥ 8–9 m di atas tanah, 15 m di atas jalan raya, 9 m di atas bangunan tahan api; SUTET 500 kV ≥ 11–15 m. Diukur pada suhu konduktor maksimum.", None),
+        ("📏", "Jarak Bebas Minimum", "Permen ESDM 13/2021: SUTT 150 kV minimum 8,5 m di atas lapangan terbuka, 9 m di atas jalan raya, 5 m dari bangunan; SUTET 500 kV berturut-turut 12,5 m, 15 m, dan 9 m. Diukur pada suhu konduktor maksimum.", None),
         ("🌡️", "Persamaan Keadaan", "Menghubungkan tarikan pada dua keadaan (suhu, beban) lewat pemuaian termal dan elastis; disebut sag–tension calculation, dihitung program (PLS-CADD) untuk tiap gawang.", None),
         ("🌬️", "Beban Angin", "Tekanan angin pada konduktor menambah beban resultan √(w² + w<sub>angin</sub>²) dan mengayunkan rentengan; jarak fasa–menara dirancang pada ayunan maksimum.", None),
         ("🎵", "Getaran Aeolian", "Angin pelan 1–7 m/s menimbulkan getaran 5–100 Hz beramplitudo kecil yang melelahkan konduktor di klem; peredam Stockbridge dan EDS ≤ 20 % kekuatan putus mengendalikannya.", None),
@@ -394,7 +394,7 @@ def materi():
     isi += anim_panel(2, "green", r"Andongan, Gaya Tarik, Suhu, dan Jarak Bebas \(S = wL^2/8T\)", "cvAndongan",
                       [("sl_an_l", "v_an_l", "Gawang L (m)", 100, 800, 10, 350, "350"), ("sl_an_w", "v_an_w", "Berat konduktor w (N/m)", 3, 30, 0.5, 9, "9.0"), ("sl_an_t", "v_an_t", "Gaya tarik T pada 30 °C (kN)", 5, 80, 0.5, 25, "25.0"), ("sl_an_h", "v_an_h", "Tinggi titik gantung H (m)", 15, 70, 1, 30, "30"), ("sl_an_suhu", "v_an_suhu", "Suhu konduktor (°C)", 10, 90, 1, 30, "30")],
                       "btnAndongan", "toggleAndongan", "andonganInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Konduktor kuning menggantung antara dua menara; garis biru andongan S, garis hijau jarak bebas ke tanah (merah bila di bawah 8 m). Suhu di atas 30 °C menurunkan tarikan (pendekatan 4 kN tiap 45 °C, sesuai tabel) dan menambah andongan.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan gawang melipatempatkan andongan</strong>. (2) Menaikkan suhu ke 75–90 °C (arus penuh) memakan jarak bebas 1–2 m. (3) Menaikkan T memperkecil S tetapi dibatasi kekuatan konduktor dan menara. Soal C7 dan C15.")
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Konduktor kuning menggantung antara dua menara; garis biru andongan S, garis hijau jarak bebas ke tanah (merah bila di bawah 8,5 m). Suhu di atas 30 °C menurunkan tarikan (pendekatan 4 kN tiap 45 °C, sesuai tabel) dan menambah andongan.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan gawang melipatempatkan andongan</strong>. (2) Menaikkan suhu ke 75–90 °C (arus penuh) memakan jarak bebas 1–2 m. (3) Menaikkan T memperkecil S tetapi dibatasi kekuatan konduktor dan menara. Soal C7 dan C15.")
     m += bagian(4, "m-andongan", "Andongan, Gaya Tarik,<br>dan Jarak Bebas",
                 "Konduktor yang digantung antara dua menara melengkung di bawah beratnya sendiri; seberapa jauh ia melengkung menentukan tinggi menara, jarak bebas ke tanah, dan gaya yang harus ditahan menara serta klem. Persamaan (4) memberi hubungan andongan–gaya tarik dengan pendekatan parabola, dan Gambar 5 memperlihatkan bagaimana suhu mengubahnya.",
                 isi, "ANDONGAN")
@@ -439,7 +439,7 @@ def materi():
                    "Tegangan lebih tinggi menekan rugi (∝ 1/V²) dan menaikkan batas daya (∝ V², Modul 6), tetapi menaikkan biaya isolasi, menara, ruang bebas, trafo, dan pemutus. Titik optimum bergeser ke atas bersama daya dan jarak; jaringan yang sudah ada (150 kV di sebagian besar Indonesia) sering memaksa pilihan yang tidak optimum tetapi kompatibel.",
                    [("V_{ek}", "Tegangan ekonomis antar-saluran (kV)"), ("L", "Panjang saluran (km)"), ("P", "Daya yang disalurkan (kW)")])
     isi += formula(8, "Tiga Batas Kemampuan Saluran", r"P_{termal} = \sqrt{3}\,V_L I_{maks}\cos\varphi, \qquad P_{tegangan} \approx \dfrac{P\,\Delta V_{izin}}{\Delta V}, \qquad P_{stabilitas} = \dfrac{V_S V_R}{X}\sin\delta_{maks}",
-                   rf"ACSR 240 pada 150 kV: \(P_{{termal}} = \sqrt{{3}}\times150\times{ind(I_TERMAL, 0)}\times0{{,}}95 = {ind(P_TERMAL, 0)}\) MW per sirkit. PLTU {ind(P_EX, 0)} MW pada 150 kV memerlukan dua sirkit dan tetap rugi {ind(HASIL[150.0][1] / 2, 0)} MW per sirkit; pada 275 kV berkas 2 × 240 (ampacity ±1100 A) satu sirkit sudah {ind(SQ3 * 275 * 1100 * 0.95 / 1000, 0)} MW dengan rugi {ind(HASIL[275.0][1], 1)} MW.",
+                   rf"ACSR 240 pada 150 kV: \(P_{{termal}} = \sqrt{{3}}\times150\times{ind(I_TERMAL, 0)}\times0{{,}}95 = {ind(P_TERMAL, 0)}\) MW per sirkit, jadi dua sirkit pun belum cukup untuk PLTU {ind(P_EX, 0)} MW. Dengan ACSR 400 (±900 A) dua sirkit 150 kV cukup, tetapi rugi totalnya {ind(HASIL[150.0][1] / 2, 1)} MW; pada 275 kV dengan berkas 2 × ACSR 400 satu sirkit sudah cukup dengan rugi {ind(HASIL[275.0][1] / 2, 1)} MW.",
                    "Saluran pendek dibatasi termal, saluran menengah oleh jatuh tegangan (regulasi ≤ 5–10 %), saluran panjang oleh kestabilan (δ ≤ 30–40°); ketiganya dihitung dengan alat Modul 6. Kurva St. Clair merangkumnya: kemampuan saluran dalam kelipatan SIL turun dari ±3 SIL (< 80 km) ke ±1 SIL (± 500 km).",
                    [("I_{maks}", "Ampacity konduktor (A)"), ("\\Delta V_{izin}", "Regulasi tegangan yang diizinkan"), ("\\delta_{maks}", "Sudut daya maksimum operasi")])
     isi += cards([
@@ -451,10 +451,10 @@ def materi():
         ("🔗", "Ke Modul Berikut", "Modul 9 menurunkan R, L, C saluran dari geometri konduktor (GMR, GMD) yang di modul ini hanya dipakai sebagai angka katalog.", None),
     ])
     isi += tabel(["PLTU 300 MW, 120 km", "Sirkit × konduktor", "I per konduktor (A)", "Rugi total (MW)", "Rugi (%)", "Cukup termal?"], [
-        ["150 kV", "1 × ACSR 240", ind(HASIL[150.0][0], 0), ind(HASIL[150.0][1], 1), ind(HASIL[150.0][1] / P_EX * 100, 1), f"tidak (> {ind(I_TERMAL, 0)} A)"],
-        ["150 kV", "2 sirkit × ACSR 240", ind(HASIL[150.0][0] / 2, 0), ind(HASIL[150.0][1] / 2, 1), ind(HASIL[150.0][1] / 2 / P_EX * 100, 1), "ya (margin tipis)"],
-        ["275 kV", "1 × berkas 2 × ACSR 240", ind(HASIL[275.0][0] / 2, 0), ind(HASIL[275.0][1] / 2, 1), ind(HASIL[275.0][1] / 2 / P_EX * 100, 1), "ya"],
-        ["500 kV", "1 × berkas 4 × ACSR 400", ind(HASIL[500.0][0] / 4, 0), ind(HASIL[500.0][1] * 0.0282 / 429 / (0.0282 / 240) / 4, 2), ind(HASIL[500.0][1] * 0.0282 / 429 / (0.0282 / 240) / 4 / P_EX * 100, 2), "ya (berlebih)"],
+        ["150 kV", "1 × ACSR 400", ind(HASIL[150.0][0], 0), ind(HASIL[150.0][1], 1), ind(HASIL[150.0][1] / P_EX * 100, 1), "tidak (> 900 A)"],
+        ["150 kV", "2 sirkit × ACSR 400", ind(HASIL[150.0][0] / 2, 0), ind(HASIL[150.0][1] / 2, 1), ind(HASIL[150.0][1] / 2 / P_EX * 100, 1), "ya"],
+        ["275 kV", "1 × berkas 2 × ACSR 400", ind(HASIL[275.0][0] / 2, 0), ind(HASIL[275.0][1] / 2, 1), ind(HASIL[275.0][1] / 2 / P_EX * 100, 1), "ya"],
+        ["500 kV", "1 × berkas 4 × ACSR 400", ind(HASIL[500.0][0] / 4, 0), ind(HASIL[500.0][1] / 4, 2), ind(HASIL[500.0][1] / 4 / P_EX * 100, 2), "ya (berlebih)"],
     ])
     isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> insinyur mesin di proyek transmisi merancang dan mengawasi menara (struktur baja, pondasi), penarikan konduktor (tabel andongan, tarikan), perangkat keras, dan pengujian mekanis isolator; angka listrik pada tabel di atas menentukan berapa konduktor per fasa dan berapa berat yang harus dipikul menara. Soal C1, C2, C9–C12 memakai Persamaan (1), (7), dan (8).")
     isi += anim_panel(4, "cyan", r"Rugi Daya terhadap Tingkat Tegangan \(P_{rugi} = 3I^2R\)", "cvRugiTegangan",
@@ -507,13 +507,13 @@ panjang = L + 8*S**2/(3*L)
 print(f"S = {{S:.3f}} m, panjang konduktor = {{panjang:.2f}} m, jarak bebas = {{H - S:.2f}} m")
 for T_k in [30e3, 25e3, 21e3, 18e3]:                     # tarikan turun saat suhu naik
     S_k = w*L**2/(8*T_k)
-    print(f"T = {{T_k/1e3:4.0f}} kN -> S = {{S_k:.2f}} m, bebas = {{H - S_k:.2f}} m {{'OK' if H - S_k >= 8 else 'KURANG dari 8 m!'}}")
+    print(f"T = {{T_k/1e3:4.0f}} kN -> S = {{S_k:.2f}} m, bebas = {{H - S_k:.2f}} m {{'OK' if H - S_k >= 8.5 else 'KURANG dari 8.5 m!'}}")
 
 x = np.linspace(0, L, 200)
 plt.figure(figsize=(8, 3.5))
 for T_k, lab in [(25e3, '30 °C'), (21e3, '75 °C')]:
     S_k = w*L**2/(8*T_k); plt.plot(x, H - 4*S_k*(x/L)*(1 - x/L), label=f'T = {{T_k/1e3:.0f}} kN ({{lab}})')
-plt.axhline(8, ls=':', color='r', label='jarak bebas min 8 m'); plt.ylim(0, H + 2)
+plt.axhline(8.5, ls=':', color='r', label='jarak bebas min 8,5 m'); plt.ylim(0, H + 2)
 plt.xlabel('x (m)'); plt.ylabel('tinggi (m)'); plt.legend(); plt.grid(True); plt.title('Andongan konduktor'); plt.show()''')
     isi += kode("Cell 4 — Korona: Tegangan Kritis Peek, Berkas, dan Rugi", f'''import numpy as np
 
@@ -645,6 +645,7 @@ def rugi_f(V, sirkit=1):
 I150, LOSS150 = rugi_f(150.0)
 I150_2, LOSS150_2 = rugi_f(150.0, 2)
 I275, LOSS275 = rugi_f(275.0)
+LOSS275 /= 2                                                      # berkas 2 sub-konduktor: R per fasa separuh
 ETA150, ETA150_2, ETA275 = (PF_F / (PF_F + x) * 100 for x in (LOSS150, LOSS150_2, LOSS275))
 RK_F, DK_F, MK_F = 1.08, 600.0, 0.85
 VC_F = 21.1 * MK_F * RK_F * math.log(DK_F / RK_F)
@@ -662,19 +663,19 @@ FQ_JUDUL = [
     "Menara di persilangan jalan raya: berapa andongan, tinggi titik gantung minimum, dan berapa piring isolator yang diperlukan?",
 ]
 FQ_RINGKAS = [
-    f"PLTU {ind(PF_F, 0)} MW pf {ind(PFF, 1)}, {ind(LF, 0)} km, ACSR 240 (R<sub>ac</sub> 75 °C {ind(R_KMF, 2)} Ω/km, ampacity ±600 A). Hitung I, rugi 3I²R, dan η untuk 150 kV satu sirkit, 150 kV dua sirkit, dan 275 kV (Persamaan 1); periksa terhadap ampacity (Persamaan 8) dan rumus tegangan ekonomis (Persamaan 7).",
+    f"PLTU {ind(PF_F, 0)} MW pf {ind(PFF, 1)}, {ind(LF, 0)} km, ACSR 240 (R<sub>ac</sub> 20 °C {ind(R_KMF, 2)} Ω/km, ampacity ±600 A). Hitung I, rugi 3I²R, dan η untuk 150 kV satu sirkit, 150 kV dua sirkit, dan 275 kV (Persamaan 1); periksa terhadap ampacity (Persamaan 8) dan rumus tegangan ekonomis (Persamaan 7).",
     f"275 kV, satu ACSR 240 (r = {ind(RK_F, 2)} cm), D = {ind(DK_F / 100, 0)} m, m = {ind(MK_F, 2)}, δ = 1: V<sub>c</sub> Peek (Persamaan 5) vs V<sub>fasa</sub> = {ind(VF275, 1)} kV; rugi korona (Persamaan 6); ulangi dengan berkas 2 (s = 40 cm) dan simpulkan konfigurasi konduktor.",
-    f"Gawang {ind(SPAN_F, 0)} m di persilangan jalan raya (jarak bebas 15 m), ACSR 240 w = {ind(W_F, 0)} N/m, T = {ind(T_F / 1000, 0)} kN: andongan (Persamaan 4), tinggi titik gantung minimum, dan jumlah piring isolator 275 kV (rata-rata per piring ≤ 11 kV wet, faktor 1,3) beserta efisiensi rentengan (Persamaan 3).",
+    f"Gawang {ind(SPAN_F, 0)} m di persilangan jalan raya (jarak bebas rancangan 15 m), ACSR 240 w = {ind(W_F, 0)} N/m, T = {ind(T_F / 1000, 0)} kN: andongan (Persamaan 4), tinggi titik gantung minimum, dan jumlah piring isolator 275 kV (rata-rata per piring ≤ 11 kV tegangan kerja, faktor 1,3) beserta efisiensi rentengan (Persamaan 3).",
 ]
 
 
 def forum_page():
     q1 = fq(1, "14,165,233", "cyan", FQ_JUDUL[0],
-            f"PLTU baru <b>{ind(PF_F, 0)} MW</b> (pf {ind(PFF, 1)}) akan disalurkan sejauh <b>{ind(LF, 0)} km</b> ke gardu induk pusat beban. Jaringan setempat 150 kV, tetapi PLN menawarkan pilihan 275 kV. Konduktor yang tersedia ACSR 240 (R<sub>ac</sub> pada 75 °C {ind(R_KMF, 2)} Ω/km, ampacity ±600 A). Hitung arus, rugi 3I²R, dan efisiensi (Persamaan 1) untuk tiga pilihan: 150 kV satu sirkit, 150 kV dua sirkit, dan 275 kV satu sirkit (berkas 2 × 240, ampacity ±1100 A). Periksa tiap pilihan terhadap ampacity (Persamaan 8) dan bandingkan dengan rumus tegangan ekonomis (Persamaan 7). Pilihan mana yang layak, dan apa harga yang dibayar untuk 275 kV (trafo, menara, ruang bebas)?",
+            f"PLTU baru <b>{ind(PF_F, 0)} MW</b> (pf {ind(PFF, 1)}) akan disalurkan sejauh <b>{ind(LF, 0)} km</b> ke gardu induk pusat beban. Jaringan setempat 150 kV, tetapi PLN menawarkan pilihan 275 kV. Konduktor yang tersedia ACSR 240 (R<sub>ac</sub> pada 20 °C {ind(R_KMF, 2)} Ω/km, ampacity ±600 A). Hitung arus, rugi 3I²R, dan efisiensi (Persamaan 1) untuk tiga pilihan: 150 kV satu sirkit, 150 kV dua sirkit, dan 275 kV satu sirkit (berkas 2 × 240, ampacity ±1100 A). Periksa tiap pilihan terhadap ampacity (Persamaan 8) dan bandingkan dengan rumus tegangan ekonomis (Persamaan 7). Pilihan mana yang layak, dan apa harga yang dibayar untuk 275 kV (trafo, menara, ruang bebas)?",
             ["I = P/(√3·V·pf)", "P<sub>rugi</sub> = 3I²R", "I ≤ ampacity?"],
             "Rugi daya dan kelayakan termal ketiga pilihan adalah sekitar...",
             [f"150 kV 1 sirkit: {ind(LOSS150, 0)} MW, layak; 275 kV: {ind(LOSS275, 0)} MW", f"150 kV 1 sirkit dan 2 sirkit sama-sama {ind(LOSS150, 0)} MW karena tegangannya sama", f"150 kV 1 sirkit: {ind(LOSS150, 0)} MW ({ind(LOSS150 / PF_F * 100, 0)} %) dan I = {ind(I150, 0)} A melampaui ampacity; 2 sirkit: {ind(LOSS150_2, 0)} MW; 275 kV: {ind(LOSS275, 1)} MW ({ind(LOSS275 / PF_F * 100, 1)} %)", f"275 kV: {ind(LOSS150, 0)} MW, lebih boros karena tegangannya lebih tinggi"],
-            f"✅ Tepat! 150 kV satu sirkit: \\(I = {ind(PF_F, 0)}\\times10^6/(\\sqrt{{3}}\\times150\\times10^3\\times{ind(PFF, 1)}) = {ind(I150, 0)}\\) A > 600 A (tidak layak termal) dan rugi \\(3\\times{ind(I150, 0)}^2\\times{ind(RF, 1)} = {ind(LOSS150, 1)}\\) MW. Dua sirkit: {ind(I150_2, 0)} A per konduktor, rugi {ind(LOSS150_2, 1)} MW (η {ind(ETA150_2, 1)} %). 275 kV: {ind(I275, 0)} A, rugi {ind(LOSS275, 1)} MW (η {ind(ETA275, 1)} %). Rumus ekonomis memberi ≈ {ind(5.5 * math.sqrt(LF / 1.6 + PF_F * 1000 / 100), 0)} kV → 275 kV; harganya trafo 275/150 kV dan menara lebih tinggi.",
+            f"✅ Tepat! 150 kV satu sirkit: \\(I = {ind(PF_F, 0)}\\times10^6/(\\sqrt{{3}}\\times150\\times10^3\\times{ind(PFF, 1)}) = {ind(I150, 0)}\\) A > 600 A (tidak layak termal) dan rugi \\(3\\times{ind(I150, 0)}^2\\times{ind(RF, 1)} = {ind(LOSS150, 1)}\\) MW. Dua sirkit: {ind(I150_2, 0)} A per konduktor, masih di atas 600 A, rugi {ind(LOSS150_2, 1)} MW (η {ind(ETA150_2, 1)} %). 275 kV berkas 2: {ind(I275, 0)} A (350 A per sub-konduktor, R per fasa separuh), rugi {ind(LOSS275, 1)} MW (η {ind(ETA275, 1)} %). Rumus ekonomis memberi ≈ {ind(5.5 * math.sqrt(LF / 1.6 + PF_F * 1000 / 100), 0)} kV → 275 kV; harganya trafo 275/150 kV dan menara lebih tinggi.",
             "❌ Rugi bergantung pada arus tiap konduktor: pada tegangan sama, dua sirkit membagi arus dua dan rugi total dua (bukan sama), sedangkan tegangan lebih tinggi menurunkan arus dan rugi kuadratis. Hitung I dan periksa terhadap ampacity untuk tiap pilihan.",
             "Petunjuk: (1) Hitung I, rugi, η untuk tiga pilihan. (2) Periksa ampacity dan rumus V ekonomis. (3) Bandingkan harga yang harus dibayar 275 kV.")
     q2 = fq(2, "249,115,22", "amber", FQ_JUDUL[1],
@@ -686,11 +687,11 @@ def forum_page():
             "❌ V<sub>c</sub> Peek adalah tegangan fasa–netral (bandingkan dengan 275/√3), dan berkas membagi muatan ke beberapa sub-konduktor sehingga V<sub>c</sub> ikut naik. Hitung ln(D/r) dengan r dan D dalam cm, lalu ulangi dengan rumus berkas pada Persamaan 5.",
             "Petunjuk: (1) Hitung tegangan kritis korona satu konduktor dan bandingkan dengan tegangan fasa. (2) Taksir rugi korona per km dan total. (3) Ulangi dengan berkas 2 dan simpulkan; bahas RI dan hujan.")
     q3 = fq(3, "168,85,247", "violet", FQ_JUDUL[2],
-            f"Jalur 275 kV itu menyeberangi jalan raya dengan gawang <b>{ind(SPAN_F, 0)} m</b>. Konduktor ACSR 240 (w = {ind(W_F, 0)} N/m) ditarik {ind(T_F / 1000, 0)} kN pada keadaan suhu maksimum. Hitung andongan (Persamaan 4) dan tinggi titik gantung minimum agar jarak bebas di atas jalan raya {ind(H_JALAN, 0)} m terpenuhi; berapa tinggi menara bila rentengan isolator gantung dan lengan menambah ±4 m? Lalu tentukan jumlah piring isolator 275 kV: tegangan fasa {ind(VF275, 1)} kV dengan faktor keamanan 1,3 dibagi 11 kV per piring, dan hitung efisiensi rentengannya untuk k = 0,1 (Persamaan 3, Cell 2). Bahas mengapa jumlah piring di lapangan (18–20) lebih banyak daripada hasil hitung.",
+            f"Jalur 275 kV itu menyeberangi jalan raya dengan gawang <b>{ind(SPAN_F, 0)} m</b>. Konduktor ACSR 240 (w = {ind(W_F, 0)} N/m) ditarik {ind(T_F / 1000, 0)} kN pada keadaan suhu maksimum. Hitung andongan (Persamaan 4) dan tinggi titik gantung minimum agar jarak bebas rancangan {ind(H_JALAN, 0)} m di atas jalan raya terpenuhi (minimum Permen ESDM 13/2021 untuk 275 kV: 11 m); berapa tinggi menara bila rentengan isolator gantung dan lengan menambah ±4 m? Lalu tentukan jumlah piring isolator 275 kV: tegangan fasa {ind(VF275, 1)} kV dengan faktor keamanan 1,3 dibagi 11 kV per piring, dan hitung efisiensi rentengannya untuk k = 0,1 (Persamaan 3, Cell 2). Bahas mengapa di daerah berpolusi berat jumlah piring di lapangan (20–22) lebih banyak daripada hasil hitung.",
             ["S = wL²/(8T)", "H ≥ h<sub>min</sub> + S", "n ≈ 1,3·V<sub>fasa</sub>/11"],
             f"Andongan dan tinggi titik gantung minimum di persilangan jalan raya adalah sekitar...",
             [f"S ≈ {ind(SAG_F / 4, 1)} m; H ≥ {ind(H_JALAN + SAG_F / 4, 1)} m", f"S ≈ {ind(SAG_F, 1)} m; H ≥ {ind(H_MIN_F, 1)} m (jalan raya 15 m + andongan), menara ≈ {ind(H_MIN_F + 4, 0)} m", f"S ≈ {ind(SAG_F * 2, 1)} m; H ≥ {ind(H_JALAN + SAG_F * 2, 1)} m", f"S = 0 karena tarikan {ind(T_F / 1000, 0)} kN membuat konduktor lurus"],
-            f"✅ Tepat! \\(S = {ind(W_F, 0)}\\times{ind(SPAN_F, 0)}^2/(8\\times{ind(T_F, 0)}) = {ind(SAG_F, 2)}\\) m; titik gantung ≥ {ind(H_JALAN, 0)} + {ind(SAG_F, 2)} = {ind(H_MIN_F, 2)} m, menara ≈ {ind(H_MIN_F + 4, 0)} m dengan rentengan dan lengan. Piring: \\(1{{,}}3\\times{ind(VF275, 1)}/11 \\approx {ind(1.3 * VF275 / 11, 1)}\\) → 19 piring; efisiensi rentengan 19 piring dengan k = 0,1 hanya ± 50–55 %, sehingga cincin perata dan piring tambahan untuk polusi membuat jumlah lapangan 18–22.",
+            f"✅ Tepat! \\(S = {ind(W_F, 0)}\\times{ind(SPAN_F, 0)}^2/(8\\times{ind(T_F, 0)}) = {ind(SAG_F, 2)}\\) m; titik gantung ≥ {ind(H_JALAN, 0)} + {ind(SAG_F, 2)} = {ind(H_MIN_F, 2)} m, menara ≈ {ind(H_MIN_F + 4, 0)} m dengan rentengan dan lengan. Piring: \\(1{{,}}3\\times{ind(VF275, 1)}/11 \\approx {ind(1.3 * VF275 / 11, 1)}\\) → 19 piring; efisiensi rentengan 19 piring dengan k = 0,1 hanya ± 19 %, sehingga cincin perata wajib dipasang; piring tambahan untuk polusi membuat jumlah di lapangan 20–22.",
             "❌ Andongan tumbuh kuadratis terhadap gawang dan berbanding terbalik tarikan: dengan 400 m dan 30 kN nilainya beberapa meter, bukan nol dan bukan puluhan meter. Hitung S = wL²/(8T) dengan T dalam newton, lalu tambahkan ke jarak bebas jalan raya.",
             "Petunjuk: (1) Hitung S dan tinggi titik gantung minimum; taksir tinggi menara. (2) Hitung jumlah piring dan efisiensi rentengannya. (3) Jelaskan selisih dengan praktik lapangan.")
     kartu = lambda teks, rgb, warna: f'      <div style="background:rgba({rgb},.05);border:1px solid rgba({rgb},.15);border-radius:10px;padding:12px 16px;font-family:\'JetBrains Mono\',monospace;font-size:13px;color:var(--{warna})">{teks}</div>'

@@ -142,8 +142,8 @@ def gambar4():
     b += f'<polyline points="{pts_q}" fill="none" stroke="#ef4444" stroke-width="2.2"/>' + t(X(13), Y(Q(13)) - 8, "Q beban", 10.5, "#ef4444", "middle", "600")
     b += f'<polyline points="{pts_c}" fill="none" stroke="#00e09e" stroke-width="2.4"/>' + t(X(12.5), Y(1800) - 21, "Q kapasitor: tetap 600 +", 10, "#00e09e", "middle", "600") + t(X(12.5), Y(1800) - 8, "switched 1200 kVAR (08–18)", 10, "#00e09e", "middle", "600")
     b += t(X(20), Y(600) + 16, "Q dari jaringan (arsir)", 10, "#f59e0b", "middle", "600")
-    b += t(x0 - 8, y1 - 8, "kVAR", 10.5, AX, "end") + t(347, 232, "Kurva harian penyulang industri: kapasitor tetap sebesar Q malam, switched menutup selisih siang;", 11, AX)
-    b += t(347, 246, "tanpa switching Q malam negatif (tegangan lebih)", 11, AX)
+    b += t(x0 - 8, y1 - 8, "kVAR", 10.5, AX, "end") + t(347, 232, "Kurva harian penyulang industri: kapasitor tetap di bawah Q malam, switched menutup selisih siang;", 11, AX)
+    b += t(347, 246, "bila 1.800 kVAR tetap tersambung, Q malam negatif (tegangan lebih)", 11, AX)
     return svg(660, 256, b, "Gambar 4 — Kapasitor tetap dan switched mengikuti kurva beban harian")
 
 
@@ -154,7 +154,7 @@ def gambar5():
         x = 300 + i * 60
         b += kawat(x, 100, x, 124) + f'<rect x="{x - 8}" y="124" width="16" height="16" rx="2" fill="{BOX}" stroke="#ef4444" stroke-width="1.5"/>'
     b += f'<circle cx="40" cy="100" r="4" fill="#00e09e"/>' + t(40, 86, f"rel {ind(V_REL, 1)} kV", 10, "#00e09e", "middle", "700")
-    b += t(230, 60, f"tingkat +{math.ceil(N_STEP)} → {ind(V_REL + math.ceil(N_STEP) * STEP, 2)} kV", 10.5, "#a855f7", "middle", "600")
+    b += t(230, 60, f"tingkat +{math.ceil(N_LOG)} → {ind(V_REL * 1.00625 ** math.ceil(N_LOG), 2)} kV", 10.5, "#a855f7", "middle", "600")
     b += t(638, 86, f"ujung {ind(V_UJUNG, 1)} → {ind(V_UJUNG * 1.00625 ** math.ceil(N_LOG), 2)} kV", 10, "#ef4444", "end", "600")
     b += t(330, 170, f"tanpa regulator: rel {ind(V_REL, 1)} kV, ujung {ind(V_UJUNG, 1)} kV (−{ind((1 - V_UJUNG / 20) * 100, 1)} %); regulator {math.ceil(N_LOG)} tingkat (5/8 % = 125 V per tingkat)", 10.5, AX)
     b += t(330, 184, f"mengangkat seluruh hilir ≈ {ind((1.00625 ** math.ceil(N_LOG) - 1) * 100, 1)} %", 10.5, AX)
@@ -274,7 +274,7 @@ def materi():
     isi += cards([
         ("🏭", "Sumber kVAR", "Motor induksi (pf 0,7–0,85), lampu neon balast magnetik, las, tanur induksi, dan trafo distribusi yang setengah kosong (arus magnetisasi 1–3 % kVA).", None),
         ("📉", "Tiga Akibat", "Rugi I²R lebih besar, jatuh tegangan X·I<sub>Q</sub> di ujung penyulang, dan kapasitas trafo/penyulang termakan kVA yang tidak membayar.", None),
-        ("💸", "Sisi Utilitas", "PLN membayar rugi teknis dari energi yang dibangkitkan tetapi tidak terjual (± 8 % di distribusi); kapasitor penyulang adalah investasi pengurang rugi termurah.", None),
+        ("💸", "Sisi Utilitas", "PLN membayar rugi teknis dari energi yang dibangkitkan tetapi tidak terjual (± 6 % di distribusi); kapasitor penyulang adalah investasi pengurang rugi termurah.", None),
         ("👤", "Sisi Pelanggan", "Pelanggan ≥ 200 kVA membayar kVARh berlebih bila pf < 0,85 (Modul 5); kapasitor di panel pelanggan menghilangkan denda sekaligus membantu penyulang.", None),
         ("🌙", "Beban Berubah", "Q malam bisa sepertiga Q siang; kapasitor yang cukup untuk siang berlebih di malam hari dan menaikkan tegangan: alasan kapasitor switched (Bagian 04).", None),
         ("🔗", "Rantai Modul", "Modul 5 memberi segitiga daya, Modul 6 memberi jatuh tegangan I(R cos φ + X sin φ), Modul 9 memberi parameter penyulang; modul ini menggabungkan ketiganya.", None),
@@ -282,7 +282,7 @@ def materi():
     isi += tabel(["Beban penyulang 20 kV", "P (MW)", "pf", "S (kVA)", "I (A)", "I<sub>Q</sub> (A)"],
                  [[nama, ind(p, 1), ind(pf, 2), ind(p * 1e3 / pf, 0), ind(p * 1e6 / (SQ3 * 20e3 * pf), 0), ind(p * 1e6 / (SQ3 * 20e3 * pf) * math.sin(math.acos(pf)), 0)] for nama, p, pf in
                   [("Kawasan industri siang", 4.0, 0.80), ("Kawasan industri malam", 1.5, 0.72), ("Perumahan malam", 3.0, 0.92), ("Campuran siang", 3.5, 0.85), ("Tanur induksi", 2.0, 0.65)]])
-    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> tanur induksi 2 MW menarik arus reaktif hampir sama dengan kawasan industri 4 MW; faktor daya, bukan hanya besar beban, yang menentukan arus reaktif yang harus dilayani penyulang. Soal C1–C3 memakai Persamaan (1).")
+    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> tanur induksi 2 MW menarik arus reaktif 67 A, sekitar tiga perempat milik kawasan industri 4 MW, padahal dayanya hanya setengah; faktor daya, bukan hanya besar beban, yang menentukan arus reaktif yang harus dilayani penyulang. Soal C1–C3 memakai Persamaan (1).")
     isi += kotak("tip-box", "💡 <strong>Cara Membaca Modul Ini:</strong> Bagian 01 menetapkan masalah: arus reaktif di penyulang. Bagian 02–03 memberi obatnya dan efeknya: kapasitor shunt, rugi, jatuh dan kenaikan tegangan. Bagian 04 menjawab 'berapa dan di mana' (aturan 2/3, tetap vs switched). Bagian 05 menambahkan alat kedua, regulator tegangan, dan Bagian 06 menghitung nilai uangnya beserta jebakan praktiknya. Animasi dan Python memakai penyulang contoh yang sama.")
     m += bagian(1, "m-masalah", "Beban Reaktif<br>di Penyulang Distribusi",
                 "Penyulang 20 kV yang memasok kawasan industri melihat gabungan ratusan motor sebagai satu beban berfaktor daya 0,7–0,85. Arus reaktifnya bukan milik satu pelanggan melainkan beban bersama seluruh penyulang, dan Persamaan (1) memisahkannya dari arus yang bekerja. Gambar 1 memperlihatkan segitiga daya penyulang contoh yang dipakai sepanjang modul.",
@@ -305,7 +305,7 @@ def materi():
     isi += tabel(["Penyulang contoh (4 MW, R = 3,2 Ω)", "pf", "Q dari jaringan (kVAR)", "I (A)", "Rugi (kW)", "Kapasitas trafo terpakai (kVA)"],
                  [[nama, ind(pf, 2), ind(P_LOAD * 1e3 * tanpf(pf), 0), ind(P_LOAD * 1e6 / (SQ3 * 20e3 * pf), 0), ind(3 * (P_LOAD * 1e6 / (SQ3 * 20e3 * pf)) ** 2 * R_L / 1000, 0), ind(P_LOAD * 1e3 / pf, 0)] for nama, pf in
                   [("Tanpa kapasitor", 0.80), ("Kapasitor 1000 kVAR", P_LOAD * 1e3 / math.hypot(P_LOAD * 1e3, Q1 - 1000)), (f"Kapasitor {ind(QC, 0)} kVAR", 0.95), ("Kapasitor 3000 kVAR (pf 1)", 1.0)]])
-    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> dari pf 0,8 ke 0,95 rugi turun 89 kW dengan 1685 kVAR; dari 0,95 ke 1,0 hanya turun 14 kW lagi dengan 1315 kVAR tambahan. Manfaat kapasitor menurun cepat mendekati pf 1, sementara risiko tegangan lebih dan resonansi naik: sasaran praktis 0,90–0,95. Soal C1–C3 dan C12 memakai Persamaan (2).")
+    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> dari pf 0,8 ke 0,95 rugi turun 58 kW dengan 1685 kVAR; dari 0,95 ke 1,0 hanya turun 14 kW lagi dengan 1315 kVAR tambahan. Manfaat kapasitor menurun cepat mendekati pf 1, sementara risiko tegangan lebih dan resonansi naik: sasaran praktis 0,90–0,95. Soal C1–C3 dan C12 memakai Persamaan (2).")
     m += bagian(2, "m-kapasitor", "Kapasitor Shunt:<br>Ukuran, Arus, dan Rugi",
                 "Kapasitor yang dipasang paralel dengan beban memasok daya reaktif dari tempat terdekat, sehingga arus yang melewati penyulang dan trafo tinggal komponen aktifnya ditambah sisa reaktif. Persamaan (2) menghitung ukurannya dan dua akibat langsungnya, arus dan rugi, dan Gambar 6 memperlihatkan mengapa rugi turun jauh lebih cepat daripada arus.",
                 isi, "KAPASITOR SHUNT")
@@ -317,7 +317,7 @@ def materi():
                    "Kapasitor 'menaikkan' tegangan dengan menghapus jatuh tegangan reaktif I<sub>Q</sub>·X; besarnya sebanding kVAR dan reaktansi dari sumber ke titik kapasitor. Karena itu kapasitor di ujung penyulang panjang menaikkan tegangan jauh lebih banyak daripada di rel gardu (X ≈ 0). Kenaikan ini terjadi juga saat beban ringan: kapasitor tetap yang terlalu besar membuat tegangan malam melampaui batas +5 %.",
                    [("I_P, I_Q", "Komponen aktif dan reaktif arus (A)"), ("I_C", "Arus kapasitor (A)"), ("X", "Reaktansi dari sumber ke titik kapasitor (Ω)")])
     isi += cards([
-        ("📏", "Batas Tegangan", "SPLN: tegangan pelanggan −10 %/+5 % dari 220 V; penyulang 20 kV dijaga 19–21 kV agar setelah trafo distribusi dan kabel rumah masih dalam batas.", None),
+        ("📏", "Batas Tegangan", "SPLN: tegangan pelanggan −10 %/+5 % dari 230 V; penyulang 20 kV dijaga 19–21 kV agar setelah trafo distribusi dan kabel rumah masih dalam batas.", None),
         ("📐", "R vs X", "Penyulang udara: X ≈ R (0,35 vs 0,4 Ω/km), jadi kapasitor menghapus sekitar separuh jatuh tegangan; kabel tanah: X ≪ R, kapasitor kurang efektif menaikkan tegangan.", None),
         ("🔺", "Beban Merata", "Untuk beban tersebar merata, jatuh tegangan total = setengah jatuh tegangan beban terpusat yang sama di ujung (arus berkurang linear sepanjang penyulang).", r"\(\Delta V_{merata} = \tfrac{1}{2}\Delta V_{ujung}\)"),
         ("🌙", "Tegangan Lebih Malam", "Kapasitor 1685 kVAR tetap pada beban malam 1,5 MW pf 0,72 (Q 1450 kVAR) membalik pf menjadi mendahului dan menaikkan tegangan ujung; perlu switching.", None),
@@ -331,7 +331,7 @@ def materi():
     isi += anim_panel(1, "cyan", r"Profil Tegangan dan Rugi Penyulang Beban Merata dengan Satu Kapasitor", "cvPenyulang",
                      [("sl_py_l", "v_py_l", "Panjang penyulang (km)", 4, 20, 1, 10, "10"), ("sl_py_i", "v_py_i", "Arus pangkal (A)", 50, 400, 10, 200, "200"), ("sl_py_pf", "v_py_pf", "Faktor daya beban", 0.6, 1.0, 0.01, 0.8, "0.80"), ("sl_py_qc", "v_py_qc", "Kapasitor Q<sub>C</sub> (kVAR)", 0, 5000, 100, 1500, "1500"), ("sl_py_pos", "v_py_pos", "Letak kapasitor (fraksi panjang)", 0, 1, 0.01, 0.67, "0.67")],
                      "btnPenyulang", "togglePenyulang", "penyulangInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Merah profil tegangan tanpa kapasitor, hijau dengan kapasitor (garis ungu letaknya); garis merah putus-putus batas 19 kV. Readout memberi rugi kedua keadaan dan ukuran optimum aturan 2/3.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Geser kapasitor ke ujung</strong>: tegangan ujung naik paling tinggi, tetapi rugi tidak minimum. (2) Atur Q<sub>C</sub> dan letak sesuai readout 2/3: rugi minimum. (3) Q<sub>C</sub> terlalu besar membuat profil naik di atas 20 kV (tegangan lebih). Soal C4–C8.")
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Merah profil tegangan tanpa kapasitor, hijau dengan kapasitor (garis ungu letaknya); garis merah putus-putus batas 19 kV. Readout memberi rugi kedua keadaan dan ukuran optimum aturan 2/3.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Geser kapasitor ke ujung</strong>: tegangan ujung naik paling tinggi, tetapi rugi tidak minimum. (2) Atur Q<sub>C</sub> dan letak sesuai readout 2/3: rugi minimum. (3) Turunkan arus pangkal ke 50 A (beban malam) dengan Q<sub>C</sub> besar: profil naik di atas 20 kV. Soal C4–C8.")
     isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur 8 km, 144 A (setara 4 MW pf 0,8 di ujung tidak persis merata, tetapi bandingkan kecenderungannya), lalu cari Q<sub>C</sub> dan letak yang membuat rugi minimum dan bandingkan dengan aturan 2/3 di readout. Pada Animasi 3 atur tetap {ind(QC * 0.36, 0)} dan switched {ind(QC * 0.64, 0)} kVAR dan periksa tidak ada jam mendahului.")
     m += bagian(3, "m-tegangan", "Jatuh Tegangan dan<br>Kenaikan Tegangan oleh Kapasitor",
                 "Keluhan yang paling sering sampai ke utilitas bukan rugi, melainkan tegangan ujung penyulang yang rendah di jam puncak. Persamaan (3) menghubungkan jatuh tegangan dengan komponen reaktif arus dan memperlihatkan bagaimana kapasitor 'mengangkat' tegangan sebanding kVAR dan reaktansi hulu; Gambar 2 memberi angkanya untuk penyulang contoh.",
@@ -340,10 +340,10 @@ def materi():
     # 04 — penempatan
     isi = figure(3, "Aturan dua-pertiga: pengurangan rugi terhadap ukuran dan letak kapasitor", "Untuk beban tersebar merata, satu kapasitor sebesar dua-pertiga arus reaktif yang dipasang pada dua-pertiga panjang penyulang memberi pengurangan rugi reaktif maksimum 8/9; kapasitor yang terlalu besar atau terlalu jauh justru menambah rugi.", gambar3())
     isi += formula(4, "Aturan Dua-Pertiga dan Beberapa Kapasitor", r"\text{beban merata, 1 kapasitor: } Q_C = \tfrac{2}{3}Q_{beban}\ \text{pada } \tfrac{2}{3}\ell,\ \Delta P_{maks} = \tfrac{8}{9}P_{rugi,Q}; \qquad n\ \text{kapasitor: tiap } \tfrac{2}{2n+1}Q_{beban}\ \text{pada } \tfrac{2k}{2n+1}\ell",
-                   rf"Penyulang beban merata dengan arus pangkal {ind(I_MERATA, 0)} A pf {ind(PF_M, 1)}: \(I_Q = {ind(IQ_M, 0)}\) A, \(Q_{{beban}} = \sqrt{{3}}\times20\times{ind(IQ_M, 0)} = {ind(Q_M, 0)}\) kVAR; kapasitor optimum \(2/3\times{ind(Q_M, 0)} = {ind(QC_23, 0)}\) kVAR pada {ind(2 / 3 * L_KM, 2)} km. Rugi akibat arus reaktif (beban merata = ⅓ I<sub>Q</sub>²R) = {ind(LOSSQ_M, 1)} kW → berkurang {ind(8 / 9 * LOSSQ_M, 1)} kW. Dua kapasitor: masing-masing 2/5 Q pada 1/5 dan 3/5 panjang (total 4/5, pengurangan 24/25).",
+                   rf"Penyulang beban merata dengan arus pangkal {ind(I_MERATA, 0)} A pf {ind(PF_M, 1)}: \(I_Q = {ind(IQ_M, 0)}\) A, \(Q_{{beban}} = \sqrt{{3}}\times20\times{ind(IQ_M, 0)} = {ind(Q_M, 0)}\) kVAR; kapasitor optimum \(2/3\times{ind(Q_M, 0)} = {ind(QC_23, 0)}\) kVAR pada {ind(2 / 3 * L_KM, 2)} km. Rugi akibat arus reaktif (beban merata = ⅓ × 3I<sub>Q</sub>²R = I<sub>Q</sub>²R) = {ind(LOSSQ_M, 1)} kW → berkurang {ind(8 / 9 * LOSSQ_M, 1)} kW. Dua kapasitor: masing-masing 2/5 Q pada 2/5 dan 4/5 panjang (total 4/5, pengurangan 24/25).",
                    "Pada beban merata, arus reaktif berkurang linear dari pangkal ke ujung; kapasitor yang terlalu dekat pangkal tidak 'menjangkau' arus di hilir, yang terlalu dekat ujung membuat arus kapasitif berlebih di hulu. Titik dua-pertiga menyeimbangkan keduanya. Beban nyata campuran merata dan terpusat; program penempatan kapasitor (capacitor placement) mengoptimalkan ukuran dan letak berdasarkan profil beban tiap penyulang, tetapi aturan 2/3 tetap menjadi penaksir awal yang baik.",
                    [("Q_{beban}", "Daya reaktif total penyulang (kVAR)"), ("P_{rugi,Q}", "Rugi yang disebabkan komponen reaktif arus"), ("n, k", "Jumlah kapasitor dan indeks kapasitor ke-k")])
-    isi += figure(4, "Kapasitor tetap dan switched mengikuti kurva beban harian", "Kapasitor tetap 600 kVAR sebesar daya reaktif malam, kapasitor switched 1200 kVAR disambung 08:00–18:00 saat industri beroperasi; daya reaktif dari jaringan (arsir) tetap positif sepanjang hari sehingga tegangan tidak melampaui batas atas.", gambar4())
+    isi += figure(4, "Kapasitor tetap dan switched mengikuti kurva beban harian", "Kapasitor tetap 600 kVAR, di bawah daya reaktif malam (± 1.325 kVAR), kapasitor switched 1200 kVAR disambung 08:00–18:00 saat industri beroperasi; daya reaktif dari jaringan (arsir) tetap positif sepanjang hari sehingga tegangan tidak melampaui batas atas.", gambar4())
     isi += cards([
         ("📌", "Tetap (Fixed)", "Ukuran ≈ Q minimum (malam); murah, tanpa kendali. Terlalu besar → tegangan lebih dan pf mendahului saat beban ringan.", None),
         ("🔀", "Switched", "Sakelar vakum + pengendali: kendali waktu (jam kerja), tegangan (masuk bila V < 19,4 kV), arus/VAR, atau suhu; sering dipadukan.", None),
@@ -404,7 +404,7 @@ def materi():
 
     # 06 — ekonomi & praktik
     isi = formula(6, "Nilai Ekonomi Kompensasi", r"E_{hemat} = \Delta P_{puncak}\times8760\times F_{rugi}, \qquad F_{rugi} \approx 0{,}3F_B + 0{,}7F_B^2, \qquad \text{kapasitas terbebas} = S_1 - S_2 = P\left(\dfrac{1}{\cos\varphi_1} - \dfrac{1}{\cos\varphi_2}\right)",
-                   rf"Penyulang contoh: \(\Delta P = {ind(LOSS1, 1)} - {ind(LOSS2, 1)} = {ind(LOSS1 - LOSS2, 1)}\) kW; dengan faktor rugi {ind(LSF, 2)}, \(E = {ind(LOSS1 - LOSS2, 1)}\times8760\times{ind(LSF, 2)} = {ind(E_HEMAT / 1000, 0)}\) MWh/tahun (≈ Rp {ind(E_HEMAT * 1200 / 1e6, 0)} juta pada Rp 1.200/kWh). Kapasitas trafo terbebas {ind(P_LOAD * 1e3 / PF1 - P_LOAD * 1e3 / PF2, 0)} kVA; harga bank {ind(QC, 0)} kVAR ± Rp 300–400 juta: balik modal 2–3 tahun dari penghematan rugi saja.",
+                   rf"Penyulang contoh: \(\Delta P = {ind(LOSS1, 1)} - {ind(LOSS2, 1)} = {ind(LOSS1 - LOSS2, 1)}\) kW; dengan faktor rugi {ind(LSF, 2)}, \(E = {ind(LOSS1 - LOSS2, 1)}\times8760\times{ind(LSF, 2)} = {ind(E_HEMAT / 1000, 0)}\) MWh/tahun (≈ Rp {ind(E_HEMAT * 1200 / 1e6, 0)} juta pada Rp 1.200/kWh). Kapasitas trafo terbebas {ind(P_LOAD * 1e3 / PF1 - P_LOAD * 1e3 / PF2, 0)} kVA; harga bank {ind(QC, 0)} kVAR ± Rp 300–400 juta: balik modal ± 1,5–2 tahun dari penghematan rugi saja.",
                    "Faktor rugi menerjemahkan rugi puncak menjadi rugi rata-rata sepanjang tahun: beban tidak selalu puncak, dan rugi ∝ I² membuat rugi rata-rata jauh di bawah rugi puncak. Manfaat kedua, kapasitas trafo dan penyulang yang terbebas, sering lebih bernilai daripada rugi karena menunda investasi trafo baru bertahun-tahun.",
                    [("F_{rugi}", "Faktor rugi (loss factor) tahunan"), ("F_B", "Faktor beban tahunan"), ("S_1, S_2", "Daya semu sebelum dan sesudah (kVA)")])
     isi += cards([
@@ -485,7 +485,7 @@ print(f"Teori: 2/3 di 2/3 -> 8/9 = {{8/9*100:.1f}} %")
 I0, pf, VL, R = {py(I_MERATA, 0)}.0, {py(PF_M, 1)}, 20.0, {py(R_L, 1)}
 Iq = I0*np.sqrt(1 - pf**2); Q = np.sqrt(3)*VL*Iq
 print(f"I_Q = {{Iq:.1f}} A, Q_beban = {{Q:.0f}} kVAR, kapasitor optimum = {{2/3*Q:.0f}} kVAR; rugi reaktif merata = I_Q^2 R = {{Iq**2*R/1e3:.2f}} kW -> berkurang {{8/9*Iq**2*R/1e3:.2f}} kW")
-print(f"Dua kapasitor: masing-masing {{2/5*Q:.0f}} kVAR di 20 % dan 60 % -> pengurangan {{24/25*100:.0f}} %")''')
+print(f"Dua kapasitor: masing-masing {{2/5*Q:.0f}} kVAR di 40 % dan 80 % -> pengurangan {{24/25*100:.0f}} %")''')
     isi += kode("Cell 4 — Regulator Bertingkat, Penghematan Energi Tahunan, dan Bank Kapasitor", f'''import numpy as np
 
 # regulator (Persamaan 5)
@@ -496,7 +496,7 @@ print(f"rel {{V_rel}} -> 20 kV: n = {{n_rel:.2f}} -> {{int(np.ceil(n_rel))}} tin
 print(f"tap trafo +2,5 %: V2 = {{19.5e3/(50*1.025):.1f}} V; tap -2,5 %: {{19.5e3/(50*0.975):.1f}} V (V1 = 19,5 kV)")
 
 # ekonomi (Persamaan 6)
-L1, L2, F_beban = {py(LOSS1, 2)}, {py(LOSS2, 2)}, 0.5
+L1, L2, F_beban = {py(LOSS1, 2)}, {py(LOSS2, 2)}, 0.525
 F_rugi = 0.3*F_beban + 0.7*F_beban**2
 E = (L1 - L2)*8760*F_rugi
 print(f"faktor rugi = {{F_rugi:.3f}}; hemat = {{E/1e3:.1f}} MWh/tahun = Rp {{E*1200/1e6:.0f}} juta/tahun @ Rp 1.200/kWh")
@@ -637,10 +637,10 @@ FQ_RINGKAS = [
 
 def forum_page():
     q1 = fq(1, "14,165,233", "cyan", FQ_JUDUL[0],
-            f"Penyulang 20 kV <b>{ind(LF, 0)} km</b> (AAAC 150: r = {ind(RF_KM, 1)} Ω/km, x = {ind(XF_KM, 2)} Ω/km) memasok kawasan industri dengan beban yang tersebar merata sepanjang penyulang, total <b>{ind(PF_MW, 0)} MW pada pf {ind(PFF, 2)}</b> di jam puncak. Rel gardu dijaga 20 kV. Hitung arus pangkal dan komponen reaktifnya, daya reaktif beban (Persamaan 1), jatuh tegangan sampai ujung (untuk beban merata = setengah jatuh tegangan beban terpusat, Persamaan 3), tegangan ujung, dan rugi penyulang (beban merata = sepertiga 3I²R). Bandingkan tegangan ujung dengan batas 19 kV dan jelaskan peran arus reaktif di dalamnya.",
+            f"Penyulang 20 kV <b>{ind(LF, 0)} km</b> (SUTM setara AAAC 70–95 mm²: r = {ind(RF_KM, 1)} Ω/km, x = {ind(XF_KM, 2)} Ω/km) memasok kawasan industri dengan beban yang tersebar merata sepanjang penyulang, total <b>{ind(PF_MW, 0)} MW pada pf {ind(PFF, 2)}</b> di jam puncak. Rel gardu dijaga 20 kV. Hitung arus pangkal dan komponen reaktifnya, daya reaktif beban (Persamaan 1), jatuh tegangan sampai ujung (untuk beban merata = setengah jatuh tegangan beban terpusat, Persamaan 3), tegangan ujung, dan rugi penyulang (beban merata = sepertiga 3I²R). Bandingkan tegangan ujung dengan batas 19 kV dan jelaskan peran arus reaktif di dalamnya.",
             ["I = P/(√3·V·pf)", "ΔV<sub>merata</sub> = ½·I(R cos φ + X sin φ)", "rugi<sub>merata</sub> = ⅓·3I²R"],
             f"Tegangan ujung penyulang dan rugi puncaknya kira-kira...",
-            [f"{ind(20 - 2 * DV_F * SQ3 / 1000, 2)} kV dan {ind(3 * LOSS_F, 0)} kW (seolah beban terpusat di ujung)", f"20 kV dan 0 kW, karena beban tersebar", f"{ind(V_UJUNG_F, 2)} kV (ΔV {ind(DV_F / VF * 100, 1)} %) dan {ind(LOSS_F, 0)} kW: di bawah 19 kV, sebagian besar ΔV dari X·I<sub>Q</sub>", f"{ind(V_UJUNG_F, 2)} kV dan {ind(LOSS_F, 0)} kW, tetapi arus reaktif tidak berperan pada tegangan"],
+            [f"{ind(20 - 2 * DV_F * SQ3 / 1000, 2)} kV dan {ind(3 * LOSS_F, 0)} kW (seolah beban terpusat di ujung)", f"20 kV dan 0 kW, karena beban tersebar", f"{ind(V_UJUNG_F, 2)} kV (ΔV {ind(DV_F / VF * 100, 1)} %) dan {ind(LOSS_F, 0)} kW: di bawah 19 kV, sekitar 41 % ΔV dari X·I<sub>Q</sub>", f"{ind(V_UJUNG_F, 2)} kV dan {ind(LOSS_F, 0)} kW, tetapi arus reaktif tidak berperan pada tegangan"],
             f"✅ Tepat! \\(I = {ind(PF_MW, 0)}\\times10^6/(\\sqrt{{3}}\\times20\\times10^3\\times{ind(PFF, 2)}) = {ind(I_F, 1)}\\) A, \\(I_Q = {ind(IQ_F, 1)}\\) A, \\(Q = {ind(Q_F, 0)}\\) kVAR. R = {ind(RF, 1)} Ω, X = {ind(XF, 1)} Ω: \\(\\Delta V = \\tfrac{{1}}{{2}}\\times{ind(I_F, 1)}({ind(RF, 1)}\\times{ind(PFF, 2)} + {ind(XF, 1)}\\times{ind(math.sin(math.acos(PFF)), 3)}) = {ind(DV_F, 0)}\\) V/fasa = {ind(DV_F / VF * 100, 2)} % → ujung {ind(V_UJUNG_F, 2)} kV; suku X·I<sub>Q</sub> menyumbang {ind(XF * math.sin(math.acos(PFF)) / (RF * PFF + XF * math.sin(math.acos(PFF))) * 100, 0)} %. Rugi = ⅓ × 3 × {ind(I_F, 1)}² × {ind(RF, 1)} = {ind(LOSS_F, 0)} kW.",
             "❌ Untuk beban tersebar merata, jatuh tegangan sampai ujung adalah setengah dan rugi sepertiga dari kasus beban terpusat di ujung (arus berkurang linear sepanjang penyulang). Hitung I dulu, lalu terapkan faktor ½ dan ⅓.",
             "Petunjuk: (1) Hitung I, komponen reaktif arus, dan Q. (2) Hitung ΔV (faktor ½), tegangan ujung, rugi (faktor ⅓). (3) Bandingkan dengan 19 kV dan pisahkan sumbangan R × arus aktif dan X × arus reaktif.")
@@ -657,7 +657,7 @@ def forum_page():
             ["n = ln(V<sub>t</sub>/V)/ln 1,00625", "regulator: rugi tetap", "kapasitor: rugi turun"],
             f"Regulator di pangkal untuk mengangkat ujung ke 19,8 kV memerlukan kira-kira...",
             [f"{math.ceil(N_REG)} tingkat dan rugi turun {ind((1 - LOSS_F2 / LOSS_F) * 100, 0)} % seperti kapasitor", f"{math.ceil(N_REG)} tingkat (≈ {ind((1.00625 ** math.ceil(N_REG) - 1) * 100, 1)} %); pangkal menjadi ≈ {ind(20 * 1.00625 ** math.ceil(N_REG), 2)} kV, dan rugi TIDAK berubah karena arus reaktif tetap lewat penyulang", f"32 tingkat penuh; rugi naik dua kali", f"{math.ceil(N_REG)} tingkat; pangkal tetap 20 kV karena regulator hanya mengatur ujung"],
-            f"✅ Tepat! \\(n = \\ln(19{{,}}8/{ind(V_UJUNG_F, 2)})/\\ln 1{{,}}00625 = {ind(N_REG, 2)}\\) → {math.ceil(N_REG)} tingkat; pangkal naik ke {ind(20 * 1.00625 ** math.ceil(N_REG), 2)} kV (masih < 21 kV). Arus penyulang tidak berubah sehingga rugi tetap {ind(LOSS_F, 0)} kW, sedangkan kapasitor menurunkannya ke {ind(LOSS_F2, 0)} kW dan membebaskan kapasitas trafo. Urutan yang benar: kapasitor 2/3 dulu (rugi dan sebagian tegangan), lalu regulator dengan LDC ke pusat beban untuk sisa tegangan; regulator diberi tunda lebih lama daripada kapasitor switched agar tidak hunting.",
+            f"✅ Tepat! \\(n = \\ln(19{{,}}8/{ind(V_UJUNG_F, 2)})/\\ln 1{{,}}00625 = {ind(N_REG, 2)}\\) → {math.ceil(N_REG)} tingkat; pangkal naik ke {ind(20 * 1.00625 ** math.ceil(N_REG), 2)} kV, melampaui batas 21 kV, sehingga regulator di pangkal saja tidak cukup. Arus penyulang tidak berubah sehingga rugi tetap {ind(LOSS_F, 0)} kW, sedangkan kapasitor menurunkannya ke {ind(LOSS_F2, 0)} kW dan membebaskan kapasitas trafo. Urutan yang benar: kapasitor 2/3 dulu (rugi dan sebagian tegangan), lalu regulator dengan LDC ke pusat beban untuk sisa tegangan; regulator diberi tunda lebih lama daripada kapasitor switched agar tidak hunting.",
             "❌ Regulator hanya menggeser profil tegangan; arus dan rugi penyulang tetap. Jumlah tingkat dari V·1,00625ⁿ = 19,8 kV, dan pangkal ikut naik dengan faktor yang sama.",
             "Petunjuk: (1) Hitung n dan tegangan pangkal. (2) Bandingkan rugi, kapasitas, biaya dengan kapasitor. (3) Susun urutan, LDC, dan koordinasi tunda waktu.")
     kartu = lambda teks, rgb, warna: f'      <div style="background:rgba({rgb},.05);border:1px solid rgba({rgb},.15);border-radius:10px;padding:12px 16px;font-family:\'JetBrains Mono\',monospace;font-size:13px;color:var(--{warna})">{teks}</div>'
@@ -689,7 +689,7 @@ def forum_page():
   <div class="forum-scenario reveal">
     <div class="scenario-label">📋 KASUS KOMPENSASI PENYULANG DISTRIBUSI</div>
     <p>
-      Sebuah <strong style="color:var(--amber)">penyulang 20 kV sepanjang {ind(LF, 0)} km</strong> (AAAC 150, r = {ind(RF_KM, 1)} Ω/km, x = {ind(XF_KM, 2)} Ω/km) memasok <strong style="color:var(--cyan)">kawasan industri</strong> dengan beban yang tersebar merata: <strong>{ind(PF_MW, 0)} MW pada pf {ind(PFF, 2)}</strong> di jam puncak dan sekitar 35 % daya reaktifnya di malam hari. Rel gardu induk dijaga 20 kV.
+      Sebuah <strong style="color:var(--amber)">penyulang 20 kV sepanjang {ind(LF, 0)} km</strong> (SUTM setara AAAC 70–95 mm², r = {ind(RF_KM, 1)} Ω/km, x = {ind(XF_KM, 2)} Ω/km) memasok <strong style="color:var(--cyan)">kawasan industri</strong> dengan beban yang tersebar merata: <strong>{ind(PF_MW, 0)} MW pada pf {ind(PFF, 2)}</strong> di jam puncak dan sekitar 35 % daya reaktifnya di malam hari. Rel gardu induk dijaga 20 kV.
     </p>
     <p style="margin-top:12px">
       Keluhan: tegangan ujung penyulang <strong style="color:var(--pink)">di bawah 19 kV</strong> setiap siang (motor pelanggan panas, kontaktor lepas), dan rugi teknis penyulang tertinggi di rayon. Dua usulan bersaing: <strong style="color:var(--amber)">bank kapasitor di penyulang</strong> atau <strong style="color:var(--amber)">regulator tegangan bertingkat</strong> di pangkal.

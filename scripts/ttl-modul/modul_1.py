@@ -493,16 +493,16 @@ def materi():
                    [(r"\eta_{total}", "Efisiensi total: energi sampai konsumen dibagi energi bahan bakar"), (r"\eta_{p}", "Efisiensi pembangkit (termal atau konversi)"), (r"\eta_{trf}", "Efisiensi transformator"), (r"\eta_{t}", "Efisiensi saluran transmisi"), (r"\eta_{d}", "Efisiensi jaringan distribusi")])
     isi += cards([
         ("⚙️", "Generator dan Trafo Penaik", "Generator pembangkit besar menghasilkan tegangan belasan kilovolt (misalnya 13,8–24 kV). Transformator penaik (step-up) di pembangkit menaikkan tegangan ini ke tingkat transmisi.", None),
-        ("🗼", "Saluran Transmisi", "SUTT (70 dan 150 kV) dan SUTET (275 dan 500 kV) mengalirkan ratusan megawatt melintasi pulau. Di Jawa–Bali, tulang punggungnya adalah jaringan 500 kV.", None),
+        ("🗼", "Saluran Transmisi", "SUTT (saluran udara tegangan tinggi, 70 dan 150 kV) dan SUTET (saluran udara tegangan ekstra tinggi, 275 dan 500 kV) mengalirkan ratusan megawatt melintasi pulau. Di Jawa–Bali, tulang punggungnya adalah jaringan 500 kV.", None),
         ("🏢", "Gardu Induk (GI)", "Menurunkan tegangan transmisi menjadi tegangan distribusi primer 20 kV, sekaligus tempat pemutus tenaga (PMT), rel (busbar), dan relai proteksi berada.", None),
         ("📦", "Jaringan Tegangan Menengah", "Penyulang (feeder) 20 kV berupa saluran udara atau kabel tanah membawa daya ke kawasan pemukiman dan industri. Pelanggan industri besar dapat berlangganan langsung pada tegangan ini.", None),
         ("🔋", "Trafo Distribusi dan JTR", "Trafo tiang atau gardu beton menurunkan 20 kV menjadi 230/400 V. Jaringan tegangan rendah (JTR) lalu menyambung ke rumah, toko, dan bengkel.", None),
         ("🏠", "Sambungan Pelanggan", "Kabel sambungan rumah, kWh meter, dan pembatas daya (MCB) adalah titik terakhir sebelum energi dipakai. Batas daya langganan dalam VA ditentukan di sini.", None),
     ])
     isi += tabel(["Kelompok", "Tegangan nominal", "Contoh penggunaan", "Komponen khas"], [
-        ["Tegangan ekstra tinggi (TET)", "500 kV; 275 kV", "Tulang punggung Jawa–Bali; interkoneksi Sumatra", "SUTET, GITET"],
+        ["Tegangan ekstra tinggi (TET)", "500 kV; 275 kV", "Tulang punggung Jawa–Bali; interkoneksi Sumatra", "SUTET, GITET (gardu induk tegangan ekstra tinggi)"],
         ["Tegangan tinggi (TT)", "150 kV; 70 kV", "Transmisi antarkota dan antarkawasan", "SUTT, gardu induk"],
-        ["Tegangan menengah (TM)", "20 kV", "Penyulang distribusi, pelanggan industri", "JTM, gardu distribusi"],
+        ["Tegangan menengah (TM)", "20 kV", "Penyulang distribusi, pelanggan industri", "JTM (jaringan tegangan menengah), gardu distribusi"],
         ["Tegangan rendah (TR)", "230/400 V", "Rumah, toko, bengkel kecil", "JTR, kWh meter"],
         ["Tegangan generator", "6–24 kV", "Terminal generator pembangkit", "Generator, trafo penaik"],
     ])
@@ -528,7 +528,7 @@ def materi():
         ("📐", "Daya Aktif, Reaktif, dan Semu", "Daya aktif \\(P\\) (W) menghasilkan kerja; daya reaktif \\(Q\\) (VAR) membangun medan magnet motor dan trafo; daya semu \\(S\\) (VA) adalah gabungan keduanya dan menentukan ukuran peralatan.", r"\(S^2 = P^2 + Q^2\)"),
         ("🧭", "Faktor Daya", "Perbandingan \\(P/S\\). Beban resistif murni seperti pemanas bernilai 1; motor induksi berbeban ringan dapat turun di bawah 0,7. Pelanggan golongan tertentu dikenai biaya kelebihan daya reaktif bila faktor dayanya di bawah 0,85.", r"\(\cos\varphi = P/S\)"),
         ("🔺", "Sistem Tiga Fasa", "Tiga tegangan sama besar yang bergeser 120°. Dengan tiga atau empat kawat, sistem ini mengirim daya tiga kali lipat satu fasa dan menghasilkan medan putar untuk motor induksi.", r"\(V_L = \sqrt{3}\, V_f\)"),
-        ("🏷️", "Fasa R, S, T dan Netral", "Di Indonesia ketiga fasa lazim diberi label R, S, T dengan penghantar netral N. Tegangan antarfasa 400 V dan tegangan fasa–netral 230 V: perbandingannya tepat \\(\\sqrt{3}\\).", None),
+        ("🏷️", "Fasa R, S, T dan Netral", "Di Indonesia ketiga fasa lazim diberi label R, S, T dengan penghantar netral N. Tegangan antarfasa 400 V dan tegangan fasa–netral 230 V: perbandingannya \\(\\sqrt{3}\\) (400/√3 ≈ 231 V, dibulatkan menjadi 230 V).", None),
     ], [(r"V_{rms}", "Tegangan efektif"), ("V_m", "Tegangan puncak"), ("P_{panas}", "Daya yang berubah menjadi panas"), ("R", "Resistansi penghantar"), ("S", "Daya semu (VA)"), ("Q", "Daya reaktif (VAR)"), ("V_L", "Tegangan antarfasa"), ("V_f", "Tegangan fasa–netral")])
     isi += formula(4, "Daya Aktif Tiga Fasa Seimbang", r"P = \sqrt{3} \cdot V_L \cdot I_L \cdot \cos\varphi",
                    rf"\(V_L\) = tegangan antarfasa &nbsp;·&nbsp; \(I_L\) = arus saluran. Motor 380 V yang menarik 25 A pada \(\cos\varphi = 0{{,}}85\) menyerap \(P = \sqrt{{3}} \times 380 \times 25 \times 0{{,}}85 \approx {ind(P3_CONTOH, 2)}\) kW.",
@@ -605,13 +605,13 @@ def materi():
         ["PLTGU", "Turbin gas + turbin uap", "3000 rpm", "2", "Beban menengah hingga puncak"],
         ["PLTA", "Turbin air", "100–600 rpm", "10–60", "Pengatur frekuensi, beban puncak"],
         ["PLTD", "Mesin diesel", "1500 rpm (juga 1000/750)", "4 (6/8)", "Sistem kecil, cadangan"],
-        ["PLTB", "Turbin angin", "bervariasi", "— (melalui konverter)", "Energi terbarukan intermiten"],
+        ["PLTB (bayu)", "Turbin angin", "bervariasi", "— (melalui konverter)", "Energi terbarukan intermiten"],
     ])
     isi += kotak("info-box", "<strong>📌 Mengapa Frekuensi Menjadi Penanda Keseimbangan:</strong> seluruh generator dalam satu sistem berputar serempak (sinkron). Energi kinetik rotor-rotor inilah penyangga pertama ketika beban berubah. Beban naik → rotor melambat → frekuensi turun → pengatur (governor) turbin menambah uap, gas, atau air. Karena itu operator sistem memantau frekuensi detik demi detik: frekuensi yang jatuh jauh di bawah 50 Hz menandakan pembangkitan kurang dan dapat memicu pelepasan beban otomatis.")
     isi += anim_panel(4, "pink", r"Generator Sinkron: Jumlah Kutub, Putaran, dan Frekuensi \(f = p\,n/120\)", "cvGen",
                       [("sl_ge_p", "v_ge_p", "Jumlah kutub p", 2, 48, 2, 4, "4"), ("sl_ge_n", "v_ge_n", "Putaran n (rpm)", 100, 3600, 10, 1500, "1500")],
                       "btnGen", "toggleGen", "genInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Di kiri, rotor dengan kutub utara (merah) dan selatan (biru) berputar di dalam stator; di kanan, gelombang tegangan yang terinduksi pada satu kumparan stator. Warna readout hijau berarti frekuensi berada dalam ±0,5 Hz dari 50 Hz.<br>Amati: (1) Setiap <strong style=\"color:var(--pink)\">pasang kutub</strong> yang lewat menghasilkan satu siklus penuh. (2) Dengan 2 kutub, 50 Hz baru tercapai pada 3000 rpm; dengan 40 kutub cukup 150 rpm. (3) Genset 4 kutub yang melambat ke 1450 rpm menghasilkan sekitar 48,3 Hz; itulah yang dihitung soal C7.")
+                      "<strong>📊 Cara Membaca Animasi 4:</strong> Di kiri, rotor dengan kutub utara (merah) dan selatan (biru) berputar di dalam stator; di kanan, gelombang tegangan yang terinduksi pada satu kumparan stator. Warna readout hijau berarti frekuensi berada dalam ±0,5 Hz dari 50 Hz.<br>Amati: (1) Setiap <strong style=\"color:var(--pink)\">pasang kutub</strong> yang lewat menghasilkan satu siklus penuh. (2) Dengan 2 kutub, 50 Hz baru tercapai pada 3000 rpm; dengan 40 kutub cukup 150 rpm. (3) Genset 4 kutub yang melambat ke 1450 rpm menghasilkan sekitar 48,3 Hz; itulah yang dihitung soal C7. Putaran rotor di layar diperlambat agar dapat diikuti mata.")
     m += bagian(5, "m-pembangkit", "Pembangkit, Generator Sinkron,<br>dan Frekuensi",
                 "Hampir seluruh listrik dunia dibangkitkan generator sinkron yang diputar turbin atau mesin. Kecepatan putar dan jumlah kutub generator menentukan frekuensi, dan frekuensi seluruh sistem yang saling terhubung bernilai sama. Hubungan kutub, putaran, dan frekuensi dituliskan pada Persamaan (7), sedangkan hubungan daya poros dengan torsi turbin pada Persamaan (8). Gambar 5 membandingkan putaran sinkron untuk berbagai jumlah kutub.",
                 isi, "PEMBANGKIT DAN FREKUENSI")
@@ -652,7 +652,7 @@ def materi():
     isi = cards([
         ("🔗", "Sistem Interkoneksi Jawa–Madura–Bali", "Pembangkit dan beban terbesar di Indonesia saling terhubung melalui jaringan 500 kV. Gangguan di satu titik dapat merambat luas, sehingga koordinasi operasi dan proteksi sangat penting.", None),
         ("🏝️", "Sistem Terisolasi", "Banyak pulau dilayani sistem kecil berbasis PLTD dengan biaya per kWh jauh lebih tinggi daripada di Jawa. Menggantinya dengan PLTS dan baterai menjadi salah satu upaya utama mengurangi pemakaian solar.", None),
-        ("🌱", "Transisi Energi", "Kebijakan Energi Nasional menargetkan porsi energi baru dan terbarukan 23% pada 2025, dan pemerintah menetapkan target emisi nol bersih (net zero emission) pada 2060.", None),
+        ("🌱", "Transisi Energi", "Kebijakan Energi Nasional yang lama (PP 79/2014) menargetkan porsi energi baru dan terbarukan 23% pada 2025; penggantinya (PP 40/2025) menargetkan 19–23% pada 2030, sejalan dengan target emisi nol bersih (net zero emission) pada 2060.", None),
         ("📡", "Jaringan Cerdas (Smart Grid)", "Sensor, meter pintar, dan komunikasi data memungkinkan operator memantau dan mengatur jaringan secara waktu nyata, termasuk mengintegrasikan PLTS atap milik pelanggan.", None),
         ("🚗", "Kendaraan Listrik", "Pengisian kendaraan listrik menambah beban baru yang waktunya dapat diatur. Bila diisi larut malam di luar jam puncak, kendaraan listrik justru dapat menaikkan faktor beban sistem.", None),
         ("🔋", "Penyimpanan Energi", "Baterai dan PLTA pompa (pumped storage) menyimpan energi saat berlebih dan melepasnya saat puncak, sehingga mengimbangi sifat intermiten PLTS dan PLTB.", None),
@@ -763,7 +763,7 @@ print(f"n = {n:.0f} rpm, omega = {omega:.4f} rad/s, T = {T/1e3:.4f} kN·m")''')
                 isi, "IMPLEMENTASI PYTHON")
 
     # Pustaka
-    refs = pm_ref(1, "cyan", "14,165,233", "A. von Meier", "Electric Power Systems: A Conceptual Introduction", ". Wiley-IEEE Press, 2006.", "Bab 1–3: gambaran sistem tenaga, dasar listrik AC, dan generator dengan matematika ringan; bacaan pembuka yang sangat baik.")
+    refs = pm_ref(1, "cyan", "14,165,233", "A. von Meier", "Electric Power Systems: A Conceptual Introduction", ". Wiley-IEEE Press, 2006.", "Bab 1–4: dasar kelistrikan, rangkaian, daya AC, dan generator dengan matematika ringan; bacaan pembuka yang sangat baik.")
     refs += pm_ref(2, "amber", "249,115,22", "J. D. Glover, T. J. Overbye &amp; M. S. Sarma", "Power System Analysis and Design", ", Sixth Edition. Cengage Learning, 2017.", "Bab 1–2: sejarah dan struktur sistem tenaga, daya kompleks, dan sistem tiga fasa seimbang.")
     refs += pm_ref(3, "violet", "168,85,247", "H. Saadat", "Power System Analysis", ". McGraw-Hill, 1999.", "Bab 1–2: pengantar sistem tenaga dan konsep daya yang dipakai hingga analisis aliran daya pada Pertemuan 15.")
     refs += pm_ref(4, "green", "0,224,158", "J. J. Grainger &amp; W. D. Stevenson Jr.", "Power System Analysis", ". McGraw-Hill, 1994.", "Rujukan klasik untuk konsep dasar, representasi sistem, dan besaran per unit.")
@@ -965,7 +965,7 @@ FQ_RINGKAS = [
 
 def forum_page():
     q1 = fq(1, "14,165,233", "cyan", FQ_JUDUL[0],
-            "Sebutkan unsur <em>pembangkitan</em>, <em>penaikan tegangan</em>, <em>penyaluran</em>, <em>penurunan tegangan</em>, dan <em>beban</em> pada pulau ini (lihat Bagian 01 dan 02). Lalu jelaskan satu perbedaan penting antara sistem terisolasi seperti ini dan sistem interkoneksi Jawa–Madura–Bali, misalnya dalam hal cadangan daya atau kestabilan frekuensi (Bagian 05 dan 08).",
+            "Sebutkan unsur <em>pembangkitan</em>, <em>penaikan tegangan</em>, <em>penyaluran</em>, <em>penurunan tegangan</em>, dan <em>beban</em> pada pulau ini (lihat Bagian 01 dan 02). Lalu jelaskan satu perbedaan penting antara sistem terisolasi seperti ini dan sistem interkoneksi Jawa–Madura–Bali, misalnya dalam hal cadangan daya atau kestabilan frekuensi (Bagian 05 dan 07).",
             ["pembangkitan → penyaluran → beban", "400 V → 6 kV → 400 V", "terisolasi ≠ interkoneksi"],
             "Komponen yang menaikkan tegangan keluaran generator PLTD dari 400 V ke tegangan penyulang adalah...",
             ["Kabel penyulang 9 km menuju kawasan cold storage", "Transformator penaik (step-up) di lokasi PLTD", "Trafo distribusi di kawasan cold storage", "Pemutus tenaga (PMT) pada rel PLTD"],

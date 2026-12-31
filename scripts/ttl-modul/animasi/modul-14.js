@@ -65,7 +65,7 @@ function drawDuaBus(){
   ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace";
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('P₁ kirim (tebal) / P₂ terima (putus): δ = '+d.toFixed(1)+'° → '+a.P1.toFixed(3)+' / '+a.P2.toFixed(3)+' pu',padL+6,padT+12);
   ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('Q₁ kirim / Q₂ terima: '+a.Q1.toFixed(3)+' / '+a.Q2.toFixed(3)+' pu',padL+6,padT+26);
-  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('rugi × 10: '+(a.loss).toFixed(4)+' pu',padL+6,padT+40);
+  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('rugi (kurva digambar × 10): '+a.loss.toFixed(4)+' pu',padL+6,padT+40);
   const pIdeal=v2*Math.sin(d*_DEG14)/x;
   _ttlTulis('duaBusInfo','V₁ = 1∠0, |V₂| = '+v2.toFixed(2)+', Z = '+rr.toFixed(3)+' + j'+x.toFixed(2)+' pu   |   δ = '+d.toFixed(1)+'°: P₁ = '+a.P1.toFixed(4)+', P₂ = '+a.P2.toFixed(4)+' (rugi '+a.loss.toFixed(4)+'), Q₁ = '+a.Q1.toFixed(4)+', Q₂ = '+a.Q2.toFixed(4)+' pu   |   tanpa rugi: P = V₁V₂ sin δ/X = '+pIdeal.toFixed(4)+', Q₂ = (V₁V₂ cos δ − V₂²)/X = '+((v2*Math.cos(d*_DEG14)-v2*v2)/x).toFixed(4)+' pu   |   P bergantung δ (sinus), Q bergantung |V| dan cos δ: dasar decoupling P–δ / Q–V; batas statis pada δ = 90°');
   if(_ttlJalan('duabus')){_dbFrame++; requestAnimationFrame(drawDuaBus);}
@@ -103,7 +103,7 @@ function drawGaussSeidel(){
   ctx.font="10px 'JetBrains Mono',monospace"; const mulai=Math.max(0,tampil-9); for(let i=mulai;i<tampil;i++){ctx.fillStyle=mism[i]<1e-4?'rgba(0,224,158,.95)':'rgba(148,163,184,.85)'; ctx.fillText('it '+(i+1)+': '+mism[i].toExponential(2),lx,padT+20+(i-mulai)*15);}
   const konv=mism.findIndex(m=>m<1e-4);
   ctx.fillStyle=konv>=0?'rgba(0,224,158,.95)':'rgba(239,68,68,.95)'; ctx.fillText(konv>=0?'konvergen (<1e-4) pada it '+(konv+1):'belum konvergen dalam '+nIter+' it',lx,padT+plotH+2);
-  _ttlTulis('gaussSeidelInfo','Tiga bus: z₁₂ = j0,1, z₁₃ = j0,25, z₂₃ = j0,2; bus 1 slack 1∠0; bus 2 beban '+p2.toFixed(2)+' + j'+q2.toFixed(2)+'; bus 3 beban '+p3.toFixed(2)+' + j0,30 pu; α = '+alpha.toFixed(2)+'   |   setelah '+nIter+' iterasi: V₂ = '+_c14.abs(V[1]).toFixed(5)+'∠'+_c14.ang(V[1]).toFixed(2)+'°, V₃ = '+_c14.abs(V[2]).toFixed(5)+'∠'+_c14.ang(V[2]).toFixed(2)+'°; |ΔP₂| = '+mism[nIter-1].toExponential(2)+'   |   '+(konv>=0?'toleransi 10⁻⁴ dicapai pada iterasi '+(konv+1):'perlu lebih banyak iterasi atau α lebih besar')+'   |   α 1,4–1,6 biasanya mempercepat; α > 1,8 dapat berosilasi; beban terlalu besar → tidak konvergen (batas statis)');
+  _ttlTulis('gaussSeidelInfo','Tiga bus: z₁₂ = j0,1, z₁₃ = j0,25, z₂₃ = j0,2; bus 1 slack 1∠0; bus 2 beban '+p2.toFixed(2)+' + j'+q2.toFixed(2)+'; bus 3 beban '+p3.toFixed(2)+' + j0,30 pu; α = '+alpha.toFixed(2)+'   |   setelah '+nIter+' iterasi: V₂ = '+_c14.abs(V[1]).toFixed(5)+'∠'+_c14.ang(V[1]).toFixed(2)+'°, V₃ = '+_c14.abs(V[2]).toFixed(5)+'∠'+_c14.ang(V[2]).toFixed(2)+'°; |ΔP₂| = '+mism[nIter-1].toExponential(2)+'   |   '+(konv>=0?'toleransi 10⁻⁴ dicapai pada iterasi '+(konv+1):'perlu lebih banyak iterasi atau α yang lebih tepat')+'   |   α 1,4–1,6 lazim untuk sistem besar; untuk tiga bus ini α ≈ 1,1 tercepat dan α > 1,8 berosilasi; beban terlalu besar → tidak konvergen (batas statis)');
   if(_ttlJalan('gaussseidel')){_gsFrame++; requestAnimationFrame(drawGaussSeidel);}
 }
 

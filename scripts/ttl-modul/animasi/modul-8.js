@@ -128,14 +128,14 @@ function drawAndongan(){
   _t8Kawat(ctx,Array.from({length:81},(_,i)=>{const u=i/80; return [X(L*u),Y(Hm-4*S*u*(1-u))];}),2.6); ctx.restore();
   [0,L].forEach(x=>_t8Menara(ctx,X(x),Y(0),Y(Hm),skY));
   _ttlGaris(ctx,X(L/2),Y(Hm),X(L/2),Y(Math.max(0,Hm-S)),'rgba(0,229,255,.9)',1.5,[4,3]); if(bebas>0) _ttlGaris(ctx,X(L/2),Y(Hm-S),X(L/2),Y(0),'rgba(0,224,158,.9)',1.5,[4,3]);
-  const y1=Math.min(Y(Hm-S/2)+4,Y(Math.max(0,bebas))-12,Y(0)-26), y2=Math.max(y1+20,Math.min(Y(0)-6,Y(Math.max(0,bebas)/2)+4)), bahaya=s&&bebas<8;
+  const y1=Math.min(Y(Hm-S/2)+4,Y(Math.max(0,bebas))-12,Y(0)-26), y2=Math.max(y1+20,Math.min(Y(0)-6,Y(Math.max(0,bebas)/2)+4)), bahaya=s&&bebas<8.5;
   _t8Label(ctx,'S = '+_t8N(S,2)+' m',X(L/2),Math.max(padT+8,y1),0,W-padR-2.6*skY,'rgba(0,229,255,.95)');
-  _t8Label(ctx,(s?'bebas ':'jarak bebas ')+_t8N(bebas,2)+' m'+(bebas<8?' ⚠ < 8 m':''),X(L/2)-(bahaya?80:0),Math.min(Y(0)-6,y2),0,W-padR-(bahaya?0:2.6*skY),bebas<8?'rgba(239,68,68,.95)':'rgba(0,224,158,.95)');
+  _t8Label(ctx,(s?'bebas ':'jarak bebas ')+_t8N(bebas,2)+' m'+(bebas<8.5?' ⚠ < 8,5 m':''),X(L/2)-(bahaya?80:0),Math.min(Y(0)-6,y2),0,W-padR-(bahaya?0:2.6*skY),bebas<8.5?'rgba(239,68,68,.95)':'rgba(0,224,158,.95)');
   if(s){_t8Teks(ctx,'gawang '+_t8N(L)+' m',W/2,16,'rgba(148,163,184,.9)',_T8_F10,'center'); _t8Teks(ctx,'T efektif '+_t8N(Tef,1)+' kN pada '+Tk+' °C',W/2,31,'rgba(148,163,184,.9)',_T8_F10,'center');}
   else _t8Teks(ctx,'gawang '+_t8N(L)+' m · T efektif '+_t8N(Tef,1)+' kN pada '+Tk+' °C',W/2,18,'rgba(148,163,184,.9)',_T8_F10,'center');
   // titik bergerak sepanjang konduktor
   const p=(_anFrame*0.01)%1, yy=Hm-4*S*p*(1-p); if(yy>0){ctx.fillStyle='#00e5ff'; ctx.beginPath(); ctx.arc(X(L*p),Y(yy),4,0,Math.PI*2); ctx.fill();}
-  _ttlTulis('andonganInfo','S = wL²/(8T) = '+_t8N(w,1)+'×'+L+'²/(8×'+_t8N(Tef*1000)+') = '+_t8N(S,3)+' m; panjang konduktor ≈ L + 8S²/(3L) = '+_t8N(L+8*S*S/(3*L),2)+' m   |   jarak bebas = '+Hm+' − '+_t8N(S,2)+' = '+_t8N(bebas,2)+' m (syarat SUTT 150 kV ≥ 8–9 m di atas tanah)   |   suhu naik → konduktor memuai → T turun → S bertambah');
+  _ttlTulis('andonganInfo','S = wL²/(8T) = '+_t8N(w,1)+'×'+L+'²/(8×'+_t8N(Tef*1000)+') = '+_t8N(S,3)+' m; panjang konduktor ≈ L + 8S²/(3L) = '+_t8N(L+8*S*S/(3*L),2)+' m   |   jarak bebas = '+Hm+' − '+_t8N(S,2)+' = '+_t8N(bebas,2)+' m (minimum SUTT 150 kV 8,5 m di lapangan terbuka)   |   suhu naik → konduktor memuai → T turun → S bertambah');
   if(_ttlJalan('andongan')){_anFrame++; requestAnimationFrame(drawAndongan);}
 }
 

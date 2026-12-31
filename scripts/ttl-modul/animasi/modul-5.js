@@ -65,7 +65,7 @@ function drawImpedansi(){
   ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.textAlign='left';
   ctx.fillStyle='rgba(0,229,255,.95)'; ctx.fillText('R = '+R.toFixed(1)+' Ω',ox+R*skala/2-20,oy+14);
   ctx.fillStyle='rgba(255,179,0,.9)'; ctx.fillText('X<sub>L</sub> = '+XL.toFixed(2)+' Ω',ox+R*skala+14,oy-XL*skala/2);
-  ctx.fillStyle='rgba(168,85,247,.9)'; ctx.fillText('−X<sub>C</sub> = '+XC.toFixed(2)+' Ω',ox+R*skala+14,oy-XL*skala+XC*skala/2+12);
+  ctx.fillStyle='rgba(168,85,247,.9)'; ctx.fillText('X<sub>C</sub> = '+XC.toFixed(2)+' Ω',ox+R*skala+14,oy-XL*skala+XC*skala/2+12);
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('|Z| = '+Z.toFixed(2)+' Ω ∠'+(phi/_RAD).toFixed(1)+'°',ox+6,oy-X*skala-8-(X<0?-26:0));
   // kanan: fasor V dan I berputar
   const cx=W*0.42+Math.min(120,W*0.12)+60, cy=H/2, r=Math.min(H/2-24,110);
