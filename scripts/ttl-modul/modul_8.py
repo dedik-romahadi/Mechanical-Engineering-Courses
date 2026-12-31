@@ -71,8 +71,8 @@ def kawat(x1, y1, x2, y2, c=AX, w=2):
 
 def gambar1():
     b = ""
-    kolom = [("SUTT 70 / 150 kV", "menara baja kisi 25–40 m", "1 konduktor/fasa, ACSR 150–340 mm²", "10–12 piring/rentengan", "60–200 km, 100–500 MW", "#22d3ee"),
-             ("SUTET 275 / 500 kV", "menara 45–70 m, dua sirkit", "berkas 2–4 × ACSR 300–430 mm²", "18–26 piring", "100–500 km, 1000–3000 MW", "#f59e0b"),
+    kolom = [("SUTT 70 / 150 kV", "menara baja kisi 22–40 m", "1 konduktor/fasa, ACSR 150–340 mm²", "5–12 piring/rentengan", "20–200 km, 20–150 MW/sirkit", "#22d3ee"),
+             ("SUTET 275 / 500 kV", "menara 40–70 m, dua sirkit", "berkas 2–4 × ACSR 240–430 mm²", "16–26 piring", "100–500 km, 400–3000 MW", "#f59e0b"),
              ("SKTT 150 kV (kabel)", "kabel XLPE 1 inti, ditanam/laut", "tembaga 630–2000 mm²", "isolasi padat, C besar", "5–40 km, kota padat/laut", "#a855f7")]
     foto = [Foto(8, "sutt").di(120, 206, 0.44), Foto(8, "sutet").di(334, 206, 0.44), Foto(8, "sktt").pas(454, 82, 188, 96)]   # kedua menara berskala sama
     for i, (judul, a1, a2, a3, a4, c) in enumerate(kolom):
@@ -295,8 +295,8 @@ def materi():
                    "Alasan seluruh klasifikasi ini adalah Persamaan (1): daya besar dan jarak jauh memaksa tegangan tinggi, karena rugi dan jatuh tegangan turun kuadratis terhadap tegangan sementara biaya menara dan isolasi naik jauh lebih lambat. Modul 1 memperkenalkannya; modul ini menghitung akibatnya pada perangkat keras.",
                    [("V_L", "Tegangan antar-saluran (V)"), ("R", "Resistansi total per fasa (Ω)"), ("P", "Daya yang disalurkan (W)")])
     isi += cards([
-        ("🗼", "SUTT 70 / 150 kV", "Saluran Udara Tegangan Tinggi: menara kisi 25–40 m, satu konduktor per fasa, rentengan 10–12 piring; jaringan antar-gardu induk di seluruh provinsi.", None),
-        ("🏔️", "SUTET 275 / 500 kV", "Saluran Udara Tegangan Ekstra Tinggi: menara 45–70 m, konduktor berkas 2–4, rentengan 18–26 piring; backbone Jawa–Bali 500 kV dan Sumatera 275 kV.", None),
+        ("🗼", "SUTT 70 / 150 kV", "Saluran Udara Tegangan Tinggi: menara kisi 22–40 m, satu konduktor per fasa, rentengan 5–12 piring; jaringan antar-gardu induk di seluruh provinsi.", None),
+        ("🏔️", "SUTET 275 / 500 kV", "Saluran Udara Tegangan Ekstra Tinggi: menara 40–70 m, konduktor berkas 2–4, rentengan 16–26 piring; backbone Jawa–Bali 500 kV dan Sumatera 275 kV.", None),
         ("🌊", "SKTT / SKLT", "Saluran Kabel Tegangan Tinggi (tanah) dan Laut: XLPE 150 kV di Jakarta, Surabaya; kabel laut Jawa–Bali 150 kV dan Jawa–Madura; mahal, tetapi tak terlihat dan tahan cuaca.", None),
         ("⚡", "HVDC", "Untuk jarak > 600 km atau kabel laut > 50 km, arus searah lebih murah (tanpa reaktansi dan arus pengisian); interkoneksi Sumatera–Jawa direncanakan HVDC ±500 kV.", None),
         ("🏘️", "Distribusi 20 kV", "Bukan transmisi: jaringan tegangan menengah dari gardu induk ke trafo distribusi (Modul 11–12). Batas kelembagaan PLN: transmisi ≥ 70 kV.", None),
@@ -316,7 +316,7 @@ def materi():
                 isi, "KLASIFIKASI SALURAN")
 
     # 02 — konduktor
-    isi = figure(2, "Rugi daya terhadap tingkat tegangan untuk daya dan konduktor yang sama", f"PLTU {ind(P_EX, 0)} MW sejauh {ind(L_EX, 0)} km dengan ACSR 240: pada 70 dan 150 kV rugi melampaui sepersepuluh daya dan arusnya melampaui kemampuan termal konduktor; 275 kV memberi rugi {ind(HASIL[275.0][1] / P_EX * 100, 1)} % dan 500 kV {ind(HASIL[500.0][1] / P_EX * 100, 1)} %.", gambar2())
+    isi = figure(2, "Rugi daya terhadap tingkat tegangan untuk daya dan konduktor yang sama", f"PLTU {ind(P_EX, 0)} MW sejauh {ind(L_EX, 0)} km dengan ACSR 400: pada 70 dan 150 kV rugi melampaui sepersepuluh daya dan arusnya melampaui kemampuan termal konduktor; 275 kV memberi rugi {ind(HASIL[275.0][1] / P_EX * 100, 1)} % dan 500 kV {ind(HASIL[500.0][1] / P_EX * 100, 1)} %.", gambar2())
     isi += formula(2, "Resistansi Konduktor: Bahan, Suhu, dan Efek Kulit", r"R_{20} = \dfrac{\rho\,\ell}{A}, \qquad R_T = R_{20}\,[1 + \alpha(T - 20)], \qquad R_{ac} \approx (1{,}02\ldots1{,}05)\,R_{dc}",
                    rf"ACSR 240/40 (Al {ind(A_ACSR, 0)} mm²): \(R_{{20}} = 0{{,}}0282\times1000/{ind(A_ACSR, 0)} = {ind(R20, 4)}\) Ω/km; pada suhu kerja 75 °C \(R_{{75}} = {ind(R20, 4)}(1 + 0{{,}}00403\times55) = {ind(R75, 4)}\) Ω/km (+22 %); dengan efek kulit \(R_{{ac}} \approx {ind(R_AC, 4)}\) Ω/km. Tabel katalog memberi R<sub>ac</sub> pada 20 °C dan 75 °C; studi rugi memakai suhu kerja.",
                    "Aluminium dipilih karena rasio konduktivitas terhadap berat dan harga terbaik (tembaga dua kali lebih berat untuk resistansi sama); baja di inti ACSR memikul gaya tarik. Suhu konduktor bergantung arus dan cuaca, sehingga kemampuan hantar arus (ampacity) dinyatakan pada suhu maksimum yang diizinkan, lazimnya 75–90 °C, di atas itu andongan dan penuaan menjadi masalah.",
