@@ -176,7 +176,7 @@ def gambar6():
         IR_ = rasio / ZC
         V = lambda xk: math.hypot(math.cos(BETA * xk), ZC * IR_ * math.sin(BETA * xk))
         VS = V(L_LONG)
-        pts = " ".join(f"{X(xk):.1f},{Y(V(xk) / VS):.1f}" for xk in [L_LONG - i * 8 for i in range(0, 51)])
+        pts = " ".join(f"{X(L_LONG - xk):.1f},{Y(V(xk) / VS):.1f}" for xk in [L_LONG - i * 8 for i in range(0, 51)])
         b += f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="2.2"/>' + t(x1 + 4, Y(1 / VS) + 4, lab, 9.5, c, "start", "600")
     b += t(x0 + 6, y1 + 12, "V<sub>S</sub> = 1 pu di kiri; jarak dari ujung kirim →", 10, AX, "start")
     b += t(330, 232, f"Saluran tanpa rugi {ind(L_LONG, 0)} km: V(x) = V<sub>R</sub> cos βx + jZ<sub>c</sub> I<sub>R</sub> sin βx;", 11, AX)
@@ -271,7 +271,7 @@ def materi():
                    "Induktansi lahir dari fluks magnet di sekeliling konduktor: makin jauh fasa lain (GMD besar), makin banyak fluks yang dilingkupi, makin besar L; makin besar konduktor (GMR besar), makin kecil L. Transposisi (menukar posisi fasa tiap sepertiga panjang) membuat ketiga fasa mempunyai L rata-rata yang sama sehingga cukup satu angka per fasa. Faktor 0,7788 = e<sup>−1/4</sup> memasukkan fluks di dalam konduktor.",
                    [("\\mathrm{GMD}", "Jarak rata-rata geometris antar-fasa (m)"), ("\\mathrm{GMR}", "Jari-jari rata-rata geometris konduktor (m)"), ("D_{ab}, D_{bc}, D_{ca}", "Jarak antar-pasangan fasa (m)"), ("r", "Jari-jari luar konduktor (m)")])
     isi += formula(2, "Resistansi dan Impedansi Seri per Kilometer", r"z = r_{ac} + jx = r_{ac} + j\,2\pi f L\ \ \Omega/\text{km}, \qquad Z = z\,\ell",
-                   rf"ACSR 240: \(r_{{ac}} \approx {ind(R_AC, 2)}\) Ω/km pada 75 °C (Modul 8), \(x = {ind(X_KM, 4)}\) Ω/km → \(z = {ind(R_AC, 2)} + j{ind(X_KM, 3)}\) Ω/km; untuk {ind(L_LINE, 0)} km, \(Z = {ind(Z_C.real, 0)} + j{ind(Z_C.imag, 1)}\) Ω. Perbandingan x/r ≈ {ind(X_KM / R_AC, 1)}: pada saluran tinggi reaktansi mendominasi, itulah sebabnya studi aliran daya dan hubung singkat sering mengabaikan R.",
+                   rf"ACSR 240: \(r_{{ac}} \approx {ind(R_AC, 2)}\) Ω/km pada 20 °C (Modul 8: 1,02 × 0,1175), \(x = {ind(X_KM, 4)}\) Ω/km → \(z = {ind(R_AC, 2)} + j{ind(X_KM, 3)}\) Ω/km; untuk {ind(L_LINE, 0)} km, \(Z = {ind(Z_C.real, 0)} + j{ind(Z_C.imag, 1)}\) Ω. Perbandingan x/r ≈ {ind(X_KM / R_AC, 1)}: pada saluran tinggi reaktansi mendominasi, itulah sebabnya studi aliran daya dan hubung singkat sering mengabaikan R.",
                    "Resistansi ditentukan bahan dan penampang (Modul 8), reaktansi oleh geometri; keduanya hampir tidak bergantung tegangan. Karena jarak fasa tumbuh bersama tegangan, x per km untuk 150–500 kV hampir sama (0,3–0,45 Ω/km); yang berubah adalah berkas, yang menurunkannya.",
                    [("z", "Impedansi seri per km (Ω/km)"), ("r_{ac}", "Resistansi AC pada suhu kerja (Ω/km)"), ("\\ell", "Panjang saluran (km)")])
     isi += cards([
@@ -305,7 +305,7 @@ def materi():
                    "Berkas adalah cara termurah 'membesarkan' konduktor secara elektrik tanpa menambah bahan: jari-jari efektif tumbuh dengan √(r·s), bukan dengan luas. Tiga akibatnya sekaligus menguntungkan saluran tinggi: reaktansi turun (batas daya naik, Modul 6), kapasitansi naik (Z<sub>c</sub> turun, SIL naik), dan gradien permukaan turun (korona, Modul 8).",
                    [("n", "Jumlah sub-konduktor per fasa"), ("s", "Jarak antar sub-konduktor bersebelahan (m)"), ("a", "Jari-jari lingkaran tempat sub-konduktor tersusun (m)"), ("\\mathrm{GMR}_b, r_b", "GMR dan jari-jari efektif berkas (m)")])
     isi += cards([
-        ("⚡", "Arus Pengisian", "Saluran 500 kV 400 km membangkitkan ± 300 MVAR saat tanpa beban; itulah Q yang harus diserap reaktor shunt (Modul 6).", r"\(Q_C = V^2 b\,\ell\)"),
+        ("⚡", "Arus Pengisian", "Saluran 500 kV berkas 4 sepanjang 400 km membangkitkan ± 400 MVAR saat tanpa beban; itulah Q yang harus diserap reaktor shunt (Modul 6).", r"\(Q_C = V^2 b\,\ell\)"),
         ("🌍", "Efek Tanah", "Bayangan muatan di tanah menaikkan C fasa–netral 1–3 % untuk konduktor 10–20 m di atas tanah; diperhitungkan pada studi rinci dan pada kabel.", None),
         ("🔌", "Kabel", "XLPE 150 kV: C ≈ 0,2–0,3 µF/km (25–35 kali saluran udara); 40 km kabel menarik arus pengisian ratusan ampere, alasan batas panjang AC dan pilihan HVDC.", None),
         ("🔗", "Berkas 4 × 500 kV", "r<sub>b</sub> ≈ 21 cm untuk sub-konduktor 1,4 cm berjarak 45 cm: seolah-olah satu konduktor berdiameter 40 cm. Z<sub>c</sub> ≈ 250–260 Ω.", None),
@@ -323,7 +323,7 @@ def materi():
                      [("sl_gm_d", "v_gm_d", "Jarak fasa berdekatan D (m)", 2, 14, 0.5, 6, "6.0"), ("sl_gm_r", "v_gm_r", "Jari-jari sub-konduktor r (cm)", 0.5, 2.5, 0.01, 1.09, "1.09"), ("sl_gm_n", "v_gm_n", "Sub-konduktor per fasa", 1, 4, 1, 1, "1"), ("sl_gm_s", "v_gm_s", "Jarak sub-konduktor s (cm)", 20, 60, 5, 40, "40")],
                      "btnGeometri", "toggleGeometri", "geometriInfo",
                      "<strong>📊 Cara Membaca Animasi 1:</strong> Kiri: tiga fasa mendatar dengan GMD dan GMR yang dihitung; kanan: batang L, C, x, dan b per km, dengan Z<sub>c</sub> dan SIL di readout.<br>Amati: (1) <strong style=\"color:var(--cyan)\">Menggandakan D hanya menambah L sekitar 10 %</strong> (logaritma). (2) Menambah sub-konduktor menurunkan L dan menaikkan C sekaligus: Z<sub>c</sub> turun, SIL naik. (3) Jari-jari konduktor berpengaruh lebih kecil daripada berkas. Soal C1–C5 dan C11.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur D = 6 m, r = 1,09 cm, 1 sub-konduktor dan cocokkan L = {ind(L_KM, 4)} mH/km, C = {ind(C_KM * 1000, 3)} nF/km, Z<sub>c</sub> ≈ {ind(ZC, 0)} Ω dengan Gambar 1; pada Animasi 2 atur x = {ind(X_KM, 2)}, b = {ind(B_KM * 1e6, 2)}, ℓ = {ind(L_LONG, 0)} km dan cocokkan A = {ind(math.cos(BL), 4)} dengan tabel Bagian 05.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 atur D = 6 m, r = 1,09 cm, 1 sub-konduktor dan cocokkan L = {ind(L_KM, 4)} mH/km, C = {ind(C_KM * 1000, 3)} nF/km, Z<sub>c</sub> ≈ {ind(ZC, 0)} Ω dengan Gambar 1; pada Animasi 2 atur x = 0,42, b = 2,70, ℓ = {ind(L_LONG, 0)} km: A = 0,9106, hampir sama dengan {ind(math.cos(BL), 4)} pada tabel Bagian 05 (selisihnya karena x dan b dibulatkan).")
     m += bagian(2, "m-kapasitansi", "Kapasitansi dan<br>Konduktor Berkas",
                 "Di antara konduktor bertegangan dan tanah terbentang kapasitor raksasa yang menarik arus pengisian bahkan tanpa beban. Persamaan (3) menurunkan kapasitansi dari geometri yang sama dengan induktansi, dan Persamaan (4) memperlihatkan bagaimana konduktor berkas mengubah keduanya sekaligus. Gambar 2 membandingkan konduktor tunggal dengan berkas dua.",
                 isi, "KAPASITANSI DAN BERKAS")
@@ -393,13 +393,13 @@ def materi():
         ("🌊", "Gelombang Berdiri", "V(x) = V<sub>R</sub> cos βx + jZ<sub>c</sub> I<sub>R</sub> sin βx: kombinasi gelombang maju dan pantul; bentuknya tergantung beban (Bagian 06).", None),
         ("📉", "Redaman α", "R kecil memberi α ≈ r/(2Z<sub>c</sub>) ≈ 1,5×10⁻⁴ Np/km: 400 km meredam ± 6 %; pada kabel dan saluran distribusi α jauh lebih besar.", r"\(\alpha \approx \dfrac{r}{2Z_c}\)"),
         ("🔁", "Seperempat Gelombang", "ℓ = λ/4 ≈ 1500 km: cos βℓ = 0, A = 0, tegangan terima tidak lagi dikendalikan V<sub>S</sub>; batas praktis saluran AC tanpa kompensasi di bawah ± 600 km.", None),
-        ("🧮", "Deret", "cosh γℓ = 1 + (γℓ)²/2 + (γℓ)⁴/24 + …: dua suku pertama = nominal-π; suku ketiga menjelaskan selisih ± 1 % pada 300 km.", None),
+        ("🧮", "Deret", "cosh γℓ = 1 + (γℓ)²/2 + (γℓ)⁴/24 + …: dua suku pertama = nominal-π; suku ketiga menjelaskan selisih ± 0,05 % pada 300 km dan ± 0,9 % pada 600 km.", None),
         ("📻", "Frekuensi Lain", "γ dan Z<sub>c</sub> bergantung frekuensi; pada harmonik ke-5 βℓ lima kali lipat dan saluran 300 km sudah 'panjang'. Studi harmonik memakai model tersebar.", None),
         ("⚡", "Surja", "Untuk surja petir (µs) frekuensi efektif ratusan kHz: setiap saluran 'panjang'; itulah wilayah gelombang berjalan Modul 6 dengan Z<sub>c</sub> yang sama.", None),
     ])
     isi += tabel(["Panjang (parameter contoh)", "βℓ (rad)", "A tersebar", "A nominal-π", "Selisih", "Ferranti (V<sub>R</sub>/V<sub>S</sub> − 1)"],
                  [[f"{l:.0f} km", ind(BETA * l, 4), ind(math.cos(BETA * l), 5), ind(1 - X_KM * l * B_KM * l / 2, 5), ind((1 - X_KM * l * B_KM * l / 2 - math.cos(BETA * l)) / math.cos(BETA * l) * 100, 2) + " %", ind((1 / math.cos(BETA * l) - 1) * 100, 2) + " %"] for l in [100, 200, 300, 400, 600]])
-    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> selisih nominal-π terhadap model tersebar tumbuh dengan pangkat empat panjang: 0,01 % pada 100 km, 1,4 % pada 600 km. Kolom terakhir adalah efek Ferranti murni dari kapasitansi: 400 km sudah menaikkan tegangan tanpa beban 9 %, alasan reaktor shunt pada SUTET (Modul 6). Soal C9, C13, C14, dan C15 memakai Persamaan (7)–(8).")
+    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> selisih nominal-π terhadap model tersebar tumbuh dengan pangkat empat panjang: 0,01 % pada 200 km, 0,15 % pada 400 km, 0,86 % pada 600 km. Kolom terakhir adalah efek Ferranti murni dari kapasitansi: 400 km sudah menaikkan tegangan tanpa beban 9,9 %, alasan reaktor shunt pada SUTET (Modul 6). Soal C9, C13, C14, dan C15 memakai Persamaan (7)–(8).")
     isi += anim_panel(2, "amber", r"Konstanta \(A\) dan \(B\): Nominal-π vs Parameter Tersebar terhadap Panjang", "cvABCD",
                       [("sl_ab_x", "v_ab_x", "x (Ω/km)", 0.2, 0.6, 0.01, 0.42, "0.42"), ("sl_ab_b", "v_ab_b", "b (µS/km)", 1, 6, 0.1, 2.7, "2.70"), ("sl_ab_l", "v_ab_l", "Rentang panjang (km)", 200, 1500, 50, 600, "600"), ("sl_ab_ln", "v_ab_ln", "Panjang saluran ditinjau (km)", 20, 1500, 10, 200, "200")],
                       "btnABCD", "toggleABCD", "abcdInfo",
@@ -424,7 +424,7 @@ def materi():
     ])
     isi += tabel(["Beban (saluran contoh, 400 km, V<sub>S</sub> = 1 pu)", "I<sub>R</sub> (pu terhadap V<sub>R</sub>/Z<sub>c</sub>)", "V<sub>R</sub>/V<sub>S</sub>", "Keterangan"],
                  [[f"{r:.2f} SIL", ind(r, 2), ind(1 / math.hypot(math.cos(BL), r * math.sin(BL)), 4), "tegangan naik ke ujung (Ferranti)" if r < 0.98 else ("profil rata" if r < 1.02 else "tegangan turun ke ujung")] for r in [0.0, 0.5, 1.0, 1.5, 2.0]])
-    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> tanpa beban tegangan ujung terima 9 % lebih tinggi daripada kirim, pada 2 SIL 15 % lebih rendah; keduanya melampaui batas ±5 % sehingga saluran 400 km hampir selalu memerlukan kompensasi di kedua keadaan. Soal C10 memakai Persamaan (9).")
+    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> tanpa beban tegangan ujung terima 9,9 % lebih tinggi daripada kirim, pada 2 SIL 19 % lebih rendah; keduanya melampaui batas ±5 % sehingga saluran 400 km hampir selalu memerlukan kompensasi di kedua keadaan. Soal C10 memakai Persamaan (9).")
     isi += anim_panel(3, "green", r"Profil Tegangan Saluran Panjang terhadap Beban (kelipatan SIL)", "cvProfilPanjang",
                       [("sl_pp_l", "v_pp_l", "Panjang saluran (km)", 100, 800, 10, 400, "400"), ("sl_pp_zc", "v_pp_zc", "Z<sub>c</sub> (Ω)", 200, 400, 5, 280, "280"), ("sl_pp_p", "v_pp_p", "Beban resistif (× SIL)", 0, 2.5, 0.05, 1.0, "1.00")],
                       "btnProfilPanjang", "toggleProfilPanjang", "profilPanjangInfo",
@@ -651,7 +651,7 @@ def forum_page():
             ["β = √(xb)", "A = cos βℓ", "Q<sub>C</sub> = V²·b·ℓ"],
             f"Tegangan ujung terima tanpa beban dan konstanta A untuk {ind(LEN_F, 0)} km adalah sekitar...",
             [f"A ≈ {ind(A_LONG_F, 3)} (nominal-π {ind(A_PI_F, 3)}); V<sub>R</sub> ≈ {ind(VR_NL_F, 0)} kV (+{ind((VR_NL_F / 500 - 1) * 100, 1)} %), melampaui 525 kV → reaktor shunt", f"A = 1; V<sub>R</sub> = 500 kV karena tanpa beban tidak ada jatuh tegangan", f"A ≈ {ind(A_LONG_F, 3)}; V<sub>R</sub> ≈ {ind(500 * A_LONG_F, 0)} kV (lebih rendah dari kirim)", f"A ≈ {ind(A_LONG_F, 3)}; V<sub>R</sub> ≈ {ind(VR_NL_F, 0)} kV, tetapi nominal-π memberi hasil yang sangat berbeda ({ind(1 / 0.85 * 500, 0)} kV)"],
-            f"✅ Tepat! β = √({ind(XF_, 4)}×{ind(BF_ * 1e6, 3)}×10⁻⁶) = {ind(BETAF * 1000, 4)}×10⁻³ rad/km; βℓ = {ind(BLF, 4)} rad; A = cos βℓ = {ind(A_LONG_F, 4)} vs nominal-π {ind(A_PI_F, 4)} (selisih {ind((A_PI_F - A_LONG_F) / A_LONG_F * 100, 2)} %). V<sub>R</sub> = 500/{ind(A_LONG_F, 4)} = {ind(VR_NL_F, 1)} kV: melampaui 525 kV. Arus pengisian membangkitkan Q ≈ 500²×{ind(BF_ * 1e6, 3)}×10⁻⁶×{ind(LEN_F, 0)} = {ind(500 ** 2 * BF_ * LEN_F, 0)} MVAR; reaktor ± 50–60 % darinya di kedua ujung menahan tegangan; saluran dienergisasi dengan reaktor tersambung.",
+            f"✅ Tepat! β = √({ind(XF_, 4)}×{ind(BF_ * 1e6, 3)}×10⁻⁶) = {ind(BETAF * 1000, 4)}×10⁻³ rad/km; βℓ = {ind(BLF, 4)} rad; A = cos βℓ = {ind(A_LONG_F, 4)} vs nominal-π {ind(A_PI_F, 4)} (selisih {ind((A_PI_F - A_LONG_F) / A_LONG_F * 100, 2)} %). V<sub>R</sub> = 500/{ind(A_LONG_F, 4)} = {ind(VR_NL_F, 1)} kV: melampaui 525 kV. Arus pengisian membangkitkan Q ≈ 500²×{ind(BF_ * 1e6, 3)}×10⁻⁶×{ind(LEN_F, 0)} = {ind(500 ** 2 * BF_ * LEN_F, 0)} MVAR; reaktor ± 50–60 % darinya di kedua ujung menahan tegangan (untuk sekadar mencapai 525 kV cukup ± 58 MVAR di ujung terima); saluran dienergisasi dengan reaktor tersambung.",
             "❌ Tanpa beban justru tegangan ujung terima NAIK (Ferranti) karena |A| < 1: V<sub>R</sub> = V<sub>S</sub>/|A|. Nominal-π masih cukup dekat pada 350 km (selisih < 1 %). Hitung βℓ lalu cos βℓ.",
             "Petunjuk: (1) Hitung β, βℓ, A kedua model. (2) Hitung tegangan terima tanpa beban dan bandingkan 525 kV. (3) Taksir daya reaktif kapasitif dan reaktor; bahas energisasi.")
     q3 = fq(3, "168,85,247", "violet", FQ_JUDUL[2],

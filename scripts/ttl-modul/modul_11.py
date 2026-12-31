@@ -173,11 +173,11 @@ def gambar4():
     b += kawat(130, 174, 130, 192, "#00e09e", 1.6) + f'<rect x="20" y="192" width="220" height="18" rx="3" fill="{BOX}" stroke="#00e09e" stroke-width="1.6"/>' + t(130, 205, "PHB-TR: saklar utama + NH-fuse per jurusan", 9, "#00e09e")
     for i, x in enumerate([75, 110, 145, 180]):
         b += kawat(x, 210, x, 232, "#00e09e", 1.4) + t(x, 244, f"J{i + 1}", 9.5, "#00e09e", "middle", "600")
-    b += t(130, 258, "4 jurusan JTR 380/220 V,", 9.5, AX) + t(130, 270, "masing-masing ≤ 63 A (NH 63 A)", 9.5, AX)
+    b += t(130, 258, "4 jurusan JTR 380/220 V,", 9.5, AX) + t(130, 270, "masing-masing ≤ 100 A (NH 100 A)", 9.5, AX)
     f = Foto(11, "gardu").pas(284, 32, 152, 294)                  # foto gardu yang sama, di antara diagram dan tabel
     b += f.svg()
     # tabel kecil kanan: pembebanan
-    kolom = [("Beban puncak", f"{ind(P_TRAFO, 0)} kW, pf {ind(PF_TRAFO, 1)}"), ("S beban", f"{ind(S_BEBAN, 0)} kVA"), ("Pembebanan", f"{ind(PEMBEBANAN, 0)} % (sasaran 60–80 %)"), ("Arus TR", f"{ind(S_BEBAN * 1000 / (SQ3 * 400), 0)} A pada 400 V"), ("Arus TM", f"{ind(S_BEBAN * 1000 / (SQ3 * 20000), 1)} A pada 20 kV"), ("Rugi trafo", "P₀ ≈ 0,4 kW + P<sub>k</sub> ≈ 3 kW × (0,8)²")]
+    kolom = [("Beban puncak", f"{ind(P_TRAFO, 0)} kW, pf {ind(PF_TRAFO, 1)}"), ("S beban", f"{ind(S_BEBAN, 0)} kVA"), ("Pembebanan", f"{ind(PEMBEBANAN, 0)} % (sasaran 60–80 %)"), ("Arus TR", f"{ind(S_BEBAN * 1000 / (SQ3 * 400), 0)} A pada 400 V"), ("Arus TM", f"{ind(S_BEBAN * 1000 / (SQ3 * 20000), 1)} A pada 20 kV"), ("Rugi trafo", "P₀ 0,65 kW + P<sub>k</sub> 3,25 kW × (0,8)²")]
     for i, (k_, v_) in enumerate(kolom):
         y = 62 + i * 38
         b += f'<rect x="440" y="{y}" width="208" height="28" rx="6" fill="{BOX}" stroke="{GRID}" stroke-width="1"/>' + t(446, y + 18, k_, 10, TX, "start", "600") + t(642, y + 18, v_, 9, "#22d3ee", "end")
@@ -321,7 +321,7 @@ def materi():
                    "Distribusi primer memakai 20 kV karena arusnya kecil sehingga penyulang dapat menjangkau 10–20 km dengan jatuh tegangan dan rugi yang terkendali; distribusi sekunder memakai 380/220 V karena itulah tegangan peralatan pelanggan. Gardu distribusi adalah tempat 'pertukaran' keduanya, dan letaknya harus sedekat mungkin dengan pusat beban agar JTR sependek mungkin. Insinyur mesin bertemu sistem ini di gardu pelanggan (TM) atau di panel utama (TR) pabriknya.",
                    [("V_L", "Tegangan antar-saluran (V)"), ("I_{TM}, I_{TR}", "Arus di sisi tegangan menengah dan rendah (A)"), ("S", "Daya semu yang disalurkan (VA)")])
     isi += cards([
-        ("🏗️", "Distribusi Primer", "Penyulang 20 kV dari GI: saluran udara (AAAC 70–240 mm², 4–8 MVA) di pinggiran, kabel tanah XLPE (150–300 mm²) di kota; panjang 5–25 km, ratusan gardu per penyulang.", None),
+        ("🏗️", "Distribusi Primer", "Penyulang 20 kV dari GI: saluran udara (AAAC 70–240 mm², 4–8 MVA) di pinggiran, kabel tanah XLPE (150–300 mm²) di kota; panjang 5–25 km, puluhan gardu per penyulang.", None),
         ("🏠", "Distribusi Sekunder", "JTR 380/220 V dari gardu: kabel pilin (twisted) NFA2X 3×70+50 mm² di tiang, ≤ 500 m per jurusan, 4 jurusan per gardu, 50–150 rumah per gardu.", None),
         ("🔌", "Sambungan Rumah", "SR 1 fasa 2×10 mm² (≤ 900–5500 VA) atau 3 fasa 4×10–16 mm² (≥ 6600 VA), dari tiang ke APP (kWh-meter + MCB pembatas) pelanggan.", None),
         ("🏭", "Pelanggan TM", "Pabrik ≥ 200 kVA berlangganan 20 kV dengan gardu sendiri (kubikel, trafo 630–2000 kVA); membayar kVARh berlebih dan mengelola pf sendiri (Modul 5, 10).", None),
@@ -333,8 +333,8 @@ def materi():
         ["Gardu induk", "150/20 kV", "trafo 30–60 MVA", "—", "30–60 MVA", "PLN UIT/UID"],
         ["JTM (penyulang)", "20 kV", "AAAC 150–240 / XLPE 240", "5–25 km", "4–10 MVA", "PLN UID/UP3"],
         ["Gardu distribusi", "20 kV/400 V", "trafo 25–630 kVA", "—", "25–630 kVA", "PLN ULP"],
-        ["JTR (jurusan)", "380/220 V", "NFA2X 3×70+50", "≤ 500 m", "≤ 63 A/jurusan", "PLN ULP"],
-        ["Sambungan rumah", "220 V / 380 V", "NFA2X 2×10 / 4×10", "≤ 30 m", "0,9–200 kVA", "PLN → APP pelanggan"],
+        ["JTR (jurusan)", "380/220 V", "NFA2X 3×70+50", "≤ 500 m", "≤ 100 A/jurusan", "PLN ULP"],
+        ["Sambungan rumah", "220 V / 380 V", "NFA2X 2×10 / 4×10", "≤ 30 m", "0,9–33 kVA", "PLN → APP pelanggan"],
     ])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> makin ke hilir, tegangan makin rendah, unit makin kecil dan makin banyak: satu GI melayani ± 10 penyulang, satu penyulang ± 50 gardu, satu gardu ± 100 rumah. Kesalahan rancangan di hilir (JTR terlalu panjang, trafo terlalu kecil) yang terlihat langsung oleh pelanggan sebagai tegangan rendah dan pemadaman. Soal C5 memakai Persamaan (1).")
     isi += kotak("tip-box", "💡 <strong>Cara Membaca Modul Ini:</strong> Bagian 01 memberi peta jaringan. Bagian 02 mengajarkan membaca beban: empat faktor (kebutuhan, keragaman, beban, rugi) yang menentukan ukuran semua peralatan. Bagian 03 membahas bentuk jaringan (radial, loop, spindle) dan cara mengukur keandalannya (SAIFI, SAIDI). Bagian 04 merancang gardu dan memilih trafo; Bagian 05–06 menghitung jatuh tegangan dan rugi pada penyulang dan JTR sampai memilih penampang. Animasi dan Python memakai angka contoh yang sama.")
@@ -365,7 +365,7 @@ def materi():
                      [("sl_kb_rumah", "v_kb_rumah", "Jumlah rumah (1,3 kW puncak)", 0, 400, 10, 120, "120"), ("sl_kb_ruko", "v_kb_ruko", "Jumlah ruko (5 kW puncak)", 0, 60, 1, 10, "10"), ("sl_kb_ind", "v_kb_ind", "Beban industri (kW puncak)", 0, 500, 10, 100, "100")],
                      "btnKurvaBeban", "toggleKurvaBeban", "kurvaBebanInfo",
                      "<strong>📊 Cara Membaca Animasi 1:</strong> Area bertumpuk adalah beban rumah (cyan), ruko (kuning), dan industri (ungu) jam demi jam; garis merah jumlahnya, garis hijau putus rata-ratanya. Kotak kanan menghitung keempat faktor Persamaan (2).<br>Amati: (1) <strong style=\"color:var(--cyan)\">Hanya rumah</strong>: puncak malam, faktor beban rendah (± 0,55). (2) Tambahkan ruko dan industri: puncak siang dan malam saling mengisi, faktor beban dan keragaman naik, puncak gabungan lebih kecil daripada jumlah puncak. (3) Readout memberi trafo minimum pada pf 0,9. Soal C1–C4 dan C11.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 cari komposisi rumah/ruko/industri yang memberi faktor beban ≥ 0,7, lalu hitung faktor ruginya dengan Persamaan (2). Pada Animasi 4 atur 300 m, 100 A, pf 0,9, sebaran 0, dan bandingkan ΔV tiap penampang dengan tabel Bagian 05. Pada Animasi 3 cari jumlah seksi minimum agar SAIDI < 5 jam pada 6 gangguan/tahun.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 1 cari komposisi rumah/ruko/industri yang memberi faktor beban ≥ 0,7, lalu hitung faktor ruginya dengan Persamaan (2). Pada Animasi 4 atur 300 m, 100 A, pf 0,9, sebaran 0, dan bandingkan ΔV tiap penampang dengan tabel Bagian 06. Pada Animasi 3 cari jumlah seksi minimum agar SAIDI < 5 jam pada 4 gangguan/tahun dengan pasokan alternatif.")
     m += bagian(2, "m-beban", "Karakteristik Beban:<br>Kebutuhan, Keragaman, Beban, dan Rugi",
                 "Sebelum merancang apa pun, insinyur distribusi harus tahu berapa beban yang sebenarnya akan ditarik, bukan berapa yang terpasang. Empat faktor pada Persamaan (2) menjembatani keduanya dan menentukan ukuran trafo, penyulang, dan rugi tahunan; Gambar 2 memperlihatkan asal-usulnya pada kurva beban harian.",
                 isi, "KARAKTERISTIK BEBAN")
@@ -381,7 +381,7 @@ def materi():
         ("🔁", "Loop (Ring)", "Dua penyulang (bisa dari GI berbeda) bertemu di titik NO; setelah gangguan, LBS di kedua sisi seksi dibuka dan NO ditutup (manual ± 1 jam, otomatis/FLISR beberapa detik).", None),
         ("🌀", "Spindle", "Standar kabel tanah 20 kV PLN kota: sampai 6 penyulang kerja + 1 ekspres ke gardu hubung; gangguan satu penyulang diambil alih ekspres lewat GH.", None),
         ("🕸️", "Mesh / Grid TR", "JTR bertautan dari beberapa trafo (network) di pusat kota padat: keandalan tertinggi, proteksi paling rumit (network protector); jarang di Indonesia.", None),
-        ("📐", "Pemisah Seksi", "Setiap LBS tambahan mengecilkan bagian yang padam lama; dengan n seksi, rata-rata hanya 1/n pelanggan yang menunggu perbaikan (Animasi 2 dan 4).", None),
+        ("📐", "Pemisah Seksi", "Setiap LBS tambahan mengecilkan bagian yang padam lama; dengan n seksi, rata-rata hanya 1/n pelanggan yang menunggu perbaikan (Animasi 2 dan 3).", None),
         ("🎯", "Sasaran PLN", "Kota besar SAIDI < 5 jam dan SAIFI < 5 kali/pelanggan/tahun; pinggiran 10–20 jam; kawasan industri premium ≤ 1 jam dengan pasokan ganda.", None),
     ])
     isi += tabel(["Konfigurasi", "Sumber pasokan", "Pemulihan hilir saat gangguan", "SAIDI relatif", "Biaya relatif", "Penerapan"], [
@@ -412,14 +412,14 @@ def materi():
                    [("n, d", "Jumlah pelanggan dan kebutuhan maksimum per pelanggan (kW)"), ("F_{krg}", "Faktor keragaman antar-pelanggan"), ("S_{trafo}", "Daya pengenal trafo (kVA)")])
     isi += cards([
         ("🏗️", "Jenis Gardu", "Gardu portal/cantol (tiang, ≤ 250 kVA, SUTM), gardu beton/kios (kubikel 20 kV + trafo ≤ 630 kVA, SKTM kota), gardu pelanggan TM.", None),
-        ("🔥", "Rugi Trafo", "P₀ (besi, tetap) 0,2–0,6 kW dan P<sub>k</sub> (tembaga, ∝ pembebanan²) 1–6 kW untuk 100–400 kVA; efisiensi maksimum saat P₀ = P<sub>k</sub>, biasanya di pembebanan 40–60 %.", r"\(P_{rugi} = P_0 + P_k\left(\tfrac{S}{S_n}\right)^2\)"),
+        ("🔥", "Rugi Trafo", "P₀ (besi, tetap) 0,3–0,9 kW dan P<sub>k</sub> (tembaga, ∝ pembebanan²) 1,8–4,6 kW untuk 100–400 kVA; efisiensi maksimum saat P₀ = P<sub>k</sub>, biasanya di pembebanan 40–60 %.", r"\(P_{rugi} = P_0 + P_k\left(\tfrac{S}{S_n}\right)^2\)"),
         ("⚖️", "Ketidakseimbangan", "Beban 1 fasa yang tidak merata antar-fasa menimbulkan arus netral, rugi tambahan, dan tegangan fasa timpang; pembagian SR per fasa dijaga seimbang (< 10–20 %).", None),
         ("🛡️", "Proteksi", "Sisi TM: fuse cut-out (2–3 × I<sub>n</sub> trafo) + arrester; sisi TR: NH-fuse per jurusan (≤ 0,9 × KHA kabel) yang harus putus lebih dulu daripada fuse TM (selektivitas).", None),
         ("📏", "Letak Gardu", "Di pusat beban (titik berat beban), agar jurusan JTR ≤ 500 m dan jatuh tegangannya ≤ 5 %; gardu tambahan lebih murah daripada memperbesar JTR panjang.", None),
         ("🔧", "Pemeliharaan", "Ukur pembebanan dan tegangan per fasa saat puncak (Animasi 1), termografi sambungan, uji minyak; pembebanan > 80 % adalah pemicu penambahan gardu (sisip).", None),
     ])
     isi += tabel(["Trafo (kVA)", "I<sub>n</sub> TR (A) pada 400 V", "P₀ (kW)", "P<sub>k</sub> (kW)", "Rumah 1300 VA yang dapat dilayani*", "Jurusan JTR"],
-                 [[str(s), ind(s * 1000 / (SQ3 * 400), 0), ind(p0, 2), ind(pk, 2), str(int(s * 0.7 * 0.9 / (1.3 * 0.5 * 0.9 / 2.6) // 1)), jur] for s, p0, pk, jur in
+                 [[str(s), ind(s * 1000 / (SQ3 * 400), 0), ind(p0, 2), ind(pk, 2), str(round(s * 0.7 * 0.9 / (1.3 * 0.5 * 0.9 / 2.6))), jur] for s, p0, pk, jur in
                   [(50, 0.19, 1.1, "1–2"), (100, 0.32, 1.75, "2–3"), (160, 0.46, 2.35, "3–4"), (250, 0.65, 3.25, "4"), (400, 0.93, 4.6, "4–6"), (630, 1.3, 6.5, "6–8")]])
     isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> *pada pembebanan 70 %, pf 0,9, kebutuhan puncak per rumah ≈ 0,225 kW (baris R1 1300 VA Bagian 02); trafo 100 kVA ≈ 280 rumah secara daya, tetapi jumlah rumah nyata dibatasi panjang JTR (≤ 500 m) sehingga 100–150 rumah per gardu lebih umum. Soal C5 dan C11 memakai Persamaan (4).")
     m += bagian(4, "m-gardu", "Gardu Distribusi<br>dan Pemilihan Trafo",
@@ -436,14 +436,14 @@ def materi():
         ("📏", "Batas Tegangan", "SPLN 1:1995: pelanggan TR +5 %/−10 % (231–198 V); alokasi rancangan: JTM ≤ 5 %, trafo ≤ 3 %, JTR ≤ 4–5 %, SR ≤ 1–2 %; tap trafo mengangkat titik awal.", None),
         ("🧮", "Ruas demi Ruas", "JTR dengan beban di beberapa titik: arus tiap ruas = jumlah arus beban di hilirnya; ΔV total = Σ ruas (Soal C12).", None),
         ("⚡", "Kabel JTR", "NFA2X (Al pilin) 3×35+25: r 0,868; 3×50+35: 0,641; 3×70+50: 0,443; 3×95+70: 0,320 Ω/km; x ≈ 0,08 Ω/km untuk semua.", None),
-        ("🔥", "Rugi JTR", "Arus besar pada tegangan rendah: JTR 300 m 100 A kabel 50 mm² merugi ± 1,9 kW (beban terpusat), 2 % dari 66 kW yang disalurkan; JTR panjang adalah sumber rugi terbesar.", None),
+        ("🔥", "Rugi JTR", "Arus besar pada tegangan rendah: JTR 300 m 100 A kabel 50 mm² merugi ± 1,9 kW (beban merata), 3,2 % dari 59 kW yang disalurkan; JTR panjang adalah sumber rugi terbesar.", None),
         ("📊", "Beban Tak Seimbang", "Arus netral I<sub>N</sub> ≈ |I<sub>R</sub> + a²I<sub>S</sub> + aI<sub>T</sub>| menambah jatuh tegangan pada fasa yang paling berat dan rugi I<sub>N</sub>²R<sub>N</sub>; keseimbangan adalah perbaikan termurah.", None),
         ("🔁", "Ke Modul 10", "Untuk penyulang 20 kV, kapasitor dan regulator (Modul 10) memperbaiki suku x sin φ dan profilnya; untuk JTR, yang bekerja adalah penampang, panjang, dan letak gardu.", None),
     ])
     isi += tabel(["Kabel JTR NFA2X (Al)", "r (Ω/km)", "KHA (A)", f"ΔV pada {ind(L_JTR * 1000, 0)} m, {ind(I_JTR, 0)} A pf {ind(PF_JTR, 1)} (terpusat)", "ΔV bila beban merata", "Rugi (terpusat, kW)"],
                  [[nama, ind(r_, 3), str(kha), f"{ind(SQ3 * I_JTR * L_JTR * (r_ * PF_JTR + X_JTR * SIN_JTR), 1)} V ({ind(SQ3 * I_JTR * L_JTR * (r_ * PF_JTR + X_JTR * SIN_JTR) / 380 * 100, 2)} %)", f"{ind(SQ3 * I_JTR * L_JTR * (r_ * PF_JTR + X_JTR * SIN_JTR) / 380 * 50, 2)} %", ind(3 * I_JTR ** 2 * r_ * L_JTR / 1000, 2)] for nama, r_, kha in
                   [("3×35+25 mm²", 0.868, 125), ("3×50+35 mm²", 0.641, 154), ("3×70+50 mm²", 0.443, 196), ("3×95+70 mm²", 0.320, 242)]])
-    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> menaikkan penampang dari 35 ke 70 mm² memangkas jatuh tegangan dan rugi hampir separuh; pada arus 100 A, kabel 35 mm² sudah di atas KHA-nya. Kolom 'beban merata' memperlihatkan mengapa rancangan JTR memakai faktor ½. Soal C6–C9, C12, dan C13 memakai Persamaan (5).")
+    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> menaikkan penampang dari 35 ke 70 mm² memangkas jatuh tegangan dan rugi hampir separuh; pada arus 100 A, kabel 35 mm² sudah memakai 80 % KHA-nya (125 A) dan jatuh tegangan terpusatnya melampaui 5 %. Kolom 'beban merata' memperlihatkan mengapa rancangan JTR memakai faktor ½. Soal C6–C9, C12, dan C13 memakai Persamaan (5).")
     m += bagian(5, "m-jatuh", "Jatuh Tegangan dan Rugi<br>pada Penyulang dan JTR",
                 "Dua keluhan pelanggan yang paling nyata, tegangan rendah dan tagihan rugi PLN, dihitung dengan rumus yang sama: arus dikali impedansi. Persamaan (5) menuliskannya untuk JTR tiga fasa, sambungan satu fasa, dan beban yang tersebar merata; Gambar 5 memperlihatkan mengapa beban merata hanya menjatuhkan separuh tegangan dan sepertiga rugi dari beban terpusat.",
                 isi, "JATUH TEGANGAN DAN RUGI")
@@ -451,7 +451,7 @@ def materi():
     # 06 — perancangan JTR
     isi = figure(6, "Jatuh tegangan dan rugi JTR terhadap penampang penghantar", f"Untuk JTR {ind(L_JTR * 1000, 0)} m berbeban {ind(I_JTR, 0)} A pf {ind(PF_JTR, 1)}, penampang 50 mm² ke atas memenuhi batas 5 %; setiap kenaikan penampang menekan rugi tetapi dengan manfaat yang makin kecil terhadap biaya kabel.", gambar6())
     isi += formula(6, "Pemilihan Penampang dan Nilai Rugi Energi", r"A_{min} = \dfrac{\sqrt{3}\,I\cos\varphi\,\rho\,L}{\Delta V_{izin}}\ (\text{x diabaikan}), \qquad E_{rugi} = P_{rugi,puncak}\times8760\times F_{rugi}, \qquad \text{biaya rugi/tahun} = E_{rugi}\times\text{harga kWh}",
-                   rf"JTR tembaga {ind(L_MIN, 0)} m, {ind(I_MIN, 0)} A pf {ind(PF_MIN, 2)}, batas {ind(DV_MIN_PCT, 0)} % ({ind(DV_MIN_PCT / 100 * 380, 0)} V): \(A_{{min}} = \sqrt{{3}}\times{ind(I_MIN, 0)}\times{ind(PF_MIN, 2)}\times{RHO_CU}\times{ind(L_MIN, 0)}/{ind(DV_MIN_PCT / 100 * 380, 0)} = {ind(A_MIN, 1)}\) mm² → 35 mm² (periksa juga KHA ≥ {ind(I_MIN, 0)} A). Penyulang contoh: rugi puncak {ind(RUGI_PY, 1)} kW × 8760 × {ind(F_RUGI_PY, 1)} = {ind(E_RUGI_PY, 0)} kWh/tahun ≈ Rp {ind(E_RUGI_PY * 1200 / 1e6, 0)} juta pada Rp 1.200/kWh.",
+                   rf"JTR tembaga {ind(L_MIN, 0)} m, {ind(I_MIN, 0)} A pf {ind(PF_MIN, 2)}, batas {ind(DV_MIN_PCT, 0)} % ({ind(DV_MIN_PCT / 100 * 380, 0)} V): \(A_{{min}} = \sqrt{{3}}\times{ind(I_MIN, 0)}\times{ind(PF_MIN, 2)}\times0{{,}}0175\times{ind(L_MIN, 0)}/{ind(DV_MIN_PCT / 100 * 380, 0)} = {ind(A_MIN, 1)}\) mm² → 35 mm² (periksa juga KHA ≥ {ind(I_MIN, 0)} A). Penyulang contoh: rugi puncak {ind(RUGI_PY, 1)} kW × 8760 × {ind(F_RUGI_PY, 1)} = {ind(E_RUGI_PY, 0)} kWh/tahun ≈ Rp {ind(E_RUGI_PY * 1200 / 1e6, 0)} juta pada Rp 1.200/kWh.",
                    "Penampang JTR dipilih dari tiga syarat: kuat hantar arus (KHA ≥ arus puncak dengan cadangan pertumbuhan), jatuh tegangan (≤ 4–5 % pada beban puncak), dan ekonomi rugi (biaya kabel yang lebih besar dibandingkan nilai rugi energi selama umur kabel, 20–30 tahun). Di jaringan padat, syarat jatuh tegangan yang biasanya menentukan; di jaringan panjang pedesaan, memindahkan/menambah gardu sering lebih murah daripada memperbesar kabel.",
                    [("\\rho", "Resistivitas penghantar: Cu 0,0175, Al 0,0283 Ω·mm²/m"), ("\\Delta V_{izin}", "Jatuh tegangan antar-saluran yang diizinkan (V)"), ("A_{min}", "Luas penampang minimum (mm²)")])
     isi += cards([
@@ -460,18 +460,18 @@ def materi():
         ("📍", "Panjang vs Penampang", "ΔV ∝ L/A: menggandakan panjang menuntut menggandakan penampang; batas praktis jurusan 300–500 m, selebihnya gardu sisipan.", None),
         ("🔢", "Pertumbuhan", "Rancang untuk beban 8–10 tahun ke depan (pertumbuhan 5–7 %/tahun ≈ 1,5–2×); kabel sulit diganti, trafo mudah ditukar.", None),
         ("⚖️", "Keseimbangan Fasa", "Rancangan tiga fasa empat kawat hanya berlaku bila beban seimbang; bagi SR ke fasa R-S-T bergiliran dan ukur ulang setelah pelanggan bertambah.", None),
-        ("🏭", "Di Pabrik", "Aturan yang sama untuk kabel dari panel utama ke mesin: PUIL membatasi ΔV total 5 % (penerangan 3 %); hitung KHA, ΔV, dan rugi seperti JTR mini.", None),
+        ("🏭", "Di Pabrik", "Aturan yang sama untuk kabel dari panel utama ke mesin: PUIL 2011 membatasi ΔV total 4 % (IEC 60364-5-52 menyarankan 3 % untuk penerangan dan 5 % untuk beban lain); hitung KHA, ΔV, dan rugi seperti JTR mini.", None),
     ])
     isi += tabel(["Pilihan rancangan JTR (300 m, 100 A pf 0,9)", "ΔV terpusat", "ΔV merata", "Rugi puncak (kW)", "E<sub>rugi</sub>/th (F<sub>rugi</sub> 0,3)", "Keterangan"],
                  [[nama, f"{ind(dv_, 1)} %", f"{ind(dv_ / 2, 1)} %", ind(rg, 2), f"{ind(rg * 8760 * 0.3, 0)} kWh", ket] for nama, dv_, rg, ket in
                   [(n_, SQ3 * 100 * 0.3 * (r_ * 0.9 + 0.08 * math.sqrt(1 - 0.81)) / 380 * 100, 3 * 100 ** 2 * r_ * 0.3 / 1000, k_) for n_, r_, k_ in
-                   [("Al 35 mm²", 0.868, "KHA terlampaui, ΔV > 5 %"), ("Al 50 mm²", 0.641, "ΔV merata memenuhi"), ("Al 70 mm² (standar)", 0.443, "aman, rugi rendah"), ("Al 95 mm²", 0.320, "rugi terendah, biaya +30 %")]] +
-                  [("Bagi dua jurusan 150 m (Al 50)", SQ3 * 50 * 0.15 * (0.641 * 0.9 + 0.08 * math.sqrt(1 - 0.81)) / 380 * 100, 2 * 3 * 50 ** 2 * 0.641 * 0.15 / 1000, "ΔV ¼, rugi ½: seringkali termurah")]])
-    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> membagi jurusan (atau menambah gardu) memangkas jatuh tegangan empat kali lipat dan rugi separuh dengan kabel yang sama; sebelum memperbesar penampang, periksa dulu apakah letak gardu dan pembagian jurusan sudah optimum. Soal C9 dan C15 memakai Persamaan (6).")
+                   [("Al 35 mm²", 0.868, "KHA cukup, tetapi ΔV > 5 %"), ("Al 50 mm²", 0.641, "ΔV merata memenuhi"), ("Al 70 mm² (standar)", 0.443, "aman, rugi rendah"), ("Al 95 mm²", 0.320, "rugi terendah, biaya +30 %")]] +
+                  [("Bagi dua jurusan 150 m (Al 50)", SQ3 * 50 * 0.15 * (0.641 * 0.9 + 0.08 * math.sqrt(1 - 0.81)) / 380 * 100, 2 * 3 * 50 ** 2 * 0.641 * 0.15 / 1000, "ΔV ¼, rugi ¼: seringkali termurah")]])
+    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> membagi jurusan (atau menambah gardu) memangkas jatuh tegangan dan rugi menjadi seperempatnya dengan kabel yang sama; sebelum memperbesar penampang, periksa dulu apakah letak gardu dan pembagian jurusan sudah optimum. Soal C9 dan C15 memakai Persamaan (6).")
     isi += anim_panel(4, "green", r"Profil Tegangan dan Rugi Jaringan Tegangan Rendah: Panjang, Arus, Penampang, dan Sebaran Beban", "cvProfilJTR",
                       [("sl_jt_l", "v_jt_l", "Panjang jurusan (m)", 100, 600, 10, 300, "300"), ("sl_jt_i", "v_jt_i", "Arus pangkal (A)", 20, 200, 5, 80, "80"), ("sl_jt_a", "v_jt_a", "Penampang Al (mm²)", 16, 150, 1, 70, "70"), ("sl_jt_pf", "v_jt_pf", "Faktor daya", 0.7, 1.0, 0.01, 0.9, "0.90"), ("sl_jt_sebar", "v_jt_sebar", "Sebaran beban (0 terpusat ujung, 1 merata)", 0, 1, 0.05, 1, "1.00")],
                       "btnProfilJTR", "toggleProfilJTR", "profilJTRInfo",
-                      "<strong>📊 Cara Membaca Animasi 4:</strong> Hijau profil tegangan sepanjang jurusan JTR (beban rumah berkedip di bawahnya), merah putus pembanding bila seluruh beban terpusat di ujung, garis merah batas −10 % (342 V).<br>Amati: (1) <strong style=\"color:var(--green)\">Sebaran 1 (merata)</strong>: profil parabola, ΔV setengah dan rugi sepertiga dari terpusat. (2) Perpanjang jurusan ke 600 m atau kecilkan penampang ke 35 mm²: batas terlampaui. (3) Turunkan pf: suku x sin φ kecil di JTR, efeknya sedikit dibandingkan Modul 10. Soal C6, C8, C12, C13, dan C15.")
+                      "<strong>📊 Cara Membaca Animasi 4:</strong> Hijau profil tegangan sepanjang jurusan JTR (beban rumah berkedip di bawahnya), merah putus pembanding bila seluruh beban terpusat di ujung, garis merah batas −10 % (342 V).<br>Amati: (1) <strong style=\"color:var(--green)\">Sebaran 1 (merata)</strong>: profil parabola, ΔV setengah dan rugi sepertiga dari terpusat. (2) Naikkan arus ke 100 A, perpanjang jurusan ke 600 m, dan kecilkan penampang ke 35 mm²: batas terlampaui. (3) Turunkan pf: suku x sin φ kecil di JTR, efeknya sedikit dibandingkan Modul 10. Soal C6, C8, C12, C13, dan C15.")
     m += bagian(6, "m-rancang", "Perancangan JTR:<br>Penampang, Panjang, dan Nilai Rugi",
                 "Rancangan JTR adalah kompromi tiga syarat: penghantar harus kuat mengalirkan arus, tegangan di ujung harus tetap dalam batas, dan rugi energinya harus murah dibandingkan harga kabel. Persamaan (6) menghitung penampang minimum dari batas jatuh tegangan dan nilai rugi tahunan; Gambar 6 memperlihatkan kurva ΔV dan rugi terhadap penampang untuk JTR contoh.",
                 isi, "PERANCANGAN JTR")
@@ -524,7 +524,7 @@ I, L, pf = {py(I_JTR, 0)}, {py(L_JTR, 2)}, {py(PF_JTR, 1)}
 for A, r in KABEL.items():
     dv = dV_LL(I, L, r, pf)
     print(f"Al {{A:3d}} mm2: dV terpusat = {{dv:6.2f}} V ({{dv/380*100:.2f}} %), merata = {{dv/2/380*100:.2f}} %, rugi terpusat = {{3*I**2*r*L/1e3:.3f}} kW, merata = {{I**2*r*L/1e3:.3f}} kW")
-print(f"SR 1 fasa 2x10 mm2 40 m, 25 A: dV = {{2*25*1.83*0.04:.3f}} V = {{2*25*1.83*0.04/220*100:.3f}} %")
+print(f"SR 1 fasa 2x10 mm2 tembaga (r 1,83 ohm/km) 40 m, 25 A: dV = {{2*25*1.83*0.04:.3f}} V = {{2*25*1.83*0.04/220*100:.3f}} %")
 
 # beban bertahap: 50/40/30 A pada 80/160/240 m, kabel 50 mm2
 r = KABEL[50]; arus = [50, 40, 30]; ruas = [0.08, 0.08, 0.08]
@@ -560,11 +560,11 @@ print(f"A_min (Cu) = {{A:.4f}} mm2 -> standar 35 mm2; Al ({{0.0283}}): {{A*0.028
                 "Empat cell berikut mengerjakan seluruh contoh modul ini: faktor-faktor beban dari kurva harian, pemilihan trafo dan pembebanan gardu, jatuh tegangan JTR terpusat, merata, dan bertahap, serta penyulang beban merata, keandalan, dan penampang minimum. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
                 isi, "IMPLEMENTASI PYTHON")
 
-    refs = pm_ref(1, "cyan", "14,165,233", "T. Gönen", "Electric Power Distribution Engineering", ", Third Edition. CRC Press, 2014.", "Bab 2 (karakteristik beban: faktor kebutuhan, keragaman, beban, rugi), Bab 4–5 (distribusi primer dan sekunder, konfigurasi), Bab 9 (regulasi tegangan JTR): rujukan utama modul ini.")
+    refs = pm_ref(1, "cyan", "14,165,233", "T. Gönen", "Electric Power Distribution Engineering", ", Third Edition. CRC Press, 2014.", "Bab 2 (karakteristik beban: faktor kebutuhan, keragaman, beban, rugi), Bab 5–6 (distribusi primer dan sekunder, konfigurasi), Bab 9 (regulasi tegangan JTR): rujukan utama modul ini.")
     refs += pm_ref(2, "amber", "249,115,22", "R. D. Shultz &amp; R. A. Smith", "Introduction to Electric Power Engineering", ". John Wiley &amp; Sons, 1988.", "Bab sistem distribusi: struktur, gardu, jatuh tegangan penyulang, dan rugi; pustaka utama RPS.")
     refs += pm_ref(3, "violet", "168,85,247", "J. D. Glover, T. J. Overbye &amp; M. S. Sarma", "Power System Analysis and Design", ", Sixth Edition. Cengage Learning, 2017.", "Bab 14 (sistem distribusi: konfigurasi, trafo distribusi, keandalan, dan indeks SAIFI/SAIDI).")
     refs += pm_ref(4, "green", "0,224,158", "Zuhal", "Dasar Tenaga Listrik dan Elektronika Daya", ". Gramedia, Jakarta.", "Bab jaringan distribusi dan gardu dalam bahasa mata kuliah ini; istilah JTM, JTR, gardu distribusi, dan SR.")
-    refs += pm_ref(5, "pink", "236,72,153", "A. von Meier", "Electric Power Systems: A Conceptual Introduction", ". Wiley-IEEE Press, 2006.", "Bab 5–6 (sistem distribusi dan keandalan) sebagai pengantar konseptual tanpa matematika berat.")
+    refs += pm_ref(5, "pink", "236,72,153", "A. von Meier", "Electric Power Systems: A Conceptual Introduction", ". Wiley-IEEE Press, 2006.", "Bab 6 dan 8 (sistem distribusi dan keandalan) sebagai pengantar konseptual tanpa matematika berat.")
     m += f'''<!-- ═══ PUSTAKA ═══ -->
 <hr class="divider">
 <div class="section" id="m-pustaka" style="padding-bottom:40px">
@@ -692,11 +692,11 @@ FQ_RINGKAS = [
 
 def forum_page():
     q1 = fq(1, "14,165,233", "cyan", FQ_JUDUL[0],
-            f"Pengembang membangun perumahan <b>{N_R} rumah (daya 1300 VA)</b> dan <b>{N_K} ruko (5500 VA)</b>. Dari data PLN, kebutuhan maksimum per rumah {ind(D_R, 1)} kW dengan faktor keragaman antar-rumah {ind(FD_R, 1)} pada pf {ind(PF_R, 1)}; per ruko {ind(D_K, 0)} kW dengan faktor keragaman {ind(FD_K, 1)} pada pf {ind(PF_K, 2)}. Hitung kebutuhan serempak (kW dan kVA) tiap kelompok dan totalnya (Persamaan 2 dan 4), lalu periksa pembebanan bila dipasang satu gardu 250 kVA. Dengan pertumbuhan 6 %/tahun, berapa tahun gardu itu bertahan sebelum 80 %? Bahas apakah satu gardu di tengah atau dua gardu 160 kVA lebih baik, mengingat batas panjang jurusan JTR.",
+            f"Pengembang membangun perumahan <b>{N_R} rumah (daya 1300 VA)</b> dan <b>{N_K} ruko (5500 VA)</b>. Dari data PLN, kebutuhan maksimum per rumah {ind(D_R, 1)} kW dengan faktor keragaman antar-rumah {ind(FD_R, 1)} pada pf {ind(PF_R, 1)}; per ruko {ind(D_K, 0)} kW dengan faktor keragaman {ind(FD_K, 1)} pada pf {ind(PF_K, 2)}. Hitung kebutuhan serempak (kW dan kVA) tiap kelompok dan totalnya (Persamaan 2 dan 4), lalu periksa pembebanan bila dipasang satu gardu 250 kVA. Dengan pertumbuhan 6 %/tahun, apakah batas 80 % sudah terlampaui, dan berapa tahun lagi beban mencapai 100 %? Bahas apakah satu gardu di tengah atau dua gardu 160 kVA lebih baik, mengingat batas panjang jurusan JTR.",
             ["P = n·d/F<sub>krg</sub>", "S = P/pf", "pembebanan = S/S<sub>trafo</sub>"],
             "Kebutuhan serempak total dan pembebanan trafo 250 kVA kira-kira...",
             [f"{ind(N_R * D_R + N_K * D_K, 0)} kW → {ind((N_R * D_R + N_K * D_K) / 0.9, 0)} kVA: trafo 250 kVA jauh tidak cukup", f"{ind(P_R + P_K, 1)} kW → {ind(S_TOT, 1)} kVA: pembebanan {ind(PEMB_F, 0)} %, cukup sekarang tetapi hampir tanpa ruang tumbuh", f"{ind(P_R, 1)} kW → {ind(S_R, 1)} kVA: ruko tidak perlu dihitung", f"{ind(P_R + P_K, 1)} kW → pembebanan {ind((P_R + P_K) / TRAFO_F * 100, 0)} % (kW langsung dibagi kVA)"],
-            f"✅ Tepat! Rumah: \\(P = {N_R}\\times{ind(D_R, 1)}/{ind(FD_R, 1)} = {ind(P_R, 1)}\\) kW → \\({ind(S_R, 1)}\\) kVA; ruko: \\({N_K}\\times{ind(D_K, 0)}/{ind(FD_K, 1)} = {ind(P_K, 1)}\\) kW → \\({ind(S_K, 1)}\\) kVA; total {ind(S_TOT, 1)} kVA = {ind(PEMB_F, 0)} % dari 250 kVA. Pertumbuhan 6 %/tahun mencapai 80 % (200 kVA) dalam ≈ {ind(math.log(200 / S_TOT) / math.log(1.06), 1)} tahun bila belum, jadi hampir langsung; dua gardu 160 kVA (masing-masing ± {ind(S_TOT / 2, 0)} kVA, {ind(S_TOT / 2 / 160 * 100, 0)} %) memberi ruang tumbuh dan jurusan JTR lebih pendek.",
+            f"✅ Tepat! Rumah: \\(P = {N_R}\\times{ind(D_R, 1)}/{ind(FD_R, 1)} = {ind(P_R, 1)}\\) kW → \\({ind(S_R, 1)}\\) kVA; ruko: \\({N_K}\\times{ind(D_K, 0)}/{ind(FD_K, 1)} = {ind(P_K, 1)}\\) kW → \\({ind(S_K, 1)}\\) kVA; total {ind(S_TOT, 1)} kVA = {ind(PEMB_F, 0)} % dari 250 kVA. Batas 80 % (200 kVA) sudah terlampaui sejak awal, dan 100 % tercapai dalam ln(250/{ind(S_TOT, 1)})/ln 1,06 ≈ {ind(math.log(250 / S_TOT) / math.log(1.06), 1)} tahun; dua gardu 160 kVA (masing-masing ± {ind(S_TOT / 2, 0)} kVA, {ind(S_TOT / 2 / 160 * 100, 0)} %) memberi ruang tumbuh dan jurusan JTR lebih pendek.",
             "❌ Jangan menjumlahkan daya terpasang (VA) atau puncak individu: bagi dengan faktor keragaman, lalu ubah ke kVA dengan pf tiap kelompok sebelum membandingkan dengan daya trafo.",
             "Petunjuk: (1) Hitung P dan S rumah dan ruko. (2) Jumlahkan, hitung pembebanan 250 kVA dan tahun sampai 80 %. (3) Bandingkan satu gardu vs dua gardu dari sisi kVA dan panjang JTR.")
     q2 = fq(2, "249,115,22", "amber", FQ_JUDUL[1],

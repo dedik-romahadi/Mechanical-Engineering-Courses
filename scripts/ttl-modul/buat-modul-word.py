@@ -876,6 +876,10 @@ def bangun(n, tmpdir):
 
     TUJUAN.mkdir(exist_ok=True)
     keluar = TUJUAN / f"{nama}.docx"
+    # Baris sebelum ganti baris manual (<br>) pada paragraf rata kiri-kanan tidak direnggangkan.
+    compat = doc.settings.element.find(qn("w:compat"))
+    if compat is not None and compat.find(qn("w:doNotExpandShiftReturn")) is None:
+        compat.insert(0, parse_xml(f'<w:doNotExpandShiftReturn {nsdecls("w")}/>'))
     doc.save(str(keluar))
     bersihkan_media(keluar)
     return keluar

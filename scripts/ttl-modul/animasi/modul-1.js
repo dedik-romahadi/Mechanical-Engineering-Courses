@@ -312,7 +312,7 @@ function drawGen(){
     info.style.color=sinkron?'var(--green)':'var(--amber)';
     info.textContent='f = p·n/120 = '+p+' × '+n.toFixed(0)+' / 120 = '+f.toFixed(2)+' Hz   |   putaran sinkron untuk 50 Hz = '+nSinkron.toFixed(0)+' rpm'+(sinkron?'   ✓ sinkron dengan jaringan 50 Hz':'   ✗ belum sinkron');
   }
-  if(_ttlJalan('gen')){_geFrame++; _geSudut+=0.05*(n/1500)*(4/p); requestAnimationFrame(drawGen);}
+  if(_ttlJalan('gen')){_geFrame++; _geSudut+=0.02*(n/1500); requestAnimationFrame(drawGen);}
 }
 
 // Kickoff kelima animasi setelah DOM siap

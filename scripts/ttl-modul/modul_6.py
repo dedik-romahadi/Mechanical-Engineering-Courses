@@ -154,7 +154,7 @@ def gambar3():
         b += f'<polyline points="{" ".join(pts)}" fill="none" stroke="{c}" stroke-width="2.2"/>'
         b += t(x1 + 6, Y(vs) + (4 if pf > 0 else -4), lab, 10, c, "start", "600")
     b += f'<line x1="{x0}" y1="{Y(132):.1f}" x2="{x1}" y2="{Y(132):.1f}" stroke="#ec4899" stroke-width="1.2" stroke-dasharray="5 4"/>' + t(x1 + 6, Y(132) + 14, "V<sub>R</sub> = 132 kV (dijaga)", 10, "#ec4899", "start")
-    b += t(x0 - 8, y1 - 9, "V<sub>S</sub>", 11, AX, "end")
+    b += t(x0 + 6, y1 - 7, "V<sub>S</sub>", 11, AX, "start")
     b += t(330, 232, "Tegangan kirim yang diperlukan agar ujung terima tetap 132 kV, terhadap beban:", 11.5, AX)
     b += t(330, 246, "makin buruk pf, makin curam; pf mendahului bahkan menurunkan V<sub>S</sub>", 11.5, AX)
     return svg(660, 260, b, "Gambar 3 — Tegangan kirim terhadap beban dan faktor daya (saluran contoh)")
@@ -163,11 +163,11 @@ def gambar3():
 def gambar4():
     b = t(173, 22, "Tanpa kompensasi", 12, "#ef4444", "middle", "700") + t(487, 22, f"Kapasitor shunt {ind(QC_SH, 1)} MVAR di ujung terima", 12, "#00e09e", "middle", "700")
     for ox, VS_, I_, loss_, c, lab in [(56, VS_LL, I_R, LOSS_MW, "#ef4444", f"pf {ind(PF_LOAD, 2)}"), (370, VS2_LL, I_R2, LOSS2_MW, "#00e09e", f"pf {ind(PF2, 2)}")]:
-        b += kawat(ox, 80, ox + 40, 80) + res_h(ox + 40, ox + 85, 80, "#22d3ee", f"R {ind(R_L, 0)} Ω") + kawat(ox + 85, 80, ox + 100, 80) + kumparan(ox + 100, ox + 160, 80, "#f59e0b", f"X {ind(X_L, 0)} Ω") + kawat(ox + 160, 80, ox + 234, 80) + kawat(ox, 160, ox + 234, 160)
+        b += kawat(ox, 80, ox + 40, 80) + res_h(ox + 40, ox + 85, 80, "#22d3ee", f"R {ind(R_L, 0)} Ω") + kawat(ox + 85, 80, ox + 100, 80) + kumparan(ox + 100, ox + 160, 80, "#f59e0b", f"X {ind(X_L, 0)} Ω") + kawat(ox + 160, 80, ox + 234, 80) + kawat(ox, 160, ox + 234, 160) + kawat(ox + 181, 80, ox + 181, 100) + kawat(ox + 181, 140, ox + 181, 160)
         b += f'<circle cx="{ox}" cy="80" r="4" fill="#00e09e"/>' + t(ox, 66, f"V<sub>S</sub> = {ind(VS_, 1)} kV", 10.5, "#00e09e", "middle", "700")
         b += f'<circle cx="{ox + 234}" cy="80" r="4" fill="#ec4899"/>' + t(ox + 234, 66, "V<sub>R</sub> = 132 kV", 10.5, "#ec4899", "middle", "700")
-        b += f'<rect x="{ox + 190}" y="100" width="22" height="40" rx="3" fill="{BOX}" stroke="#ef4444" stroke-width="2"/>' + t(ox + 218, 154, f"{ind(P_LOAD, 0)} MW, {lab}", 9.5, TX, "end", "600")
-        b += arrow(ox + 15, 100, ox + 15, 140, c, 1.6) + t(ox + 22, 124, f"I = {ind(I_, 0)} A", 10, c, "start", "600")
+        b += f'<rect x="{ox + 170}" y="100" width="22" height="40" rx="3" fill="{BOX}" stroke="#ef4444" stroke-width="2"/>' + t(ox + 164, 124, f"{ind(P_LOAD, 0)} MW, {lab}", 9.5, TX, "end", "600")
+        b += arrow(ox + 4, 100, ox + 44, 100, c, 1.6) + t(ox + 4, 118, f"I = {ind(I_, 0)} A", 10, c, "start", "600")
         b += t(ox + 117, 190, f"rugi 3I²R = {ind(loss_, 2)} MW", 10.5, c, "middle", "600")
         if ox > 100:
             b += kapasitor(ox + 224, 80, 160, "#a855f7", "")
@@ -345,7 +345,7 @@ def materi():
                    "Suku X sin φ biasanya dominan: beban induktif (sin φ > 0) menjatuhkan tegangan lewat reaktansi, beban kapasitif (sin φ < 0) justru menaikkannya. Itulah dua kesimpulan praktis: perbaiki faktor daya beban, atau pasang kapasitor di ujung terima, dan tegangan ujung naik tanpa mengubah saluran.",
                    [("\\Delta V", "Jatuh tegangan per fasa (V)"), ("I", "Arus saluran (A)"), ("\\varphi", "Sudut faktor daya beban (+ tertinggal)")])
     isi += formula(4, "Aliran Daya Aktif dan Reaktif Melalui Reaktansi", r"P = \dfrac{V_S V_R}{X}\sin\delta, \qquad Q_R = \dfrac{V_S V_R\cos\delta - V_R^2}{X}, \qquad P_{maks} = \dfrac{V_S V_R}{X}\ (\delta = 90^\circ)",
-                   rf"Dengan V dalam kV antar-saluran dan X dalam Ω, P langsung dalam MW. Saluran contoh (R diabaikan): \(P_{{maks}} = 132\times{ind(VS_LL, 1)}/{ind(X_L, 0)} = {ind(132 * VS_LL / X_L, 0)}\) MW; beban {ind(P_LOAD, 0)} MW berarti \(\sin\delta = {ind(P_LOAD * X_L / (132 * VS_LL), 3)}\), \(\delta \approx {ind(math.degrees(math.asin(P_LOAD * X_L / (132 * VS_LL))), 1)}^\circ\), sesuai Gambar 2.",
+                   rf"Dengan V dalam kV antar-saluran dan X dalam Ω, P langsung dalam MW. Saluran contoh (R diabaikan): \(P_{{maks}} = 132\times{ind(VS_LL, 1)}/{ind(X_L, 0)} = {ind(132 * VS_LL / X_L, 0)}\) MW; beban {ind(P_LOAD, 0)} MW berarti \(\sin\delta = {ind(P_LOAD * X_L / (132 * VS_LL), 3)}\), \(\delta \approx {ind(math.degrees(math.asin(P_LOAD * X_L / (132 * VS_LL))), 1)}^\circ\), mendekati 9,2° pada Gambar 2 (selisihnya karena R dan kapasitansi diabaikan).",
                    "Dua fakta paling penting sistem tenaga tersembunyi di sini: daya aktif mengalir dari tegangan yang <em>mendahului</em> ke yang tertinggal (sudut δ), sedangkan daya reaktif mengalir dari tegangan yang <em>lebih tinggi</em> ke yang lebih rendah. Batas δ = 90° adalah batas kestabilan statis; praktik menjaga δ di bawah ±30–40° (Bagian 05).",
                    [("\\delta", "Sudut daya: sudut V<sub>S</sub> terhadap V<sub>R</sub>"), ("X", "Reaktansi seri saluran (Ω)"), ("Q_R", "Daya reaktif yang diterima ujung terima")])
     isi += cards([
@@ -363,7 +363,7 @@ def materi():
                    ind(abs(A_C * VR + Z_C * cmath.rect(p * 1e6 / (3 * VR * abs(pf)), -math.acos(abs(pf)) if pf > 0 else math.acos(abs(pf)))) * SQ3 / 1000, 1),
                    ind(math.degrees(cmath.phase(A_C * VR + Z_C * cmath.rect(p * 1e6 / (3 * VR * abs(pf)), -math.acos(abs(pf)) if pf > 0 else math.acos(abs(pf))))), 1) + "°",
                    ind(3 * (p * 1e6 / (3 * VR * abs(pf))) ** 2 * R_L / 1e6, 2)] for p, pf in [(30, 0.9), (60, 0.9), (60, 0.8), (60, 1.0), (60, -0.9), (100, 0.9)]])
-    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> pada 60 MW, mengubah pf dari 0,8 ke 1,0 menurunkan tegangan kirim yang diperlukan hampir 8 kV; pf 0,9 mendahului (misalnya dengan kapasitor di ujung terima) bahkan membuat V<sub>S</sub> di bawah V<sub>R</sub>. Rugi hanya bergantung arus, jadi ikut turun bersama perbaikan pf. Soal C2, C6, dan C11 memakai Persamaan (3); soal C9 memakai Persamaan (4).")
+    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> pada 60 MW, mengubah pf dari 0,8 ke 1,0 menurunkan tegangan kirim yang diperlukan sekitar 19 kV (159,1 → 139,8 kV); pf 0,9 mendahului (misalnya dengan kapasitor di ujung terima) bahkan membuat V<sub>S</sub> di bawah V<sub>R</sub>. Rugi hanya bergantung arus, jadi ikut turun bersama perbaikan pf. Soal C2, C6, dan C11 memakai Persamaan (3); soal C9 memakai Persamaan (4).")
     isi += anim_panel(1, "cyan", r"Diagram Fasor Saluran Pendek \(\mathbf{V}_S = \mathbf{V}_R + \mathbf{I}(R + jX)\) pada 66 kV", "cvFasorSaluran",
                      [("sl_fl_p", "v_fl_p", "Beban P (MW)", 0, 40, 0.5, 18, "18.0"), ("sl_fl_pf", "v_fl_pf", "Faktor daya beban", 0.6, 1.0, 0.01, 0.8, "0.80"), ("sl_fl_r", "v_fl_r", "R saluran (Ω)", 1, 30, 0.5, 9, "9.0"), ("sl_fl_x", "v_fl_x", "X saluran (Ω)", 5, 60, 0.2, 25.2, "25.2")],
                      "btnFasorSaluran", "toggleFasorSaluran", "fasorSaluranInfo",
@@ -396,7 +396,7 @@ def materi():
         ["pf 1,0", ind(P_LOAD * 1e6 / (3 * VR), 0), ind(abs(A_C * VR + Z_C * (P_LOAD * 1e6 / (3 * VR))) * SQ3 / 1000, 1), ind((abs(A_C * VR + Z_C * (P_LOAD * 1e6 / (3 * VR))) / abs(A_C) - VR) / VR * 100, 1) + "%", ind(3 * (P_LOAD * 1e6 / (3 * VR)) ** 2 * R_L / 1e6, 2), ind(P_LOAD / (P_LOAD + 3 * (P_LOAD * 1e6 / (3 * VR)) ** 2 * R_L / 1e6) * 100, 2) + "%"],
         ["tanpa beban (V<sub>S</sub> = 132 kV)", "0", "132,0", f"V<sub>R</sub> = {ind(132 / abs(A_C), 1)} kV (Ferranti +{ind(FERRANTI, 1)}%)", "0", "—"],
     ])
-    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> memperbaiki pf beban dari 0,9 ke 0,98 memangkas regulasi hampir setengah dan rugi 16% tanpa mengubah saluran. Baris terakhir memperlihatkan efek Ferranti kecil pada saluran 150 km; pada saluran 400 km efeknya bisa di atas 10%. Soal C3–C5, C12, dan C13 memakai Persamaan (5)–(6).")
+    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> memperbaiki pf beban dari 0,9 ke 0,98 memangkas regulasi sekitar sepertiga (16,9% → 11,3%) dan rugi 16% tanpa mengubah saluran. Baris terakhir memperlihatkan efek Ferranti kecil pada saluran 150 km; pada saluran 400 km efeknya bisa di atas 10%. Soal C3–C5, C12, dan C13 memakai Persamaan (5)–(6).")
     m += bagian(3, "m-regulasi", "Regulasi Tegangan<br>dan Efisiensi Saluran",
                 "Dua angka merangkum kinerja sebuah saluran: seberapa jauh tegangan ujungnya berayun antara tanpa beban dan beban penuh (regulasi), dan seberapa besar daya yang hilang di sepanjang jalan (efisiensi). Persamaan (5) dan (6) mendefinisikan keduanya; Gambar 3 memperlihatkan bagaimana faktor daya beban mengubah tegangan kirim yang diperlukan.",
                 isi, "REGULASI DAN EFISIENSI")
@@ -404,7 +404,7 @@ def materi():
     # 04 — kompensasi shunt
     isi = figure(4, "Kompensasi shunt: kapasitor di ujung terima", f"Beban {ind(P_LOAD, 0)} MW pf {ind(PF_LOAD, 1)} meminta {ind(P_LOAD * math.tan(PHI), 1)} MVAR dari saluran; kapasitor {ind(QC_SH, 1)} MVAR di ujung terima memasok sebagian besarnya secara lokal sehingga arus saluran dan tegangan kirim yang diperlukan turun.", gambar4())
     isi += formula(7, "Kapasitor Shunt, Efek Ferranti, dan SIL", r"Q_C = P(\tan\varphi_1 - \tan\varphi_2), \qquad \dfrac{V_{R,nl}}{V_S} = \dfrac{1}{|A|} \approx \dfrac{1}{1 - \omega^2 LC\ell^2/2}, \qquad Z_c = \sqrt{\dfrac{L}{C}}, \quad \mathrm{SIL} = \dfrac{V_L^2}{Z_c}",
-                   rf"Gambar 4: \(Q_C = {ind(P_LOAD, 0)}(\tan{ind(math.degrees(PHI), 1)}^\circ - \tan{ind(math.degrees(math.acos(PF2)), 1)}^\circ) = {ind(QC_SH, 1)}\) MVAR; V<sub>S</sub> turun dari {ind(VS_LL, 1)} ke {ind(VS2_LL, 1)} kV. Saluran contoh: \(Z_c = \sqrt{{1{{,}}2\,\text{{mH}}/9{{,}}5\,\text{{nF}}}} = {ind(ZC_SURJA, 0)}\) Ω, \(\mathrm{{SIL}} = 132^2/{ind(ZC_SURJA, 0)} = {ind(SIL, 0)}\) MW: beban {ind(P_LOAD, 0)} MW berada di atas SIL, sehingga saluran 'menyerap' Q dan tegangan turun.",
+                   rf"Gambar 4: \(Q_C = {ind(P_LOAD, 0)}(\tan{ind(math.degrees(PHI), 1)}^\circ - \tan{ind(math.degrees(math.acos(PF2)), 1)}^\circ) = {ind(QC_SH, 1)}\) MVAR; V<sub>S</sub> turun dari {ind(VS_LL, 1)} ke {ind(VS2_LL, 1)} kV. Saluran contoh: \(Z_c = \sqrt{{1{{,}}2\,\text{{mH}}/9{{,}}5\,\text{{nF}}}} = {ind(ZC_SURJA, 0)}\) Ω, \(\mathrm{{SIL}} = 132^2/{ind(ZC_SURJA, 0)} = {ind(SIL, 0)}\) MW: beban {ind(P_LOAD, 0)} MW berada di atas SIL, sehingga saluran 'menyerap' Q dan tegangan turun. (L dan C di sini dibulatkan; x = 0,4 Ω/km dan b = 3 µS/km yang dipakai Animasi 2 memberi 365 Ω dan 47,7 MW.)",
                    "Kapasitansi saluran membangkitkan Q (∝ V²), induktansinya menyerap Q (∝ I²). Pada beban = SIL keduanya seimbang dan profil tegangan rata; di bawah SIL saluran menjadi sumber Q dan tegangan naik (Ferranti, perlu <em>reaktor</em> shunt); di atas SIL saluran menyerap Q dan tegangan turun (perlu <em>kapasitor</em> shunt). Kompensasi shunt mengatur tegangan, bukan menaikkan batas daya secara langsung.",
                    [("Q_C", "Daya reaktif kapasitor shunt (VAR)"), ("V_{R,nl}", "Tegangan terima tanpa beban"), ("Z_c", "Impedansi surja / karakteristik (Ω)"), ("\\mathrm{SIL}", "Surge impedance loading (W)")])
     isi += cards([
@@ -417,16 +417,16 @@ def materi():
     ])
     isi += tabel(["Kondisi saluran contoh (V<sub>S</sub> = 132 kV)", "Beban terhadap SIL", "V<sub>R</sub> (kV)", "Tindakan"], [
         ["Tanpa beban", "0", ind(132 / abs(A_C), 1), "reaktor shunt bila > 1,05 pu"],
-        [f"Beban = SIL ≈ {ind(SIL, 0)} MW, pf 1", "1", "≈ 132", "tidak perlu kompensasi"],
+        [f"Beban = SIL ≈ {ind(SIL, 0)} MW, pf 1", "1", "126,6 (tanpa R: ≈ 132)", "tidak perlu kompensasi (masih dalam ±5%)"],
         [f"{ind(P_LOAD, 0)} MW pf {ind(PF_LOAD, 1)}", ind(P_LOAD / SIL, 2), ind(132 / (VS_LL / 132), 1), f"kapasitor shunt {ind(QC_SH, 0)} MVAR → V<sub>R</sub> ≈ {ind(132 / (VS2_LL / 132), 1)} kV"],
         ["100 MW pf 0,9", ind(100 / SIL, 2), ind(132 / (abs(A_C * VR + Z_C * cmath.rect(100e6 / (3 * VR * 0.9), -PHI)) * SQ3 / 1000 / 132), 1), "kapasitor + tap trafo, atau kompensasi seri"],
     ])
-    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> tegangan ujung terima 'melorot' seiring beban di atas SIL; kapasitor shunt mengembalikannya ke ±5%. Perhatikan bahwa kapasitor shunt tidak menaikkan P<sub>maks</sub> = V<sub>S</sub>·V<sub>R</sub>/X (Persamaan 4) secara langsung: ia menaikkan V<sub>R</sub>, dan lewat itulah daya yang dapat disalurkan bertambah. Untuk menaikkan batas daya secara langsung, X harus dikecilkan: kompensasi seri (Bagian 05). Soal C7, C8, dan C10 memakai Persamaan (7).")
+    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> tegangan ujung terima 'melorot' seiring beban di atas SIL; kapasitor shunt mengangkatnya kembali: 17 MVAR membawanya ke 120,2 kV (−8,9%, masih di dalam batas +5/−10% untuk saluran 150 kV), sedangkan untuk masuk ±5% diperlukan sekitar 31 MVAR. Beban dianggap berimpedansi tetap: nilai MW-nya adalah daya pada 132 kV. Perhatikan bahwa kapasitor shunt tidak menaikkan P<sub>maks</sub> = V<sub>S</sub>·V<sub>R</sub>/X (Persamaan 4) secara langsung: ia menaikkan V<sub>R</sub>, dan lewat itulah daya yang dapat disalurkan bertambah. Untuk menaikkan batas daya secara langsung, X harus dikecilkan: kompensasi seri (Bagian 05). Soal C7, C8, dan C10 memakai Persamaan (7).")
     isi += anim_panel(2, "amber", r"Profil Tegangan Sepanjang Saluran 132 kV: Beban Berat, SIL, dan Efek Ferranti", "cvProfil",
                       [("sl_pr_l", "v_pr_l", "Panjang saluran (km)", 50, 400, 10, 150, "150"), ("sl_pr_p", "v_pr_p", "Beban P (MW)", 0, 120, 5, 60, "60"), ("sl_pr_pf", "v_pr_pf", "Faktor daya beban", 0.7, 1.0, 0.01, 0.9, "0.90"), ("sl_pr_qc", "v_pr_qc", "Kapasitor shunt ujung terima (MVAR)", 0, 60, 2, 0, "0")],
                       "btnProfil", "toggleProfil", "profilInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva hijau adalah tegangan sepanjang saluran (kirim di kiri, terima di kanan) bila tegangan kirim dijaga 132 kV, dihitung dari 30 segmen π; garis merah putus-putus batas ±5 %.<br>Amati: (1) <strong style=\"color:var(--amber)\">Atur beban 0 MW dan panjang 300–400 km</strong>: tegangan ujung terima naik di atas kirim (efek Ferranti). (2) Beban di sekitar SIL (readout) memberi profil hampir rata. (3) Tambahkan kapasitor shunt pada beban berat dan lihat ujung terima terangkat kembali. Soal C7, C11, dan C12.")
-    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 2 atur 150 km, 60 MW, pf 0,90 tanpa kapasitor dan cocokkan V<sub>R</sub> dengan Bagian 03 (V<sub>S</sub> 132 kV → V<sub>R</sub> ≈ {ind(132 / (VS_LL / 132), 1)} kV); tambahkan kapasitor sampai V<sub>R</sub> kembali ±132 kV dan bandingkan MVAR-nya dengan {ind(QC_SH, 0)} MVAR pada Gambar 4. Pada Animasi 4 atur Z₁ = 400, Z₂ = 50 dan cocokkan τ = {ind(TAU, 3)} dengan Gambar 6.")
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Kurva hijau adalah tegangan sepanjang saluran (kirim di kiri, terima di kanan) bila tegangan kirim dijaga 132 kV, dihitung dari 30 segmen π; garis merah putus-putus batas ±5 %.<br>Amati: (1) <strong style=\"color:var(--amber)\">Atur beban 0 MW dan panjang 300–400 km</strong>: tegangan ujung terima naik di atas kirim (efek Ferranti). (2) Beban di sekitar SIL (readout) dengan pf 1,00 memberi profil hampir rata (sisa turun ±4% berasal dari R). (3) Tambahkan kapasitor shunt pada beban berat dan lihat ujung terima terangkat kembali. Soal C7, C11, dan C12.")
+    isi += kotak("info-box", f"<strong>🔍 Latihan Mandiri:</strong> pada Animasi 2 atur 150 km, 60 MW, pf 0,90 tanpa kapasitor dan cocokkan V<sub>R</sub> dengan tabel Bagian 04 (V<sub>S</sub> 132 kV → V<sub>R</sub> ≈ {ind(132 / (VS_LL / 132), 1)} kV); tambahkan kapasitor sampai V<sub>R</sub> kembali ±132 kV dan bandingkan MVAR-nya dengan {ind(QC_SH, 0)} MVAR pada Gambar 4. Pada Animasi 4 atur Z₁ = 400, Z₂ = 50 dan cocokkan τ = {ind(TAU, 3)} dengan Gambar 6.")
     m += bagian(4, "m-shunt", "Kompensasi Shunt:<br>Kapasitor, Reaktor, dan SIL",
                 "Karena Q sulit dikirim jauh, cara paling murah menjaga tegangan ujung saluran adalah memasok Q di tempat: kapasitor shunt saat beban berat, reaktor shunt saat saluran hampir kosong. Persamaan (7) merangkum ketiganya bersama dua konsep yang menjelaskan kapan masing-masing diperlukan: efek Ferranti dan surge impedance loading. Gambar 4 memperlihatkan pengaruh kapasitor pada saluran contoh.",
                 isi, "KOMPENSASI SHUNT")
@@ -482,7 +482,7 @@ def materi():
         [f"Udara → beban {ind(Z1_S, 0)} Ω", "0", "1", f"{ind(V_SURJA, 0)} kV", "tanpa pantulan (matched)"],
         ["Udara → trafo (≈ 5000 Ω)", ind((5000 - Z1_S) / (5000 + Z1_S), 3), ind(2 * 5000 / (5000 + Z1_S), 3), f"{ind(2 * 5000 / (5000 + Z1_S) * V_SURJA, 0)} kV", "arester wajib di terminal"],
     ])
-    isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> motor dan VSD di pabrik melihat surja yang sama: kabel motor panjang dengan inverter PWM (muka gelombang < 1 µs) memantulkan gelombang di terminal motor (Z<sub>motor</sub> ≫ Z<sub>kabel</sub>) sehingga tegangan lilitan mencapai 2 pu, penyebab kerusakan isolasi motor 'baru'. Obatnya sama dengan sistem transmisi: reaktor/filter dv/dt, kabel lebih pendek, atau motor berisolasi inverter-duty. Soal C10 dan C15 memakai Persamaan (9)–(10).")
+    isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> motor dan VSD (variable speed drive, pengatur kecepatan motor) di pabrik melihat surja yang sama: kabel motor panjang dengan inverter PWM (muka gelombang < 1 µs) memantulkan gelombang di terminal motor (Z<sub>motor</sub> ≫ Z<sub>kabel</sub>) sehingga tegangan lilitan mencapai 2 pu, penyebab kerusakan isolasi motor 'baru'. Obatnya sama dengan sistem transmisi: reaktor/filter dv/dt, kabel lebih pendek, atau motor berisolasi inverter-duty. Soal C10 dan C15 memakai Persamaan (9)–(10).")
     isi += anim_panel(4, "pink", r"Gelombang Berjalan: Pantulan dan Transmisi di Sambungan \(Z_1 \to Z_2\)", "cvGelombang",
                       [("sl_gw_v", "v_gw_v", "Tegangan surja datang (kV)", 20, 500, 5, 150, "150"), ("sl_gw_z1", "v_gw_z1", "Z₁ saluran udara (Ω)", 100, 600, 5, 380, "380"), ("sl_gw_z2", "v_gw_z2", "Z₂ sesudah sambungan (Ω)", 5, 5000, 5, 45, "45")],
                       "btnGelombang", "toggleGelombang", "gelombangInfo",
@@ -579,11 +579,11 @@ print(f"Menuju nilai tunak 2*{{tau_a:.3f}}*V/(1 - rho_t*rho_b) ... = {{tau_a*V*(
                 "Empat cell berikut menyelesaikan seluruh saluran contoh modul ini: saluran pendek dan nominal-π dengan fasor, kompensasi shunt dan seri, serta gelombang berjalan dengan diagram kisi sederhana. Salin satu cell utuh ke Jupyter Notebook (VS Code), jalankan apa adanya lebih dulu, baru ubah parameternya.",
                 isi, "IMPLEMENTASI PYTHON")
 
-    refs = pm_ref(1, "cyan", "14,165,233", "J. D. Glover, T. J. Overbye &amp; M. S. Sarma", "Power System Analysis and Design", ", Sixth Edition. Cengage Learning, 2017.", "Bab 5 (model saluran, ABCD, regulasi, SIL, kompensasi) dan Bab 12 (transien: gelombang berjalan, pantulan, diagram kisi): rujukan utama modul ini.")
+    refs = pm_ref(1, "cyan", "14,165,233", "J. D. Glover, T. J. Overbye &amp; M. S. Sarma", "Power System Analysis and Design", ", Sixth Edition. Cengage Learning, 2017.", "Bab 5 (model saluran, ABCD, regulasi, SIL, kompensasi) dan Bab 13 (transien: gelombang berjalan, pantulan, diagram kisi): rujukan utama modul ini.")
     refs += pm_ref(2, "amber", "249,115,22", "J. J. Grainger &amp; W. D. Stevenson, Jr.", "Power System Analysis", ". McGraw-Hill, 1994.", "Bab 6 (hubungan arus dan tegangan pada saluran transmisi): penurunan nominal-π, saluran panjang, dan kompensasi reaktif.")
     refs += pm_ref(3, "violet", "168,85,247", "H. Saadat", "Power System Analysis", ", International Edition. McGraw-Hill, 1999.", "Bab 5 (kinerja saluran, kompensasi shunt dan seri) dengan contoh MATLAB yang mudah dialihkan ke Python.")
     refs += pm_ref(4, "green", "0,224,158", "A. Arismunandar &amp; S. Kuwahara", "Buku Pegangan Teknik Tenaga Listrik Jilid 2: Saluran Transmisi", ", Cetakan 7. Pradnya Paramita, 2004.", "Karakteristik saluran transmisi, jatuh tegangan, dan gelombang berjalan dengan praktik Indonesia/Jepang; pustaka pendukung RPS.")
-    refs += pm_ref(5, "pink", "236,72,153", "A. von Meier", "Electric Power Systems: A Conceptual Introduction", ". Wiley-IEEE Press, 2006.", "Bab 6: aliran daya, daya reaktif, dan kestabilan dijelaskan secara konseptual sebagai jembatan ke Pertemuan 15.")
+    refs += pm_ref(5, "pink", "236,72,153", "A. von Meier", "Electric Power Systems: A Conceptual Introduction", ". Wiley-IEEE Press, 2006.", "Bab 7–8: aliran daya, daya reaktif, dan kestabilan dijelaskan secara konseptual sebagai jembatan ke Pertemuan 15.")
     m += f'''<!-- ═══ PUSTAKA ═══ -->
 <hr class="divider">
 <div class="section" id="m-pustaka" style="padding-bottom:40px">
@@ -594,7 +594,7 @@ print(f"Menuju nilai tunak 2*{{tau_a:.3f}}*V/(1 - rho_t*rho_b) ... = {{tau_a*V*(
 {refs}  </div>
 
   <div class="info-box reveal" style="margin-top:22px">
-    <strong>🔗 Sumber Daring Pendukung:</strong> Aturan Jaringan Sistem Tenaga Listrik Jawa–Madura–Bali (Grid Code) memuat batas tegangan operasi (±5 % pada 150/500 kV) dan ketentuan faktor daya; RUPTL PLN memuat data saluran dan kompensasi reaktif yang direncanakan. Untuk tugas modul ini, cukup gunakan <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">numpy</code>.
+    <strong>🔗 Sumber Daring Pendukung:</strong> Aturan Jaringan Sistem Tenaga Listrik Jawa–Madura–Bali (Grid Code) memuat batas tegangan operasi keadaan normal (±5 % pada 275 dan 500 kV; +5/−10 % pada 66 dan 150 kV) dan ketentuan faktor daya; RUPTL PLN memuat data saluran dan kompensasi reaktif yang direncanakan. Untuk tugas modul ini, cukup gunakan <code style="font-family:'JetBrains Mono',monospace;color:var(--cyan)">numpy</code>.
   </div>
 </div>
 

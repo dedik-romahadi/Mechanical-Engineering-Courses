@@ -283,7 +283,7 @@ def materi():
         ["Kecepatan sinkron 4 kutub", "1500 rpm", "120·50/4"],
     ])
     isi += kotak("info-box", "<strong>📜 Sedikit Sejarah:</strong> 'perang arus' 1880-an antara sistem DC Edison dan AC Westinghouse–Tesla dimenangkan AC karena trafo. Charles Proteus Steinmetz (1893) memperkenalkan metode fasor dan bilangan kompleks yang mengubah analisis AC dari kalkulus menjadi aljabar, dan simbol j untuk √−1 adalah warisannya. Sistem tiga fasa dirintis Dolivo-Dobrovolsky dan Tesla pada 1888–1891; jalur Lauffen–Frankfurt 1891 (175 km, 15 kV, tiga fasa) membuktikannya dan sejak itu menjadi baku dunia.")
-    isi += kotak("tip-box", "💡 <strong>Cara Membaca Modul Ini:</strong> Bagian 01–02 adalah bahasa: rms, fasor, impedansi. Bagian 03–04 adalah inti tenaga: tiga macam daya, faktor daya, dan cara memperbaikinya. Bagian 05–06 membawa semuanya ke sistem tiga fasa yang dipakai industri. Animasi (07) memutar fasor secara langsung, dan Python (08) memakai bilangan kompleks agar seluruh hitungan menjadi beberapa baris.")
+    isi += kotak("tip-box", "💡 <strong>Cara Membaca Modul Ini:</strong> Bagian 01–02 adalah bahasa: rms, fasor, impedansi. Bagian 03–04 adalah inti tenaga: tiga macam daya, faktor daya, dan cara memperbaikinya. Bagian 05–06 membawa semuanya ke sistem tiga fasa yang dipakai industri. Animasi (di Bagian 02–06) memutar fasor secara langsung, dan Python (Bagian 07) memakai bilangan kompleks agar seluruh hitungan menjadi beberapa baris.")
     m += bagian(1, "m-sinus", "Sinusoid, Nilai rms,<br>dan Fasor",
                 "Arus bolak-balik berubah arah seratus kali tiap detik, tetapi rangkaian tenaga tidak dianalisis titik demi titik: cukup dua angka per besaran, nilai efektif dan sudut fasanya. Persamaan (1) mendefinisikan nilai rms dan Persamaan (2) memperkenalkan fasor, dua alat yang memungkinkan hukum Ohm dan Kirchhoff dari Modul 3–4 dipakai lagi pada AC. Gambar 1 memperlihatkan hubungannya.",
                 isi, "SINUSOID DAN FASOR")
@@ -291,7 +291,7 @@ def materi():
     # 02 — impedansi
     isi = figure(2, "Impedansi dan fasor beban RL", f"Resistansi {ind(R_Z, 0)} Ω seri reaktansi induktif {ind(XL_Z, 0)} Ω memberi impedansi {ind(Z_Z, 0)} Ω∠{ind(PHI_Z, 1)}°; pada {ind(V_RMS, 0)} V mengalir {ind(I_Z, 0)} A yang tertinggal {ind(PHI_Z, 1)}°.", gambar2())
     isi += formula(3, "Impedansi Elemen dan Rangkaian Seri", r"X_L = \omega L = 2\pi f L, \qquad X_C = \dfrac{1}{\omega C}, \qquad \mathbf{Z} = R + j(X_L - X_C) = |Z|\angle\varphi, \quad \tan\varphi = \dfrac{X_L - X_C}{R}",
-                   rf"Beban RL Gambar 2: \(|Z| = \sqrt{{{ind(R_Z, 0)}^2 + {ind(XL_Z, 0)}^2}} = {ind(Z_Z, 0)}\) Ω, \(\varphi = \arctan({ind(XL_Z, 0)}/{ind(R_Z, 0)}) = {ind(PHI_Z, 1)}^\circ\). Ditambah C = 150 µF seri: \(X_C = {ind(XC_RLC, 2)}\) Ω, \(X = {ind(XL_RLC, 2)} - {ind(XC_RLC, 2)} = {ind(X_RLC, 2)}\) Ω (kapasitif), \(|Z| = {ind(Z_RLC, 2)}\) Ω, arus <em>mendahului</em> {ind(-PHI_RLC, 1)}°. Resonansi (\(X = 0\)) terjadi pada \(f = 1/(2\pi\sqrt{{LC}}) = {ind(F_RES, 1)}\) Hz.",
+                   rf"Beban RL Gambar 2: \(|Z| = \sqrt{{{ind(R_Z, 0)}^2 + {ind(XL_Z, 0)}^2}} = {ind(Z_Z, 0)}\) Ω, \(\varphi = \arctan({ind(XL_Z, 0)}/{ind(R_Z, 0)}) = {ind(PHI_Z, 1)}^\circ\). Contoh lain, R = {ind(R_Z, 0)} Ω, L = 50 mH (\(X_L = {ind(XL_RLC, 2)}\) Ω), dan C = 150 µF seri: \(X_C = {ind(XC_RLC, 2)}\) Ω, \(X = {ind(XL_RLC, 2)} - {ind(XC_RLC, 2)} = {ind(X_RLC, 2)}\) Ω (kapasitif), \(|Z| = {ind(Z_RLC, 2)}\) Ω, arus <em>mendahului</em> {ind(-PHI_RLC, 1)}°. Resonansi (\(X = 0\)) terjadi pada \(f = 1/(2\pi\sqrt{{LC}}) = {ind(F_RES, 1)}\) Hz.",
                    "Impedansi adalah 'resistansi kompleks': bagian nyata R mengubah energi menjadi panas, bagian khayal X menyimpan lalu mengembalikannya. Induktor (kumparan motor, trafo, saluran) menahan perubahan arus dan membuat arus tertinggal; kapasitor sebaliknya. Keduanya saling meniadakan dalam seri, itulah dasar kompensasi reaktif.",
                    [("X_L, X_C", "Reaktansi induktif dan kapasitif (Ω)"), ("L, C", "Induktansi (H) dan kapasitansi (F)"), ("\\mathbf{Z}", "Impedansi kompleks (Ω)"), ("\\varphi", "Sudut impedansi = sudut beda fasa arus terhadap tegangan")])
     isi += formula(4, "Hukum Ohm AC dan Arus Beban", r"\mathbf{I} = \dfrac{\mathbf{V}}{\mathbf{Z}} = \dfrac{V}{|Z|}\angle{-\varphi}, \qquad \mathbf{V}_R = \mathbf{I}R, \quad \mathbf{V}_L = j X_L \mathbf{I}, \quad \mathbf{V}_C = -j X_C \mathbf{I}",
@@ -313,7 +313,7 @@ def materi():
         [f"R {ind(R_Z, 0)} Ω + L 50 mH + C 150 µF", ind(X_RLC, 2), ind(Z_RLC, 2), f"{ind(PHI_RLC, 1)}°", ind(I_RLC, 2), "kapasitif (X<sub>C</sub> > X<sub>L</sub>)"],
         [f"sama, pada f = {ind(F_RES, 1)} Hz (resonansi)", "0", ind(R_Z, 2), "0°", ind(V_RMS / R_Z, 2), "arus maksimum"],
     ])
-    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> menambah kapasitor seri pada beban RL justru <em>menaikkan</em> arus (baris 4 vs baris 2) karena X<sub>C</sub> meniadakan sebagian X<sub>L</sub>; pada resonansi arus mencapai maksimum V/R. Pada sistem tenaga kapasitor dipasang <em>paralel</em> (Bagian 04), yang menurunkan arus saluran; keduanya sama-sama 'kompensasi reaktif' tetapi efeknya berlawanan. Soal C2, C3, dan C11 memakai Persamaan (3)–(4).")
+    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> menambah kapasitor seri pada beban RL dapat justru <em>menaikkan</em> arus (R 9 Ω + L 50 mH tanpa C hanya 13,26 A; dengan C, baris 4, 22,74 A) karena X<sub>C</sub> meniadakan sebagian X<sub>L</sub>; pada resonansi arus mencapai maksimum V/R. Pada sistem tenaga kapasitor dipasang <em>paralel</em> (Bagian 04), yang menurunkan arus saluran; keduanya sama-sama 'kompensasi reaktif' tetapi efeknya berlawanan. Soal C2, C3, dan C11 memakai Persamaan (3)–(4).")
     isi += anim_panel(1, "amber", r"Impedansi Seri RLC, Resonansi, dan Fasor \(\mathbf{V}\)–\(\mathbf{I}\) (sumber 240 V)", "cvImpedansi",
                       [("sl_im_r", "v_im_r", "R (Ω)", 1, 30, 0.5, 9, "9.0"), ("sl_im_l", "v_im_l", "L (mH)", 0, 200, 1, 50, "50"), ("sl_im_c", "v_im_c", "C (µF)", 20, 1000, 5, 150, "150"), ("sl_im_f", "v_im_f", "Frekuensi f (Hz)", 10, 100, 1, 50, "50")],
                       "btnImpedansi", "toggleImpedansi", "impedansiInfo",
@@ -338,13 +338,13 @@ def materi():
         ("🔄", "Q: yang Membebani", "Arus reaktif memenuhi kabel, trafo, dan generator tanpa membayar. Utilitas menagih kVARh berlebih dan membatasi pf minimum.", r"\(Q = P\tan\varphi\)"),
         ("📦", "S: Ukuran Peralatan", "Trafo, generator, UPS, dan kabel dinilai dalam kVA karena pemanasannya bergantung arus, bukan pada pf beban.", r"\(S = VI\)"),
         ("⚙️", "Motor Beban Ringan", "Motor induksi yang bekerja jauh di bawah dayanya punya pf buruk (0,4–0,6) karena Q magnetisasinya tetap sementara P kecil. Motor yang terlalu besar adalah sumber kVAR terbesar di pabrik.", None),
-        ("💡", "Beban Elektronik", "Catu daya komputer, lampu LED, dan VSD menarik arus tak sinusoidal; faktor dayanya turun oleh harmonik, bukan hanya oleh φ. Diperbaiki dengan filter, bukan kapasitor biasa.", None),
+        ("💡", "Beban Elektronik", "Catu daya komputer, lampu LED, dan VSD (variable speed drive, pengatur kecepatan motor) menarik arus tak sinusoidal; faktor dayanya turun oleh harmonik, bukan hanya oleh φ. Diperbaiki dengan filter, bukan kapasitor biasa.", None),
         ("🧮", "Tanda Q", "Beban induktif menyerap Q (+); kapasitor 'menyerap' Q negatif, alias memasok Q. Generator dapat memasok keduanya dengan mengatur eksitasi.", None),
     ])
     isi += tabel(["Beban (satu fasa, 230 V)", "P (kW)", "pf", "S (kVA)", "Q (kVAR)", "I (A)"],
                  [[nama, ind(p, 1), ind(pf, 2), ind(p / pf, 2), ind(p * math.tan(math.acos(pf)), 2), ind(p * 1000 / pf / 230, 1)] for nama, p, pf in
                   [("Pemanas resistif", 2.0, 1.0), ("Motor 2 kW beban penuh", 2.0, 0.85), ("Motor 2 kW beban 25%", 0.5, 0.55), ("Lampu neon lama (balast magnetik)", 0.4, 0.5), ("Las trafo AC", 5.0, 0.6)]])
-    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> pemanas dan motor berdaya sama 2 kW, tetapi motor menarik 18% lebih banyak arus; motor yang sama pada beban seperempat tetap menarik lebih dari separuh arusnya hanya untuk magnetisasi. Las trafo 5 kW pada pf 0,6 menarik 36 A: itulah alasan sekring bengkel las 'terlalu cepat putus'. Soal C4–C7 memakai Persamaan (5)–(6).")
+    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> pemanas dan motor berdaya sama 2 kW, tetapi motor menarik 18% lebih banyak arus; motor yang sama pada beban seperempat masih menarik 4,0 A, dan sekitar 84% arus itu (3,3 A) hanya untuk magnetisasi. Las trafo 5 kW pada pf 0,6 menarik 36 A: itulah alasan sekring bengkel las 'terlalu cepat putus'. Soal C4–C7 memakai Persamaan (5)–(6).")
     isi += anim_panel(2, "cyan", r"Tegangan, Arus, dan Daya Sesaat \(p(t) = v(t)\,i(t)\) Satu Fasa", "cvFasor",
                      [("sl_fs_vm", "v_fs_vm", "Tegangan puncak V<sub>m</sub> (V)", 100, 400, 0.2, 339.4, "339.4"), ("sl_fs_im", "v_fs_im", "Arus puncak I<sub>m</sub> (A)", 1, 40, 0.2, 22.6, "22.6"), ("sl_fs_phi", "v_fs_phi", "Beda fasa φ (°, + tertinggal)", -90, 90, 1, 53, "53")],
                      "btnFasor", "toggleFasor", "fasorInfo",
@@ -377,7 +377,7 @@ def materi():
     isi += anim_panel(3, "green", r"Segitiga Daya dan Perbaikan Faktor Daya \(Q_C = P(\tan\varphi_1 - \tan\varphi_2)\)", "cvSegitiga",
                       [("sl_sg_p", "v_sg_p", "Daya aktif P (kW)", 10, 200, 1, 60, "60"), ("sl_sg_pf1", "v_sg_pf1", "pf awal", 0.5, 0.95, 0.01, 0.75, "0.75"), ("sl_sg_pf2", "v_sg_pf2", "pf sasaran", 0.8, 1.0, 0.01, 0.95, "0.95")],
                       "btnSegitiga", "toggleSegitiga", "segitigaInfo",
-                      "<strong>📊 Cara Membaca Animasi 3:</strong> Segitiga merah adalah keadaan awal, hijau sesudah kapasitor; panah ungu adalah Q<sub>C</sub> yang 'memotong' daya reaktif. Batang di kanan membandingkan arus saluran (400 V tiga fasa).<br>Amati: (1) <strong style=\"color:var(--green)\">P tidak berubah</strong>; hanya Q dan S yang turun. (2) Dari pf 0,9 ke 1,0 diperlukan Q<sub>C</sub> hampir sebesar dari 0,75 ke 0,9, tetapi penurunan arusnya jauh lebih kecil. (3) Readout memberi kapasitansi per fasa untuk bank Δ. Soal C8, C12, dan C13.")
+                      "<strong>📊 Cara Membaca Animasi 3:</strong> Segitiga merah adalah keadaan awal, hijau sesudah kapasitor; panah ungu adalah Q<sub>C</sub> yang 'memotong' daya reaktif. Batang di kanan membandingkan arus saluran (400 V tiga fasa).<br>Amati: (1) <strong style=\"color:var(--green)\">P tidak berubah</strong>; hanya Q dan S yang turun. (2) Dari pf 0,9 ke 1,0 diperlukan Q<sub>C</sub> lebih besar (29,1 kVAR untuk 60 kW) daripada dari 0,75 ke 0,9 (23,9 kVAR), tetapi penurunan arusnya hanya sekitar separuhnya. (3) Readout memberi kapasitansi per fasa untuk bank Δ. Soal C8, C12, dan C13.")
     m += bagian(4, "m-faktordaya", "Daya Kompleks dan<br>Perbaikan Faktor Daya",
                 "Menyatukan P dan Q dalam satu bilangan kompleks membuat beban-beban dapat dijumlahkan seperti fasor, dan langsung memperlihatkan bahwa kapasitor dapat 'membatalkan' daya reaktif motor. Persamaan (7) mendefinisikan daya kompleks dan Persamaan (8) menghitung kapasitor yang diperlukan untuk menaikkan faktor daya, keputusan investasi yang paling sering diminta dari insinyur di pabrik. Gambar 4 memperlihatkan hasilnya.",
                 isi, "DAYA KOMPLEKS DAN FAKTOR DAYA")
@@ -394,7 +394,7 @@ def materi():
         ("⚖️", "Seimbang vs Tak Seimbang", "Beban seimbang cukup dihitung satu fasa lalu dikalikan tiga. Beban satu fasa yang tersebar tak merata menimbulkan arus netral dan tegangan tak seimbang yang memanaskan motor.", None),
         ("🔄", "Urutan Fasa", "a-b-c atau a-c-b menentukan arah putaran motor; membalik dua saluran membalik putaran. Diperiksa dengan phase sequence meter sebelum menyambung pompa atau kompresor.", None),
         ("📏", "Tegangan Fasa–Netral", "Voltmeter antara saluran dan netral membaca 230 V, antar-saluran 400 V. Beban satu fasa di pabrik disambung fasa–netral dan disebar merata pada ketiga fasa.", None),
-        ("🧵", "Konduktor per kW", "Tiga fasa menyalurkan daya yang sama dengan tembaga sekitar 75% dari dua rangkaian satu fasa, dan tanpa netral pada beban seimbang: alasan ekonomis utama sistem tiga fasa.", None),
+        ("🧵", "Konduktor per kW", "Tiga fasa menyalurkan daya yang sama dengan tembaga sekitar 75% dari rangkaian satu fasa dua kawat yang bertegangan dan berugi sama, dan tanpa netral pada beban seimbang: alasan ekonomis utama sistem tiga fasa.", None),
     ])
     isi += tabel(["Beban seimbang pada 400 V saluran", "V per fasa", "I per fasa", "I saluran", "P total"], [
         [f"Y, {ind(RY, 0)} + j{ind(XY, 1)} Ω", f"{ind(VP3, 1)} V", f"{ind(IY, 2)} A", f"{ind(IY, 2)} A", f"{ind(P3 / 1000, 2)} kW"],
@@ -410,7 +410,7 @@ def materi():
     # 06 — daya tiga fasa
     isi = figure(6, "Tegangan tiga fasa dan daya sesaat total yang konstan", f"Daya sesaat tiap fasa berayun pada 100 Hz, tetapi jumlah ketiganya tetap {ind(P3 / 1000, 2)} kW setiap saat. Inilah alasan motor tiga fasa bergetar jauh lebih halus daripada motor satu fasa.", gambar6())
     isi += formula(10, "Daya Tiga Fasa Seimbang", r"P = \sqrt{3}\,V_L I_L\cos\varphi = 3\,V_{fasa}I_{fasa}\cos\varphi, \qquad Q = \sqrt{3}\,V_L I_L\sin\varphi, \qquad S = \sqrt{3}\,V_L I_L, \qquad I_L = \dfrac{P}{\sqrt{3}\,V_L\cos\varphi}",
-                   rf"Beban Y Gambar 6: \(P = \sqrt{{3}}\times{ind(VL3, 0)}\times{ind(IY, 2)}\times{ind(PFY, 2)} = {ind(P3, 0)}\) W, sama dengan \(3\times{ind(IY, 2)}^2\times{ind(RY, 0)}\). Motor 30 kW, pf 0,85, 400 V: \(I_L = 30000/(\sqrt{{3}}\times400\times0{{,}}85) = {ind(30000 / (math.sqrt(3) * 400 * 0.85), 1)}\) A, angka yang menentukan kabel dan pengaman.",
+                   rf"Beban Y Gambar 6: \(P = \sqrt{{3}}\times{ind(VL3, 0)}\times{ind(IY, 2)}\times{ind(PFY, 2)} = {ind(P3, 0)}\) W, sama dengan \(3\times{ind(IY, 2)}^2\times{ind(RY, 0)}\). Motor dengan daya masuk 30 kW, pf 0,85, 400 V: \(I_L = 30000/(\sqrt{{3}}\times400\times0{{,}}85) = {ind(30000 / (math.sqrt(3) * 400 * 0.85), 1)}\) A, angka yang menentukan kabel dan pengaman.",
                    "Rumus √3·V<sub>L</sub>·I<sub>L</sub>·cos φ berlaku untuk Y maupun Δ, asalkan V<sub>L</sub> dan I<sub>L</sub> adalah besaran saluran; φ tetap sudut antara tegangan fasa dan arus fasa (bukan antara V<sub>L</sub> dan I<sub>L</sub>). Semua alat Bagian 03–04 (segitiga daya, perbaikan pf) berlaku pada total tiga fasa tanpa perubahan.",
                    [("V_L, I_L", "Tegangan saluran dan arus saluran (rms)"), ("\\cos\\varphi", "Faktor daya beban"), ("P, Q, S", "Daya total tiga fasa")])
     isi += cards([
@@ -451,7 +451,6 @@ def polar(z): return abs(z), cmath.phase(z)/deg
 V = fasor(240, 0)
 R, L, C = {py(R_Z, 0)}.0, 50e-3, 150e-6
 XL, XC = w*L, 1/(w*C)
-Z_RL  = R + 1j*XL                       # beban RL Gambar 2 (tanpa C)
 Z_RLC = R + 1j*(XL - XC)                # RLC seri
 for nama, Z in [("RL", R + 1j*{py(XL_Z, 0)}.0), ("RLC", Z_RLC)]:
     I = V/Z

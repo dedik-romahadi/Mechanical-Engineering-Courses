@@ -158,7 +158,7 @@ def gambar6():
         Y = 160 - (v - 42) / 7 * 120
         b += t(x0 - 8, Y + 4, f"{v} V", 11, AX, "end")
     b += f'<line x1="{x0}" y1="{160 - (46.56 - 42) / 7 * 120:.1f}" x2="{x1}" y2="{160 - (46.56 - 42) / 7 * 120:.1f}" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="5 4"/>' + t(x1 - 6, 160 - (46.56 - 42) / 7 * 120 + 14, "batas −3% = 46,56 V", 11, "#f59e0b", "end")
-    b += t(345, 212, f"Beban {ind(I_KAB, 0)} A pada 48 V, {ind(L_KAB, 0)} m: kabel 6 mm² jauh di atas batas 3%, kabel 16 mm² sedikit di atasnya", 12, AX)
+    b += t(345, 212, f"Beban {ind(I_KAB, 0)} A pada 48 V, {ind(L_KAB, 0)} m: kabel 6 mm² jauh melampaui batas 3%, kabel 16 mm² sedikit melampauinya", 12, AX)
     return svg(660, 222, b, "Gambar 6 — Tegangan sepanjang kabel DC untuk dua penampang")
 
 
@@ -295,7 +295,7 @@ def materi():
         ("⫴", "Paralel", "Banyak jalur arus dengan tegangan sama. Resistansi total lebih kecil daripada yang terkecil; beban dapat ditambah tanpa mengganggu beban lain.", r"\(R_{par} < \min R_k\)"),
         ("🪜", "Reduksi Bertahap", "Gabungkan bagian yang jelas seri atau paralel, ganti dengan satu resistor, ulangi sampai tinggal satu; lalu bekerja mundur untuk mendapatkan arus dan tegangan tiap elemen.", None),
         ("⚖️", "Dua Resistor Sama", "Dua resistor R paralel memberi R/2; n resistor sama paralel memberi R/n. Cara cepat menaksir resistansi kabel ganda atau baterai paralel.", r"\(R/n\)"),
-        ("🔋", "Baterai Seri–Paralel", "Sel seri menjumlahkan tegangan, sel paralel menjumlahkan kapasitas (Ah). Paket baterai EV 400 V adalah ratusan sel seri, masing-masing beberapa sel paralel.", None),
+        ("🔋", "Baterai Seri–Paralel", "Sel seri menjumlahkan tegangan, sel paralel menjumlahkan kapasitas (Ah). Paket baterai mobil listrik 400 V tersusun dari sekitar seratus kelompok sel seri, masing-masing berisi beberapa sel paralel.", None),
         ("⚠️", "Jebakan Umum", "Menjumlahkan resistansi paralel seperti seri, atau mengambil kebalikan hanya sekali. Periksa: hasil paralel harus lebih kecil daripada resistor terkecil.", None),
     ])
     isi += tabel(["Susunan", "Resistansi ekuivalen", "Arus dari 48 V", "Daya total"], [
@@ -418,7 +418,7 @@ def materi():
                       [("sl_kb_i", "v_kb_i", "Arus beban I (A)", 5, 100, 1, 25, "25"), ("sl_kb_l", "v_kb_l", "Panjang satu arah L (m)", 5, 100, 1, 30, "30"), ("sl_kb_b", "v_kb_b", "Batas jatuh tegangan (%)", 1, 8, 0.5, 3, "3.0")],
                       "btnKabel", "toggleKabel", "kabelInfo",
                       "<strong>📊 Cara Membaca Animasi 4:</strong> Setiap batang adalah jatuh tegangan untuk satu ukuran kabel tembaga standar pada sistem 48 V; batang merah melampaui batas, hijau adalah ukuran terkecil yang memenuhi.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan panjang menggandakan jatuh tegangan</strong>, dan penampang yang diperlukan ikut berlipat. (2) Batas 3% pada 48 V hanya 1,44 V, sangat ketat dibanding pada 400 V. (3) Readout memberi penampang minimum hasil Persamaan (10); soal C10 dan C13 memakainya.")
-    isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> pada Animasi 4 atur 25 A, 30 m, batas 3%: kabel yang dipilih harus 25 mm², sesuai Bagian 06. Naikkan batas ke 5% dan lihat kabel mana yang kini cukup. Lalu pada Animasi 2 cari R<sub>L</sub> yang memberi efisiensi 90% dan bandingkan dayanya dengan puncak.")
+    isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> pada Animasi 4 atur 25 A, 30 m, batas 3%: kabel yang dipilih harus 25 mm², sesuai Bagian 06. Naikkan batas ke 5% dan lihat kabel mana yang kini cukup. Lalu pada Animasi 2 cari R<sub>L</sub> yang memberi efisiensi 80% (R<sub>L</sub> = 4r) dan bandingkan dayanya dengan puncak.")
     m += bagian(6, "m-kabel", "Kabel DC: Jatuh Tegangan<br>dan Pemilihan Penampang",
                 "Semua hukum di atas bertemu pada satu keputusan praktis: seberapa tebal kabel dari sumber ke beban. Kabel adalah resistor seri dengan beban; ia menjatuhkan tegangan dan membuang daya, dan keduanya berbanding lurus dengan panjang serta berbanding terbalik dengan penampang. Persamaan (10) menghitung jatuh tegangan dan penampang minimum. Gambar 6 membandingkan dua penampang untuk beban yang sama.",
                 isi, "KABEL DC")

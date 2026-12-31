@@ -104,7 +104,7 @@ def gambar1():
     b += t(X(1.0), Y(env(1.0)) - 12, "selubung arus rms", 10.5, "#22d3ee", "start", "600")
     b += t(28, 112, "I (pu)", 10.5, AX)
     b += t(347, 230, f"Generator {ind(SG, 0)} MVA/{ind(VG, 1)} kV: X″ = {ind(XG2, 2)}, X′ = {ind(XG1, 2)}, X<sub>s</sub> = {ind(XGS, 1)} pu; T″ ≈ 0,03 s, T′ ≈ 1 s.", 11.5, AX)
-    b += t(347, 244, "PMT harus memutus arus yang masih dekat nilai subtransien", 11.5, AX)
+    b += t(347, 244, "PMT membuka saat arus sudah turun mendekati nilai transien, tetapi dipilih dengan X″ (aman)", 11.5, AX)
     return svg(660, 254, b, "Gambar 1 — Selubung arus hubung singkat generator: subtransien, transien, tunak")
 
 
@@ -300,7 +300,7 @@ def materi():
                    "Reaktansi generator dalam ohm tampak kecil (sepersekian ohm), tetapi dibandingkan Z<sub>base</sub> yang juga kecil ia bernilai 0,1–0,25 pu: bilangan pu-lah yang langsung memberi tahu 'berapa kali arus nominal' saat hubung singkat, tanpa perlu ohm sama sekali.",
                    [("Z_{base}", "Impedansi basis (Ω)"), ("I_{base}", "Arus basis (A)"), ("X_{pu}", "Reaktansi per unit pada basis yang dipakai")])
     isi += cards([
-        ("⚡", "Arus Awal vs Tunak", "Arus hubung singkat generator turun seiring waktu: PMT yang membuka 3–5 siklus setelah gangguan memutus arus dekat nilai subtransien; relai harus disetel dengan nilai transien/tunak yang lebih kecil.", r"\(I'' \gg I\)"),
+        ("⚡", "Arus Awal vs Tunak", "Arus hubung singkat generator turun seiring waktu: PMT yang membuka 3–5 siklus setelah gangguan memutus arus yang sudah mendekati nilai transien (contoh ini 3,67 pu pada 3 siklus), tetapi PMT tetap dipilih dengan X″ supaya aman; relai harus disetel dengan nilai transien/tunak yang lebih kecil.", r"\(I'' \gg I\)"),
         ("🧲", "Belitan Peredam", "Batang peredam pada rotor (seperti sangkar motor induksi) menahan perubahan fluks sesaat: itulah asal X″ yang kecil dan arus awal yang besar.", None),
         ("📈", "Komponen DC", "Tergantung saat gangguan terjadi, arus asimetris dengan ofset DC menambah puncak awal sampai 1,6–1,8 kali; PMT dinilai dengan faktor asimetri ini.", None),
         ("🌀", "Motor Ikut Menyumbang", "Motor induksi besar berlaku sebagai generator sesaat saat tegangan runtuh (X″ ≈ 0,17 pu) dan menambah arus hubung singkat rel pabrik beberapa siklus pertama.", None),
@@ -347,7 +347,7 @@ def materi():
         ["IBT 500/150 kV, 500 MVA", "12 – 15 %", "7 – 8 × I<sub>n</sub>", "sedang", "impedansi kadang dibuat tinggi sengaja"],
         [f"Contoh {ind(ST, 0)} MVA, 13,8/150 kV", f"{ind(XT_PCT, 0)} %", f"{ind(ISC_T_N, 2)} × I<sub>n</sub>", "—", f"{ind(XT_PU, 4)} pu pada 100 MVA"],
     ])
-    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> makin besar trafo dan tegangannya, makin besar Z%-nya, bukan karena kualitas turun melainkan karena perancang sengaja membatasi arus hubung singkat sisi sekunder agar pemutus dan rel tetap terjangkau. Angka Z% adalah keputusan sistem, bukan sekadar sifat bahan. Soal C3, C5, dan C14 memakai Persamaan (3)–(4).")
+    isi += kotak("info-box", "<strong>📊 Cara Membaca Tabel di Atas:</strong> makin besar trafo dan tegangannya, makin besar Z%-nya, bukan karena kualitas turun melainkan karena perancang sengaja membatasi arus hubung singkat sisi sekunder agar pemutus dan rel tetap terjangkau. Angka Z% adalah keputusan sistem, bukan sekadar sifat bahan. Soal C3 dan C5 (konversi basis reaktansi trafo) memakai Persamaan (6), dan C14 memakai Persamaan (10).")
     m += bagian(2, "m-trafo", "Impedansi Transformator<br>dan Refleksi Antar-Sisi",
                 "Transformator meneruskan daya, tetapi reaktansi bocornya menahan arus hubung singkat dan menjatuhkan tegangan; angkanya tertera di pelat nama sebagai persen impedansi. Persamaan (3) menjelaskan makna persen itu lewat uji hubung singkat, dan Persamaan (4) memperlihatkan bagaimana impedansi tampak berbeda dari kedua sisi trafo, persoalan yang akan dilenyapkan sistem per unit. Gambar 2 memperlihatkan keduanya.",
                 isi, "IMPEDANSI TRAFO")
@@ -464,9 +464,9 @@ def materi():
         ["Rel 400 V via trafo 2 MVA 6 %", ind(S_B / (S_B / SSC_20 + 0.06 * S_B / 2), 1), "0,4 kV", ind(S_B / (S_B / SSC_20 + 0.06 * S_B / 2) / (SQ3 * 0.4), 1), "50 kA", f"S<sub>start</sub> ≈ {ind(S_B / (S_B / SSC_20 + 0.06 * S_B / 2) * 0.1, 1)} MVA (≈ {ind(S_B / (S_B / SSC_20 + 0.06 * S_B / 2) * 0.1 / 6 * 0.85 * 1000, 0)} kW)"],
         ["Rel 400 V via trafo 630 kVA 4 %", ind(S_B / (S_B / SSC_20 + 0.04 * S_B / 0.63), 1), "0,4 kV", ind(S_B / (S_B / SSC_20 + 0.04 * S_B / 0.63) / (SQ3 * 0.4), 1), "25 kA", f"S<sub>start</sub> ≈ {ind(S_B / (S_B / SSC_20 + 0.04 * S_B / 0.63) * 0.1, 2)} MVA (≈ {ind(S_B / (S_B / SSC_20 + 0.04 * S_B / 0.63) * 0.1 / 6 * 0.85 * 1000, 0)} kW)"],
     ])
-    isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> sebelum membeli panel atau motor besar, dua angka harus diminta dari utilitas atau dihitung dari trafo: I<sub>sc</sub> rel (untuk kapasitas pemutus) dan S<sub>sc</sub> (untuk start motor). Tabel di atas memperlihatkan bahwa trafo 630 kVA pabrik kecil hanya 'kuat' sekitar 20 MVA di rel 400 V: motor 200 kW yang distart langsung sudah menjatuhkan tegangan 10 %. Soal C9, C10, C14, dan C15 memakai Persamaan (9)–(10).")
+    isi += kotak("info-box", "<strong>🏭 Catatan Praktik bagi Insinyur Mesin:</strong> sebelum membeli panel atau motor besar, dua angka harus diminta dari utilitas atau dihitung dari trafo: I<sub>sc</sub> rel (untuk kapasitas pemutus) dan S<sub>sc</sub> (untuk start motor). Tabel di atas memperlihatkan bahwa trafo 630 kVA pabrik kecil hanya 'kuat' sekitar 15 MVA di rel 400 V: motor 200 kW yang distart langsung sudah menjatuhkan tegangan 10 %. Soal C9, C10, C14, dan C15 memakai Persamaan (9)–(10).")
     isi += anim_panel(4, "green", r"Reduksi Jaringan: Generator Paralel, Trafo, Saluran → \(X_{th}\) dan MVA Hubung Singkat Tiap Rel", "cvReduksi",
-                      [("sl_rd_g1", "v_rd_g1", "X″ G1 (pu, 100 MVA)", 0.05, 0.6, 0.01, 0.18, "0.18"), ("sl_rd_g2", "v_rd_g2", "X″ G2 (pu, 100 MVA)", 0.05, 1.0, 0.01, 0.25, "0.25"), ("sl_rd_t", "v_rd_t", "X trafo (pu, 100 MVA)", 0.02, 0.5, 0.01, 0.15, "0.15"), ("sl_rd_l", "v_rd_l", "X saluran (pu, 100 MVA)", 0, 0.6, 0.005, 0.1556, "0.156")],
+                      [("sl_rd_g1", "v_rd_g1", "X″ G1 (pu, 100 MVA)", 0.05, 0.6, 0.01, 0.18, "0.18"), ("sl_rd_g2", "v_rd_g2", "X″ G2 (pu, 100 MVA)", 0.05, 1.0, 0.01, 0.25, "0.25"), ("sl_rd_t", "v_rd_t", "X trafo (pu, 100 MVA)", 0.02, 0.5, 0.01, 0.15, "0.15"), ("sl_rd_l", "v_rd_l", "X saluran (pu, 100 MVA)", 0, 0.6, 0.0004, 0.1556, "0.156")],
                       "btnReduksi", "toggleReduksi", "reduksiInfo",
                       "<strong>📊 Cara Membaca Animasi 4:</strong> Diagram reaktansi dua generator paralel, trafo, dan saluran; di bawah tiap rel tertulis X<sub>th</sub> dan MVA hubung singkatnya, dan titik merah berpindah menandai rel yang sedang 'diganggu'.<br>Amati: (1) <strong style=\"color:var(--green)\">Naikkan X″ G2 sampai 1,0</strong> (generator dilepas): S<sub>sc</sub> rel A turun mendekati nilai satu generator. (2) Setiap unsur seri di kanan menurunkan S<sub>sc</sub> rel berikutnya. (3) Readout mengembalikan MVA ke kA pada tegangan tiap rel. Soal C6, C9, C12, dan C14.")
     m += bagian(6, "m-mvasc", "MVA Hubung Singkat<br>dan Kapasitas Pemutus",

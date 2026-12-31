@@ -305,7 +305,7 @@ def materi():
         ("🧲", "Rotor dan Kumparan Medan", "Kutub magnet dibentuk arus DC pada kumparan medan. Rotor silinder (2–4 kutub) untuk turbin uap/gas yang cepat; rotor kutub tonjol (banyak kutub) untuk turbin air yang lambat.", r"\(f = pn/120\)"),
         ("🧵", "Stator dan Kumparan Jangkar", "Tiga kumparan yang bergeser 120° tempat tegangan diinduksi. Isolasinya menentukan tegangan terminal (6–24 kV) dan kelas suhu generator.", None),
         ("⚡", "Sistem Eksitasi dan AVR", "Pengatur tegangan otomatis (AVR) mengubah arus medan untuk menjaga tegangan terminal dan mengatur daya reaktif yang dikirim ke sistem.", r"\(V_t \leftarrow I_f\)"),
-        ("🎛️", "Governor", "Mengatur katup uap, bahan bakar, atau air agar torsi turbin mengikuti beban listrik; dengannya frekuensi tetap 50 Hz. Respons governor dibahas lagi saat stabilitas.", r"\(P_{mek} = T\omega\)"),
+        ("🎛️", "Governor", "Mengatur katup uap, bahan bakar, atau air agar torsi turbin mengikuti beban listrik; dengannya frekuensi tetap 50 Hz. Peran governor menjaga frekuensi sudah diperkenalkan di Modul 1, Bagian 05.", r"\(P_{mek} = T\omega\)"),
         ("❄️", "Pendinginan", "Rugi 1–2% dari ratusan MW adalah beberapa megawatt panas. Generator kecil didinginkan udara, besar dengan hidrogen (konduktivitas panas tinggi, rugi gesek rendah) atau air di kumparan stator.", None),
         ("🔩", "Sisi Mekanik", "Poros, bantalan, kopling ke turbin, dan pondasi menanggung torsi ratusan kN·m serta gaya hubung singkat. Inilah wilayah insinyur mesin di pembangkit.", None),
     ], [("f", "Frekuensi (Hz)"), ("p", "Jumlah kutub"), ("n", "Putaran (rpm)"), ("V_t", "Tegangan terminal"), ("I_f", "Arus medan (eksitasi)"), ("T", "Torsi poros"), (r"\omega", "Kecepatan sudut")])
@@ -345,18 +345,18 @@ def materi():
     isi += cards([
         ("🧱", "Inti dan Belitan", "Inti baja silikon berlaminasi menekan rugi eddy; belitan tembaga/aluminium berisolasi kertas-minyak. Kelompok vektor (mis. Dyn5, YNyn0) menyatakan hubungan belitan dan geser fasa.", None),
         ("🛢️", "Minyak dan Pendinginan", "Minyak mengisolasi sekaligus membawa panas ke radiator. Kode ONAN (minyak-udara alami) sampai OFWF (minyak-air dipaksa) menyatakan cara pendinginan; rating bisa naik bila pendinginan dipaksa.", None),
-        ("🎚️", "Tap Changer", "Mengubah jumlah lilitan sedikit demi sedikit (±2,5% per tap) untuk menjaga tegangan sekunder. OLTC dapat bekerja berbeban, off-load tap hanya saat trafo mati.", None),
+        ("🎚️", "Tap Changer", "Mengubah jumlah lilitan sedikit demi sedikit (±2,5% per tap) untuk menjaga tegangan sekunder. OLTC (on-load tap changer) dapat bekerja berbeban, off-load tap hanya saat trafo mati.", None),
         ("📏", "Impedansi Persen", "Z% adalah tegangan (dalam % rating) yang diperlukan untuk mengalirkan arus nominal saat sekunder dihubung singkat. Trafo distribusi 4–6%, trafo GI 10–15%. Angka ini membatasi arus hubung singkat.", r"\(I_{sc} = I_n / Z_{pu}\)"),
         ("🛡️", "Pengaman Trafo", "Relai Buchholz (gas), pengaman tekanan lebih, relai suhu minyak/belitan, dan relai diferensial. Trafo GI adalah aset termahal di gardu, sehingga proteksinya berlapis.", None),
         ("♻️", "Umur dan Suhu", "Umur isolasi kertas ditentukan suhu belitan: setiap kenaikan sekitar 6 °C di atas rancangan memangkas umur menjadi separuh. Pembebanan lebih boleh, tetapi dibayar dengan umur.", None),
     ], [("I_{sc}", "Arus hubung singkat"), ("I_n", "Arus nominal"), ("Z_{pu}", "Impedansi dalam per unit (Z%/100)")])
     isi += tabel(["Beban x", "Rugi inti (kW)", "Rugi tembaga (kW)", "P keluar (kW)", "η (%)"],
-                 [[f"{int(x * 100)}%", ind(P_FE, 2), ind(x * x * P_CU, 2), ind(x * S_TRAFO * 0.85, 1), ind(eta_x(x), 2)] for x in [0.25, 0.408, 0.5, 0.75, 1.0, 1.25]])
+                 [[f"{ind(x * 100, 1 if x == 0.408 else 0)}%", ind(P_FE, 2), ind(x * x * P_CU, 2), ind(x * S_TRAFO * 0.85, 1), ind(eta_x(x), 2)] for x in [0.25, 0.408, 0.5, 0.75, 1.0, 1.25]])
     isi += kotak("info-box", f"<strong>📊 Cara Membaca Tabel di Atas:</strong> trafo {ind(S_TRAFO, 0)} kVA contoh paling efisien di sekitar 41% beban (baris kedua). Pada 125% beban efisiensi sudah turun dan, lebih penting, suhu belitan melampaui rancangan. Perhatikan bahwa selisih efisiensi tampak kecil (kurang dari 1%), tetapi untuk trafo yang bekerja 8760 jam setahun, 0,5% dari ratusan kW adalah puluhan MWh energi.")
     isi += anim_panel(1, "cyan", r"Rasio Belitan Transformator \(a = N_1/N_2 = V_1/V_2 = I_2/I_1\)", "cvRasio",
                      [("sl_rs_n1", "v_rs_n1", "Lilitan primer N₁", 400, 2400, 20, 1000, "1000"), ("sl_rs_n2", "v_rs_n2", "Lilitan sekunder N₂", 10, 400, 2, 50, "50"), ("sl_rs_s", "v_rs_s", "Beban S (kVA)", 10, 400, 5, 100, "100")],
                      "btnRasio", "toggleRasio", "rasioInfo",
-                     "<strong>📊 Cara Membaca Animasi 1:</strong> Primer 20 kV di kiri, sekunder di kanan; jumlah lingkaran lilitan sebanding N₁ dan N₂, partikel menggambarkan arus (makin cepat dan besar, makin besar arusnya).<br>Amati: (1) <strong style=\"color:var(--cyan)\">Memperbesar N₂ menaikkan V₂</strong> dan menurunkan I₂ untuk beban yang sama. (2) Hasil kali V·I di kedua sisi selalu sama dengan S beban: trafo menukar tegangan dengan arus, bukan mengubah daya. (3) Bandingkan hasil di readout dengan soal C1 dan C2.")
+                     "<strong>📊 Cara Membaca Animasi 1:</strong> Primer 20 kV di kiri, sekunder di kanan; jumlah lingkaran lilitan sebanding N₁ dan N₂, partikel menggambarkan arus (makin cepat dan besar, makin besar arusnya).<br>Amati: (1) <strong style=\"color:var(--cyan)\">Memperbesar N₂ menaikkan V₂</strong> dan menurunkan I₂ untuk beban yang sama. (2) Hasil kali V·I di kedua sisi selalu sama dengan S beban: trafo menukar tegangan dengan arus, bukan mengubah daya. (3) Animasi ini trafo satu fasa: bandingkan V₂ dengan soal C2; untuk trafo tiga fasa seperti soal C1, arusnya dibagi lagi √3 (Persamaan 1).")
     isi += anim_panel(2, "amber", r"Kurva Efisiensi Transformator \(\eta(x)\) dan Titik \(x_{opt}\)", "cvEfisiensi",
                       [("sl_ef_fe", "v_ef_fe", "Rugi inti P<sub>Fe</sub> (kW)", 0.3, 3, 0.05, 1.0, "1.00"), ("sl_ef_cu", "v_ef_cu", "Rugi tembaga beban penuh P<sub>Cu</sub> (kW)", 1, 12, 0.1, 6.0, "6.00"), ("sl_ef_pf", "v_ef_pf", "Faktor daya beban", 0.5, 1, 0.01, 0.85, "0.85")],
                       "btnEfisiensi", "toggleEfisiensi", "efisiensiInfo",
@@ -379,8 +379,8 @@ def materi():
         ("🧬", "ACSR", "Aluminium Conductor Steel Reinforced: untaian aluminium pembawa arus di sekeliling inti baja penahan tarik. Standar saluran udara tegangan tinggi karena ringan, kuat, dan murah.", None),
         ("🧵", "Kabel Tanah (XLPE)", "Konduktor tembaga/aluminium berisolasi polietilena ikat silang, ditanam atau di terowongan. Bebas gangguan cuaca dan estetis, tetapi 5–10 kali lebih mahal dan sulit dicari gangguannya.", None),
         ("🥛", "Isolator", "Porselen, kaca, atau polimer yang memisahkan konduktor bertegangan dari menara. Jumlah piring dalam rentengan bertambah bersama tegangan: sekitar 10–12 piring untuk 150 kV, 25–30 untuk 500 kV.", None),
-        ("🗼", "Menara dan Tiang", "Menara baja kisi untuk SUTT/SUTET, tiang beton atau baja untuk JTM 20 kV. Dirancang terhadap berat konduktor, tarikan, angin, dan andongan (sag) pada suhu tertinggi.", None),
-        ("⛈️", "Kawat Tanah", "Kawat di puncak menara yang menangkap sambaran petir dan mengalirkannya ke tanah, kini sering berisi serat optik (OPGW) untuk komunikasi.", None),
+        ("🗼", "Menara dan Tiang", "Menara baja kisi untuk saluran udara tegangan tinggi dan ekstra tinggi (SUTT/SUTET), tiang beton atau baja untuk jaringan tegangan menengah (JTM) 20 kV. Dirancang terhadap berat konduktor, tarikan, angin, dan andongan (sag) pada suhu tertinggi.", None),
+        ("⛈️", "Kawat Tanah", "Kawat di puncak menara yang menangkap sambaran petir dan mengalirkannya ke tanah, kini sering berisi serat optik (OPGW, optical ground wire) untuk komunikasi.", None),
         ("🌡️", "Kemampuan Hantar Arus", "Batas arus ditentukan suhu konduktor (lazim 75–90 °C) agar andongan dan kekuatan tetap aman. Nilainya bergantung suhu udara, angin, dan matahari, sehingga tabel pabrik memuat syarat lingkungannya.", None),
     ])
     isi += tabel(["Konduktor", "Penampang (mm²)", "Kira-kira arus kontinu (A)", "Kira-kira R (Ω/km, 20 °C)", "Pemakaian lazim"],
@@ -393,7 +393,7 @@ def materi():
     # 05 — gardu induk
     isi = figure(5, "Susunan bay pada rel tunggal gardu induk", "Setiap penyulang dan pasokan masuk ke rel melalui satu bay: pemisah untuk isolasi saat perawatan, pemutus tenaga untuk memutus arus, dan trafo arus untuk relai dan pengukuran.", gambar5())
     isi += formula(9, "Arus Hubung Singkat dan Rating PMT", r"I_{sc} = \dfrac{S_{sc}}{\sqrt{3}\,V_L}, \qquad I_{sc,trafo} = \dfrac{I_n}{Z_{pu}}",
-                   rf"Rel 150 kV dengan daya hubung singkat 2200 MVA: \(I_{{sc}} = 2200/(\sqrt{{3}}\times150) \approx {ind(ISC_150, 2)}\) kA. Trafo GI 30 MVA, 150/20 kV, Z 11,5%: \(I_n = {ind(IN_GI, 0)}\) A di sisi 20 kV, \(I_{{sc}} \approx {ind(IN_GI, 0)}/0{{,}}115 \approx {ind(ISC_GI, 2)}\) kA. PMT 20 kV di rel itu harus berkemampuan pemutusan lebih besar, misalnya 12,5 kA.",
+                   rf"Rel 150 kV dengan daya hubung singkat 2200 MVA: \(I_{{sc}} = 2200/(\sqrt{{3}}\times150) \approx {ind(ISC_150, 2)}\) kA. Trafo GI 30 MVA, 150/20 kV, Z 11,5%: \(I_n = {ind(IN_GI, 0)}\) A di sisi 20 kV, \(I_{{sc}} \approx {ind(IN_GI, 0)}/0{{,}}115 \approx {ind(ISC_GI, 2)}\) kA. PMT 20 kV di rel itu harus berkemampuan pemutusan lebih besar: rating terkecil yang memenuhi 8 kA (hasil Cell 3 dan Animasi 4); dalam praktik sering dipilih 12,5 kA agar ada cadangan.",
                    "Daya hubung singkat menyatakan \"kekuatan\" sumber di suatu titik: makin besar, makin kecil impedansi sumber, makin besar arus gangguan. Impedansi transformator sengaja dibuat cukup besar untuk membatasi arus itu di sisi hilirnya sehingga PMT yang lebih murah dapat dipakai.",
                    [("I_{sc}", "Arus hubung singkat tiga fasa (A)"), ("S_{sc}", "Daya hubung singkat (VA)"), ("V_L", "Tegangan antarfasa (V)"), ("I_n", "Arus nominal transformator"), ("Z_{pu}", "Impedansi transformator per unit (Z%/100)")])
     isi += cards([
@@ -407,16 +407,16 @@ def materi():
     isi += tabel(["Rating PMT", "Tegangan", "Arus kontinu", "Kemampuan pemutusan", "Pemakaian"], [
         ["Vakum 24 kV", "20 kV", "630–2500 A", "16–31,5 kA", "bay penyulang dan trafo di sisi 20 kV"],
         ["SF₆ 170 kV", "150 kV", "1250–3150 A", "31,5–40 kA", "bay saluran dan trafo di GI 150 kV"],
-        ["SF₆ 550 kV", "500 kV", "3150–4000 A", "40–63 kA", "GITET 500 kV"],
+        ["SF₆ 550 kV", "500 kV", "3150–4000 A", "40–63 kA", "gardu induk tegangan ekstra tinggi (GITET) 500 kV"],
     ])
-    isi += kotak("info-box", "<strong>📌 Yang Sering Disalahpahami:</strong> PMT bukan pengaman \"otomatis\" seperti MCB rumah. PMT hanya membuka bila relai memerintahkannya; relai membaca CT dan PT. Jadi tiga komponen ini selalu satu paket: tanpa CT relai buta, tanpa relai PMT tuli. Rating PMT pun dua macam: arus kontinu (yang dilewatkan terus-menerus) dan arus pemutusan (yang harus diputus sekali saat gangguan), dan angka kedua yang ratusan kali lebih besar.")
+    isi += kotak("info-box", "<strong>📌 Yang Sering Disalahpahami:</strong> PMT bukan pengaman \"otomatis\" seperti MCB rumah. PMT hanya membuka bila relai memerintahkannya; relai membaca CT dan PT. Jadi tiga komponen ini selalu satu paket: tanpa CT relai buta, tanpa relai PMT tuli. Rating PMT pun dua macam: arus kontinu (yang dilewatkan terus-menerus) dan arus pemutusan (yang harus diputus sekali saat gangguan), dan angka kedua belasan sampai puluhan kali lebih besar.")
     isi += anim_panel(4, "pink", r"Arus Hubung Singkat Trafo dan Pemilihan Rating PMT \(I_{sc} = I_n/Z_{pu}\)", "cvHubungSingkat",
                       [("sl_hs_s", "v_hs_s", "Rating trafo S (MVA)", 5, 150, 5, 60, "60"), ("sl_hs_z", "v_hs_z", "Impedansi Z (%)", 4, 20, 0.5, 12, "12.0"), ("sl_hs_v", "v_hs_v", "Tegangan sisi hilir (kV)", 6, 150, 1, 20, "20")],
                       "btnHubungSingkat", "toggleHubungSingkat", "hubungSingkatInfo",
                       "<strong>📊 Cara Membaca Animasi 4:</strong> Batang merah adalah arus hubung singkat di sisi hilir trafo (sumber dianggap tak terhingga); batang di kanannya adalah rating pemutusan PMT yang tersedia di pasaran, dan yang hijau adalah rating terkecil yang masih di atas arus gangguan.<br>Amati: (1) <strong style=\"color:var(--pink)\">Memperbesar impedansi trafo menurunkan arus hubung singkat</strong>, itulah alasan trafo GI dibuat dengan Z 10–15%. (2) Menaikkan rating trafo pada Z tetap menaikkan arus gangguan sebanding. (3) Pada 6 kV arus gangguan jauh lebih besar daripada di 20 kV untuk MVA yang sama, sehingga peralatan tegangan rendah menghadapi arus gangguan terbesar. Soal C7 dan C8 memakai hubungan ini.")
     isi += kotak("info-box", "<strong>🔍 Latihan Mandiri:</strong> pada Animasi 4, atur trafo 30 MVA, Z 11,5%, sisi 20 kV, dan bandingkan arus hubung singkatnya dengan contoh di Bagian 05 (sekitar 7,5 kA). Lalu turunkan Z ke 6% dan catat PMT mana yang kini diperlukan. Terakhir, pada Animasi 3 cari Z T1 yang membuat T1 dan T2 mencapai 100% bersamaan pada beban 2600 kVA.")
     m += bagian(5, "m-gardu", "Gardu Induk: Rel, PMT,<br>PMS, dan Peralatan Proteksi",
-                "Gardu induk adalah simpul tempat saluran, transformator, dan penyulang bertemu pada rel, lengkap dengan pemutus, pemisah, trafo ukur, relai, dan arester. Komponen-komponen ini tidak menyalurkan daya, tetapi menentukan apakah gangguan di satu penyulang memadamkan seluruh kota atau cukup satu penyulang saja. Arus hubung singkat yang menentukan rating PMT dihitung dengan Persamaan (9). Gambar 5 memperlihatkan susunan satu bay.",
+                "Gardu induk adalah simpul tempat saluran, transformator, dan penyulang bertemu pada rel, lengkap dengan pemutus, pemisah, trafo ukur, relai, dan arester. Komponen-komponen ini tidak membangkitkan atau mengubah daya, tetapi menentukan apakah gangguan di satu penyulang memadamkan seluruh kota atau cukup satu penyulang saja. Arus hubung singkat yang menentukan rating PMT dihitung dengan Persamaan (9). Gambar 5 memperlihatkan susunan satu bay.",
                 isi, "GARDU INDUK")
 
     # 06 — distribusi & beban
@@ -427,7 +427,7 @@ def materi():
                    [("S_i", "Beban yang dipikul trafo ke-i"), ("S_{total}", "Beban total"), ("S_{r,i}", "Rating trafo ke-i"), ("Z_{\\%,i}", "Impedansi persen trafo ke-i")])
     isi += cards([
         ("📦", "Trafo Distribusi", "20 kV → 400/230 V, 50–630 kVA di tiang atau gardu beton. Rugi inti kecil karena berbeban ringan sebagian besar hari; impedansi 4–6%.", None),
-        ("🔌", "Panel Hubung Bagi (PHB)", "Rel tegangan rendah dengan pemutus utama (ACB/MCCB) dan pemutus cabang. Kemampuan pemutusannya harus melebihi arus hubung singkat di sisi 400 V, yang bisa puluhan kA.", r"\(I_{sc} = I_n/Z_{pu}\)"),
+        ("🔌", "Panel Hubung Bagi (PHB)", "Rel tegangan rendah dengan pemutus utama (ACB, air circuit breaker, atau MCCB, moulded case circuit breaker) dan pemutus cabang. Kemampuan pemutusannya harus melebihi arus hubung singkat di sisi 400 V, yang bisa puluhan kA.", r"\(I_{sc} = I_n/Z_{pu}\)"),
         ("🔋", "Kapasitor Bank", "Memasok daya reaktif setempat sehingga faktor daya naik, arus turun, dan rugi jaringan berkurang. Dibahas rinci pada Pertemuan 11.", r"\(Q_c = P(\tan\varphi_1 - \tan\varphi_2)\)"),
         ("🔁", "Recloser dan Sectionalizer", "Pemutus otomatis di tengah penyulang yang mencoba menutup kembali setelah gangguan sementara (ranting, petir), memulihkan pasokan tanpa petugas.", None),
         ("🔥", "Fuse Cut-Out (FCO)", "Pengaman lebur di sisi 20 kV trafo tiang. Murah dan sederhana, tetapi harus diganti petugas setelah bekerja.", None),
@@ -447,7 +447,7 @@ def materi():
     # 07 — nameplate & spesifikasi
     isi = cards([
         ("📛", "Rating Daya", "kVA/MVA untuk trafo dan generator, kW untuk motor, A untuk PMT dan rel. Nilai kontinu pada suhu lingkungan rancangan (lazim 40 °C); di lingkungan lebih panas rating diturunkan (derating).", None),
-        ("🔤", "Tegangan dan Rasio", "Tegangan pengenal setiap sisi, tap yang tersedia (±2×2,5%), dan tingkat isolasi (BIL) yang menyatakan ketahanan terhadap surja petir.", None),
+        ("🔤", "Tegangan dan Rasio", "Tegangan pengenal setiap sisi, tap yang tersedia (±2×2,5%), dan tingkat isolasi (BIL, basic insulation level) yang menyatakan ketahanan terhadap surja petir.", None),
         ("📐", "Impedansi dan Rugi", "Z% (trafo), X<sub>d</sub> (generator), rugi tanpa beban dan rugi beban penuh (W). Dari angka ini dihitung efisiensi, regulasi, dan arus hubung singkat.", None),
         ("🌡️", "Kelas Isolasi dan Suhu", "Kelas A (105 °C), E, B (130 °C), F (155 °C), H (180 °C): suhu tertinggi yang boleh dicapai isolasi. Kenaikan suhu (temperature rise) diukur di atas suhu lingkungan.", None),
         ("💧", "Pendinginan dan Proteksi Fisik", "Kode ONAN/ONAF/OFAF untuk trafo; IC untuk motor; IP (mis. IP54, IP65) untuk ketahanan terhadap debu dan air pada panel dan motor.", None),
