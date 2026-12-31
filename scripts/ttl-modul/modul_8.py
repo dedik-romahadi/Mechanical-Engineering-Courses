@@ -361,7 +361,7 @@ def materi():
         ["275 kV", "16–18", "20–22", "2,7 m", "2,5 m", "40–50 m"],
         ["500 kV", "24–26", "28–32", "3,9 m", "3,8 m", "50–70 m"],
     ])
-    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> jumlah piring tidak sebanding tegangan karena distribusi tak merata dan syarat jarak rambat; itulah sebabnya 500 kV memerlukan lebih dari 3,3 kali piring 150 kV. Soal C5, C6, dan C13 memakai Persamaan (3).")
+    isi += kotak("tip-box", "💡 <strong>Membaca Tabel di Atas:</strong> jumlah piring tidak sebanding tegangan. Dari 150 ke 500 kV tegangan naik 3,3 kali, tetapi jumlah piring (bersih) hanya naik sekitar 2,2 kali, karena pada tegangan yang lebih rendah jumlah piring lebih ditentukan oleh surja petir dan cadangan piring rusak. Polusi berat menambah jumlah piring karena syarat jarak rambat. Soal C5, C6, dan C13 memakai Persamaan (3).")
     isi += anim_panel(1, "amber", r"Distribusi Tegangan pada Rentengan Isolator \(V_{m+1} = (1+k)V_m + k\sum V_j\)", "cvIsolator",
                       [("sl_is_n", "v_is_n", "Jumlah piring n", 3, 12, 1, 5, "5"), ("sl_is_k", "v_is_k", "Rasio kapasitansi k", 0.02, 0.3, 0.01, 0.11, "0.11"), ("sl_is_v", "v_is_v", "Tegangan saluran (kV)", 70, 500, 5, 150, "150")],
                       "btnIsolator", "toggleIsolator", "isolatorInfo",
@@ -373,7 +373,7 @@ def materi():
     # 04 — andongan
     isi = figure(5, "Andongan konduktor, gaya tarik, dan jarak bebas", f"Konduktor {ind(W_KOND, 0)} N/m pada gawang {ind(SPAN, 0)} m dengan tarikan {ind(T_TARIK / 1000, 0)} kN melengkung {ind(SAG, 2)} m di tengah; saat panas tarikan turun dan andongan bertambah ke {ind(SAG_PANAS, 2)} m, sehingga jarak bebasnya berkurang, tetapi masih jauh di atas minimum 8,5 m.", gambar5())
     isi += formula(4, "Andongan Parabola, Panjang Konduktor, dan Jarak Bebas", r"S = \dfrac{w\,L^2}{8\,T}, \qquad \ell \approx L + \dfrac{8S^2}{3L}, \qquad h_{bebas} = H - S \ \ge\ h_{min}",
-                   rf"Gambar 5: \(S = {ind(W_KOND, 0)}\times{ind(SPAN, 0)}^2/(8\times{ind(T_TARIK, 0)}) = {ind(SAG, 3)}\) m; panjang konduktor \({ind(SPAN, 0)} + 8\times{ind(SAG, 2)}^2/(3\times{ind(SPAN, 0)}) = {ind(PANJANG, 2)}\) m; jarak bebas \({ind(H_MENARA, 0)} - {ind(SAG, 2)} = {ind(BEBAS, 2)}\) m terhadap syarat 8–9 m (SUTT 150 kV di atas tanah biasa). Pendekatan parabola berlaku bila S ≪ L; untuk gawang sungai > 1 km dipakai kurva katenari.",
+                   rf"Gambar 5: \(S = {ind(W_KOND, 0)}\times{ind(SPAN, 0)}^2/(8\times{ind(T_TARIK, 0)}) = {ind(SAG, 3)}\) m; panjang konduktor \({ind(SPAN, 0)} + 8\times{ind(SAG, 2)}^2/(3\times{ind(SPAN, 0)}) = {ind(PANJANG, 2)}\) m; jarak bebas \({ind(H_MENARA, 0)} - {ind(SAG, 2)} = {ind(BEBAS, 2)}\) m terhadap minimum 8,5 m (SUTT 150 kV di lapangan terbuka; 9 m di atas jalan raya). Pendekatan parabola berlaku bila S ≪ L; untuk gawang sungai > 1 km dipakai kurva katenari.",
                    "Andongan adalah persoalan mekanika: konduktor adalah kabel lentur yang beratnya sendiri, ditambah es atau tekanan angin, ditahan gaya tarik horizontal T. Makin kencang (T besar) makin kecil andongan, tetapi tegangan tarik konduktor dibatasi ±20–25 % kekuatan putusnya (EDS, everyday stress) agar tahan getaran aeolian. Suhu naik → konduktor memuai → T turun → S bertambah: keadaan suhu maksimum menentukan jarak bebas, keadaan suhu minimum/angin menentukan tarikan maksimum.",
                    [("w", "Berat konduktor per satuan panjang (N/m), termasuk es/angin"), ("L", "Panjang gawang (m)"), ("T", "Gaya tarik horizontal (N)"), ("H", "Tinggi titik gantung (m)"), ("h_{min}", "Jarak bebas minimum (m)")])
     isi += cards([
@@ -394,7 +394,7 @@ def materi():
     isi += anim_panel(2, "green", r"Andongan, Gaya Tarik, Suhu, dan Jarak Bebas \(S = wL^2/8T\)", "cvAndongan",
                       [("sl_an_l", "v_an_l", "Gawang L (m)", 100, 800, 10, 350, "350"), ("sl_an_w", "v_an_w", "Berat konduktor w (N/m)", 3, 30, 0.5, 9, "9.0"), ("sl_an_t", "v_an_t", "Gaya tarik T pada 30 °C (kN)", 5, 80, 0.5, 25, "25.0"), ("sl_an_h", "v_an_h", "Tinggi titik gantung H (m)", 15, 70, 1, 30, "30"), ("sl_an_suhu", "v_an_suhu", "Suhu konduktor (°C)", 10, 90, 1, 30, "30")],
                       "btnAndongan", "toggleAndongan", "andonganInfo",
-                      "<strong>📊 Cara Membaca Animasi 2:</strong> Konduktor kuning menggantung antara dua menara; garis biru andongan S, garis hijau jarak bebas ke tanah (merah bila di bawah 8 m). Suhu di atas 30 °C menurunkan tarikan (pendekatan 4 kN tiap 45 °C, sesuai tabel) dan menambah andongan.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan gawang melipatempatkan andongan</strong>. (2) Menaikkan suhu ke 75–90 °C (arus penuh) memakan jarak bebas 1–2 m. (3) Menaikkan T memperkecil S tetapi dibatasi kekuatan konduktor dan menara. Soal C7 dan C15.")
+                      "<strong>📊 Cara Membaca Animasi 2:</strong> Konduktor kuning menggantung antara dua menara; garis biru andongan S, garis hijau jarak bebas ke tanah (merah bila di bawah 8,5 m). Suhu di atas 30 °C menurunkan tarikan (pendekatan 4 kN tiap 45 °C, sesuai tabel) dan menambah andongan.<br>Amati: (1) <strong style=\"color:var(--green)\">Menggandakan gawang melipatempatkan andongan</strong>. (2) Menaikkan suhu ke 75–90 °C (arus penuh) memakan jarak bebas 1–2 m. (3) Menaikkan T memperkecil S tetapi dibatasi kekuatan konduktor dan menara. Soal C7 dan C15.")
     m += bagian(4, "m-andongan", "Andongan, Gaya Tarik,<br>dan Jarak Bebas",
                 "Konduktor yang digantung antara dua menara melengkung di bawah beratnya sendiri; seberapa jauh ia melengkung menentukan tinggi menara, jarak bebas ke tanah, dan gaya yang harus ditahan menara serta klem. Persamaan (4) memberi hubungan andongan–gaya tarik dengan pendekatan parabola, dan Gambar 5 memperlihatkan bagaimana suhu mengubahnya.",
                 isi, "ANDONGAN")
@@ -507,13 +507,13 @@ panjang = L + 8*S**2/(3*L)
 print(f"S = {{S:.3f}} m, panjang konduktor = {{panjang:.2f}} m, jarak bebas = {{H - S:.2f}} m")
 for T_k in [30e3, 25e3, 21e3, 18e3]:                     # tarikan turun saat suhu naik
     S_k = w*L**2/(8*T_k)
-    print(f"T = {{T_k/1e3:4.0f}} kN -> S = {{S_k:.2f}} m, bebas = {{H - S_k:.2f}} m {{'OK' if H - S_k >= 8 else 'KURANG dari 8 m!'}}")
+    print(f"T = {{T_k/1e3:4.0f}} kN -> S = {{S_k:.2f}} m, bebas = {{H - S_k:.2f}} m {{'OK' if H - S_k >= 8.5 else 'KURANG dari 8.5 m!'}}")
 
 x = np.linspace(0, L, 200)
 plt.figure(figsize=(8, 3.5))
 for T_k, lab in [(25e3, '30 °C'), (21e3, '75 °C')]:
     S_k = w*L**2/(8*T_k); plt.plot(x, H - 4*S_k*(x/L)*(1 - x/L), label=f'T = {{T_k/1e3:.0f}} kN ({{lab}})')
-plt.axhline(8, ls=':', color='r', label='jarak bebas min 8 m'); plt.ylim(0, H + 2)
+plt.axhline(8.5, ls=':', color='r', label='jarak bebas min 8,5 m'); plt.ylim(0, H + 2)
 plt.xlabel('x (m)'); plt.ylabel('tinggi (m)'); plt.legend(); plt.grid(True); plt.title('Andongan konduktor'); plt.show()''')
     isi += kode("Cell 4 — Korona: Tegangan Kritis Peek, Berkas, dan Rugi", f'''import numpy as np
 
