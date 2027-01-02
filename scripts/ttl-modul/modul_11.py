@@ -169,18 +169,18 @@ def gambar4():
     b = t(330, 20, "Gardu distribusi portal 20 kV/400 V (contoh 250 kVA)", 12, TX, "middle", "700")
     b += kawat(40, 50, 220, 50, "#22d3ee", 2.4) + t(60, 42, "JTM 20 kV", 10, "#22d3ee", "start", "600")
     b += kawat(130, 50, 130, 78, "#22d3ee", 1.6) + f'<rect x="122" y="78" width="16" height="22" rx="2" fill="{BOX}" stroke="#f59e0b" stroke-width="1.6"/>' + t(150, 92, "fuse cut-out + arrester", 9.5, "#f59e0b", "start")
-    b += kawat(130, 100, 130, 118, "#22d3ee", 1.6) + f'<circle cx="130" cy="136" r="18" fill="{BOX}" stroke="#a855f7" stroke-width="2"/><circle cx="130" cy="156" r="18" fill="{BOX}" stroke="#a855f7" stroke-width="2"/>' + t(160, 148, f"trafo {ind(S_TRAFO, 0)} kVA, Dyn5", 10, "#a855f7", "start", "600") + t(160, 161, "tap ±2×2,5 % (tanpa beban)", 9.5, AX, "start")
-    b += kawat(130, 174, 130, 192, "#00e09e", 1.6) + f'<rect x="20" y="192" width="220" height="18" rx="3" fill="{BOX}" stroke="#00e09e" stroke-width="1.6"/>' + t(130, 205, "PHB-TR: saklar utama + NH-fuse per jurusan", 9, "#00e09e")
+    b += kawat(130, 100, 130, 118, "#22d3ee", 1.6) + f'<circle cx="130" cy="136" r="18" fill="{BOX}" stroke="#a855f7" stroke-width="2"/><circle cx="130" cy="156" r="18" fill="{BOX}" stroke="#a855f7" stroke-width="2"/>' + t(156, 140, f"trafo {ind(S_TRAFO, 0)} kVA, Dyn5", 12, "#a855f7", "start", "600") + t(156, 156, "tap ±2×2,5 %", 12, AX, "start") + t(156, 171, "(tanpa beban)", 12, AX, "start")
+    b += kawat(130, 174, 130, 192, "#00e09e", 1.6) + f'<rect x="20" y="192" width="220" height="21" rx="3" fill="{BOX}" stroke="#00e09e" stroke-width="1.6"/>' + t(130, 207, "PHB-TR: saklar utama + NH-fuse", 12, "#00e09e")
     for i, x in enumerate([75, 110, 145, 180]):
-        b += kawat(x, 210, x, 232, "#00e09e", 1.4) + t(x, 244, f"J{i + 1}", 9.5, "#00e09e", "middle", "600")
-    b += t(130, 258, "4 jurusan JTR 380/220 V,", 9.5, AX) + t(130, 270, "masing-masing ≤ 100 A (NH 100 A)", 9.5, AX)
+        b += kawat(x, 213, x, 230, "#00e09e", 1.4) + t(x, 244, f"J{i + 1}", 9.5, "#00e09e", "middle", "600")
+    b += t(130, 264, "4 jurusan JTR 380/220 V,", 9.5, AX) + t(130, 280, "masing-masing ≤ 100 A (NH 100 A)", 9.5, AX)
     f = Foto(11, "gardu").pas(284, 32, 152, 294)                  # foto gardu yang sama, di antara diagram dan tabel
     b += f.svg()
     # tabel kecil kanan: pembebanan
     kolom = [("Beban puncak", f"{ind(P_TRAFO, 0)} kW, pf {ind(PF_TRAFO, 1)}"), ("S beban", f"{ind(S_BEBAN, 0)} kVA"), ("Pembebanan", f"{ind(PEMBEBANAN, 0)} % (sasaran 60–80 %)"), ("Arus TR", f"{ind(S_BEBAN * 1000 / (SQ3 * 400), 0)} A pada 400 V"), ("Arus TM", f"{ind(S_BEBAN * 1000 / (SQ3 * 20000), 1)} A pada 20 kV"), ("Rugi trafo", "P₀ 0,65 kW + P<sub>k</sub> 3,25 kW × (0,8)²")]
     for i, (k_, v_) in enumerate(kolom):
-        y = 62 + i * 38
-        b += f'<rect x="440" y="{y}" width="208" height="28" rx="6" fill="{BOX}" stroke="{GRID}" stroke-width="1"/>' + t(446, y + 18, k_, 10, TX, "start", "600") + t(642, y + 18, v_, 9, "#22d3ee", "end")
+        y = 36 + i * 48
+        b += f'<rect x="440" y="{y}" width="208" height="42" rx="6" fill="{BOX}" stroke="{GRID}" stroke-width="1"/>' + t(448, y + 17, k_, 12.5, TX, "start", "600") + t(448, y + 33, v_, 12, "#22d3ee", "start")
     return svg(660, 336, b, "Gambar 4 — Susunan gardu distribusi portal dan pembebanan trafonya")
 
 
@@ -780,21 +780,20 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = cv.getContext('2d');
+  const { ctx, W, H } = _ttlUkur(cv);
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   // kiri: denah
-  const dx = 20, dw = Math.min(300, W * 0.42);
+  const dx = 34, dw = Math.min(300, W * 0.38);
   ctx.strokeStyle = 'rgba(0,229,255,.9)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(dx, 30); ctx.lineTo(dx + dw, 30); ctx.stroke();
   ctx.fillStyle = 'rgba(0,229,255,.9)'; ctx.font = '600 10px JetBrains Mono'; ctx.textAlign = 'left'; ctx.fillText('penyulang 20 kV', dx, 22);
   const gx = dx + dw * 0.5; ctx.strokeStyle = 'rgba(168,85,247,.9)'; ctx.beginPath(); ctx.moveTo(gx, 30); ctx.lineTo(gx, 62); ctx.stroke();
-  ctx.fillStyle = '#0b1220'; ctx.strokeStyle = 'rgba(168,85,247,.95)'; ctx.lineWidth = 1.6; ctx.fillRect(gx - 34, 62, 68, 26); ctx.strokeRect(gx - 34, 62, 68, 26);
+  ctx.fillStyle = '#0b1220'; ctx.strokeStyle = 'rgba(168,85,247,.95)'; ctx.lineWidth = 1.6; ctx.fillRect(gx - 46, 62, 92, 26); ctx.strokeRect(gx - 46, 62, 92, 26);
   ctx.fillStyle = 'rgba(168,85,247,.95)'; ctx.textAlign = 'center'; ctx.fillText('gardu 250 kVA', gx, 79);
-  const jur = [[-1.0, 0.7, '80 m'], [-0.35, 1.0, '200 m'], [0.35, 1.0, '250 m'], [1.0, 0.6, '320 m ← terpanjang']];
+  const jur = [[-1.0, 0.7, '80 m'], [-0.35, 1.0, '200 m'], [0.35, 1.0, '250 m'], [1.0, 0.6, '320 m']];
   jur.forEach(([dir, len, lab], i) => { const x1 = gx + dir * 20, x2 = gx + dir * dw * 0.48, y2 = 88 + 40 + i * 12; ctx.strokeStyle = i === 3 ? 'rgba(255,179,0,.95)' : 'rgba(0,224,158,.8)'; ctx.lineWidth = i === 3 ? 2.2 : 1.4; ctx.beginPath(); ctx.moveTo(gx, 88); ctx.lineTo(x2, y2); ctx.stroke(); for (let b = 1; b <= 4; b++) { const t = b / 4; ctx.fillStyle = ctx.strokeStyle; ctx.fillRect(gx + (x2 - gx) * t - 3, 88 + (y2 - 88) * t - 3, 6, 6); } ctx.fillStyle = ctx.strokeStyle; ctx.font = '9px JetBrains Mono'; ctx.textAlign = dir < 0 ? 'right' : 'left'; ctx.fillText(lab, x2 + (dir < 0 ? -4 : 4), y2 + 3); });
   // kanan: profil tegangan jurusan 320 m beban merata
-  const padL = dx + dw + 70, padR = 20, padT = 22, padB = 26, plotW = W - padL - padR, plotH = H - padT - padB;
+  const padL = dx + dw + 84, padR = 20, padT = 22, padB = 26, plotW = W - padL - padR, plotH = H - padT - padB;
   if (plotW < 80) return;
   const I = 60 * 1.3 / 2.5 * 1e3 / (Math.sqrt(3) * 380 * 0.9), L = 0.32, pf = 0.9, x = 0.08, n = 40;
   const prof = (r) => { const V = [380]; let v = 380; for (let s = 0; s < n; s++) { const pos = (s + 0.5) / n; v -= Math.sqrt(3) * I * (1 - pos) * (r * pf + x * Math.sqrt(1 - pf * pf)) * L / n; V.push(v); } return V; };
@@ -804,7 +803,7 @@ function drawForumCanvas() {
   [342, 361, 380].forEach((v) => { ctx.fillText(v + ' V', padL - 4, Y(v) + 3); });
   ctx.strokeStyle = 'rgba(239,68,68,.6)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(padL, Y(361)); ctx.lineTo(padL + plotW, Y(361)); ctx.stroke(); ctx.setLineDash([]);
   ctx.textAlign = 'center'; ctx.fillText('gardu', padL, H - 8); ctx.fillText('ujung (320 m, 60 rumah merata, ' + I.toFixed(0) + ' A)', padL + plotW * 0.55, H - 8);
-  [[0.641, 'rgba(255,179,0,1)', '50 mm²'], [0.443, 'rgba(0,224,158,1)', '70 mm²']].forEach(([r, warna, label]) => { const V = prof(r); ctx.strokeStyle = warna; ctx.lineWidth = 2.2; ctx.beginPath(); V.forEach((v, i) => { i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)); }); ctx.stroke(); ctx.fillStyle = warna; ctx.textAlign = 'right'; ctx.fillText(label + ': ujung ' + V[n].toFixed(1) + ' V (' + ((380 - V[n]) / 380 * 100).toFixed(2) + ' %)', padL + plotW - 4, Y(V[n]) - 6); });
+  [[0.641, 'rgba(255,179,0,1)', '50 mm²'], [0.443, 'rgba(0,224,158,1)', '70 mm²']].forEach(([r, warna, label]) => { const V = prof(r); ctx.strokeStyle = warna; ctx.lineWidth = 2.2; ctx.beginPath(); V.forEach((v, i) => { i ? ctx.lineTo(X(i), Y(v)) : ctx.moveTo(X(i), Y(v)); }); ctx.stroke(); ctx.fillStyle = warna; ctx.textAlign = 'right'; ctx.fillText(label + ': ujung ' + V[n].toFixed(1) + ' V (' + ((380 - V[n]) / 380 * 100).toFixed(2) + ' %)', padL + plotW - 4, Y(V[n]) + (r > 0.5 ? 16 : -8)); });
   ctx.fillStyle = 'rgba(239,68,68,.8)'; ctx.textAlign = 'left'; ctx.fillText('batas rancangan 5 %', padL + 4, Y(361) - 4);
 }
 // Resize handler — gambar ulang kanvas forum; animasi materi mengurus dirinya sendiri.

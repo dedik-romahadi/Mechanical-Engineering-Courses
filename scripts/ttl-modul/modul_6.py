@@ -126,11 +126,11 @@ def gambar2():
     b += f'<path d="M {ox + 110} {oy} A 110 110 0 0 0 {ox + 110 * math.cos(math.radians(DELTA)):.1f} {oy - 110 * math.sin(math.radians(DELTA)):.1f}" fill="none" stroke="#00e09e" stroke-width="1.4"/>' + t(ox + 118, oy - 5, "δ", 11, "#00e09e", "start", "700")
     for i, (judul, isi, c) in enumerate([("Jatuh tegangan", f"|V<sub>S</sub>| − |V<sub>R</sub>| = {ind((abs(VS_C) - VR) / 1000, 2)} kV/fasa ({ind((abs(VS_C) / VR - 1) * 100, 1)}%)", "#a855f7"), ("Sudut daya δ", f"{ind(DELTA, 1)}°: membawa P = {ind(P_LOAD, 0)} MW", "#00e09e"),
                                           ("Rugi saluran", f"3I²R = {ind(LOSS_MW, 2)} MW → η = {ind(ETA, 1)}%", "#f59e0b"), ("Pendekatan", f"ΔV ≈ I(R cos φ + X sin φ) = {ind(DV_APPROX / 1000, 2)} kV", "#22d3ee")]):
-        y = 30 + i * 40
-        b += f'<rect x="420" y="{y}" width="228" height="32" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.4"/>' + t(428, y + 13, judul, 11, TX, "start", "600") + t(428, y + 26, isi, 9, AX, "start")
-    b += t(330, 226, f"Saluran {ind(L_KM, 0)} km memasok {ind(P_LOAD, 0)} MW pf {ind(PF_LOAD, 1)} pada 132 kV:", 11.5, AX)
-    b += t(330, 240, f"tegangan kirim harus {ind(VS_LL, 1)} kV (model π) agar ujung terima tetap 132 kV", 11.5, AX)
-    return svg(660, 250, b, "Gambar 2 — Diagram fasor tegangan kirim saluran berbeban induktif")
+        y = 14 + i * 48
+        b += f'<rect x="376" y="{y}" width="272" height="42" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.4"/>' + t(386, y + 17, judul, 12.5, TX, "start", "600") + t(386, y + 33, isi, 12, AX, "start")
+    b += t(330, 230, f"Saluran {ind(L_KM, 0)} km memasok {ind(P_LOAD, 0)} MW pf {ind(PF_LOAD, 1)} pada 132 kV:", 11.5, AX)
+    b += t(330, 246, f"tegangan kirim harus {ind(VS_LL, 1)} kV (model π) agar ujung terima tetap 132 kV", 11.5, AX)
+    return svg(660, 258, b, "Gambar 2 — Diagram fasor tegangan kirim saluran berbeban induktif")
 
 
 def gambar3():
@@ -797,14 +797,13 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = (typeof _ttlRumusKtx === 'function' ? _ttlRumusKtx : c => c)(cv.getContext('2d'));  // notasi <sub>/<sup> (animasi/dasar.js)
+  const { ctx, W, H } = _ttlUkur(cv); _ttlRumusKtx(ctx);  // notasi <sub>/<sup> (animasi/dasar.js)
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const R = 9, X = 25.2, VLL = 66, VR = VLL * 1e3 / Math.sqrt(3);
   const kasus = [['produksi penuh, pf 0,80', 18, 0.80, 'rgba(239,68,68,.85)'], ['+ kapasitor shunt, pf 0,95', 18, 0.95, 'rgba(0,224,158,.85)'], ['malam hari, 3 MW pf 0,85', 3, 0.85, 'rgba(0,229,255,.85)']];
   const padL = 200, padR = 20, padT = 20, barH = 28, gap = 16, plotW = W - padL - padR;
-  const vmin = 60, vmax = 78, X_ = v => padL + (v - vmin) / (vmax - vmin) * plotW;
+  const vmin = VLL, vmax = 82, X_ = v => padL + (v - vmin) / (vmax - vmin) * plotW;
   ctx.strokeStyle = 'rgba(148,163,184,.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X_(VLL), padT - 4); ctx.lineTo(X_(VLL), padT + 3 * (barH + gap)); ctx.stroke();
   ctx.fillStyle = 'rgba(148,163,184,.85)'; ctx.font = '600 10px JetBrains Mono'; ctx.textAlign = 'center'; ctx.fillText('V<sub>R</sub> = 66 kV', X_(VLL), padT - 8);
   ctx.strokeStyle = 'rgba(255,179,0,.8)'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(X_(70), padT - 4); ctx.lineTo(X_(70), padT + 3 * (barH + gap)); ctx.stroke(); ctx.setLineDash([]);
@@ -815,7 +814,7 @@ function drawForumCanvas() {
     const VS = Math.hypot(re, im) * Math.sqrt(3) / 1e3, rugi = 3 * I * I * R / 1e6, y = padT + i * (barH + gap);
     ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'right'; ctx.fillText(label, padL - 8, y + barH / 2 + 4);
     ctx.fillStyle = warna; ctx.fillRect(X_(VLL), y, X_(VS) - X_(VLL), barH);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText('V<sub>S</sub> ' + VS.toFixed(1) + ' kV · I ' + I.toFixed(0) + ' A · rugi ' + rugi.toFixed(2) + ' MW', X_(VS) + 6, y + barH / 2 + 4);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText('V<sub>S</sub> ' + VS.toFixed(1) + ' kV · I ' + I.toFixed(0) + ' A · rugi ' + rugi.toFixed(2) + ' MW', X_(Math.max(VS, 70)) + 6, y + barH / 2 + 4);
   });
   ctx.fillStyle = 'rgba(148,163,184,.7)'; ctx.font = '9px JetBrains Mono'; ctx.textAlign = 'center';
   ctx.fillText('panjang batang = jatuh tegangan sepanjang saluran (V<sub>S</sub> − V<sub>R</sub>) agar rel pabrik tetap 66 kV', W / 2, H - 8);

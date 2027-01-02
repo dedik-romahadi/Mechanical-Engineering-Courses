@@ -101,14 +101,14 @@ def gambar1():
 
 def gambar2():
     b = t(330, 20, "Empat besaran dasar dan hubungan antar-tingkat tegangan", 12, TX, "middle", "700")
-    kol = [("Dipilih", "S<sub>base</sub> = 100 MVA", "sama untuk seluruh sistem", "#f59e0b"), ("Dipilih", "V<sub>base</sub> = 150 kV", "per tingkat tegangan; berubah mengikuti rasio trafo", "#f59e0b"), ("Turunan", f"Z<sub>base</sub> = V²/S = {ind(ZB_HV, 0)} Ω", "per tingkat tegangan", "#22d3ee"), ("Turunan", f"I<sub>base</sub> = S/(√3 V) = {ind(IB_HV, 1)} A", "per tingkat tegangan", "#22d3ee")]
+    kol = [("Dipilih", "S<sub>base</sub> = 100 MVA", "sama untuk seluruh sistem", "#f59e0b"), ("Dipilih", "V<sub>base</sub> = 150 kV", "per tingkat tegangan; ikut rasio trafo", "#f59e0b"), ("Turunan", f"Z<sub>base</sub> = V²/S = {ind(ZB_HV, 0)} Ω", "per tingkat tegangan", "#22d3ee"), ("Turunan", f"I<sub>base</sub> = S/(√3 V) = {ind(IB_HV, 1)} A", "per tingkat tegangan", "#22d3ee")]
     for i, (jenis, rumus, ket, c) in enumerate(kol):
         x = 14 + i * 160
-        b += f'<rect x="{x}" y="32" width="150" height="70" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>' + t(x + 75, 50, jenis, 9.5, c, "middle", "700") + t(x + 75, 68, rumus, 10, TX, "middle", "600") + teks2(x + 75, 84 if len(ket) > 30 else 86, ket, 8.5, AX, maks=30, jarak=11)
+        b += f'<rect x="{x}" y="32" width="150" height="74" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>' + t(x + 75, 48, jenis, 12, c, "middle", "700") + t(x + 75, 66, rumus, 12, TX, "middle", "600") + teks2(x + 75, 83 if len(ket) > 22 else 88, ket, 12, AX, maks=22, jarak=15)
     # tiga tingkat tegangan
     tingkat = [("13,8 kV", V_B_LV, "#00e09e"), ("150 kV", V_B_HV, "#22d3ee"), ("6,6 kV", 6.6, "#f59e0b")]
     for i, (nama, v, c) in enumerate(tingkat):
-        x = 40 + i * 215
+        x = 20 + i * 215
         zb = v * v / S_B
         ib = S_B * 1e6 / (SQ3 * v * 1e3)
         b += f'<rect x="{x}" y="118" width="190" height="62" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>' + t(x + 95, 136, f"tingkat {nama}", 10.5, c, "middle", "700") + t(x + 95, 152, f"Z<sub>base</sub> = {nama.split()[0]}²/100 = {ind(zb, 3)} Ω", 9.5, TX) + t(x + 95, 168, f"I<sub>base</sub> = {ind(ib, 0)} A", 9.5, TX)
@@ -125,18 +125,18 @@ def gambar3():
     b += '<g transform="translate(-10,0)">'
     y = 80
     b += f'<circle cx="34" cy="{y}" r="13" fill="{BOX}" stroke="#00e09e" stroke-width="2"/>' + t(34, y + 4, "E", 10, "#00e09e", "middle", "700") + t(34, y + 26, "1∠0", 9, "#00e09e")
-    b += kawat(47, y, 62, y) + reaktansi(62, y, 78, f"jX<sub>g</sub> {ind(XG, 2)}", "#00e09e") + kawat(140, y, 160, y) + rel(160, y) + t(160, y - 24, "rel 1", 9.5, TX, "middle", "600")
-    b += kawat(160, y, 178, y) + reaktansi(178, y, 78, f"jX<sub>t1</sub> {ind(XT, 2)}", "#a855f7") + kawat(256, y, 276, y) + rel(276, y) + t(276, y - 24, "rel 2", 9.5, TX, "middle", "600")
-    b += kawat(276, y, 296, y) + reaktansi(296, y, 78, f"jX<sub>L</sub> {ind(XL, 2)}", "#22d3ee") + kawat(374, y, 394, y) + rel(394, y) + t(394, y - 24, "rel 3", 9.5, TX, "middle", "600")
+    b += kawat(47, y, 62, y) + reaktansi(62, y, 78, f"jX<sub>g</sub> {ind(XG, 2)}", "#00e09e") + kawat(140, y, 160, y) + rel(160, y) + t(160, y - 24, "rel 1", 12, TX, "middle", "600")
+    b += kawat(160, y, 178, y) + reaktansi(178, y, 78, f"jX<sub>t1</sub> {ind(XT, 2)}", "#a855f7") + kawat(256, y, 276, y) + rel(276, y) + t(276, y - 24, "rel 2", 12, TX, "middle", "600")
+    b += kawat(276, y, 296, y) + reaktansi(296, y, 78, f"jX<sub>L</sub> {ind(XL, 2)}", "#22d3ee") + kawat(374, y, 394, y) + rel(394, y) + t(394, y - 24, "rel 3", 12, TX, "middle", "600")
     xt2 = 0.08 * S_B / 30
-    b += kawat(394, y, 414, y) + reaktansi(414, y, 82, f"jX<sub>t2</sub> {ind(xt2, 3)}", "#a855f7") + kawat(496, y, 516, y) + rel(516, y) + t(516, y - 24, "rel 4", 9.5, TX, "middle", "600")
+    b += kawat(394, y, 414, y) + reaktansi(414, y, 82, f"jX<sub>t2</sub> {ind(xt2, 3)}", "#a855f7") + kawat(496, y, 516, y) + rel(516, y) + t(516, y - 24, "rel 4", 12, TX, "middle", "600")
     b += kawat(516, y, 536, y) + reaktansi(536, y, 78, f"jX<sub>m</sub> {ind(XM, 2)}", "#f59e0b") + kawat(614, y, 628, y) + f'<circle cx="641" cy="{y}" r="13" fill="{BOX}" stroke="#f59e0b" stroke-width="2"/>' + t(641, y + 4, "E", 10, "#f59e0b", "middle", "700") + t(641, y + 26, "1∠0", 9, "#f59e0b")
-    b += t(101, y + 34, f"0,18×100/60", 8.5, AX) + t(217, y + 34, "0,09×100/75", 8.5, AX) + t(335, y + 34, f"45/{ind(ZB_HV, 0)}", 8.5, AX) + t(455, y + 34, "0,08×100/30", 8.5, AX) + t(575, y + 34, "0,2×(100/4)×(6,3/6,6)²", 8.5, AX)
+    b += t(101, y + 46, f"0,18×100/60", 12, AX) + t(217, y + 46, "0,09×100/75", 12, AX) + t(335, y + 46, f"45/{ind(ZB_HV, 0)}", 12, AX) + t(455, y + 46, "0,08×100/30", 12, AX) + t(575, y + 46, "0,2×(100/4)×(6,3/6,6)²", 12, AX)
     b += '</g>'
-    b += t(330, 140, "Dihilangkan: resistansi (≪ X), kapasitansi saluran, beban statis, dan trafo ideal (sudah terserap dalam pemilihan V<sub>base</sub>);", 10, AX)
-    b += t(330, 154, "generator dan motor = tegangan internal seri X″", 10, AX)
-    b += t(330, 170, f"Gangguan 3φ di rel 3: dari kiri X = {ind(XTH, 2)}, dari kanan (motor) X = {ind(xt2 + XM, 3)} → X<sub>th</sub> = {ind(XTH * (xt2 + XM) / (XTH + xt2 + XM), 4)} pu; motor menyumbang beberapa siklus pertama", 10, AX)
-    return svg(660, 182, b, "Gambar 3 — Diagram reaktansi sistem contoh setelah konversi ke dasar bersama")
+    b += t(330, 152, "Dihilangkan: resistansi (≪ X), kapasitansi saluran, beban statis, dan trafo ideal (sudah terserap dalam pemilihan V<sub>base</sub>);", 10, AX)
+    b += t(330, 166, "generator dan motor = tegangan internal seri X″", 10, AX)
+    b += t(330, 182, f"Gangguan 3φ di rel 3: dari kiri X = {ind(XTH, 2)}, dari kanan (motor) X = {ind(xt2 + XM, 3)} → X<sub>th</sub> = {ind(XTH * (xt2 + XM) / (XTH + xt2 + XM), 4)} pu; motor menyumbang beberapa siklus pertama", 10, AX)
+    return svg(660, 194, b, "Gambar 3 — Diagram reaktansi sistem contoh setelah konversi ke dasar bersama")
 
 
 def gambar4():
@@ -726,8 +726,7 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = (typeof _ttlRumusKtx === 'function' ? _ttlRumusKtx : c => c)(cv.getContext('2d'));  // notasi <sub>/<sup> (animasi/dasar.js)
+  const { ctx, W, H } = _ttlUkur(cv); _ttlRumusKtx(ctx);  // notasi <sub>/<sup> (animasi/dasar.js)
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const Sb = 10, Xs = Sb / 250, Zt = 0.065 * Sb / 2.5, Xt = Zt * 6 / Math.sqrt(37), Rt = Zt / Math.sqrt(37), Zb = 0.16 / Sb, Rk = 0.0375 * 0.04 / 2 / Zb, Xk = 0.08 * 0.04 / 2 / Zb;
@@ -736,7 +735,7 @@ function drawForumCanvas() {
   ctx.font = '600 10px JetBrains Mono'; ctx.textAlign = 'center';
   const garis = (x1, y, x2, w, c) => { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); };
   // SLD
-  ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.fillText('SLD', 30, 20);
+  ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.fillText('SLD', 30, 12);
   ctx.fillStyle = 'rgba(0,229,255,.95)'; ctx.fillText('PLN 20 kV', xs[0] + 24, y1 - 16); ctx.fillText('S<sub>sc</sub> 250 MVA', xs[0] + 24, y1 + 24);
   garis(xs[0], y1, xs[1] - 4, 2, 'rgba(148,163,184,.8)'); ctx.strokeStyle = 'rgba(226,232,240,.9)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(xs[1], y1 - 14); ctx.lineTo(xs[1], y1 + 14); ctx.stroke(); ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.fillText('rel 20 kV', xs[1], y1 + 28);
   const xtr = (xs[1] + xs[2]) / 2; garis(xs[1], y1, xtr - 12, 2, 'rgba(148,163,184,.8)'); ctx.strokeStyle = 'rgba(168,85,247,.95)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(xtr - 5, y1, 9, 0, Math.PI * 2); ctx.stroke(); ctx.beginPath(); ctx.arc(xtr + 5, y1, 9, 0, Math.PI * 2); ctx.stroke(); garis(xtr + 14, y1, xs[2] - 4, 2, 'rgba(148,163,184,.8)');

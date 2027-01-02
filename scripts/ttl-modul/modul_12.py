@@ -233,17 +233,17 @@ def gambar6():
     opsi = [("Uprating konduktor", "AAAC 70 → 150 mm²:\nkapasitas +60 %, rugi −55 %;\nbiaya sedang, tanpa lahan", "#22d3ee"),
             ("Penyulang baru", "bagi beban dua penyulang:\nkapasitas 2×, keandalan naik,\nbutuh sel 20 kV di GI", "#00e09e"),
             ("Gardu sisipan / trafo lebih besar", "JTR lebih pendek, ΔV turun;\nmurah, cepat; tidak menambah\nkapasitas penyulang", "#f59e0b"),
-            ("Kapasitor / regulator", "membebaskan kVA dan menaikkan\nV (Modul 10); murah, tetapi\nbatasnya pf ≈ 0,95", "#a855f7"),
-            ("GI baru", "memotong panjang penyulang;\nsangat mahal (Rp 50–150 M),\n3–5 tahun; untuk kota tumbuh", "#ef4444")]
+            ("Kapasitor / regulator", "membebaskan kVA dan menaikkan\nV (Modul 10); murah, tetapi\nbatasnya pf ≈ 0,95", "#a855f7"),
+            ("GI baru", "memotong panjang penyulang;\nsangat mahal (Rp 50–150 M),\n3–5 tahun; untuk kota tumbuh", "#ef4444")]
     for i, (judul, ket, c) in enumerate(opsi):
-        x = 14 + i * 128
-        b += f'<rect x="{x}" y="34" width="120" height="150" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>'
-        b += teks2(x + 60, 52, judul, 9.5, c, maks=17, jarak=12, weight="700")
-        b += teks2(x + 60, 84, ket.replace("\n", " "), 9, AX, maks=20, jarak=12)
-        b += t(x + 60, 170, ["Rp/kVA rendah", "Rp/kVA sedang", "Rp/kVA rendah", "Rp/kVA terendah", "Rp/kVA tinggi"][i], 9.5, c, "middle", "600")
-    b += t(330, 206, f"Biaya tahunan ekuivalen = modal × CRF; i = {ind(I_RATE * 100, 0)} %, umur {N_UMUR} th → CRF = {ind(CRF, 4)}:", 10.5, AX)
-    b += t(330, 220, f"modal Rp 1 M setara Rp {ind(CRF * 1000, 0)} juta/tahun, dibandingkan nilai rugi dan ENS yang dihemat", 10.5, AX)
-    return svg(660, 230, b, "Gambar 6 — Lima pilihan pengembangan jaringan distribusi dan sifat biayanya")
+        x = 12 + i * 128
+        b += f'<rect x="{x}" y="34" width="124" height="174" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>'
+        b += teks2(x + 62, 54, judul, 12.5, c, maks=17, jarak=15, weight="700")
+        b += teks2(x + 62, 92 if len(judul) > 16 else 84, ket.replace("\n", " "), 12, AX, maks=18, jarak=15)
+        b += t(x + 62, 196, ["Rp/kVA rendah", "Rp/kVA sedang", "Rp/kVA rendah", "Rp/kVA terendah", "Rp/kVA tinggi"][i], 12.5, c, "middle", "600")
+    b += t(330, 230, f"Biaya tahunan ekuivalen = modal × CRF; i = {ind(I_RATE * 100, 0)} %, umur {N_UMUR} th → CRF = {ind(CRF, 4)}:", 10.5, AX)
+    b += t(330, 246, f"modal Rp 1 M setara Rp {ind(CRF * 1000, 0)} juta/tahun, dibandingkan nilai rugi dan ENS yang dihemat", 10.5, AX)
+    return svg(660, 256, b, "Gambar 6 — Lima pilihan pengembangan jaringan distribusi dan sifat biayanya")
 
 
 # ─────────────────────────── SUBNAV & HERO ───────────────────────────
@@ -776,8 +776,7 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = (typeof _ttlRumusKtx === 'function' ? _ttlRumusKtx : c => c)(cv.getContext('2d'));  // notasi <sub>/<sup> (animasi/dasar.js)
+  const { ctx, W, H } = _ttlUkur(cv); _ttlRumusKtx(ctx);  // notasi <sub>/<sup> (animasi/dasar.js)
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const Vf = 20e3 / Math.sqrt(3), Xs = 400 / 240, r = 0.4, x = 0.35, L = 12, n = 48, pickup = 325;

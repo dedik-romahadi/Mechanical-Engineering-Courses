@@ -792,8 +792,7 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = (typeof _ttlRumusKtx === 'function' ? _ttlRumusKtx : c => c)(cv.getContext('2d'));  // notasi <sub>/<sup> (animasi/dasar.js)
+  const { ctx, W, H } = _ttlUkur(cv); _ttlRumusKtx(ctx);  // notasi <sub>/<sup> (animasi/dasar.js)
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const cx = { add: (a, b) => [a[0] + b[0], a[1] + b[1]], sub: (a, b) => [a[0] - b[0], a[1] - b[1]], mul: (a, b) => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]], div: (a, b) => { const d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }, conj: (a) => [a[0], -a[1]], abs: (a) => Math.hypot(a[0], a[1]) };
@@ -806,8 +805,8 @@ function drawForumCanvas() {
   ctx.font = '600 10px JetBrains Mono'; ctx.textAlign = 'center';
   const garis = (a, b, l, dx, dy) => { ctx.strokeStyle = 'rgba(0,229,255,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx[a], by[a]); ctx.lineTo(bx[b], by[b]); ctx.stroke(); ctx.fillStyle = 'rgba(0,229,255,.9)'; ctx.fillText(l, (bx[a] + bx[b]) / 2 + dx, (by[a] + by[b]) / 2 + dy); };
   garis(0, 1, 'j0,08', 0, -8); garis(0, 2, 'j0,16', -30, 4); garis(1, 2, 'j0,12', 30, 4);
-  [['1 GI', 'rgba(0,224,158,.95)'], ['2 A', 'rgba(255,179,0,.95)'], ['3 B', 'rgba(255,179,0,.95)']].forEach(([l, c], i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(bx[i], by[i], 11, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#020812'; ctx.fillText(l.split(' ')[0], bx[i], by[i] + 4); ctx.fillStyle = c; ctx.fillText(l.split(' ')[1], bx[i], by[i] + (i === 2 ? 26 : -18)); });
-  ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.textAlign = 'left'; ctx.fillText('Y<sub>bus</sub> = −j[' + cx.abs(Y[0][0]).toFixed(2) + ', −' + cx.abs(Y[0][1]).toFixed(2) + ', −' + cx.abs(Y[0][2]).toFixed(2) + '; …; ' + cx.abs(Y[2][2]).toFixed(2) + ']', 20, 172);
+  [['1 GI', 'rgba(0,224,158,.95)'], ['2 A', 'rgba(255,179,0,.95)'], ['3 B', 'rgba(255,179,0,.95)']].forEach(([l, c], i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(bx[i], by[i], 11, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#020812'; ctx.fillText(l.split(' ')[0], bx[i], by[i] + 4); ctx.fillStyle = c; ctx.fillText(l.split(' ')[1], bx[i] + (i === 2 ? 20 : 0), by[i] + (i === 2 ? 4 : -18)); });
+  ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.textAlign = 'left'; ctx.fillText('Y<sub>bus</sub> = −j[' + cx.abs(Y[0][0]).toFixed(2) + ', −' + cx.abs(Y[0][1]).toFixed(2) + ', −' + cx.abs(Y[0][2]).toFixed(2) + '; …; ' + cx.abs(Y[2][2]).toFixed(2) + ']', 20, H - 6);
   // kanan: batang tegangan
   const padL = Math.max(280, W * 0.45), padT = 22, padB = 30, plotW = W - padL - 20, plotH = H - padT - padB;
   if (plotW < 80) return;
@@ -817,8 +816,8 @@ function drawForumCanvas() {
   ctx.strokeStyle = 'rgba(239,68,68,.7)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(padL, Yv(0.95)); ctx.lineTo(padL + plotW, Yv(0.95)); ctx.stroke(); ctx.setLineDash([]);
   const bar = [['|V₂| sebelum', cx.abs(V0[1]), 'rgba(239,68,68,.9)'], ['|V₂| + C', cx.abs(V1[1]), 'rgba(0,224,158,.9)'], ['|V₃| sebelum', cx.abs(V0[2]), 'rgba(239,68,68,.9)'], ['|V₃| + C', cx.abs(V1[2]), 'rgba(0,224,158,.9)']];
   const bw = plotW / 4 * 0.6;
-  bar.forEach(([l, v, c], i) => { ctx.fillStyle = c; ctx.fillRect(X(i) - bw / 2, Yv(v), bw, padT + plotH - Yv(v)); ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.textAlign = 'center'; ctx.fillText(l, X(i), H - 8); ctx.fillText(v.toFixed(4), X(i), Yv(v) - 5); });
-  ctx.fillStyle = 'rgba(239,68,68,.85)'; ctx.textAlign = 'left'; ctx.fillText('batas 0,95 pu', padL + 4, Yv(0.95) - 4);
+  bar.forEach(([l, v, c], i) => { ctx.fillStyle = c; ctx.fillRect(X(i) - bw / 2, Yv(v), bw, padT + plotH - Yv(v)); ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.textAlign = 'center'; ctx.fillText(l, X(i), H - 8); const lw = ctx.measureText(v.toFixed(4)).width; ctx.fillStyle = 'rgba(2,8,18,.95)'; ctx.fillRect(X(i) - lw / 2 - 3, Yv(v) - 14, lw + 6, 13); ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.fillText(v.toFixed(4), X(i), Yv(v) - 4); });
+  ctx.fillStyle = 'rgba(239,68,68,.85)'; ctx.textAlign = 'left'; ctx.fillText('garis putus: batas 0,95 pu', padL + 4, 12);
 }
 // Resize handler — gambar ulang kanvas forum; animasi materi mengurus dirinya sendiri.
 window.addEventListener('resize', () => {

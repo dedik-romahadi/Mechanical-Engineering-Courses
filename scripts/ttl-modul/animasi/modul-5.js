@@ -120,9 +120,9 @@ function drawSegitiga(){
   // kanan: batang arus saluran
   const bx=W*0.62, bw=W-bx-20, by=40, bh=H-80, maks=Math.max(I1,1)*1.15;
   ctx.fillStyle='rgba(148,163,184,.85)'; ctx.font="600 11px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText('Arus saluran pada '+VL+' V tiga fasa',bx+bw/2,by-14);
-  const batang=(x,w,I,warna,label)=>{const h=I/maks*bh; ctx.fillStyle=warna; ctx.fillRect(x,by+bh-h,w,h); ctx.fillStyle='#e2e8f0'; ctx.font="11px 'JetBrains Mono',monospace"; ctx.fillText(I.toFixed(1)+' A',x+w/2,by+bh-h-6); ctx.fillStyle='rgba(148,163,184,.85)'; ctx.fillText(label,x+w/2,by+bh+16);};
-  batang(bx+bw*0.12,bw*0.3,I1,'rgba(239,68,68,.75)','sebelum (pf '+pf1.toFixed(2)+')');
-  batang(bx+bw*0.58,bw*0.3,I2,'rgba(0,224,158,.75)','sesudah (pf '+pf2.toFixed(2)+')');
+  const batang=(x,w,I,warna,label,pf)=>{const h=I/maks*bh; ctx.fillStyle=warna; ctx.fillRect(x,by+bh-h,w,h); ctx.fillStyle='#e2e8f0'; ctx.font="11px 'JetBrains Mono',monospace"; ctx.fillText(I.toFixed(1)+' A',x+w/2,by+bh-h-6); ctx.fillStyle='rgba(148,163,184,.85)'; ctx.fillText(label,x+w/2,by+bh+15); ctx.fillText(pf,x+w/2,by+bh+28);};
+  batang(bx+bw*0.12,bw*0.3,I1,'rgba(239,68,68,.75)','sebelum','pf '+pf1.toFixed(2));
+  batang(bx+bw*0.58,bw*0.3,I2,'rgba(0,224,158,.75)','sesudah','pf '+pf2.toFixed(2));
   _ttlTulis('segitigaInfo','Sebelum: Q₁ = P·tan φ₁ = '+Q1.toFixed(2)+' kVAR, S₁ = '+S1.toFixed(2)+' kVA, I₁ = '+I1.toFixed(2)+' A   |   Sesudah: Q₂ = '+Q2.toFixed(2)+' kVAR, S₂ = '+S2.toFixed(2)+' kVA, I₂ = '+I2.toFixed(2)+' A ('+((1-I2/I1)*100).toFixed(1)+'% lebih kecil; rugi saluran I²R turun '+((1-(I2/I1)**2)*100).toFixed(1)+'%)   |   Q<sub>C</sub> = '+Qc.toFixed(2)+' kVAR → bank Δ: C per fasa = '+Cfasa.toFixed(1)+' µF pada '+VL+' V');
   if(_ttlJalan('segitiga')){_sgFrame++; requestAnimationFrame(drawSegitiga);}
 }

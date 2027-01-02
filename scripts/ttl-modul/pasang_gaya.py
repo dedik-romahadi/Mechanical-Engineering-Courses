@@ -2,7 +2,7 @@
 
 Di layar <= 640 px diagram SVG (lebar rancangan 660) dulu menyusut ke +-280 px sehingga teksnya tinggal 3,6-4,7 px.
 Sekarang diagram tetap selebar 640 px dan digeser mendatar di dalam kotaknya; keterangan gambar tetap di tempat.
-Kanvas animasi (rancangan >= 660 px) dibungkus div.ttl-geser dan digeser dengan cara yang sama pada lebar 700 px.
+Kanvas animasi (rancangan >= 660 px) dibungkus div.ttl-geser dan digeser dengan cara yang sama pada lebar 860 px (teks 12 px).
 
 Pakai: python scripts/ttl-modul/pasang_gaya.py            pasang di Modul 1-14 (idempoten)
        python scripts/ttl-modul/pasang_gaya.py --periksa  kode keluar 1 bila ada halaman yang tertinggal
@@ -20,7 +20,7 @@ BLOK = '''<!-- TTL-GAYA:START --><style id="ttl-gaya">
   #page-modul .ilustrasi>svg{width:640px;max-width:none}
   #page-modul .ilustrasi>figcaption{position:sticky;left:0}
   .ttl-geser{overflow-x:auto;overscroll-behavior-x:contain}
-  .ttl-geser>canvas{width:700px;max-width:none}
+  .ttl-geser>canvas{width:860px;max-width:none}
   .ttl-geser::before{content:"Geser animasi ke samping ↔";display:block;position:sticky;left:0;width:max-content;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
   #page-modul .ilustrasi:has(>svg)::before{content:"Geser gambar ke samping ↔";display:block;position:sticky;left:0;width:max-content;margin-bottom:8px;font-size:12.5px;color:var(--muted)}
 }

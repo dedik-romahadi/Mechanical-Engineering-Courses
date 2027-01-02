@@ -91,9 +91,9 @@ def gambar1():
     b += f.svg()
     for x, lab, c in [(70, "a", "#ef4444"), (180, "b", "#f59e0b"), (290, "c", "#22d3ee")]:
         b += t(x, 53, lab, 12, c, "middle", "700")
-    b += arrow(80, cy + 26, 170, cy + 26, "#94a3b8", 1.2) + arrow(170, cy + 26, 80, cy + 26, "#94a3b8", 1.2) + pelat(125, cy + 43, f"D = {ind(D_M, 0)} m", TX, 10.5)
-    b += arrow(190, cy + 26, 280, cy + 26, "#94a3b8", 1.2) + arrow(280, cy + 26, 190, cy + 26, "#94a3b8", 1.2) + pelat(235, cy + 43, f"D = {ind(D_M, 0)} m", TX, 10.5)
-    b += arrow(70, cy + 60, 290, cy + 60, "#94a3b8", 1.2) + arrow(290, cy + 60, 70, cy + 60, "#94a3b8", 1.2) + pelat(180, cy + 77, f"2D = {ind(2 * D_M, 0)} m", TX, 10.5)
+    b += arrow(80, cy + 26, 170, cy + 26, "#94a3b8", 1.2) + arrow(170, cy + 26, 80, cy + 26, "#94a3b8", 1.2) + pelat(125, cy + 43, f"D = {ind(D_M, 0)} m", TX, 12.5)
+    b += arrow(190, cy + 26, 280, cy + 26, "#94a3b8", 1.2) + arrow(280, cy + 26, 190, cy + 26, "#94a3b8", 1.2) + pelat(235, cy + 43, f"D = {ind(D_M, 0)} m", TX, 12.5)
+    b += arrow(70, cy + 60, 290, cy + 60, "#94a3b8", 1.2) + arrow(290, cy + 60, 70, cy + 60, "#94a3b8", 1.2) + pelat(180, cy + 77, f"2D = {ind(2 * D_M, 0)} m", TX, 12.5)
     b += t(180, 206, f"GMD = ∛(D·D·2D) = {ind(GMD, 3)} m", 11, TX, "middle", "600") + t(180, 222, f"GMR = 0,7788·r = {ind(GMR * 100, 3)} cm (r = {ind(R_CM, 2)} cm)", 10.5, AX)
     b += t(500, 22, "Dari geometri ke parameter per km", 12, TX, "middle", "700")
     for i, (judul, isi, c) in enumerate([("Induktansi", f"L = 0,2 ln(GMD/GMR) = {ind(L_KM, 4)} mH/km", "#f59e0b"), ("Reaktansi seri", f"x = 2πf·L = {ind(X_KM, 4)} Ω/km", "#a855f7"),
@@ -109,7 +109,7 @@ def gambar2():
     b += Foto(9, "tunggal").di(165, 70, 0.72).svg() + t(165, 146, f"r = {ind(R_CM, 2)} cm · GMR = {ind(GMR * 100, 3)} cm", 10, AX)
     f = Foto(9, "berkas").di(495, 70, 0.72)
     (xa, ya), (xb, yb) = f.p(-100, -130, -16), f.p(100, -130, -16)
-    b += f.svg() + arrow(xa, ya, xb, yb, "#94a3b8", 1.2) + arrow(xb, yb, xa, ya, "#94a3b8", 1.2) + pelat((xa + xb) / 2, (ya + yb) / 2 + 4, "s = 40 cm", TX, 9.5)
+    b += f.svg() + arrow(xa, ya, xb, yb, "#94a3b8", 1.2) + arrow(xb, yb, xa, ya, "#94a3b8", 1.2) + pelat((xa + xb) / 2, (ya + yb) / 2 + 4, "s = 40 cm", TX, 12.5)
     b += t(495, 146, f"GMR<sub>b</sub> = √(GMR·s) = {ind(GMR_B * 100, 2)} cm · r<sub>b</sub> = √(r·s) = {ind(RB * 100, 2)} cm", 10, AX)
     for x, L_, C_, Zc_ in [(165, L_KM, C_KM, ZC), (495, L_B, C_B, ZC_B)]:
         b += t(x, 172, f"L = {ind(L_, 4)} mH/km", 10.5, "#f59e0b", "middle", "600") + t(x, 188, f"C = {ind(C_ * 1000, 3)} nF/km", 10.5, "#22d3ee", "middle", "600") + t(x, 204, f"Z<sub>c</sub> = {ind(Zc_, 0)} Ω · SIL 150 kV = {ind(22500 / Zc_, 1)} MW", 10.5, "#ec4899", "middle", "600")
@@ -727,15 +727,14 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = (typeof _ttlRumusKtx === 'function' ? _ttlRumusKtx : c => c)(cv.getContext('2d'));  // notasi <sub>/<sup> (animasi/dasar.js)
+  const { ctx, W, H } = _ttlUkur(cv); _ttlRumusKtx(ctx);  // notasi <sub>/<sup> (animasi/dasar.js)
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   // parameter berkas 4: D 12 m, r 1,43 cm, s 45 cm
   const GMD = 12 * Math.cbrt(2), a = 0.45 / Math.SQRT2, GMR = Math.pow(4 * 0.7788 * 0.0143 * Math.pow(a, 3), 0.25), rb = Math.pow(4 * 0.0143 * Math.pow(a, 3), 0.25);
   const L = 0.2 * Math.log(GMD / GMR), C = 0.05563 / Math.log(GMD / rb), x = 2 * Math.PI * 50 * L / 1000, b = 2 * Math.PI * 50 * C * 1e-6;
   const Zc = Math.sqrt(x / b), beta = Math.sqrt(x * b), SIL = 250000 / Zc, len = 350;
-  const padL = 56, padR = 130, padT = 16, padB = 26, plotW = W - padL - padR, plotH = H - padT - padB;
+  const padL = 56, padR = 178, padT = 16, padB = 26, plotW = W - padL - padR, plotH = H - padT - padB;
   const X = (xk) => padL + (1 - xk / len) * plotW, Y = (v) => padT + plotH - (v - 0.85) / 0.3 * plotH;
   ctx.fillStyle = 'rgba(236,72,153,.10)'; ctx.fillRect(padL, Y(1.05), plotW, Y(0.95) - Y(1.05));
   ctx.strokeStyle = 'rgba(148,163,184,.45)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH); ctx.stroke();

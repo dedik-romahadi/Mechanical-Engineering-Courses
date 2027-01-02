@@ -52,9 +52,9 @@ function _ttlRumus(ctx,s,x,y){
 }
 // Teks yang keluar tepi kanvas digeser masuk (4 px dari tepi); teks yang diputar atau diskalakan dibiarkan.
 function _ttlMasuk(ctx,t,x,y){
-  const M=ctx.getTransform(); if(M.a!==1||M.b||M.c||M.d!==1) return [x,y];
-  const m=ctx.measureText(t), W=ctx.canvas.width, H=ctx.canvas.height;
-  const ki=x+M.e-m.actualBoundingBoxLeft, ka=x+M.e+m.actualBoundingBoxRight, at=y+M.f-m.actualBoundingBoxAscent, ba=y+M.f+m.actualBoundingBoxDescent;
+  const M=ctx.getTransform(), k=ctx.__k||1; if(Math.abs(M.a-k)>1e-4||M.b||M.c||Math.abs(M.d-k)>1e-4) return [x,y];
+  const m=ctx.measureText(t), W=ctx.__W, H=ctx.__H, e=M.e/k, f=M.f/k;
+  const ki=x+e-m.actualBoundingBoxLeft, ka=x+e+m.actualBoundingBoxRight, at=y+f-m.actualBoundingBoxAscent, ba=y+f+m.actualBoundingBoxDescent;
   if(ki<4) x+=4-ki; else if(ka>W-4) x-=Math.min(ka-W+4,ki-4);
   if(at<2) y+=2-at; else if(ba>H-2) y-=ba-H+2;
   return [x,y];
@@ -62,13 +62,13 @@ function _ttlMasuk(ctx,t,x,y){
 // Kotak tinta teks [kiri,atas,kanan,bawah]; null bila konteks diputar atau diskalakan. Kotak semua teks pada
 // bingkai berjalan dicatat di ctx.__kotak (dikosongkan _ttlKanvas) untuk _ttlBebas.
 function _ttlKotakTeks(ctx,t,x,y){
-  const M=ctx.getTransform(); if(M.a!==1||M.b||M.c||M.d!==1) return null;
-  const m=ctx.measureText(t); return [x+M.e-m.actualBoundingBoxLeft,y+M.f-m.actualBoundingBoxAscent,x+M.e+m.actualBoundingBoxRight,y+M.f+m.actualBoundingBoxDescent];
+  const M=ctx.getTransform(), k=ctx.__k||1, e=M.e/k, f=M.f/k; if(Math.abs(M.a-k)>1e-4||M.b||M.c||Math.abs(M.d-k)>1e-4) return null;
+  const m=ctx.measureText(t); return [x+e-m.actualBoundingBoxLeft,y+f-m.actualBoundingBoxAscent,x+e+m.actualBoundingBoxRight,y+f+m.actualBoundingBoxDescent];
 }
 // Tulis teks di (x,y); bila menimpa teks yang sudah ada pada bingkai ini, geser tegak (arah 1 = turun, -1 = naik)
 // sampai bebas. Bila sisi itu penuh, sisi lain dicoba; bila keduanya penuh, tetap di tempat semula.
 function _ttlBebas(ctx,t,x,y,arah){
-  const H=ctx.canvas.height, kena=yy=>{const [a,b]=_ttlMasuk(ctx,t,x,yy), k=_ttlKotakTeks(ctx,t,a,b); return !k?false:(ctx.__kotak||[]).some(q=>k[0]<q[2]+4&&k[2]>q[0]-4&&k[1]<q[3]+2&&k[3]>q[1]-2);};
+  const H=ctx.__H, kena=yy=>{const [a,b]=_ttlMasuk(ctx,t,x,yy), k=_ttlKotakTeks(ctx,t,a,b); return !k?false:(ctx.__kotak||[]).some(q=>k[0]<q[2]+4&&k[2]>q[0]-4&&k[1]<q[3]+2&&k[3]>q[1]-2);};
   for(const s of [arah||1,-(arah||1)]) for(let d=0;d<H;d+=1){const yy=y+s*d; if(yy<10||yy>H-4) break; if(!kena(yy)){ctx.fillText(t,x,yy); return;}}
   ctx.fillText(t,x,y);
 }
@@ -96,10 +96,19 @@ function _ttlRumusHtml(s){
   const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   return _ttlPotongRumus(String(s)).map(([t,k])=>k===1?'<sub>'+esc(t)+'</sub>':(k===-1?'<sup>'+esc(t)+'</sup>':esc(t))).join('');
 }
-function _ttlKanvas(id){
+// Ukuran kanvas: gambar dirancang dalam satuan logis (teks 9-12 px) lalu seluruh isinya diperbesar _ttlSkala kali
+// supaya teksnya terbaca (10 px -> 14 px); kanvas ikut meninggi dan lebar logisnya tidak di bawah 700. Resolusi
+// mengikuti layar (maks. 2x). Nilai kembali W dan H = ukuran logis; tersembunyi (lebar 0) -> W = 0.
+function _ttlSkala(L){return Math.max(1,Math.min(1.4,L/700));}
+function _ttlUkur(cv,h){
+  const H=h||cv.__h||(cv.__h=cv.height), L=cv.clientWidth, s=_ttlSkala(L), k=s*Math.min(2,Math.max(1,window.devicePixelRatio||1)), W=L/s;
+  if(L>0){cv.width=Math.round(W*k); const t=Math.round(H*k); if(cv.height!==t) cv.height=t;}
+  const ctx=cv.getContext('2d'); ctx.setTransform(k,0,0,k,0,0); ctx.__k=k; ctx.__W=W; ctx.__H=H;
+  return {ctx,W,H};
+}
+function _ttlKanvas(id,h){
   const cv=document.getElementById(id); if(!cv) return null;
-  const W=cv.clientWidth; if(W>0) cv.width=W; const H=cv.height;
-  const ctx=_ttlRumusKtx(cv.getContext('2d')); ctx.__kotak=[];
+  const {ctx,W,H}=_ttlUkur(cv,h); _ttlRumusKtx(ctx); ctx.__kotak=[];
   const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#020812'); bg.addColorStop(1,'#080c18');
   ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
   return {ctx,W,H};

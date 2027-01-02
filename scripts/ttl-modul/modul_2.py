@@ -66,23 +66,23 @@ def gambar1():
 
 def gambar2():
     b = ""
-    cx, cy = 190, 116
+    cx, cy = 180, 136
     f = Foto(2, "muka").di(cx, cy, 0.98)                           # rotor pada sudut 0: kutub U tegak lurus ke atas
     b += f.svg()
     for i, lab in enumerate(["U", "S", "U", "S"]):
         x, y = f.p(51 * math.sin(i * math.pi / 2), -60, 51 * math.cos(i * math.pi / 2))
         b += pelat(x, y + 4, lab, "#f59e0b" if lab == "U" else TX, 12, 16)
-    b += teks2(cx, 256, "stator (kumparan jangkar) dan rotor 4 kutub (kumparan medan)", 11.5, AX, maks=36)
+    b += teks2(cx, 280, "stator (kumparan jangkar) dan rotor 4 kutub (kumparan medan)", 11.5, AX, maks=36)
     for i, (judul, isi, c) in enumerate([("Stator", "kumparan tiga fasa, tempat tegangan diinduksi", "#f59e0b"),
                                           ("Rotor", "kutub magnet yang diputar penggerak mula", "#ef4444"),
                                           ("Sistem eksitasi", "arus DC ke kumparan medan mengatur tegangan (AVR)", "#22d3ee"),
                                           ("Governor", "mengatur uap/air/bahan bakar → putaran dan frekuensi", "#00e09e"),
                                           ("Pendingin", "udara, hidrogen, atau air untuk membuang panas rugi", "#a855f7")]):
-        y = 26 + i * 42
-        b += f'<rect x="352" y="{y}" width="290" height="34" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.4"/>'
-        b += t(362, y + 15, judul, 12, TX, "start", "600")
-        b += t(362, y + 28, isi, 10.5, AX, "start")
-    return svg(660, 280, b, "Gambar 2 — Bagian utama generator sinkron")
+        y = 12 + i * 60
+        b += f'<rect x="352" y="{y}" width="290" height="55" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.4"/>'
+        b += t(362, y + 15.5, judul, 12, TX, "start", "600")
+        b += teks2(362, y + (30 if len(isi) > 42 else 36), isi, 12, AX, "start", maks=42, jarak=15.5)
+    return svg(660, 322, b, "Gambar 2 — Bagian utama generator sinkron")
 
 
 def gambar3():
@@ -764,8 +764,7 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = cv.getContext('2d');
+  const { ctx, W, H } = _ttlUkur(cv);
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 
@@ -791,8 +790,9 @@ function drawForumCanvas() {
       ctx.fillStyle = s1 > 1600 ? 'rgba(239,68,68,.9)' : b.warna; ctx.fillRect(X(0), y, X(s1) - X(0), h);
       ctx.fillStyle = s2 > 1600 ? 'rgba(239,68,68,.9)' : b.warna; ctx.fillRect(X(1600), y, X(1600 + s2) - X(1600), h);
       ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0';
-      ctx.fillText('T1 ' + s1.toFixed(0) + ' kVA', X(0) + 6, y + h / 2 + 4);
-      ctx.fillStyle = '#fca5a5'; ctx.fillText('T2 ' + s2.toFixed(0) + ' kVA (' + (s2 / 16).toFixed(0) + '%)', X(1600) + 6, y + h / 2 + 4);
+      const pelat = (s, x) => { const w = ctx.measureText(s).width, c = ctx.fillStyle; ctx.fillStyle = 'rgba(2,8,18,.88)'; ctx.fillRect(x - 4, y + 2, w + 8, h - 4); ctx.fillStyle = c; ctx.fillText(s, x, y + h / 2 + 4); };
+      pelat('T1 ' + s1.toFixed(0) + ' kVA', X(0) + 8);
+      ctx.fillStyle = '#fca5a5'; pelat('T2 ' + s2.toFixed(0) + ' kVA (' + (s2 / 16).toFixed(0) + '%)', X(1600) + 8);
     } else {
       ctx.fillStyle = b.warna; ctx.fillRect(X(0), y, X(b.nilai) - X(0), h);
       ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText(b.nilai.toFixed(0) + ' kVA', X(b.nilai) + 6, y + h / 2 + 4);
