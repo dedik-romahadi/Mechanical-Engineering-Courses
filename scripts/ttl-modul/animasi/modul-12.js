@@ -88,11 +88,11 @@ function drawHubungSingkat(){
   // titik gangguan berjalan
   const pos=(_hsFrame*0.4)%(seg+1); const si=Math.floor(pos);
   const a=0.5+0.5*Math.sin(_hsFrame*0.3); ctx.strokeStyle='rgba(255,255,255,'+a.toFixed(2)+')'; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(X(si)-6,Y(i3[si])-12); ctx.lineTo(X(si)+2,Y(i3[si])-2); ctx.lineTo(X(si)-3,Y(i3[si])); ctx.lineTo(X(si)+6,Y(i3[si])+10); ctx.stroke();
-  ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace";
-  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('3 fasa: '+i3[0].toFixed(0)+' A di GI → '+i3[seg].toFixed(0)+' A di ujung',padL+6,padT+12);
-  ctx.fillStyle='rgba(0,229,255,.95)'; ctx.fillText('1 fasa-tanah (NGR '+rn+' Ω): '+i1[0].toFixed(0)+' → '+i1[seg].toFixed(0)+' A',padL+6,padT+26);
-  ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('pickup relai '+pickup+' A: jangkauan 3 fasa '+jangkau3.toFixed(1)+' km, 1 fasa-tanah '+jangkau1.toFixed(1)+' km',padL+6,padT+40);
-  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillText('gangguan di '+(L*si/seg).toFixed(1)+' km: I<sub>3φ</sub> = '+i3[si].toFixed(0)+' A, I<sub>1φ</sub> = '+i1[si].toFixed(0)+' A',padL+6,padT+54);
+  ctx.textAlign='right'; ctx.font="600 10px 'JetBrains Mono',monospace"; // kanan atas: kurva turun ke kanan
+  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('3 fasa: '+i3[0].toFixed(0)+' A di GI → '+i3[seg].toFixed(0)+' A di ujung',padL+plotW-6,padT+12);
+  ctx.fillStyle='rgba(0,229,255,.95)'; ctx.fillText('1 fasa-tanah (NGR '+rn+' Ω): '+i1[0].toFixed(0)+' → '+i1[seg].toFixed(0)+' A',padL+plotW-6,padT+26);
+  ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('pickup relai '+pickup+' A: jangkauan 3 fasa '+jangkau3.toFixed(1)+' km, 1 fasa-tanah '+jangkau1.toFixed(1)+' km',padL+plotW-6,padT+40);
+  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillText('gangguan di '+(L*si/seg).toFixed(1)+' km: I<sub>3φ</sub> = '+i3[si].toFixed(0)+' A, I<sub>1φ</sub> = '+i1[si].toFixed(0)+' A',padL+plotW-6,padT+54);
   _ttlTulis('hubungSingkatInfo','S<sub>sc</sub> '+ssc+' MVA → X<sub>s</sub> = '+xs.toFixed(3)+' Ω; penyulang '+L+' km (0,4 + j0,35 Ω/km; Z₀ ≈ 3Z₁); NGR '+rn+' Ω   |   I<sub>sc</sub> 3 fasa: GI '+i3[0].toFixed(0)+' A, ujung '+i3[seg].toFixed(0)+' A (turun karena impedansi saluran bertambah)   |   I<sub>sc</sub> 1 fasa-tanah dibatasi 3R<sub>n</sub>: ujung '+i1[seg].toFixed(0)+' A   |   relai arus lebih fasa dengan pickup '+pickup+' A hanya "melihat" gangguan 3 fasa sampai '+jangkau3.toFixed(1)+' km → gangguan di luar jangkauan perlu relai tanah/recloser hilir atau pickup lebih rendah (tetapi > 1,2–1,5 × beban maks)');
   if(_ttlJalan('hubungsingkat')){_hsFrame++; requestAnimationFrame(drawHubungSingkat);}
 }
@@ -120,11 +120,11 @@ function drawKoordinasi(){
   const a=0.5+0.5*Math.sin(_kdFrame12*0.15); _ttlGaris(ctx,X(If),padT,X(If),padT+plotH,'rgba(255,255,255,'+(0.3+0.4*a).toFixed(2)+')',1.4,[4,3]);
   [[tA,'rgba(239,68,68,.95)'],[tB,'rgba(0,224,158,.95)'],[tF,'rgba(255,179,0,.95)']].forEach(([t,w])=>{if(isFinite(t)&&t<=tmax){ctx.fillStyle=w; ctx.beginPath(); ctx.arc(X(If),Y(t),5,0,Math.PI*2); ctx.fill();}});
   const margin=isFinite(tA)&&isFinite(tB)?tA-tB:NaN;
-  ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace";
-  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('relai hulu A: I<sub>s</sub> '+isA+' A, TMS '+tmsA.toFixed(2)+' → t('+If+' A) = '+(isFinite(tA)?tA.toFixed(3)+' s':'tidak pickup'),padL+6,padT+12);
-  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('relai hilir B: I<sub>s</sub> '+isB+' A, TMS '+tmsB.toFixed(2)+' → t = '+(isFinite(tB)?tB.toFixed(3)+' s':'tidak pickup'),padL+6,padT+26);
-  ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('fuse 100 A cabang: t<sub>lebur</sub>('+If+' A) = '+tF.toFixed(3)+' s',padL+6,padT+40);
-  ctx.fillStyle=isFinite(margin)&&margin>=0.3?'rgba(0,224,158,.95)':'rgba(239,68,68,.95)'; ctx.fillText('selang A − B = '+(isFinite(margin)?margin.toFixed(3)+' s':'—')+(isFinite(margin)&&margin>=0.3?' ✓ ≥ 0,3 s':' ✗ perlu ≥ 0,3 s'),padL+6,padT+54);
+  ctx.textAlign='right'; ctx.font="600 10px 'JetBrains Mono',monospace"; // kanan atas: kurva turun ke kanan
+  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('relai hulu A: I<sub>s</sub> '+isA+' A, TMS '+tmsA.toFixed(2)+' → t('+If+' A) = '+(isFinite(tA)?tA.toFixed(3)+' s':'tidak pickup'),padL+plotW-6,padT+12);
+  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('relai hilir B: I<sub>s</sub> '+isB+' A, TMS '+tmsB.toFixed(2)+' → t = '+(isFinite(tB)?tB.toFixed(3)+' s':'tidak pickup'),padL+plotW-6,padT+26);
+  ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('fuse 100 A cabang: t<sub>lebur</sub>('+If+' A) = '+tF.toFixed(3)+' s',padL+plotW-6,padT+40);
+  ctx.fillStyle=isFinite(margin)&&margin>=0.3?'rgba(0,224,158,.95)':'rgba(239,68,68,.95)'; ctx.fillText('selang A − B = '+(isFinite(margin)?margin.toFixed(3)+' s':'—')+(isFinite(margin)&&margin>=0.3?' ✓ ≥ 0,3 s':' ✗ perlu ≥ 0,3 s'),padL+plotW-6,padT+54);
   _ttlTulis('koordinasiInfo','Kurva standard inverse t = TMS·0,14/((I/I<sub>s</sub>)<sup>0,02</sup> − 1); fuse cabang 100 A (I²t ≈ 3×10⁵ A²s)   |   pada I<sub>f</sub> = '+If+' A: fuse '+tF.toFixed(3)+' s → relai B '+(isFinite(tB)?tB.toFixed(3):'∞')+' s → relai A '+(isFinite(tA)?tA.toFixed(3):'∞')+' s   |   syarat: fuse < B < A dengan selang ≥ 0,3–0,4 s (waktu PMT + kesalahan relai + margin) → '+(isFinite(margin)&&margin>=0.3?'terkoordinasi':'BELUM terkoordinasi: naikkan TMS A atau turunkan TMS B')+'   |   I<sub>s</sub> dipilih 1,2–1,5 × beban maksimum dan < I<sub>sc</sub> minimum di ujung zona');
   if(_ttlJalan('koordinasi')){_kdFrame12++; requestAnimationFrame(drawKoordinasi);}
 }
@@ -154,11 +154,12 @@ function drawPeramalan(){
   // beban (tumbuh dengan animasi)
   const grow=Math.min(nTahun,(_prFrame*0.06)%(nTahun+6));
   ctx.strokeStyle='rgba(239,68,68,.95)'; ctx.lineWidth=2.6; ctx.beginPath(); for(let n=0;n<=nTahun;n++){if(n>grow) break; const yy=Y(beban[n]); n?ctx.lineTo(X(n),yy):ctx.moveTo(X(n),yy);} ctx.stroke();
-  penambahan.forEach(n=>{if(n<=grow){ctx.fillStyle='rgba(255,179,0,.95)'; ctx.beginPath(); ctx.arc(X(n),Y(kapasitas[n]),5,0,Math.PI*2); ctx.fill(); ctx.textAlign='center'; ctx.font="9px 'JetBrains Mono',monospace"; ctx.fillText('+'+tahap+' MVA',X(n),Y(kapasitas[n])-9);}});
+  penambahan.forEach(n=>{if(n<=grow){ctx.fillStyle='rgba(255,179,0,.95)'; ctx.beginPath(); ctx.arc(X(n),Y(kapasitas[n]),5,0,Math.PI*2); ctx.fill();}});
   ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace";
   ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('beban: '+s0.toFixed(1)+' MVA × (1 + '+(g*100).toFixed(0)+' %)ⁿ → th 10: '+beban[10].toFixed(2)+', th 20: '+beban[20].toFixed(2)+' MVA',padL+6,padT-7);
   ctx.fillStyle='rgba(0,229,255,.95)'; ctx.fillText('kapasitas (tangga) dan batas '+(batas*100).toFixed(0)+' % (putus); pengembangan pada th '+(penambahan.length?penambahan.join(', '):'—'),padL+6,padT+26);
   ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('tahun jenuh pertama n = ln('+(batas*cap).toFixed(1)+'/'+s0.toFixed(1)+')/ln(1,'+(g*100).toFixed(0).padStart(2,'0')+') = '+(nJenuh>0?nJenuh.toFixed(2):'sudah terlampaui'),padL+6,padT+40);
+  ctx.font="9px 'JetBrains Mono',monospace"; penambahan.forEach(n=>{if(n<=grow) _ttlBebas(ctx,'+'+tahap+' MVA',X(n)+9,Y(kapasitas[n])+12,1);});
   _ttlTulis('peramalanInfo','S₀ = '+s0.toFixed(1)+' MVA, g = '+(g*100).toFixed(0)+' %/tahun (waktu ganda ≈ '+(Math.log(2)/Math.log(1+g)).toFixed(1)+' tahun), kapasitas awal '+cap+' MVA, batas '+(batas*100).toFixed(0)+' %, tiap tahap +'+tahap+' MVA   |   beban th 5: '+beban[5].toFixed(2)+', th 10: '+beban[10].toFixed(2)+', th 20: '+beban[20].toFixed(2)+' MVA   |   pengembangan diperlukan '+penambahan.length+' kali dalam 20 tahun (tahun '+(penambahan.length?penambahan.join(', '):'—')+'); kapasitas akhir '+capNow+' MVA   |   tahap kecil dan sering menghemat modal awal tetapi menambah biaya proyek; tahap besar sebaliknya (economy of scale vs modal menganggur)');
   if(_ttlJalan('peramalan')){_prFrame++; requestAnimationFrame(drawPeramalan);}
 }

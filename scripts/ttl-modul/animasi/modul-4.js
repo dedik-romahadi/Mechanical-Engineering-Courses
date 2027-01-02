@@ -7,12 +7,16 @@ function _ttlResistor(ctx,xa,ya,xb,yb,label,warna){
   const dx=xb-xa, dy=yb-ya, L=Math.hypot(dx,dy), nx=-dy/L, ny=dx/L;
   ctx.strokeStyle=warna; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(xa,ya);
   for(let i=1;i<=8;i++){const t=i/9, s=(i%2?1:-1)*7; ctx.lineTo(xa+dx*t+nx*s,ya+dy*t+ny*s);} ctx.lineTo(xb,yb); ctx.stroke();
-  if(label){ctx.fillStyle=warna; ctx.font="600 11px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText(label,(xa+xb)/2+nx*17,(ya+yb)/2+ny*17+4);}
+  if(label){ctx.fillStyle=warna; ctx.font="600 11px 'JetBrains Mono',monospace"; 
+    if(Math.abs(dy)>Math.abs(dx)){const ka=xa<ctx.canvas.width*0.7; ctx.textAlign=ka?'left':'right'; ctx.fillText(label,xa+(ka?14:-14),(ya+yb)/2+4);} // tegak: di samping, ke arah dalam gambar
+    else{ctx.textAlign='center'; ctx.fillText(label,(xa+xb)/2+nx*17,(ya+yb)/2+ny*17+4);}}
 }
 function _ttlSumber(ctx,x,y,label,warna,tegak){
   if(tegak){_ttlGaris(ctx,x-14,y-6,x+14,y-6,warna,3); _ttlGaris(ctx,x-7,y+6,x+7,y+6,warna,3);}
   else{_ttlGaris(ctx,x-6,y-14,x-6,y+14,warna,3); _ttlGaris(ctx,x+6,y-7,x+6,y+7,warna,3);}
-  ctx.fillStyle=warna; ctx.font="600 11px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText(label,x,y+(tegak?-16:26));
+  ctx.fillStyle=warna; ctx.font="600 11px 'JetBrains Mono',monospace"; 
+  if(tegak){const ka=x<ctx.canvas.width*0.7; ctx.textAlign=ka?'left':'right'; ctx.fillText(label,x+(ka?20:-20),y+4);} // di samping, tidak memotong kawat
+  else{ctx.textAlign='center'; ctx.fillText(label,x,y+26);}
 }
 function _ttlPartikel(ctx,path,arus,frame,warna){
   let seg=[],tot=0; for(let i=0;i<path.length-1;i++){const L=Math.hypot(path[i+1][0]-path[i][0],path[i+1][1]-path[i][1]); seg.push(L); tot+=L;}
@@ -67,7 +71,7 @@ function drawSuperposisi(){
   const I3a=V1/R3, I3b=V2/R3, I3=V/R3;
   const I1a=(E1-V1)/R1, I1b=(0-V2)/R1, I2a=(0-V1)/R2, I2b=(E2-V2)/R2;
   const fase=Math.floor((_suFrame/140)%3); // 0: E1 saja, 1: E2 saja, 2: keduanya
-  const padL=150, padR=20, padT=30, plotW=W-padL-padR;
+  const padL=150, padR=205, padT=30, plotW=W-padL-padR; // kolom kanan untuk angka tiap langkah
   const barH=Math.min(34,(H-padT-40)/4.2), gap=barH*0.35;
   const maks=Math.max(Math.abs(I1a),Math.abs(I1b),Math.abs(I2a),Math.abs(I2b),Math.abs(I3),Math.abs(I1a+I1b),Math.abs(I2a+I2b))*1.15||1;
   const x0=padL+plotW/2, X=v=>x0+v/maks*plotW/2;
@@ -84,7 +88,7 @@ function drawSuperposisi(){
     else{gambar(a,'rgba(255,179,0,.55)',y,barH/2); gambar(b,'rgba(249,115,22,.55)',y+barH/2,barH/2); ctx.strokeStyle=warna; ctx.lineWidth=2.4; ctx.strokeRect(Math.min(x0,X(a+b)),y,Math.abs(X(a+b)-x0),barH);}
     ctx.textAlign='left'; ctx.fillStyle='#e2e8f0'; ctx.font="11px 'JetBrains Mono',monospace";
     const teks=fase===0?a.toFixed(3)+' A (E₁ saja)':fase===1?b.toFixed(3)+' A (E₂ saja)':a.toFixed(3)+' + '+b.toFixed(3)+' = '+(a+b).toFixed(3)+' A';
-    ctx.fillText(teks,padL+plotW+4-Math.min(plotW/2-4,0),y+barH/2+4);
+    ctx.fillText(teks,padL+plotW+14,y+barH/2+4);
   });
   ctx.textAlign='left'; ctx.fillStyle=['rgba(255,179,0,.95)','rgba(249,115,22,.95)','rgba(0,224,158,.95)'][fase]; ctx.font="600 12px 'JetBrains Mono',monospace";
   ctx.fillText(['Langkah 1 — hanya E₁ (E₂ dihubung singkat)','Langkah 2 — hanya E₂ (E₁ dihubung singkat)','Langkah 3 — jumlahkan: rangkaian lengkap'][fase],padL,padT-14);

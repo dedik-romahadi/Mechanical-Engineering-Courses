@@ -122,7 +122,7 @@ function drawTransfer(){
   const kurva=(Pm,warna,lebar)=>{ctx.strokeStyle=warna; ctx.lineWidth=lebar; ctx.beginPath(); for(let i=0;i<=180;i++){const p=Pm*Math.sin(i*_RAD6); i?ctx.lineTo(Xd(i),Yp(p)):ctx.moveTo(Xd(i),Yp(p));} ctx.stroke();};
   kurva(Pm0,'rgba(148,163,184,.8)',1.8); kurva(Pm1,'rgba(0,224,158,.95)',2.6);
   _ttlGaris(ctx,padL,Yp(Pop),padL+plotW,Yp(Pop),'rgba(255,179,0,.9)',1.6,[5,4]);
-  ctx.textAlign='left'; ctx.fillStyle='rgba(148,163,184,.9)'; ctx.fillText('tanpa kompensasi: P<sub>maks</sub> = '+Pm0.toFixed(0)+' MW',Xd(92),Yp(Pm0)+(Yp(Pm0)-Yp(Pm1)<14?14:-6));
+  ctx.textAlign='left'; ctx.fillStyle='rgba(148,163,184,.9)'; ctx.fillText('tanpa kompensasi: P<sub>maks</sub> = '+Pm0.toFixed(0)+' MW',Xd(92),Yp(Pm0)-Yp(Pm1)<14?Yp(Pm1)-20:Yp(Pm0)-6);
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText('kompensasi '+kc.toFixed(0)+' %: P<sub>maks</sub> = '+Pm1.toFixed(0)+' MW',Xd(92),Yp(Pm1)-6);
   ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('P beban = '+Pop.toFixed(0)+' MW',padL+6,Yp(Pop)-6);
   // titik operasi berayun kecil di sekitar δ operasi

@@ -59,10 +59,36 @@ function _ttlMasuk(ctx,t,x,y){
   if(at<2) y+=2-at; else if(ba>H-2) y-=ba-H+2;
   return [x,y];
 }
+// Kotak tinta teks [kiri,atas,kanan,bawah]; null bila konteks diputar atau diskalakan. Kotak semua teks pada
+// bingkai berjalan dicatat di ctx.__kotak (dikosongkan _ttlKanvas) untuk _ttlBebas.
+function _ttlKotakTeks(ctx,t,x,y){
+  const M=ctx.getTransform(); if(M.a!==1||M.b||M.c||M.d!==1) return null;
+  const m=ctx.measureText(t); return [x+M.e-m.actualBoundingBoxLeft,y+M.f-m.actualBoundingBoxAscent,x+M.e+m.actualBoundingBoxRight,y+M.f+m.actualBoundingBoxDescent];
+}
+// Tulis teks di (x,y); bila menimpa teks yang sudah ada pada bingkai ini, geser tegak (arah 1 = turun, -1 = naik)
+// sampai bebas. Bila sisi itu penuh, sisi lain dicoba; bila keduanya penuh, tetap di tempat semula.
+function _ttlBebas(ctx,t,x,y,arah){
+  const H=ctx.canvas.height, kena=yy=>{const [a,b]=_ttlMasuk(ctx,t,x,yy), k=_ttlKotakTeks(ctx,t,a,b); return !k?false:(ctx.__kotak||[]).some(q=>k[0]<q[2]+4&&k[2]>q[0]-4&&k[1]<q[3]+2&&k[3]>q[1]-2);};
+  for(const s of [arah||1,-(arah||1)]) for(let d=0;d<H;d+=1){const yy=y+s*d; if(yy<10||yy>H-4) break; if(!kena(yy)){ctx.fillText(t,x,yy); return;}}
+  ctx.fillText(t,x,y);
+}
+// Tepi gelap tipis di belakang teks terang supaya garis atau kurva yang dilewatinya tidak memotong huruf.
+function _ttlTepi(ctx,t,x,y){
+  if(typeof ctx.fillStyle!=='string') return;
+  const c=ctx.fillStyle, n=c[0]==='#'?[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)):(c.match(/[\d.]+/g)||[]).slice(0,3).map(Number);
+  if(0.3*n[0]+0.59*n[1]+0.11*n[2]<90) return;                     // teks gelap di atas bidang terang
+  const P=CanvasRenderingContext2D.prototype;
+  ctx.save(); ctx.strokeStyle='rgba(8,10,16,.9)'; ctx.lineWidth=3.5; ctx.lineJoin='round'; ctx.setLineDash([]);
+  if(_ttlAdaRumus(t)){
+    const {pot,s0,dyA}=_ttlRumusTata(ctx,t); ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    for(const p of pot){ctx.font=p.font; P.strokeText.call(ctx,p.t,x+s0+p.x,y+dyA+p.g);}
+  } else P.strokeText.call(ctx,t,x,y);
+  ctx.restore();
+}
 function _ttlRumusKtx(ctx){
   if(!ctx||ctx.__ttlRumus) return ctx;
   const P=CanvasRenderingContext2D.prototype; ctx.__ttlRumus=true;
-  ctx.fillText=function(t,x,y,w){[x,y]=_ttlMasuk(this,t,x,y); if(_ttlAdaRumus(t)) return _ttlRumus(this,t,x,y); return w===undefined?P.fillText.call(this,t,x,y):P.fillText.call(this,t,x,y,w);};
+  ctx.fillText=function(t,x,y,w){[x,y]=_ttlMasuk(this,t,x,y); const k=_ttlKotakTeks(this,t,x,y); if(k&&this.__kotak) this.__kotak.push(k); _ttlTepi(this,t,x,y); if(_ttlAdaRumus(t)) return _ttlRumus(this,t,x,y); return w===undefined?P.fillText.call(this,t,x,y):P.fillText.call(this,t,x,y,w);};
   ctx.measureText=function(t){return _ttlAdaRumus(t)?_ttlRumusUkur(this,t):P.measureText.call(this,t);};
   return ctx;
 }
@@ -73,7 +99,7 @@ function _ttlRumusHtml(s){
 function _ttlKanvas(id){
   const cv=document.getElementById(id); if(!cv) return null;
   const W=cv.clientWidth; if(W>0) cv.width=W; const H=cv.height;
-  const ctx=_ttlRumusKtx(cv.getContext('2d'));
+  const ctx=_ttlRumusKtx(cv.getContext('2d')); ctx.__kotak=[];
   const bg=ctx.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#020812'); bg.addColorStop(1,'#080c18');
   ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
   return {ctx,W,H};

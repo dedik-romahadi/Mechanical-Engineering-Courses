@@ -46,7 +46,7 @@ function drawKurvaBeban(){
   ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace";
   ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('P<sub>maks</sub> '+pmax.toFixed(0)+' kW @ '+hmax+':00',padL+6,Y(pmax)-6-(Y(e/24)-Y(pmax)<14?14:0));
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('P<sub>rata</sub> '+(e/24).toFixed(0)+' kW',padL+6,Y(e/24)-6);
-  ctx.fillStyle='rgba(255,255,255,.9)'; ctx.fillText(hi+':00 → '+tot[hi].toFixed(0)+' kW',Math.min(X(hj)+8,padL+plotW-96),Y(tot[hi])-8);
+  ctx.fillStyle='rgba(255,255,255,.9)'; _ttlBebas(ctx,hi+':00 → '+tot[hi].toFixed(0)+' kW',Math.min(X(hj)+8,padL+plotW-96),Y(tot[hi])-8,-1);
   // legenda & kotak faktor
   const lx=padL+plotW+14; nama.forEach((n,i)=>{ctx.fillStyle=warna[i]; ctx.fillRect(lx,padT+i*15,10,10); ctx.fillStyle='rgba(226,232,240,.9)'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.fillText(n,lx+14,padT+9+i*15);});
   const baris=[['faktor beban',lf.toFixed(3)],['faktor rugi',lossf.toFixed(3)],['faktor kebutuhan',df.toFixed(2)],['faktor keragaman',fd.toFixed(2)],['energi/hari',(e/1000).toFixed(1)+' MWh']];
@@ -66,7 +66,7 @@ function drawKonfigurasi(){
   _ttlTulis('v_kf_mode',namaMode); _ttlTulis('v_kf_gangguan',(gg*100).toFixed(0)+' %'); _ttlTulis('v_kf_seksi',nSeksi.toFixed(0));
   const fase=(_kfFrame%240)/240; // 0–0,25 gangguan, 0,25–0,5 isolasi, 0,5–1 pemulihan
   const seksiG=Math.min(nSeksi-1,Math.floor(gg*nSeksi));
-  const padL=70,padR=40,y=H*0.42,plotW=W-padL-padR;
+  const padL=70,padR=52,y=H*0.42,plotW=W-padL-padR;
   const X=p=>padL+p*plotW;
   const ambang=[0.25,0.5];
   // status tiap seksi: 1 nyala, 0 padam, 2 dipasok dari arah lain
@@ -129,10 +129,10 @@ function drawProfilJTR(){
   ctx.strokeStyle='rgba(0,224,158,.95)'; ctx.lineWidth=2.6; ctx.beginPath(); V.forEach((vv,i)=>{const yy=Y(Math.max(vmin,Math.min(vmax,vv/Vf))); i?ctx.lineTo(X(i),yy):ctx.moveTo(X(i),yy);}); ctx.stroke();
   // pembanding beban terpusat di ujung
   const dvT=I*(r*pf+x*sin)*(L/1000)/Vf; ctx.strokeStyle='rgba(239,68,68,.6)'; ctx.lineWidth=1.4; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(X(0),Y(1)); ctx.lineTo(X(seg),Y(Math.max(vmin,1-dvT))); ctx.stroke(); ctx.setLineDash([]);
-  ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace";
-  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('ΔV ujung '+dv.toFixed(2)+' % ('+((Vf-V[seg])*_SQ3_11).toFixed(1)+' V antar-saluran), rugi '+(rugi/1000).toFixed(2)+' kW',padL+6,padT+12);
-  ctx.fillStyle='rgba(239,68,68,.9)'; ctx.fillText('pembanding: seluruh beban terpusat di ujung → ΔV '+(dvT*100).toFixed(2)+' %',padL+6,padT+26);
-  ctx.fillStyle='rgba(148,163,184,.9)'; ctx.fillText('kabel Al '+A+' mm²: r = '+r.toFixed(3)+' Ω/km, x = 0,08 Ω/km',padL+6,padT+40);
+  ctx.textAlign='right'; ctx.font="600 10px 'JetBrains Mono',monospace"; // kanan atas: kurva turun ke kanan
+  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('ΔV ujung '+dv.toFixed(2)+' % ('+((Vf-V[seg])*_SQ3_11).toFixed(1)+' V antar-saluran), rugi '+(rugi/1000).toFixed(2)+' kW',padL+plotW-6,padT+12);
+  ctx.fillStyle='rgba(239,68,68,.9)'; ctx.fillText('pembanding: seluruh beban terpusat di ujung → ΔV '+(dvT*100).toFixed(2)+' %',padL+plotW-6,padT+26);
+  ctx.fillStyle='rgba(148,163,184,.9)'; ctx.fillText('kabel Al '+A+' mm²: r = '+r.toFixed(3)+' Ω/km, x = 0,08 Ω/km',padL+plotW-6,padT+40); ctx.textAlign='left';
   _ttlTulis('profilJTRInfo','JTR tiga fasa 380 V, panjang '+L+' m, arus pangkal '+I+' A pf '+pf.toFixed(2)+', kabel Al '+A+' mm² (r = '+r.toFixed(3)+' Ω/km)   |   sebaran '+sebar.toFixed(2)+' ('+(sebar>0.99?'merata':sebar<0.01?'terpusat di ujung':'campuran')+'): ΔV ujung '+dv.toFixed(2)+' % dari 220 V fasa, rugi '+(rugi/1000).toFixed(3)+' kW   |   terpusat di ujung: ΔV '+(dvT*100).toFixed(2)+' %, rugi '+(3*I*I*r*L/1000/1000).toFixed(3)+' kW → merata = ½ ΔV dan ⅓ rugi   |   batas SPLN −10 % (342 V): '+(dv>10?'⚠ terlampaui, perbesar penampang atau perpendek jurusan':'aman'));
   if(_ttlJalan('profiljtr')){_jtFrame++; requestAnimationFrame(drawProfilJTR);}
 }
@@ -154,7 +154,7 @@ function drawKeandalan(){
   const saifi=pelKali/pel, saidi=pelJam/pel, caidi=saidi/saifi, asai=1-saidi/8760, ens=pAvg*saidi;
   // pembanding: radial 1 seksi
   const saidi0=freq*dur;
-  const padL=60,padT=24,padB=34,plotW=W-padL-190,plotH=H-padT-padB;
+  const padL=60,padT=24,padB=34,plotW=W-padL-218,plotH=H-padT-padB;
   _sumbu11(ctx,padL,padT,plotW,plotH);
   const bar=[['SAIFI',saifi,freq,'kali/plg/th','rgba(0,229,255,.9)'],['SAIDI',saidi,saidi0,'jam/plg/th','rgba(255,179,0,.9)'],['CAIDI',caidi,dur,'jam/gangguan','rgba(168,85,247,.9)'],['ENS',ens,pAvg*saidi0,'MWh/th','rgba(239,68,68,.9)']];
   const ymax=Math.max(1,Math.ceil(Math.max(saidi0,pAvg*saidi0,freq)*1.15));
@@ -170,7 +170,7 @@ function drawKeandalan(){
   ctx.fillStyle='rgba(148,163,184,.4)'; ctx.fillRect(lx,padT,10,10); ctx.fillStyle='rgba(226,232,240,.9)'; ctx.fillText('radial 1 seksi (acuan)',lx+14,padT+9);
   ctx.fillStyle='rgba(255,179,0,.9)'; ctx.fillRect(lx,padT+16,10,10); ctx.fillText(nSeksi+' seksi'+(loop?' + loop':' radial'),lx+14,padT+25);
   const baris=[['ASAI',(asai*100).toFixed(4)+' %'],['plg-jam padam',pelJam.toFixed(0)],['isolasi',tIso+' jam'],['beban rata',pAvg+' MW'],['target PLN kota','SAIDI < 5 jam']];
-  baris.forEach(([n,v],i)=>{ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText(n,lx,padT+52+i*15); ctx.fillStyle='rgba(0,229,255,.95)'; ctx.textAlign='right'; ctx.fillText(v,lx+170,padT+52+i*15); ctx.textAlign='left';});
+  baris.forEach(([n,v],i)=>{ctx.fillStyle='rgba(148,163,184,.8)'; ctx.fillText(n,lx,padT+52+i*15); ctx.fillStyle='rgba(0,229,255,.95)'; ctx.textAlign='right'; ctx.fillText(v,lx+196,padT+52+i*15); ctx.textAlign='left';});
   _ttlTulis('keandalanInfo',freq+' gangguan/tahun, perbaikan '+dur.toFixed(1)+' jam, '+pel+' pelanggan, '+nSeksi+' seksi'+(loop?' dengan pasokan alternatif (loop)':' radial')+'   |   SAIFI = '+saifi.toFixed(2)+' kali/pelanggan/tahun (tidak berubah oleh seksi: PMT tetap trip), SAIDI = '+saidi.toFixed(2)+' jam (pembanding radial 1 seksi '+saidi0.toFixed(2)+' jam), CAIDI = '+caidi.toFixed(2)+' jam/gangguan, ASAI = '+(asai*100).toFixed(4)+' %   |   ENS ≈ '+ens.toFixed(2)+' MWh/tahun pada beban rata-rata '+pAvg+' MW   |   seksi + loop memangkas SAIDI, recloser/fuse yang memangkas SAIFI');
   if(_ttlJalan('keandalan')){_kdFrame++; requestAnimationFrame(drawKeandalan);}
 }

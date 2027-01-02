@@ -120,14 +120,14 @@ function drawSIL(){
   const D=_ttlNilai('sl_sl_d',10), r=_ttlNilai('sl_sl_r',1.43), VL=_ttlNilai('sl_sl_v',500), l=_ttlNilai('sl_sl_l',350);
   _ttlTulis('v_sl_d',D.toFixed(1)); _ttlTulis('v_sl_r',r.toFixed(2)); _ttlTulis('v_sl_v',VL.toFixed(0)); _ttlTulis('v_sl_l',l.toFixed(0));
   const hasil=[1,2,3,4].map(n=>{const p=_param9(D,r,n,45); return {n,Zc:p.Zc,SIL:VL*VL/p.Zc,fer:(1/Math.cos(p.beta*l)-1)*100,x:p.x,b:p.b};});
-  const padL=110,padR=20,padT=26,barH=(H-padT-40)/4,plotW=W-padL-padR;
-  const maxSIL=Math.max(...hasil.map(h=>h.SIL))*1.15;
+  const padL=110,padR=390,padT=26,barH=(H-padT-40)/4,plotW=Math.max(60,W-padL-padR); // ruang kanan untuk keterangan tiap batang
+  const maxSIL=Math.max(...hasil.map(h=>h.SIL));
   const fase=Math.min(1,(_slFrame%100)/40);
   hasil.forEach((h,i)=>{
     const y=padT+i*barH;
     ctx.fillStyle='rgba(226,232,240,.9)'; ctx.font="600 11px 'JetBrains Mono',monospace"; ctx.textAlign='right'; ctx.fillText('berkas '+h.n+'×',padL-10,y+barH/2+4);
     ctx.fillStyle=['rgba(239,68,68,.8)','rgba(255,179,0,.8)','rgba(0,229,255,.8)','rgba(0,224,158,.8)'][i]; ctx.fillRect(padL,y+6,plotW*h.SIL/maxSIL*fase,barH-12);
-    ctx.fillStyle='#e2e8f0'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='left'; ctx.fillText('SIL '+h.SIL.toFixed(0)+' MW · Z<sub>c</sub> '+h.Zc.toFixed(0)+' Ω · x '+h.x.toFixed(3)+' Ω/km · Ferranti '+l+' km: +'+h.fer.toFixed(1)+' %',padL+plotW*h.SIL/maxSIL*fase+6>W-260?padL+8:padL+plotW*h.SIL/maxSIL*fase+6,y+barH/2+4);
+    ctx.fillStyle='#e2e8f0'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='left'; ctx.fillText('SIL '+h.SIL.toFixed(0)+' MW · Z<sub>c</sub> '+h.Zc.toFixed(0)+' Ω · x '+h.x.toFixed(3)+' Ω/km · Ferranti '+l+' km: +'+h.fer.toFixed(1)+' %',padL+plotW*h.SIL/maxSIL*fase+6,y+barH/2+4);
   });
   ctx.fillStyle='rgba(148,163,184,.8)'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText('SIL = V²/Z<sub>c</sub> untuk 1–4 sub-konduktor (D = '+D+' m, r = '+r+' cm, s = 45 cm) pada '+VL+' kV',W/2,H-10);
   _ttlTulis('silInfo',hasil.map(h=>h.n+'×: Z<sub>c</sub> = '+h.Zc.toFixed(1)+' Ω, SIL = '+h.SIL.toFixed(0)+' MW, b = '+(h.b*1e6).toFixed(2)+' µS/km, Ferranti '+l+' km = +'+h.fer.toFixed(2)+' %').join('   |   ')+'   |   berkas menurunkan x dan menaikkan b → Z<sub>c</sub> turun, SIL naik, tetapi arus pengisian ikut naik; Ferranti hampir tetap');
