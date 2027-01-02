@@ -124,7 +124,7 @@ function drawTransfer(){
   _ttlGaris(ctx,padL,Yp(Pop),padL+plotW,Yp(Pop),'rgba(255,179,0,.9)',1.6,[5,4]);
   ctx.textAlign='left'; ctx.fillStyle='rgba(148,163,184,.9)'; ctx.fillText('tanpa kompensasi: P<sub>maks</sub> = '+Pm0.toFixed(0)+' MW',Xd(92),Yp(Pm0)-Yp(Pm1)<14?Yp(Pm1)-20:Yp(Pm0)-6);
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText('kompensasi '+kc.toFixed(0)+' %: P<sub>maks</sub> = '+Pm1.toFixed(0)+' MW',Xd(92),Yp(Pm1)-6);
-  ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('P beban = '+Pop.toFixed(0)+' MW',padL+6,Yp(Pop)-6);
+  ctx.fillStyle='rgba(255,179,0,.95)'; ctx.textAlign='center'; ctx.fillText('P beban = '+Pop.toFixed(0)+' MW',Xd(90),[Pm0,Pm1].some(p=>Yp(Pop)-Yp(p)>-4&&Yp(Pop)-Yp(p)<24)?Yp(Pop)+13:Yp(Pop)-6); ctx.textAlign='left';   // di antara kedua sisi kurva
   // titik operasi berayun kecil di sekitar δ operasi
   let info='';
   if(Pop<Pm1){const d0=Math.asin(Pop/Pm1)/_RAD6, d1=Pop<Pm0?Math.asin(Pop/Pm0)/_RAD6:NaN; const dd=d0+3*Math.sin(_trFrame*0.05);

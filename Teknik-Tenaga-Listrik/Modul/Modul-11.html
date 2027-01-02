@@ -13441,10 +13441,11 @@ function drawProfilJTR(){
   ctx.strokeStyle='rgba(0,224,158,.95)'; ctx.lineWidth=2.6; ctx.beginPath(); V.forEach((vv,i)=>{const yy=Y(Math.max(vmin,Math.min(vmax,vv/Vf))); i?ctx.lineTo(X(i),yy):ctx.moveTo(X(i),yy);}); ctx.stroke();
   // pembanding beban terpusat di ujung
   const dvT=I*(r*pf+x*sin)*(L/1000)/Vf; ctx.strokeStyle='rgba(239,68,68,.6)'; ctx.lineWidth=1.4; ctx.setLineDash([5,4]); ctx.beginPath(); ctx.moveTo(X(0),Y(1)); ctx.lineTo(X(seg),Y(Math.max(vmin,1-dvT))); ctx.stroke(); ctx.setLineDash([]);
-  ctx.textAlign='right'; ctx.font="600 10px 'JetBrains Mono',monospace"; // kanan atas: kurva turun ke kanan
-  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('ΔV ujung '+dv.toFixed(2)+' % ('+((Vf-V[seg])*_SQ3_11).toFixed(1)+' V antar-saluran), rugi '+(rugi/1000).toFixed(2)+' kW',padL+plotW-6,padT+12);
-  ctx.fillStyle='rgba(239,68,68,.9)'; ctx.fillText('pembanding: seluruh beban terpusat di ujung → ΔV '+(dvT*100).toFixed(2)+' %',padL+plotW-6,padT+26);
-  ctx.fillStyle='rgba(148,163,184,.9)'; ctx.fillText('kabel Al '+A+' mm²: r = '+r.toFixed(3)+' Ω/km, x = 0,08 Ω/km',padL+plotW-6,padT+40); ctx.textAlign='left';
+  // kurva landai: keterangan di kiri bawah (di bawah garis 342 V); kurva curam: di kanan atas
+  const curam=dvT>0.1, kx=curam?padL+plotW-6:padL+6, ky=curam?padT+12:padT+plotH-46; ctx.textAlign=curam?'right':'left'; ctx.font="600 10px 'JetBrains Mono',monospace";
+  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('ΔV ujung '+dv.toFixed(2)+' % ('+((Vf-V[seg])*_SQ3_11).toFixed(1)+' V antar-saluran), rugi '+(rugi/1000).toFixed(2)+' kW',kx,ky);
+  ctx.fillStyle='rgba(239,68,68,.9)'; ctx.fillText('pembanding: seluruh beban terpusat di ujung → ΔV '+(dvT*100).toFixed(2)+' %',kx,ky+14);
+  ctx.fillStyle='rgba(148,163,184,.9)'; ctx.fillText('kabel Al '+A+' mm²: r = '+r.toFixed(3)+' Ω/km, x = 0,08 Ω/km',kx,ky+28); ctx.textAlign='left';
   _ttlTulis('profilJTRInfo','JTR tiga fasa 380 V, panjang '+L+' m, arus pangkal '+I+' A pf '+pf.toFixed(2)+', kabel Al '+A+' mm² (r = '+r.toFixed(3)+' Ω/km)   |   sebaran '+sebar.toFixed(2)+' ('+(sebar>0.99?'merata':sebar<0.01?'terpusat di ujung':'campuran')+'): ΔV ujung '+dv.toFixed(2)+' % dari 220 V fasa, rugi '+(rugi/1000).toFixed(3)+' kW   |   terpusat di ujung: ΔV '+(dvT*100).toFixed(2)+' %, rugi '+(3*I*I*r*L/1000/1000).toFixed(3)+' kW → merata = ½ ΔV dan ⅓ rugi   |   batas SPLN −10 % (342 V): '+(dv>10?'⚠ terlampaui, perbesar penampang atau perpendek jurusan':'aman'));
   if(_ttlJalan('profiljtr')){_jtFrame++; requestAnimationFrame(drawProfilJTR);}
 }

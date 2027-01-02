@@ -13422,7 +13422,7 @@ function drawRegulator(){
   ctx.textAlign='center'; for(let i=0;i<=4;i++) ctx.fillText((L*i/4).toFixed(0)+' km',X(i/4),padT+plotH+16);
   const kurva=(V0,warna,lebar)=>{ctx.strokeStyle=warna; ctx.lineWidth=lebar; ctx.beginPath(); for(let i=0;i<=seg;i++){const p=i/seg; const v=V0-drop(p); i?ctx.lineTo(X(p),Y(v)):ctx.moveTo(X(p),Y(v));} ctx.stroke();};
   kurva(Vs,'rgba(239,68,68,.9)',2); kurva(Vout,'rgba(0,224,158,.95)',2.6);
-  const a=0.5+0.5*Math.sin(_rgFrame*0.08); _ttlGaris(ctx,X(ldc),padT,X(ldc),padT+plotH,'rgba(168,85,247,'+a.toFixed(2)+')',1.6,[4,3]);
+  const a=0.5+0.5*Math.sin(_rgFrame*0.08); _ttlGaris(ctx,X(ldc),padT,X(ldc),padT+plotH-(X(ldc)<padL+390?42:0),'rgba(168,85,247,'+a.toFixed(2)+')',1.6,[4,3]);
   ctx.fillStyle='rgba(168,85,247,.95)'; ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText('titik regulasi LDC ('+(ldc*L).toFixed(1)+' km) → set '+(setp*20).toFixed(2)+' kV',X(ldc)+4,padT+12);
   ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('tanpa regulator: ujung '+((Vs-drop(1))*20).toFixed(2)+' kV',padL+6,padT+plotH-30);
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('regulator tingkat '+(n>0?'+':'')+n+' ('+((1+0.00625*n-1)*100).toFixed(2)+' %): keluaran '+(Vout*20).toFixed(2)+' kV, ujung '+((Vout-drop(1))*20).toFixed(2)+' kV',padL+6,padT+plotH-16);
