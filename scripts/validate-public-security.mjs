@@ -6501,9 +6501,56 @@ const RESPONS_UJI = {
   berkas: { c3: "📎 lama.FCStd", c4: "📎 baru.FCStd · 2.0 KB · SHA-256 0123456789abcdef… · 2026-09-29T01:00:00Z" },
   kunci: { mc1: "C" },
 };
-const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
-/** Tunggu sampai f() benar (paling lama ms); uji pewaktu tidak bergantung pada selisih sempit. */
-const sampai = async (f, ms = 3000) => { const t0 = Date.now(); while (!f() && Date.now() - t0 < ms) await tunggu(10); return f(); };
+const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));   // pewaktu nyata: hanya untuk urutan, jangan untuk batas waktu (pakai jamSemu)
+/**
+ * Jam semu untuk sandbox JEMBATAN dan TUNGGU (2 Januari 2027). Dulu sandbox memakai
+ * pewaktu nyata (batas tunggu 20 ms melawan respons 120 ms); saat event loop
+ * tersendat kedua pewaktu jatuh tempo bersamaan, respons menang, dan validator
+ * gagal palsu (deploy-slides run 53281324716). Kini setTimeout/clearTimeout/Date
+ * sandbox memakai waktu yang hanya maju lewat fungsi di bawah: pewaktu dijalankan
+ * satu per satu menurut jatuh tempo lalu urutan penjadwalan, dan semua janji
+ * dituntaskan (setImmediate) sebelum pewaktu berikutnya. Beban CPU tidak
+ * memengaruhi hasil, dan jeda halaman dipakai apa adanya (tidak dipercepat).
+ */
+function jamSemu() {
+  const AWAL = Date.UTC(2026, 8, 29);
+  let kini = 0, id = 0, antre = [];
+  const tuntaskan = () => new Promise((r) => setImmediate(r));
+  const berikut = (batas) => antre.reduce((a, x) => (x.t <= batas && (!a || x.t < a.t || (x.t === a.t && x.id < a.id)) ? x : a), null);
+  const jalankan = (x) => { antre = antre.filter((y) => y !== x); kini = x.t; x.fn(); };
+  const jam = {
+    kini: () => kini,
+    setTimeout: (fn, ms) => { id += 1; antre.push({ id, t: kini + Math.max(0, Number(ms) || 0), fn }); return id; },
+    clearTimeout: (n) => { antre = antre.filter((x) => x.id !== n); },
+    Date: class extends Date {
+      constructor(...a) { if (a.length) super(...a); else super(AWAL + kini); }
+      static now() { return AWAL + kini; }
+    },
+    /** Majukan jam sebesar ms; semua pewaktu yang jatuh tempo di dalamnya dijalankan. */
+    async majukan(ms) {
+      const akhir = kini + ms;
+      await tuntaskan();
+      for (let x = berikut(akhir); x; x = berikut(akhir)) { jalankan(x); await tuntaskan(); }
+      kini = akhir;
+    },
+    /** Majukan jam sampai f() benar, antrean kosong, atau ms berlalu. */
+    async sampai(f, ms = 300000) {
+      const akhir = kini + ms;
+      await tuntaskan();
+      for (let x = berikut(akhir); x && !f(); x = berikut(akhir)) { jalankan(x); await tuntaskan(); }
+      return f();
+    },
+    /** Majukan jam secukupnya sampai janji selesai, lalu kembalikan hasilnya. */
+    async hasil(janji) {
+      let usai = false;
+      const tandai = () => { usai = true; };
+      janji.then(tandai, tandai);
+      if (!(await jam.sampai(() => usai))) throw new Error("jam semu: janji tidak pernah selesai (tanpa pewaktu yang menyelesaikannya)");
+      return janji;
+    },
+  };
+  return jam;
+}
 const salinJson = (x) => JSON.parse(JSON.stringify(x));
 
 /** Indeks `)` penutup panggilan yang `(`-nya di posisi i (string literal dilompati). */
@@ -6534,8 +6581,9 @@ function domPemberitahuan(dasar = null) {
 
 /**
  * Jalankan blok JEMBATAN halaman di sandbox dengan callable getJawabanSaya
- * tiruan. Pewaktu ≥ 1 detik dipercepat 100× (coba ulang 3/10 detik, penguncian
- * PIN, batas tunggu bawaan 2,5 detik) supaya 96 halaman tetap cepat diuji.
+ * tiruan. Semua pewaktu dan Date memakai jam semu (`jam`, lihat jamSemu):
+ * `muat(batasMs)` = _muatJawabanSaya yang ditunggu sambil memajukan jam itu;
+ * `tundaMs` = lama respons callable menurut jam yang sama.
  * `galat`: { code, details, kali } — `kali` panggilan pertama gagal dengan kode
  * itu, sesudahnya berhasil; `gagal: true` = belum ter-deploy (not-found) selamanya.
  */
@@ -6549,10 +6597,10 @@ function sandboxJembatan(jembatan, jenis, opsi = {}) {
   win[`_reapply${jenis}StateFromCache`] = () => { win._ulang += 1; };
   win._setSessionPinHash = (h) => { win._sessionPinHash = h || null; };
   win._callVerifyPin = (nim, hash) => Promise.resolve({ exists: pinAda, valid: false, _tanya: [nim, hash || null] });
-  const cepat = (ms) => (Number(ms) >= 1000 ? Math.ceil(Number(ms) / 100) : ms);
+  const jam = jamSemu();
   const galatUji = gagal ? { code: "functions/not-found", kali: Infinity } : galat;
   const ctx = {
-    window: win, document: dom, setTimeout: (fn, ms) => setTimeout(fn, cepat(ms)), clearTimeout,
+    window: win, document: dom, setTimeout: jam.setTimeout, clearTimeout: jam.clearTimeout, Date: jam.Date,
     console: { warn: (...a) => peringatan.push(a.map(String).join(" ")) },
     _functions: {}, MODUL_ID: "uji-modul-x", EXAM_ID: "uji-ujian-x", db: {}, DB_PATH: "visitors/uji/slot-x",
     identitas: "me" in opsi ? opsi.me : MHS_UJI,
@@ -6565,16 +6613,35 @@ function sandboxJembatan(jembatan, jenis, opsi = {}) {
       return (payload) => {
         panggilan.push(salinJson(payload));
         const ke = panggilan.length;
-        return new Promise((ok, tolak) => setTimeout(() => (galatUji && ke <= (galatUji.kali ?? Infinity)
+        return new Promise((ok, tolak) => jam.setTimeout(() => (galatUji && ke <= (galatUji.kali ?? Infinity)
           ? tolak(Object.assign(new Error("galat uji " + galatUji.code), { code: galatUji.code, details: galatUji.details }))
-          : ok({ data: salinJson(respons) })), cepat(tundaMs)));
+          : ok({ data: salinJson(respons) })), tundaMs));
       };
     },
   };
   ctx.getIdentity = () => ctx.identitas;
   vm.createContext(ctx);
   vm.runInContext(jembatan, ctx);
-  return { win, ctx, panggilan, peringatan, tandai, mintaPin };
+  const muat = (batasMs) => jam.hasil(win._muatJawabanSaya(batasMs));
+  const batasBawaan = Number((/const _JAWABAN_SAYA_TUNGGU_MS = (\d+);/.exec(jembatan) || [])[1]);
+  return { win, ctx, jam, muat, batasBawaan, panggilan, peringatan, tandai, mintaPin };
+}
+
+/**
+ * Batas tunggu _muatJawabanSaya melawan callable yang lebih lambat: null tepat
+ * saat batas habis (bukan saat respons datang), belum ada yang diterapkan
+ * sebelum respons datang, lalu hasil terlambat diterapkan tepat 1x (jam maju
+ * 10 menit lagi, tanpa penerapan atau panggilan tambahan).
+ */
+async function periksaBatasTunggu(s, { batas, tundaMs }, label) {
+  const harapMs = batas === undefined ? s.batasBawaan : batas;
+  const nama = batas === undefined ? "bawaan" : `${batas} ms`;
+  if ((await s.muat(batas)) !== null || s.jam.kini() !== harapMs) throw new Error(`${label}: batas tunggu getJawabanSaya ${nama} tidak berlaku (selesai pada ${s.jam.kini()} ms, harap null pada ${harapMs} ms)`);
+  await s.jam.majukan(tundaMs - harapMs - 1);
+  if (s.win._ulang !== 0) throw new Error(`${label}: pemulihan diulang ${s.win._ulang}x sebelum hasil getJawabanSaya datang`);
+  await s.jam.majukan(600000);
+  if (s.win._ulang !== 1) throw new Error(`${label}: hasil getJawabanSaya yang terlambat diterapkan ${s.win._ulang}x, harap 1x`);
+  if (s.panggilan.length !== 1) throw new Error(`${label}: getJawabanSaya yang lambat dipanggil ${s.panggilan.length}x, harap 1x`);
 }
 
 /**
@@ -6680,7 +6747,7 @@ async function periksaGabungMarker(jembatan, relative, jenis) {
     // Langsung (respons sudah ada saat _loadScoredQuestions), dua kali.
     const s = sandboxJembatan(jembatan, jenis, { cad, respons });
     s.ctx.compAnswered = { ...dikirim };
-    await s.win._muatJawabanSaya(500);
+    await s.muat(500);
     const data = segar();
     s.win._gabungJawabanSaya(data);
     cek("langsung", salinJson(data), cad);
@@ -6695,9 +6762,7 @@ async function periksaGabungMarker(jembatan, relative, jenis) {
     t.ctx.compAnswered = { ...dikirim };
     const cache = segar();
     t.win._cache = cache;
-    if ((await t.win._muatJawabanSaya(20)) !== null) throw new Error(`${relative}: ledger basi vs marker segar: batas tunggu tidak berlaku`);
-    await sampai(() => t.win._ulang >= 1);
-    if (t.win._ulang !== 1) throw new Error(`${relative}: ledger basi vs marker segar: hasil terlambat diterapkan ${t.win._ulang}x, harap 1x`);
+    await periksaBatasTunggu(t, { batas: 20, tundaMs: 120 }, `${relative}: ledger basi vs marker segar`);
     if (modul) cek("hasil terlambat, pemulihan diulang", salinJson(t.win._gabungJawabanSaya(segar())), cad);
     else cek("hasil terlambat, _cachedFirebaseData", salinJson(cache), cad);
     cekTandai("hasil terlambat", t.tandai, cad);
@@ -6849,7 +6914,7 @@ async function periksaTungguPemulihan(page, relative, { tanpaCache = false } = {
   if (!tanpaCache) tungguSandbox.set(blokTunggu, galat);
   if (galat) throw new Error(`${relative}: ${galat}`);
 }
-/** Jalankan blok TUNGGU di _loadScoredQuestions tiruan (pewaktu dipercepat 100×). */
+/** Jalankan blok TUNGGU di _loadScoredQuestions tiruan (pewaktu = jam semu). */
 async function sandboxTunggu(blokTunggu) {
   const gagal = (skenario, pesan) => { throw new Error(`JAWABAN-PRIVAT:TUNGGU sandbox (${skenario}): ${pesan}`); };
   // Badan pemulihan tiruan: mencatat snapshot yang diterapkan, menambahkan
@@ -6861,7 +6926,8 @@ async function sandboxTunggu(blokTunggu) {
   const kodeLokal = `(function (me, key) {\n  const _markLoaded = () => { hasil.termuat += 1; };\n  ${blokTunggu}${badan}})`;
   const kodeGlobal = `(function (me, key) {\n  ${blokTunggu}${badan}})`;   // ragam Matematika 4 Modul-4: window._markLoaded
   const buat = (globalMarkLoaded = false) => {
-    const s = { baca: [], jeda: [], peringatan: [], rekaman: null, hasil: { termuat: 0, diterapkan: [], galat: [] }, win: { _answeredQ: new Set() } };
+    const jam = jamSemu();
+    const s = { jam, baca: [], jeda: [], peringatan: [], rekaman: null, hasil: { termuat: 0, diterapkan: [], galat: [] }, win: { _answeredQ: new Set() } };
     if (globalMarkLoaded) s.win._markLoaded = () => { s.hasil.termuat += 1; };
     const ctx = vm.createContext({
       window: s.win, hasil: s.hasil, db: {}, DB_PATH: "visitors/uji/slot-x",
@@ -6872,16 +6938,12 @@ async function sandboxTunggu(blokTunggu) {
         if (v instanceof Error) return Promise.reject(v);
         return Promise.resolve({ exists: () => v != null, val: () => (v == null ? null : salinJson(v)) });
       },
-      setTimeout: (fn, ms) => { s.jeda.push(ms); return setTimeout(fn, Math.ceil(Number(ms || 0) / 100)); },
+      setTimeout: (fn, ms) => { s.jeda.push(ms); return jam.setTimeout(fn, ms); },
       console: { warn: (...a) => s.peringatan.push(a.map(String).join(" ")) },
     });
     const f = vm.runInContext(globalMarkLoaded ? kodeGlobal : kodeLokal, ctx);
-    s.jalankan = async (me = MHS_UJI) => {
-      const n = s.hasil.termuat;
-      f(me, "mhs_" + me.nim);
-      await sampai(() => s.hasil.termuat > n, 3000);
-      await tunggu(15);   // tidak ada pembacaan/penerapan tambahan sesudah selesai
-    };
+    // 10 menit: pemulihan selesai dan tidak ada pembacaan/penerapan tambahan sesudahnya.
+    s.jalankan = async (me = MHS_UJI) => { f(me, "mhs_" + me.nim); await jam.majukan(600000); };
     return s;
   };
   const cekJeda = (skenario, s, n) => {
@@ -6901,13 +6963,12 @@ async function sandboxTunggu(blokTunggu) {
     let lepas = null;
     s.win._muatJawabanSaya = () => new Promise((r) => { lepas = r; });
     s.rekaman = { scoredQuestions: "mc1,c2_comp_ulang", scoreDeltas: { mc1: 1, c2: 0 } };
-    const jalan = s.jalankan();
-    await tunggu(20);
+    await s.jalankan();   // getJawabanSaya belum selesai: 10 menit berlalu tanpa pembacaan
     if (!lepas) gagal("tunggu dulu", "window._muatJawabanSaya() tidak dipanggil");
     if (s.baca.length) gagal("tunggu dulu", "record RTDB dibaca sebelum penantian getJawabanSaya selesai (harus sesudahnya)");
     s.rekaman = { scoredQuestions: "mc1,c2_comp", scoreDeltas: { mc1: 1, c2: 6 } };
     lepas(null);
-    await jalan;
+    await s.jam.majukan(600000);
     cekSelesai("tunggu dulu", s, { baca: 1, diterapkan: [{ scoredQuestions: "mc1,c2_comp", scoreDeltas: { mc1: 1, c2: 6 } }] });
   }
   // 2) Penantian tidak ada, melempar, atau menolak: record tetap dibaca dan diterapkan.
@@ -6940,7 +7001,6 @@ async function sandboxTunggu(blokTunggu) {
     s.win._answeredQ = new Set(["c2_comp"]);
     s.rekaman = { scoredQuestions: "c2_comp_ulang" };
     await s.jalankan();
-    await tunggu(40);
     cekSelesai(nama, s, { baca: 5, diterapkan: [] });
     cekJeda(nama, s, 4);
     if (s.peringatan.length !== 1 || !/lebih tua/.test(s.peringatan[0])) gagal(nama, `harap satu console.warn "lebih tua", ditemukan ${JSON.stringify(s.peringatan)}`);
@@ -6967,7 +7027,6 @@ async function sandboxTunggu(blokTunggu) {
     const s2 = buat();
     s2.win._answeredQ = new Set(["mc1"]);
     await s2.jalankan();
-    await tunggu(40);
     cekSelesai("record hilang, marker benar diketahui", s2, { baca: 5, diterapkan: [] });
   }
   // 7) Identitas halaman berganti tanpa muat ulang (localStorage tab lain):
@@ -6982,7 +7041,6 @@ async function sandboxTunggu(blokTunggu) {
     await s.jalankan(B);
     s.rekaman = { scoredQuestions: "mc1,c2_comp" };
     await s.jalankan(A);
-    await tunggu(40);
     if (s.baca.length !== 3 || JSON.stringify(s.hasil.diterapkan) !== JSON.stringify([{ scoredQuestions: "mc1,c2_comp" }, { scoredQuestions: "mc5" }, { scoredQuestions: "mc1,c2_comp" }]) || s.hasil.termuat !== 3) {
       gagal("identitas berganti", `dibaca ${s.baca.length}x, diterapkan ${JSON.stringify(s.hasil.diterapkan)}, termuat ${s.hasil.termuat}x (harap 3/3/3: marker NIM lain bukan penanda umur)`);
     }
@@ -7190,8 +7248,8 @@ async function periksaJawabanPrivat(page, relative, jenis) {
     // menang atas RTDB (c1: 1.3 → 2).
     for (const cad of [false, true]) {
       const s = sandboxJembatan(jembatan, jenis, { cad });
-      const h = await s.win._muatJawabanSaya(500);
-      await s.win._muatJawabanSaya(500);
+      const h = await s.muat(500);
+      await s.muat(500);
       if (!h) throw new Error(`${relative}: _muatJawabanSaya tidak mengembalikan hasil callable`);
       const harapPayload = JSON.stringify(modul ? { nim: NIM_UJI, pinHash: HASH_UJI, modulId: "uji-modul-x" } : { nim: NIM_UJI, pinHash: HASH_UJI, examId: "uji-ujian-x" });
       if (s.panggilan.length !== 1 || JSON.stringify(s.panggilan[0]) !== harapPayload) throw new Error(`${relative}: getJawabanSaya dipanggil ${JSON.stringify(s.panggilan)}, harap sekali dengan ${harapPayload}`);
@@ -7221,7 +7279,7 @@ async function periksaJawabanPrivat(page, relative, jenis) {
         mc4: { tipe: "mc", pilihan: "A", mcOrderVersion: 0, angka: 7, status: "correct", scoreDelta: 1 },
       }, berkas: {} };
       const s = sandboxJembatan(jembatan, jenis, { cad, respons });
-      await s.win._muatJawabanSaya(500);
+      await s.muat(500);
       const data = salinJson(s.win._gabungJawabanSaya({ scoredQuestions: "c3_comp,c4_comp_ulang", angka: { c9: 1, c3: 1 }, angkaStatus: { c9: "correct", c4: "correct" } }));
       if (cad ? JSON.stringify(data.angka) !== JSON.stringify({ c3: 3200.5, c4: -0.25 }) : "angka" in data) {
         throw new Error(`${relative}: angka bacaan getJawabanSaya${cad ? " (halaman berkas)" : ""} tergabung sebagai ${JSON.stringify(data.angka)}, harap ${cad ? '{"c3":3200.5,"c4":-0.25}' : "tidak ada (course lain mengabaikan angka)"}`);
@@ -7233,7 +7291,7 @@ async function periksaJawabanPrivat(page, relative, jenis) {
       }
       if (JSON.stringify(data.codes) !== JSON.stringify({ c3: "📎 dinilai.FCStd · 1.0 KB" })) throw new Error(`${relative}: respons berangka mengubah codes (${JSON.stringify(data.codes)})`);
       const g = sandboxJembatan(jembatan, jenis, { cad, gagal: true });
-      await g.win._muatJawabanSaya(500);
+      await g.muat(500);
       const gagal = g.win._gabungJawabanSaya({ scoredQuestions: "c3_comp", angka: { c3: 1 }, angkaStatus: { c3: "correct" } });
       if ("angka" in gagal || "angkaStatus" in gagal) throw new Error(`${relative}: angka/angkaStatus di record publik dipakai saat callable gagal`);
     }
@@ -7244,7 +7302,7 @@ async function periksaJawabanPrivat(page, relative, jenis) {
       const s = sandboxJembatan(jembatan, jenis, { respons: { jawaban: {
         mc5: { tipe: "mc", pilihan: "A", mcOrderVersion: 0, status: "correct", scoreDelta: 0 },
         c7: { tipe: "comp", status: "correct", scoreDelta: 0 }, c8: { tipe: "comp", status: "wrong", scoreDelta: 0 } }, berkas: {} } });
-      await s.win._muatJawabanSaya(500);
+      await s.muat(500);
       const d = salinJson(s.win._gabungJawabanSaya({ scoredQuestions: "mc5,c7_comp,c8_comp_used", scoreDeltas: { c7: 2 } })).scoreDeltas;
       if (JSON.stringify(d) !== JSON.stringify({ c7: 0, c8: 0 })) throw new Error(`${relative}: scoreDelta 0 ledger/cadangan: ${JSON.stringify(d)}, harap {"c7":0,"c8":0}`);
     }
@@ -7255,8 +7313,8 @@ async function periksaJawabanPrivat(page, relative, jenis) {
     // dibuang (tidak ada cadangan publik), kegagalan di-cache, tanpa coba ulang.
     for (const [nama, opsi] of [["belum ter-deploy", { gagal: true }], ["tidak ada", { tanpaCallable: true }]]) {
       const s = sandboxJembatan(jembatan, jenis, opsi);
-      const h1 = await s.win._muatJawabanSaya(500), h2 = await s.win._muatJawabanSaya(500);
-      await tunggu(60);
+      const h1 = await s.muat(500), h2 = await s.muat(500);
+      await s.jam.majukan(600000);
       if (h1 !== null || h2 !== null) throw new Error(`${relative}: callable ${nama}: hasil bukan null`);
       cekTanpaPublik(s.win._gabungJawabanSaya(rekaman()), `callable ${nama}`);
       if (s.panggilan.length !== (opsi.gagal ? 1 : 0)) throw new Error(`${relative}: callable ${nama}: dipanggil ${s.panggilan.length}x (not-found harus di-cache per muat halaman)`);
@@ -7266,10 +7324,9 @@ async function periksaJawabanPrivat(page, relative, jenis) {
     {
       const s = sandboxJembatan(jembatan, jenis, { galat: { code: "functions/internal", kali: 1 } });
       const cache = rekaman(); s.win._cache = cache;
-      if ((await s.win._muatJawabanSaya(500)) !== null) throw new Error(`${relative}: gagal sementara: hasil bukan null`);
+      if ((await s.muat(500)) !== null) throw new Error(`${relative}: gagal sementara: hasil bukan null`);
       cekTanpaPublik(s.win._gabungJawabanSaya(cache), "gagal sementara");
-      await sampai(() => s.panggilan.length >= 2 && s.win._ulang >= 1);
-      await tunggu(20);
+      await s.jam.majukan(600000);
       if (s.panggilan.length !== 2) throw new Error(`${relative}: gagal sementara: getJawabanSaya dipanggil ${s.panggilan.length}x, harap 2x (coba ulang otomatis)`);
       if (s.win._ulang !== 1) throw new Error(`${relative}: gagal sementara: hasil coba ulang diterapkan ${s.win._ulang}x, harap 1x`);
       if (!modul && (cache.selections.mc1 !== "B" || cache.codes.c1 !== "print(42)")) throw new Error(`${relative}: gagal sementara: hasil coba ulang tidak digabung ke _cachedFirebaseData`);
@@ -7278,13 +7335,14 @@ async function periksaJawabanPrivat(page, relative, jenis) {
     // lagi, coba ulang otomatis berbatas (tidak berulang tanpa akhir).
     {
       const s = sandboxJembatan(jembatan, jenis, { galat: { code: "functions/unavailable", kali: Infinity } });
-      await s.win._muatJawabanSaya(500);
-      await s.win._muatJawabanSaya(500);
+      await s.muat(500);
+      await s.muat(500);
       if (s.panggilan.length < 2) throw new Error(`${relative}: gagal sementara: _muatJawabanSaya berikutnya tidak memanggil lagi (kegagalan sementara tidak boleh di-cache)`);
-      // Stabil = tidak ada panggilan baru selama 300 ms (coba ulang terjadwal 30/100 ms, dipercepat).
-      let n = s.panggilan.length, stabil = 0;
-      for (let i = 0; i < 40 && stabil < 3; i += 1) { await tunggu(100); if (s.panggilan.length === n) stabil += 1; else { n = s.panggilan.length; stabil = 0; } }
-      if (n > 5 || stabil < 3) throw new Error(`${relative}: gagal sementara terus-menerus: coba ulang otomatis tidak berbatas (${n} panggilan, belum berhenti)`);
+      // Berbatas = sesudah 10 menit (coba ulang terjadwal 3/10 detik) tidak ada panggilan baru selama 10 menit lagi.
+      await s.jam.majukan(600000);
+      const n = s.panggilan.length;
+      await s.jam.majukan(600000);
+      if (n > 5 || s.panggilan.length !== n) throw new Error(`${relative}: gagal sementara terus-menerus: coba ulang otomatis tidak berbatas (${s.panggilan.length} panggilan dalam 20 menit)`);
       if (s.win._sessionPinHash !== HASH_UJI) throw new Error(`${relative}: gagal sementara mengakhiri sesi PIN`);
     }
     // Penguncian PIN (resource-exhausted): sesi PIN tetap, pemberitahuan "coba
@@ -7293,13 +7351,13 @@ async function periksaJawabanPrivat(page, relative, jenis) {
       const dom = domPemberitahuan();
       const s = sandboxJembatan(jembatan, jenis, { galat: { code: "functions/resource-exhausted", details: { remainingSeconds: 3 }, kali: 1 }, dom });
       const cache = rekaman(); s.win._cache = cache;
-      await s.win._muatJawabanSaya(500);
+      await s.muat(500);
       if (s.win._sessionPinHash !== HASH_UJI) throw new Error(`${relative}: penguncian PIN mengakhiri sesi PIN (harus tetap)`);
       if (s.mintaPin.length) throw new Error(`${relative}: penguncian PIN diperlakukan sebagai sesi kedaluwarsa (PIN diminta lagi)`);
       const info = dom._el.jawabanSayaInfo;
       if (!info || !/coba lagi dalam 3 detik/.test(info.textContent) || info.attr.role !== "status") throw new Error(`${relative}: penguncian PIN tanpa pemberitahuan "coba lagi dalam 3 detik" (${info && info.textContent})`);
-      if ((await s.win._muatJawabanSaya(500)) !== null || s.panggilan.length !== 1) throw new Error(`${relative}: getJawabanSaya dipanggil lagi selama terkunci (${s.panggilan.length}x)`);
-      await sampai(() => s.panggilan.length >= 2 && s.win._ulang >= 1 && !dom._el.jawabanSayaInfo);
+      if ((await s.muat(500)) !== null || s.panggilan.length !== 1) throw new Error(`${relative}: getJawabanSaya dipanggil lagi selama terkunci (${s.panggilan.length}x)`);
+      await s.jam.majukan(600000);
       if (s.panggilan.length !== 2 || s.win._ulang !== 1) throw new Error(`${relative}: sesudah remainingSeconds tidak dicoba lagi/diterapkan (panggil ${s.panggilan.length}x, terapkan ${s.win._ulang}x)`);
       if (dom._el.jawabanSayaInfo) throw new Error(`${relative}: pemberitahuan penguncian PIN tidak ditutup sesudah berhasil`);
     }
@@ -7308,8 +7366,8 @@ async function periksaJawabanPrivat(page, relative, jenis) {
     for (const pinAda of [true, false]) {
       const dom = domPemberitahuan();
       const s = sandboxJembatan(jembatan, jenis, { galat: { code: "functions/unauthenticated", kali: 1 }, pinAda, dom });
-      await s.win._muatJawabanSaya(500);
-      await sampai(() => s.win._sessionPinHash === null && (s.mintaPin.length > 0 || !!dom._el.jawabanSayaInfo), 1000);
+      await s.muat(500);
+      await s.jam.majukan(0);
       if (s.win._sessionPinHash !== null) throw new Error(`${relative}: hash PIN sesi yang ditolak tidak dibuang`);
       if (modul) {
         if (pinAda && (JSON.stringify(s.mintaPin) !== JSON.stringify([["modal", MHS_UJI.nama]]) || !s.ctx._pinFlow || s.ctx._pinFlow.nim !== NIM_UJI || s.ctx._pinFlow.existingPin.pinHash !== "\u0001exists")) {
@@ -7317,29 +7375,29 @@ async function periksaJawabanPrivat(page, relative, jenis) {
         }
         if (!pinAda && (s.mintaPin.length || !dom._el.jawabanSayaInfo || !/di-reset/.test(dom._el.jawabanSayaInfo.textContent))) throw new Error(`${relative}: PIN di-reset: harus memberi tahu (bukan meminta PIN)`);
       } else if (s.mintaPin.length !== 1 || s.mintaPin[0][0] !== "ulang") throw new Error(`${relative}: hash ditolak: _promptPinReentry tidak dipanggil (${JSON.stringify(s.mintaPin)})`);
-      if ((await s.win._muatJawabanSaya(500)) !== null || s.panggilan.length !== 1) throw new Error(`${relative}: getJawabanSaya diulang dengan hash yang ditolak`);
+      if ((await s.muat(500)) !== null || s.panggilan.length !== 1) throw new Error(`${relative}: getJawabanSaya diulang dengan hash yang ditolak`);
       s.win._sessionPinHash = HASH_UJI_2;
-      if (!(await s.win._muatJawabanSaya(500)) || s.panggilan.length !== 2 || s.panggilan[1].pinHash !== HASH_UJI_2) throw new Error(`${relative}: sesudah PIN baru getJawabanSaya tidak dipanggil lagi`);
+      if (!(await s.muat(500)) || s.panggilan.length !== 2 || s.panggilan[1].pinHash !== HASH_UJI_2) throw new Error(`${relative}: sesudah PIN baru getJawabanSaya tidak dipanggil lagi`);
       if (!pinAda || !modul) break;
     }
     // Tanpa sesi PIN (tab baru): tidak memanggil; sesudah verifikasi PIN: memanggil.
     {
       const s = sandboxJembatan(jembatan, jenis, { pinHash: null });
-      if ((await s.win._muatJawabanSaya(500)) !== null || s.panggilan.length) throw new Error(`${relative}: getJawabanSaya dipanggil tanpa sesi PIN`);
+      if ((await s.muat(500)) !== null || s.panggilan.length) throw new Error(`${relative}: getJawabanSaya dipanggil tanpa sesi PIN`);
       cekTanpaPublik(s.win._gabungJawabanSaya(rekaman()), "tanpa sesi PIN");
       s.win._sessionPinHash = HASH_UJI;
-      if (!(await s.win._muatJawabanSaya(500)) || s.panggilan.length !== 1) throw new Error(`${relative}: getJawabanSaya tidak dipanggil sesudah verifikasi PIN`);
+      if (!(await s.muat(500)) || s.panggilan.length !== 1) throw new Error(`${relative}: getJawabanSaya tidak dipanggil sesudah verifikasi PIN`);
     }
     // Dosen, tamu, dan tanpa identitas: tidak memanggil.
     for (const me of [{ nama: "Dedik Romahadi", nim: "DOSEN", role: "dosen" }, { nama: "Tamu", role: "guest" }, null]) {
       const s = sandboxJembatan(jembatan, jenis, { me });
-      await tunggu(5);
-      if ((await s.win._muatJawabanSaya(500)) !== null || s.panggilan.length) throw new Error(`${relative}: getJawabanSaya dipanggil untuk identitas ${JSON.stringify(me)}`);
+      await s.jam.majukan(0);   // pemanggilan awal halaman (setTimeout 0)
+      if ((await s.muat(500)) !== null || s.panggilan.length) throw new Error(`${relative}: getJawabanSaya dipanggil untuk identitas ${JSON.stringify(me)}`);
     }
     // Identitas berganti: hasil milik NIM lain tidak pernah digabung.
     {
       const s = sandboxJembatan(jembatan, jenis);
-      await s.win._muatJawabanSaya(500);
+      await s.muat(500);
       s.ctx.identitas = { nama: "LAIN", nim: "41300000999", role: "student" };
       cekTanpaPublik(s.win._gabungJawabanSaya(rekaman()), "jawaban NIM lain");
     }
@@ -7347,21 +7405,18 @@ async function periksaJawabanPrivat(page, relative, jenis) {
     // dan scoreDeltas record tetap.
     {
       const s = sandboxJembatan(jembatan, jenis, { respons: { jawaban: {}, berkas: {}, simulasi: true } });
-      await s.win._muatJawabanSaya(500);
+      await s.muat(500);
       cekTanpaPublik(s.win._gabungJawabanSaya(rekaman()), "akun simulasi");
     }
     // Callable lambat: batas tunggu habis → null; hasil terlambat tetap diterapkan
     // (modul: _loadScoredQuestions diulang; ujian: cache digabung lalu reapply).
-    // Tanpa argumen, batas tunggu bawaan (≤ 2,5 dtk, dipercepat) lebih pendek dari
+    // Tanpa argumen, batas tunggu bawaan (≤ 2,5 dtk) lebih pendek dari
     // callable 8 detik.
     for (const [batas, tundaMs] of [[20, 120], [undefined, 8000]]) {
       const s = sandboxJembatan(jembatan, jenis, { tundaMs });
       const cache = rekaman(); cache.selections = {}; cache.codes = {};
       s.win._cache = cache;
-      if ((await s.win._muatJawabanSaya(batas)) !== null) throw new Error(`${relative}: batas tunggu getJawabanSaya ${batas === undefined ? "bawaan" : batas + " ms"} tidak berlaku`);
-      await sampai(() => s.win._ulang >= 1);
-      await tunggu(30);
-      if (s.win._ulang !== 1) throw new Error(`${relative}: hasil getJawabanSaya yang terlambat diterapkan ${s.win._ulang}x, harap 1x`);
+      await periksaBatasTunggu(s, { batas, tundaMs }, relative);
       if (!modul && (cache.selections.mc1 !== "B" || cache.codes.c1 !== "print(42)")) throw new Error(`${relative}: hasil terlambat tidak digabung ke _cachedFirebaseData`);
       if (modul && Object.keys(cache.selections).length) throw new Error(`${relative}: modul tidak memakai cache ujian`);
     }
@@ -7370,8 +7425,7 @@ async function periksaJawabanPrivat(page, relative, jenis) {
     if (!modul) {
       const s = sandboxJembatan(jembatan, jenis, { cad: true, tundaMs: 120, respons: { jawaban: { c1: { tipe: "comp", kode: "📎 a.FCStd", angka: 3200.5, status: "correct", scoreDelta: 2 } }, berkas: {} } });
       const cache = rekaman(); s.win._cache = cache;
-      await s.win._muatJawabanSaya(20);
-      await sampai(() => s.win._ulang >= 1);
+      await periksaBatasTunggu(s, { batas: 20, tundaMs: 120 }, `${relative}: angka CAD terlambat`);
       if (JSON.stringify(cache.angka) !== JSON.stringify({ c1: 3200.5 }) || JSON.stringify(cache.angkaStatus) !== JSON.stringify({ c1: "correct" })) {
         throw new Error(`${relative}: angka dari hasil getJawabanSaya yang terlambat tidak digabung ke _cachedFirebaseData (${JSON.stringify({ angka: cache.angka, angkaStatus: cache.angkaStatus })})`);
       }
@@ -7404,7 +7458,7 @@ async function periksaJawabanPrivat(page, relative, jenis) {
         return true;
       };
       vm.runInContext(hurufAsal, s.ctx);
-      await s.win._muatJawabanSaya(500);
+      await s.muat(500);
       s.ctx.data = data;
       s.ctx.console.warn = (...a) => { throw new Error(`blok melempar: ${a.map(String).join(" ")}`); };
       vm.runInContext(`(function (data) {\n${gabung}\n${pulih}\n})(data);`, s.ctx);
@@ -7445,9 +7499,8 @@ for (const [isi, relative] of blokPollUnik) await simulasiPilihanPoll(isi, relat
 if (blokPollUnik.size !== 1) throw new Error(`PILIHAN-POLL-FORUM blocks differ across module pages (${blokPollUnik.size} variants); rerun node scripts/simpan-pilihan-poll.mjs`);
 let jawabanPrivat = 0, angkaCad = 0;
 {
-  // Sandbox tiap halaman menunggu pewaktu (coba ulang, penguncian, batas
-  // tunggu); 8 halaman sekaligus supaya validator tetap cepat tanpa membuat
-  // selisih pewaktu uji terlalu rapat.
+  // Pewaktu sandbox memakai jam semu (jamSemu), jadi banyaknya halaman yang
+  // diperiksa sekaligus tidak memengaruhi hasil.
   const antrean = halamanEkspor.slice();
   const pekerja = async () => {
     for (let relative = antrean.shift(); relative !== undefined; relative = antrean.shift()) {
