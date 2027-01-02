@@ -14,13 +14,14 @@ regenerasi modul tidak menghapus tema. Skrip ini hanya memasang dua blok bertand
           inline, SVG, roda gigi, label soal), <script id="tema-premium-ikon-js"> = ikon.js
 
 Halaman Penilaian OBE (sejak 2 Jan 2027) memakai varian tanpa pemetaan warna: bilah atas dan roda
-gigi dari tema-premium.css + obe.css di <head>, lalu obe.js + ikon.js sebelum </body>.
+gigi dari tema-premium.css + obe.css di <head>, lalu obe.js + ikon.js sebelum </body>. Enam alat
+di Admin/ (sejak 2 Jan 2027) memakai varian yang sama dengan admin.css + admin.js.
 
 Idempoten: blok lama dilepas dulu lalu dipasang ulang. Jalankan PALING AKHIR dalam rantai
 regenerasi (sesudah draft-modul.mjs); --periksa gagal bila ada halaman yang belum/basi.
 
 Pemakaian:
-  python scripts/tema-premium/terapkan.py --semua                 (84 modul + 12 ujian + 6 OBE)
+  python scripts/tema-premium/terapkan.py --semua                 (84 modul + 12 ujian + 6 OBE + 6 Admin)
   python scripts/tema-premium/terapkan.py --kursus cad,ttl
   python scripts/tema-premium/terapkan.py --semua --periksa
   python scripts/tema-premium/terapkan.py <sumber.html> <keluaran.html>
@@ -111,7 +112,7 @@ def lepas(html):
     """Buang semua blok yang pernah dipasang skrip ini (termasuk versi statis lama)."""
     html = re.sub(re.escape(KEPALA_A) + r".*?" + re.escape(KEPALA_Z) + r"\n?", "", html, flags=re.S)
     html = re.sub(r'<style id="tema-premium(?:-ikon)?">.*?</style>\n?', "", html, flags=re.S)
-    html = re.sub(r'<script id="tema-premium-(?:ikon|warna|obe)-js">.*?</script>\n?', "", html, flags=re.S)
+    html = re.sub(r'<script id="tema-premium-(?:ikon|warna|obe|admin)-js">.*?</script>\n?', "", html, flags=re.S)
     return html
 
 
@@ -135,22 +136,23 @@ def _blok_css(css, awal, akhir=None):
     return css[i:css.index(f"/* {akhir} ") if akhir else len(css)]
 
 
-def terapkan_obe(html):
-    """Halaman Penilaian OBE: bilah atas dan roda gigi modul + obe.css, tanpa pemetaan warna."""
+def terapkan_ringan(html, varian):
+    """Halaman Penilaian OBE (varian "obe") dan alat Admin ("admin"): bilah atas dan roda gigi
+    modul + <varian>.css, lalu <varian>.js; tanpa pemetaan warna."""
     html = lepas(html)
     css = _baca("tema-premium.css")
-    gaya = tegaskan_css(_blok_css(css, "v2.0", "v2.1") + _blok_css(css, "v2.6") + _baca("obe.css"))
-    js = _baca("obe.js")
+    gaya = tegaskan_css(_blok_css(css, "v2.0", "v2.1") + _blok_css(css, "v2.6") + _baca(f"{varian}.css"))
+    js = _baca(f"{varian}.js")
     # Penanda varian warna (U+FE0F) membuat sebagian ikon tampil berwarna; di sini dibuang.
     ikon, n = _baca("ikon.js"), "s.textContent = m[0];"
     if ikon.count(n) != 1:
-        raise SystemExit("tema-premium: jangkar ikon.js untuk halaman OBE berubah")
+        raise SystemExit("tema-premium: jangkar ikon.js untuk halaman OBE/Admin berubah")
     ikon = ikon.replace(n, r"s.textContent = m[0].replace(/\uFE0F/g, '');")
     font = FONT.replace("&display=swap", "&family=JetBrains+Mono:wght@400;600;700&display=swap")
     kepala = (KEPALA_A + font + font_emoji(html + js)
               + f'<style id="tema-premium">\n{gaya}\n</style>\n'
               + f'<style id="tema-premium-ikon">\n{_baca("ikon.css")}</style>' + KEPALA_Z + "\n")
-    badan = (f'<script id="tema-premium-obe-js">\nwindow.__tpGigi = {json.dumps(svg_roda_gigi())};\n{js}</script>\n'
+    badan = (f'<script id="tema-premium-{varian}-js">\nwindow.__tpGigi = {json.dumps(svg_roda_gigi())};\n{js}</script>\n'
              f'<script id="tema-premium-ikon-js">\n{ikon}</script>\n')
     i, j = html.find("</head>"), html.rfind("</body>")
     if i < 0 or j < 0:
@@ -160,7 +162,9 @@ def terapkan_obe(html):
 
 def terapkan(html, halaman=None):
     if halaman and "/OBE/" in halaman.replace("\\", "/"):
-        return terapkan_obe(html)
+        return terapkan_ringan(html, "obe")
+    if halaman and halaman.replace("\\", "/").startswith("Admin/"):
+        return terapkan_ringan(html, "admin")
     html = lepas(html)
     kec = ("window.__tpGambar = " + json.dumps(gambar_untuk(halaman), ensure_ascii=False).replace("</", "<\\/")
            + ";\n")
@@ -199,6 +203,10 @@ def halaman_kursus(kursus):
     return halaman_modul(kursus) + halaman_exam(kursus) + ([obe] if obe.exists() else [])
 
 
+def halaman_admin():
+    return sorted((AKAR / "Admin").glob("*.html"))
+
+
 def baca(p):
     with open(p, encoding="utf-8", newline="") as f:
         return f.read()
@@ -222,7 +230,7 @@ if __name__ == "__main__":
     arg = sys.argv[1:]
     periksa = "--periksa" in arg
     if "--semua" in arg:
-        berkas = [h for k in KURSUS for h in halaman_kursus(k)]
+        berkas = [h for k in KURSUS for h in halaman_kursus(k)] + halaman_admin()
     elif "--kursus" in arg:
         berkas = [h for k in arg[arg.index("--kursus") + 1].split(",") for h in halaman_kursus(k)]
     else:

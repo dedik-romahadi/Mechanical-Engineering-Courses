@@ -960,11 +960,11 @@ sebagai desain standar halaman modul, dan pada hari yang sama tema itu dipasang 
 sudah dihapus). Sejak 23 November 2026 tema yang sama juga terpasang di **ke-12 halaman
 ujian** (`<Course>/Exam/UTS.html` dan `UAS.html`), sehingga totalnya 96 halaman.
 Sejak 2 Januari 2027 **ke-6 halaman Penilaian OBE** (`<Course>/OBE/Penilaian-OBE.htm`) juga
-memakainya lewat varian tersendiri (lihat "Halaman Penilaian OBE" di bawah). Halaman `Admin/`
-belum memakai tema ini.
+memakainya lewat varian tersendiri (lihat "Halaman Penilaian OBE" di bawah). Enam alat
+di `Admin/` juga (lihat "Halaman Admin").
 
 **Halaman Penilaian OBE** (permintaan dosen "sama seperti desain modul"). `terapkan.py --semua` juga
-memasang dan memeriksa halaman ini (`terapkan_obe`), tanpa `awal.js`/`warna.js`: warnanya sedikit,
+memasang dan memeriksa halaman ini (`terapkan_ringan`), tanpa `awal.js`/`warna.js`: warnanya sedikit,
 jadi ditulis langsung di `obe.css`. Bilah atas (`v2.6`–`v2.8`) dan roda gigi (`v2.0`) dipotong dari
 `tema-premium.css` menurut komentar versinya, jadi **judul komentar versi itu jangan diubah**.
 `obe.js` hanya memindahkan elemen yang ada: `#modebar`, chip peran, dan Logout ke `#navTop`, lalu
@@ -972,6 +972,13 @@ cover selebar layar dengan judul dua warna. Logout sengaja di luar `#modebar`; d
 Logout mengosongkan halaman karena kliknya ikut dianggap memilih mode. Markup, id, skrip nilai, dan
 ekspor SIA tidak diubah. Warna nilai (hijau, kuning, merah) dan tombol hapus merah bermakna, jadi
 dipertahankan. Cetak menghasilkan lembar putih berisi tab yang sedang dibuka.
+
+**Halaman Admin** (2 Januari 2027, permintaan dosen). Keenam alat di `Admin/` memakai pemasang yang
+sama dengan OBE, dengan `admin.css` + `admin.js`. `admin.js` hanya memindahkan `h1` dan `.sub` ke
+cover dan menambahkan `#navTop`; id, formulir, dan skrip alat tidak diubah. Alat baru cukup memakai
+kerangka yang sama (`.wrap` berisi `h1`, `.sub`, `.warn`/`.info`, `.card`), menambahkan nama pendeknya
+ke `NAMA` di `admin.js`, lalu menjalankan `terapkan.py --semua`. Tombol utama kuning, aksi kedua
+bergaris, dan cabut/reset massal merah.
 
 **Cara kerja: isi halaman tidak ditulis ulang.** Warna dipetakan di peramban saat halaman
 dimuat. Berkas HTML hanya mendapat dua blok bertanda yang dipasang `terapkan.py`; seluruh
@@ -985,7 +992,7 @@ memuat literal warna tidak ditemukan, dan 10 pemeriksa gagal.)
 
 | Berkas | Isi |
 |---|---|
-| `terapkan.py` | Pemasang. `--semua` (84 halaman modul + 12 halaman ujian + 6 halaman OBE), `--kursus cad,ttl`, `--periksa` (gagal bila ada halaman yang belum terpasang atau basi; dijalankan CI). Idempoten: blok lama dilepas lalu dipasang ulang. Menolak berkas tema yang memuat teks tag dokumen (`<head>`, `<body>`, …), karena penyuntik lain mencari batas dokumen dengan teks itu. Di halaman ujian, selektor `.vp-chat*` dibuang dari CSS tema (`tanpa_chat`), karena halaman ujian dilarang memuat teks kelas chat (§6.8). |
+| `terapkan.py` | Pemasang. `--semua` (84 halaman modul + 12 halaman ujian + 6 halaman OBE + 6 halaman Admin), `--kursus cad,ttl`, `--periksa` (gagal bila ada halaman yang belum terpasang atau basi; dijalankan CI). Idempoten: blok lama dilepas lalu dipasang ulang. Menolak berkas tema yang memuat teks tag dokumen (`<head>`, `<body>`, …), karena penyuntik lain mencari batas dokumen dengan teks itu. Di halaman ujian, selektor `.vp-chat*` dibuang dari CSS tema (`tanpa_chat`), karena halaman ujian dilarang memuat teks kelas chat (§6.8). |
 | `awal.js` | Dipasang di kepala dokumen. Pustaka pemetaan warna (port fungsi Python yang disetujui: `petakan`, `petakanGelap`, aturan konteks benar/salah) dan penambal kanvas (`fillStyle`, `strokeStyle`, `addColorStop` ke palet gambar; bayangan dimatikan; halo dan kilat di kanvas latar login `*WaveCanvas` tidak digambar). Halaman disembunyikan dan transisi CSS dimatikan sampai warna siap (cadangan 4 detik). |
 | `warna.js` | Dipasang di akhir badan dokumen. Memetakan semua aturan CSS lewat CSSOM (termasuk deklarasi pintas bernilai `var()`), gaya inline, dan warna SVG; memasang roda gigi di setiap cover; memendekkan label bagian soal; mengganti ikon huruf berlingkaran 🅐–🅓 menjadi ikon bergambar (butir 4); memberi warna makna literal pada deklarasi benar/salah (butir 1). Konten yang dibuat JavaScript belakangan diproses langsung di callback MutationObserver (sebelum layar digambar). Nilai yang sudah dipetakan tidak dipetakan ulang. |
 | `tema-premium.css` | Aturan tema. Setiap perubahan ditambahkan sebagai blok baru bertanda versi (`v1.1` … `v2.8`). Selektor cover bersifat umum (`.hero[data-tab]`), sehingga tab Kelompok dan Setup ikut. `v2.6` (20 Desember 2026) = bilah atas premium: tab sebaris dalam satu kapsul arang, tab aktif kuning bergradasi, tombol kanan setinggi 36 px, kode modul dalam chip kuning, garis emas di bawah bilah; Export/Log Out menjadi ikon di ≤ 1280 px, nama mata kuliah disembunyikan di ≤ 1200 px, chip identitas di ≤ 900 px. Aturan `display` tombol kanan sengaja tanpa `!important` dan hanya di ≥ 701 px, supaya aturan ponsel halaman dan gaya sebaris skrip tetap berlaku. `v2.7` (20 Desember 2026) = merek bergaya logo: lambang roda gigi kuning berisi kode (M2, P5, UTS) tanpa titik hiasan, berputar sedikit saat disorot, dan wordmark nama mata kuliah + label kode ("Modul 2"), tampil di semua lebar (huruf mengecil di ≤ 1260 px; di ponsel nama dan label pendek dari `data-pendek`, mis. "Tenaga Listrik", "Ujian Akhir"; tab yang tidak muat digulir). `v2.8` (20 Desember 2026) = label tab "Setup Python", "Pembagian Kelompok", "Setup FreeCAD" dua baris (kata pertama, lalu sisanya; dipecah `ikon.js`) supaya hemat tempat. |

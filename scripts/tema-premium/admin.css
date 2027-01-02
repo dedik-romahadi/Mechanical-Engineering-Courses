@@ -1,0 +1,131 @@
+/* TEMA-PREMIUM ADMIN v1 (2 Jan 2027, permintaan dosen "terapkan juga desain yang sama ke halaman
+   Admin"): enam alat di Admin/. Bilah atas dan roda gigi diambil terapkan.py dari tema-premium.css
+   seperti pada halaman OBE; berkas ini berisi cover, kartu isian, tombol, hasil, dan tabel. Tanpa
+   pemetaan warna di peramban. Hijau, kuning, dan merah pada hasil adalah makna (berhasil,
+   peringatan, gagal), jadi dipertahankan. */
+:root{
+  --tp-hitam:#0a0a0a; --tp-arang:#141414; --tp-kartu:#1a1a1b; --tp-kartu-2:#222224;
+  --tp-garis:#3a3a3e; --tp-garis-2:#55555b; --tp-kuning:#ffd60a; --tp-kuning-2:#ffc300;
+  --tp-teks:#f5f5f5; --tp-abu:#d1d1d6; --tp-abu-2:#a1a1a6;
+  --bg:#0a0a0a; --surface:#141414; --border:#3a3a3e; --cyan:#ffd60a; --green:#4ade80;
+  --amber:#ffd60a; --pink:#ff7b7e; --text:#f5f5f5; --muted:#b4b4ba}
+html{background:#0a0a0a;color-scheme:dark;scrollbar-color:#3a3a3e #0a0a0a}
+body{display:block;padding:0;background:#0a0a0a;color:#f5f5f5;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+::selection{background:#ffd60a;color:#0a0a0a}
+.wrap{max-width:900px;margin:0 auto;padding:28px 24px 48px}
+.wrap.tp-lebar{max-width:1180px}
+code{font-family:'JetBrains Mono',monospace!important;font-size:.92em;color:#ffd60a;overflow-wrap:anywhere}
+
+/* Bilah atas: kerangka (rupa merek dari tema-premium.css). */
+#navTop{position:sticky;top:0;z-index:100;height:60px;display:flex;align-items:center}
+#navTop .nav-brand{display:flex;align-items:center}
+#navTop .nav-brand :is(.tp-brand-teks,.tp-brand-mk,.tp-brand-lbl){max-width:none;overflow:visible}
+
+/* Cover */
+.doc-head{--tp-tutup:0px;position:relative;overflow:hidden;background:linear-gradient(160deg,#0e0e0e 0%,#151515 30%,#1a1a1a 60%,#121212 100%);
+  border-radius:0 0 32px 32px;padding:34px 28px 38px;text-align:center}
+.doc-head::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 60px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 60px)}
+.doc-head>:is(.doc-eyebrow,h1,.sub){position:relative;z-index:1}
+.doc-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border:1px solid #55555b;border-radius:999px;background:#121212;
+  color:#d1d1d6;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.doc-head h1{max-width:900px;margin:20px auto 14px;color:#fff;font-family:'Outfit','Plus Jakarta Sans',sans-serif;
+  font-size:clamp(32px,4.6vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+.doc-head h1 em{font-style:normal;font-weight:700;color:#ffd60a}
+.doc-head .sub{max-width:760px;margin:0 auto;color:#e6e6ea;font-size:15px;line-height:1.65}
+
+/* Kotak keterangan dan kartu */
+.warn,.info{background:#1a1a1b;border:1px solid #3a3a3e;border-left:4px solid #ffd60a;border-radius:18px;
+  padding:16px 20px;color:#f5f5f5;font-size:14px;line-height:1.7;margin-bottom:20px}
+.warn b,.info b{color:#ffd60a}
+.card{background:#141414;border:1px solid #3a3a3e;border-radius:26px;padding:26px;margin-bottom:20px}
+label{color:#f5f5f5;font-size:14px;margin:20px 0 8px}
+.hint,#examNote,#cadNote{color:#b4b4ba!important;font-size:13px;line-height:1.65;margin-top:8px}
+.hint b{color:#f5f5f5}
+.hint>span[id$="Id"]{font-family:'JetBrains Mono',monospace;font-weight:600}
+#examNote,#cadNote{background:#1a1a1b;border:1px solid #3a3a3e;border-left:4px solid #ffd60a;border-radius:14px;padding:12px 16px;color:#f5f5f5!important}
+#examNote b,#cadNote b{color:#ffd60a}
+
+/* Pilihan yang disembunyikan (Modul atau Ujian) tidak menyisakan kolom kosong. */
+.row>div:has(>select[style*="none"]){display:none}
+#summary{margin-top:0}
+#extWrap label{margin-top:20px}
+
+/* Kotak isian */
+input,select,textarea{background-color:#0a0a0a;border:1px solid #55555b;border-radius:999px;color:#f5f5f5;font-size:14.5px;padding:12px 18px;transition:border-color .2s}
+textarea{border-radius:18px;font-size:13.5px}
+select{appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer;background-repeat:no-repeat;background-position:right 18px center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffd60a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+select option{background:#141414;color:#f5f5f5}
+input::placeholder,textarea::placeholder{color:#8e8e93;opacity:1}
+input:hover,select:hover,textarea:hover{border-color:#8a8a90}
+input:focus,select:focus,textarea:focus{border-color:#ffd60a}
+input[type=checkbox]{flex:none;width:18px;height:18px;padding:0;border-radius:4px;accent-color:#ffd60a}
+.chk{color:#f5f5f5;font-size:14px;margin-top:16px}
+.chk label{font-weight:500}
+#newEndPreview{background:#1a1a1b!important;border:1px solid #8a7720!important;border-radius:14px!important;color:#ffd60a!important;padding:11px 16px!important}
+
+/* Tombol: kuning untuk aksi utama, garis untuk aksi kedua, merah untuk cabut/reset massal */
+button{background:#ffd60a;border:1px solid #ffd60a;border-radius:999px;color:#0a0a0a;font-family:'Plus Jakarta Sans','Noto Emoji',system-ui,sans-serif;font-size:15px;font-weight:700;
+  letter-spacing:.01em;padding:14px 20px;margin-top:24px;transition:background .2s,border-color .2s,color .2s}
+button:hover:not(:disabled){background:#ffc300;border-color:#ffc300}
+:is(button,a,summary,select,.qchip,input[type=checkbox]):focus-visible{outline:2px solid #ffd60a;outline-offset:3px}
+#btnDiag,button.mini{background:transparent!important;border:1px solid #ffd60a!important;color:#fff!important}
+#btnDiag:hover:not(:disabled),button.mini:hover:not(:disabled){background:#2c2812!important}
+button.mini,button.mini-cabut{border-radius:999px;font-size:12.5px;padding:8px 14px;white-space:nowrap}
+button.mini-cabut,button.reset{background:transparent;border:1px solid #a93a3e;color:#ff7b7e}
+button.mini-cabut:hover:not(:disabled),button.reset:hover:not(:disabled){background:#e5484d;border-color:#e5484d;color:#fff}
+button.preset{background:#1a1a1b;border:1px solid #3a3a3e;border-radius:999px;color:#d1d1d6;font-size:13px;font-weight:600;padding:8px 14px;margin:0}
+button.preset:hover:not(:disabled){background:#222224;border-color:#ffd60a;color:#fff}
+
+/* Pemilih soal */
+.qchips{gap:8px}
+.qchip{background:#1a1a1b;border:1px solid #3a3a3e;border-radius:999px;color:#d1d1d6;font-size:13px;font-weight:600;padding:7px 14px;transition:background .2s,border-color .2s}
+.qchip:hover{border-color:#ffd60a;color:#fff}
+.qchip.on{background:#ffd60a;border-color:#ffd60a;color:#0a0a0a}
+.all-questions{background:#1a1a1b;border:1px solid #3a3a3e;border-radius:16px;padding:13px 18px;margin:8px 0 10px}
+.all-questions:hover{border-color:#ffd60a}
+.all-questions span{color:#f5f5f5;font-size:14px}
+.all-questions small{color:#b4b4ba;font-size:12.5px}
+
+/* Hasil */
+.result,.err,.okbox,.summary{border-radius:18px;padding:18px 20px;font-size:13.5px;line-height:1.7;overflow-wrap:anywhere}
+.result.ok,.okbox{background:#12211a;border:1px solid #2f7d50;color:#a7f3c5}
+.result.bad,.err,.result.err{background:#2a1416;border:1px solid #a93a3e;color:#ff9a9c}
+.result.progress,.summary{background:#1a1a1b;border:1px solid #8a7720;color:#ffe766}
+.status{color:#ffd60a}
+
+/* Tabel */
+#tabelWrap,.tp-gulir{overflow-x:auto}
+:is(#tbl,.tbl,#bobotReference table){border:1px solid #3a3a3e!important;border-collapse:separate!important;border-spacing:0;border-radius:18px!important;overflow:hidden;
+  background:#1a1a1b!important;font-size:13px}
+:is(#tbl,.tbl):empty{display:none}
+:is(#tbl,.tbl,#bobotReference) th{background:#ffd60a;border:0;color:#0a0a0a;font-family:'Outfit','Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;
+  letter-spacing:.01em;text-transform:none;padding:11px 12px!important}
+:is(#tbl,.tbl,#bobotReference) td{border-bottom:1px solid #303034;padding:10px 12px!important}
+:is(#tbl,.tbl,#bobotReference) tr:last-child td{border-bottom:0}
+:is(#tbl,.tbl,#bobotReference) tr:nth-child(even) td{background:#1f1f21}
+#bobotReference{font-size:13px}
+#bobotReference thead tr{background:#ffd60a!important;color:#0a0a0a!important}
+.badge{border-radius:999px;padding:3px 10px;white-space:nowrap}
+.b-victim{background:#12211a;color:#a7f3c5}
+.b-wrong{background:#2a2a2d;color:#d1d1d6}
+.b-weird{background:#2c2812;color:#ffe766}
+tr.victim td{color:#a7f3c5}
+tr.wrong td{color:#b4b4ba}
+tr.weird td{color:#ffe766}
+details{background:#1a1a1b;border:1px solid #3a3a3e;border-radius:18px;padding:14px 18px;margin-top:16px}
+summary{color:#f5f5f5;font-size:14px}
+summary::marker{color:#ffd60a}
+details p,details li{color:#d1d1d6;font-size:13.5px;line-height:1.65}
+
+@media (max-width:640px){
+  .doc-head{padding:26px 18px 30px;border-radius:0 0 26px 26px}
+  .doc-eyebrow{letter-spacing:.14em;padding:7px 16px}
+  .wrap{padding:20px 14px 36px}
+  .card{padding:20px 16px;border-radius:22px}
+  .row{flex-direction:column;gap:10px}
+  .row>div{min-width:0}
+  #tabelWrap .tbl,#tbl{min-width:760px}
+}
