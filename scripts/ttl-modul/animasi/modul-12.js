@@ -117,7 +117,7 @@ function drawKoordinasi(){
   kurva(i=>idmt(i,isA,tmsA),'rgba(239,68,68,.95)',2.4); kurva(i=>idmt(i,isB,tmsB),'rgba(0,224,158,.95)',2.4); kurva(fuse,'rgba(255,179,0,.9)',1.8);
   // titik arus gangguan
   const tA=idmt(If,isA,tmsA), tB=idmt(If,isB,tmsB), tF=fuse(If);
-  const a=0.5+0.5*Math.sin(_kdFrame12*0.15); _ttlGaris(ctx,X(If),padT,X(If),padT+plotH,'rgba(255,255,255,'+(0.3+0.4*a).toFixed(2)+')',1.4,[4,3]);
+  const a=0.5+0.5*Math.sin(_kdFrame12*0.15); _ttlGaris(ctx,X(If),padT+62,X(If),padT+plotH,'rgba(255,255,255,'+(0.3+0.4*a).toFixed(2)+')',1.4,[4,3]);
   [[tA,'rgba(239,68,68,.95)'],[tB,'rgba(0,224,158,.95)'],[tF,'rgba(255,179,0,.95)']].forEach(([t,w])=>{if(isFinite(t)&&t<=tmax){ctx.fillStyle=w; ctx.beginPath(); ctx.arc(X(If),Y(t),5,0,Math.PI*2); ctx.fill();}});
   const margin=isFinite(tA)&&isFinite(tB)?tA-tB:NaN;
   ctx.textAlign='right'; ctx.font="600 10px 'JetBrains Mono',monospace"; // kanan atas: kurva turun ke kanan
