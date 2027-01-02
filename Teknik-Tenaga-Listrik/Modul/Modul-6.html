@@ -13399,7 +13399,7 @@ function drawFasorSaluran(){
   ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('I·R',pRv[0]+4,pRv[1]+12);
   ctx.fillStyle='rgba(168,85,247,.95)'; ctx.fillText('j·I·X',pS[0]+6,pS[1]+2);
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('V<sub>S</sub> = '+(Math.hypot(VS[0],VS[1])/1000).toFixed(2)+' kV/fasa ∠'+(Math.atan2(VS[1],VS[0])/_RAD6).toFixed(1)+'°',ox+10,pS[1]-8);
-  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('I = '+I.toFixed(0)+' A ∠−'+(phi/_RAD6).toFixed(1)+'°',pI[0]+6,pI[1]+(phi/_RAD6<12?-8:12));
+  ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('I = '+I.toFixed(0)+' A ∠−'+(phi/_RAD6).toFixed(1)+'°',phi/_RAD6<12?ox+10:pI[0]+6,pI[1]+(phi/_RAD6<12?16:12)); // hampir sefasa: di bawah panah arus
   // panel kanan: batang jatuh tegangan
   const bx=W*0.66, bw=W-bx-20, by=30, bh=H-70;
   ctx.fillStyle='rgba(148,163,184,.85)'; ctx.font="600 11px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText('Tegangan antar-saluran (kV)',bx+bw/2,by-10);
@@ -13501,7 +13501,7 @@ function drawGelombang(){
   _ttlTulis('v_gw_v',V.toFixed(0)); _ttlTulis('v_gw_z1',Z1.toFixed(0)); _ttlTulis('v_gw_z2',Z2.toFixed(0));
   const rho=(Z2-Z1)/(Z1+Z2), tau=2*Z2/(Z1+Z2);
   const padL=30,padR=30,padT=30,padB=40,plotW=W-padL-padR,plotH=H-padT-padB,xj=padL+plotW*0.55,y0=padT+plotH*0.6;
-  const sk=plotH*0.5/Math.max(V*Math.max(1,Math.abs(1+rho)),1);
+  const sk=(y0-padT-38)/Math.max(V*Math.max(1,Math.abs(1+rho)),1); // puncak pulsa tetap di bawah dua baris label
   _ttlGaris(ctx,padL,y0,padL+plotW,y0,'rgba(148,163,184,.5)',1.4);
   _ttlGaris(ctx,xj,padT,xj,padT+plotH,'rgba(255,179,0,.8)',1.6,[5,4]);
   ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillStyle='rgba(148,163,184,.9)';

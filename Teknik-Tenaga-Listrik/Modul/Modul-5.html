@@ -13457,7 +13457,7 @@ function drawSegitiga(){
   const Q1=P*t1, Q2=P*t2, Qc=Math.max(0,Q1-Q2), S1=Math.hypot(P,Q1), S2=Math.hypot(P,Q2);
   const I1=S1*1000/(Math.sqrt(3)*VL), I2=S2*1000/(Math.sqrt(3)*VL);
   const Cfasa=Qc*1000/(3*2*Math.PI*f*VL*VL)*1e6;
-  const ox=60, oy=H-40, sk=Math.min((W*0.55-80)/P,(H-70)/Math.max(Q1,1));
+  const ox=60, oy=H-40, sk=Math.min((W*0.55-125)/P,(H-70)/Math.max(Q1,1));
   _ttlSumbu(ctx,ox,oy,W*0.55-60,10);
   // segitiga sebelum
   ctx.fillStyle='rgba(239,68,68,.12)'; ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(ox+P*sk,oy); ctx.lineTo(ox+P*sk,oy-Q1*sk); ctx.closePath(); ctx.fill();
@@ -13473,9 +13473,14 @@ function drawSegitiga(){
   ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.textAlign='left';
   ctx.fillStyle='rgba(0,229,255,.95)'; ctx.fillText('P = '+P.toFixed(0)+' kW',ox+P*sk/2-24,oy+16);
   ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('S₁ = '+S1.toFixed(1)+' kVA  (φ₁ = '+(Math.acos(pf1)/_RAD).toFixed(1)+'°)',ox+8,oy-Q1*sk-8);
-  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('S₂ = '+S2.toFixed(1)+' kVA  (φ₂ = '+(Math.acos(Math.min(pf2,1))/_RAD).toFixed(1)+'°)',ox+P*sk*0.35,Math.abs(Q1-Q2)*sk<14?oy-Q1*sk+8:oy-Q2*sk-8);
   ctx.fillStyle='rgba(168,85,247,.95)'; ctx.fillText('Q<sub>C</sub> = '+Qc.toFixed(1)+' kVAR',ox+P*sk+30,oy-Q1*sk+Qc*sk/2+4);
   ctx.fillStyle='rgba(239,68,68,.85)'; _ttlBebas(ctx,'Q₁ = '+Q1.toFixed(1)+' kVAR',ox+P*sk+30,oy-4,-1);
+  // label S₂: di dalam segitiga bila muat antara sisi miring S₁ dan sisi tegak; kalau tidak, dua baris di kanan sisi tegak
+  ctx.fillStyle='rgba(0,224,158,.95)';
+  {const a='S₂ = '+S2.toFixed(1)+' kVA', b='φ₂ = '+(Math.acos(Math.min(pf2,1))/_RAD).toFixed(1)+'°', s=a+'  ('+b+')', xs=ox+P*sk, ys=oy-Q2*sk;
+   if(P*sk*(1-(Q2*sk+22)/Math.max(Q1*sk,1))-14>=ctx.measureText(s).width){ctx.textAlign='right'; ctx.fillText(s,xs-6,ys-9); ctx.textAlign='left';}
+   else if((Q1-Q2)*sk>70&&xs+34+ctx.measureText(a).width<W*0.6){ctx.fillText(a,xs+30,ys-2); _ttlBebas(ctx,b,xs+30,ys+12,1);}
+   else ctx.fillText(s,ox+P*sk*0.35,Math.abs(Q1-Q2)*sk<14?oy-Q1*sk+8:ys-8);}
   // kanan: batang arus saluran
   const bx=W*0.62, bw=W-bx-20, by=40, bh=H-80, maks=Math.max(I1,1)*1.15;
   ctx.fillStyle='rgba(148,163,184,.85)'; ctx.font="600 11px 'JetBrains Mono',monospace"; ctx.textAlign='center'; ctx.fillText('Arus saluran pada '+VL+' V tiga fasa',bx+bw/2,by-14);
