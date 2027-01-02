@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Recompute Exam Points (poin OBE) | Mechanical Engineering Courses</title>
+<style>
+  :root{
+    --bg:#060a10; --surface:#0d1520; --border:#1a2840; --cyan:#00e5ff;
+    --green:#00e676; --amber:#ffb300; --pink:#ff4081; --text:#cdd6e8; --muted:#6b7da0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;
+       line-height:1.6;padding:24px;display:flex;justify-content:center}
+  .wrap{width:100%;max-width:680px}
+  h1{font-size:22px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:24px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:18px}
+  label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:#9fb0d0}
+  label:first-child{margin-top:0}
+  input,select{width:100%;padding:11px 13px;background:#020a18;border:1px solid var(--border);
+    border-radius:9px;color:var(--text);font-size:14px;font-family:inherit;outline:none}
+  input:focus,select:focus{border-color:var(--cyan)}
+  .hint{font-size:12px;color:var(--muted);margin-top:5px}
+  .row{display:flex;gap:12px}
+  .row>div{flex:1}
+  button{width:100%;margin-top:20px;padding:13px;border:none;border-radius:10px;
+    background:linear-gradient(135deg,var(--cyan),#00b8d4);color:#02141a;font-weight:800;
+    font-size:15px;cursor:pointer;letter-spacing:.3px}
+  button:disabled{opacity:.5;cursor:wait}
+  .info{background:rgba(0,229,255,.06);border:1px solid rgba(0,229,255,.25);border-radius:10px;
+    padding:12px 14px;font-size:13px;color:#a6efff;margin-bottom:18px}
+  .info b{color:var(--cyan)}
+  .result{margin-top:18px;padding:16px;border-radius:10px;font-size:13.5px;display:none;white-space:pre-wrap;
+    font-family:'JetBrains Mono',monospace}
+  .result.ok{background:rgba(0,230,118,.07);border:1px solid rgba(0,230,118,.3);color:#7dffb0;display:block}
+  .result.err{background:rgba(255,64,129,.07);border:1px solid rgba(255,64,129,.35);color:#ff9bbd;display:block}
+  .result.progress{background:rgba(255,179,0,.07);border:1px solid rgba(255,179,0,.3);color:#ffd27a;display:block}
+  details{margin-top:14px;background:#020a18;border:1px solid var(--border);border-radius:9px;padding:10px 14px}
+  summary{cursor:pointer;font-size:13px;color:#9fb0d0;font-weight:600}
+  details p,details li{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+  details ul{padding-left:18px}
+</style>
+<!-- TEMA-PREMIUM:KEPALA --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Emoji:wght@600&display=swap&text=%E2%8F%B3%E2%9A%99%E2%9C%85%E2%9D%8C%F0%9F%92%BB%F0%9F%93%9D%F0%9F%94%84%F0%9F%94%98%F0%9F%A7%8A%F0%9F%A7%A0%E2%80%8D%EF%B8%8F"><style id="tema-premium">
+/* v2.0 — hiasan cover: roda gigi bergaris halus yang berputar dan saling berkait
+   (dibuat scripts/tema-premium/roda_gigi.py) di semua cover, menggantikan gelombang. */
+#page-modul .hero.academic-hero>.hero-waves{display:block!important}
+.hero-waves.tp-roda-gigi{position:absolute!important;inset:0!important;overflow:hidden!important;pointer-events:none!important;z-index:0}
+.tp-roda-gigi svg{position:absolute;height:auto;overflow:visible;fill:none;stroke:rgba(190,190,196,.16);stroke-width:1.5}
+.tp-roda-gigi svg *{vector-effect:non-scaling-stroke}
+.tp-roda-gigi .tp-gigi-kanan{top:calc(var(--tp-tutup,60px) - 56px);right:-64px;left:auto;bottom:auto;width:min(460px,44%)}
+.tp-roda-gigi .tp-gigi-kiri{bottom:-64px;left:-52px;top:auto;right:auto;width:min(320px,30%)}
+.tp-gigi{transform-box:fill-box;transform-origin:center;animation:tp-putar var(--tp-putar,60s) linear infinite;animation-direction:var(--tp-arah,normal)}
+@keyframes tp-putar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.tp-gigi{animation:none}}
+@media (max-width:640px){
+  .tp-roda-gigi .tp-gigi-kanan{width:62%;top:calc(var(--tp-tutup,60px) - 30px);right:-56px}
+  .tp-roda-gigi .tp-gigi-kiri{width:44%;bottom:-48px;left:-40px}
+}
+.sp-hero>.sp-hero-inner,#page-modul .hero.academic-hero>.hero-content,.hero>.hero-content{position:relative;z-index:1}
+
+/* v2.6 — bilah atas premium (20 Des 2026, permintaan dosen "lebih premium dan solid"):
+   tab dalam satu kapsul arang dengan label sebaris (dulu turun dua baris sehingga tab aktif
+   menjadi gumpalan kuning setinggi bilah), tab aktif kuning bergradasi tegas, tombol kanan
+   setinggi dan sebentuk, kode modul dalam chip kuning (dipisah ikon.js), garis emas tipis di
+   bawah bilah. Lebar sempit: Export/Log Out menjadi ikon (<= 1280 px), nama mata kuliah
+   disembunyikan (<= 1200 px), chip identitas disembunyikan (<= 900 px); <= 700 px mengikuti
+   aturan halaman (tombol kanan disembunyikan; Logout halaman ujian menjadi ikon) dan merek
+   tinggal chip kode. */
+#navTop{padding:0 20px!important;gap:10px!important;justify-content:flex-start!important;
+  background:linear-gradient(180deg,#161618 0%,#0b0b0c 100%)!important;border-bottom:1px solid #26262b!important;
+  box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#navTop::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,214,10,0) 0%,rgba(255,214,10,.55) 50%,rgba(255,214,10,0) 100%)}
+#navTop>*{background-color:transparent!important}
+#navTop .nav-brand{flex:0 0 auto;gap:11px!important;font-family:'Outfit','Plus Jakarta Sans',sans-serif!important;font-size:14px!important;
+  font-weight:700!important;letter-spacing:.14em!important;color:#fff!important}
+#navTop .nav-brand .pulse{width:9px!important;height:9px!important;border-radius:2px!important;transform:rotate(45deg);animation:none!important;
+  background:#ffd60a!important;box-shadow:none}
+#navTop .tp-brand-mod{display:inline-flex;align-items:center;margin-left:10px;padding:3px 8px;border-radius:6px;background:#ffd60a;
+  color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;font-size:12px!important;font-weight:800;letter-spacing:.08em;line-height:1.25;
+  box-shadow:none}
+#navTop .nav-tabs{margin:0 auto!important;gap:2px!important;padding:4px!important;min-width:0;overflow-x:auto;scrollbar-width:none;
+  border-radius:14px!important;background:#141416!important;border:1px solid #2a2a2f!important;
+  box-shadow:none}
+#navTop .nav-tabs::-webkit-scrollbar{display:none}
+#navTop .nav-tab{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto!important;height:36px!important;padding:0 14px!important;
+  border:0!important;border-radius:10px!important;white-space:nowrap!important;background:transparent!important;
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-size:13px!important;font-weight:600!important;letter-spacing:.01em!important;
+  color:#c7c7cc!important;transition:background .2s,color .2s,box-shadow .2s!important}
+#navTop .nav-tab .tp-emoji{font-size:14px!important;line-height:1}
+#navTop .nav-tab:hover:not(.active){background:#222226!important;color:#fff!important}
+#navTop .nav-tab.active{background:linear-gradient(180deg,#ffe24d 0%,#ffd60a 55%,#f5c400 100%)!important;color:#0a0a0a!important;font-weight:700!important;
+  box-shadow:none}
+#navTop :is(.nav-badge,.nav-export-pdf,.nav-switch-role,.nav-logout){flex:0 0 auto;height:36px!important;padding:0 14px!important;box-sizing:border-box;
+  border-radius:10px!important;font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-size:12.5px!important;font-weight:600!important;
+  letter-spacing:.02em!important;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+#navTop :is(.nav-badge,.nav-export-pdf,.nav-switch-role,.nav-logout) .tp-emoji{font-size:14px!important}
+/* Tampil (display) hanya di layar lebar dan tanpa !important: aturan <= 700 px halaman dan gaya
+   sebaris skrip (mis. chip identitas disembunyikan) tetap berlaku. */
+@media (min-width:701px){
+  #navTop .nav-badge{display:inline-block;line-height:34px;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+  #navTop :is(.nav-export-pdf,.nav-switch-role,.nav-logout){display:inline-flex;align-items:center;justify-content:center;gap:7px}
+}
+#navTop .nav-badge{background:#141416!important;border:1px solid #2a2a2f!important;color:#f5f5f5!important}
+#navTop .nav-export-pdf{background:rgba(255,214,10,.06)!important;border:1px solid rgba(255,214,10,.5)!important;color:#ffd60a!important}
+#navTop .nav-export-pdf:hover:not(:disabled){background:rgba(255,214,10,.14)!important;border-color:#ffd60a!important}
+#navTop .nav-export-pdf:disabled{opacity:.4}
+#navTop :is(.nav-switch-role,.nav-logout){background:#141416!important;border:1px solid #2a2a2f!important;color:#f5f5f5!important}
+#navTop :is(.nav-switch-role,.nav-logout):hover{background:rgba(229,72,77,.12)!important;border-color:#e5484d!important;color:#ff6b6f!important}
+@media (max-width:1280px) and (min-width:701px){
+  #navTop :is(.nav-export-pdf,.nav-switch-role,.nav-logout){width:36px;padding:0!important;font-size:0!important;gap:0}
+  #navTop :is(.nav-export-pdf,.nav-switch-role,.nav-logout) .tp-emoji{font-size:15px!important}
+  #navTop .nav-badge{max-width:170px}
+}
+@media (max-width:1200px) and (min-width:701px){
+  #navTop .nav-brand>span:not(.pulse){font-size:0!important;letter-spacing:0!important}
+  #navTop .tp-brand-mod{margin-left:0}
+  #navTop .nav-tab{padding:0 12px!important}
+  #navTop .nav-badge{max-width:180px}
+}
+@media (max-width:1060px) and (min-width:701px){#navTop .nav-tab{padding:0 10px!important}#navTop .nav-badge{max-width:120px}}
+@media (max-width:900px) and (min-width:701px){#navTop .nav-badge{display:none}}
+@media (max-width:700px){
+  #navTop{padding:0 10px!important}
+  #navTop .nav-brand .pulse{display:none!important}
+  #navTop .nav-brand>span:not(.pulse){display:inline!important;font-size:0!important;letter-spacing:0!important}
+  #navTop .tp-brand-mod{margin-left:0}
+  #navTop .nav-tabs{margin:0 0 0 auto!important;padding:3px!important;border-radius:12px!important}
+  #navTop .nav-tab{height:34px!important;padding:0 11px!important;font-size:12.5px!important;gap:6px}
+  /* Halaman ujian: tombol Logout tetap tampil di ponsel, sebagai ikon. */
+  #navTop .nav-logout{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px!important;padding:0!important;font-size:0!important}
+  #navTop .nav-logout .tp-emoji{font-size:15px!important}
+}
+/* Tab yang meluap: tepi yang masih menyimpan tab memudar (kelas dipasang ikon.js). */
+#navTop .nav-tabs.tp-gulir-kanan{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+#navTop .nav-tabs.tp-gulir-kiri{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px);mask-image:linear-gradient(90deg,transparent,#000 32px)}
+#navTop .nav-tabs.tp-gulir-kiri.tp-gulir-kanan{-webkit-mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,transparent,#000 32px,#000 calc(100% - 32px),transparent)}
+/* Subnav bagian modul: huruf yang sama dengan bilah atas, latar sedikit lebih terang dari halaman. */
+#modulSubnav.subnav-bar{background:#0e0e10!important;border-bottom:1px solid #26262b!important;box-shadow:none}
+#modulSubnav a{font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:700!important;color:#a1a1a6!important}
+#modulSubnav a:hover,#modulSubnav a.is-current{color:#fff!important}
+
+/* v2.7 — merek bilah atas bergaya logo (20 Des 2026, permintaan dosen "lebih menarik" dan
+   "bergaya logo"): titik belah ketupat + chip kecil diganti lambang roda gigi kuning (motif Tema
+   Premium) berisi kode (M2, P5, UTS), berputar sedikit saat disorot (titik putih
+   berdenyut di sudutnya dihapus atas permintaan dosen, 20 Des 2026); di
+   sampingnya wordmark dua baris: nama mata kuliah dan label kode ("Pertemuan 2", "Ujian Tengah
+   Semester"). Struktur dibuat ikon.js. Logo + label tampil di semua lebar (keputusan dosen 20 Des
+   2026: "seragamkan semua desainnya seperti ini"); di <= 1260 px dan ponsel hurufnya mengecil dan
+   tab yang tidak muat digulir. */
+#navTop .nav-brand{position:relative;letter-spacing:0!important}
+#navTop .nav-brand .pulse{display:none!important}
+#navTop .nav-brand>span:not(.pulse){display:inline-flex!important;align-items:center;gap:11px;font-size:14px!important;letter-spacing:0!important;line-height:1}
+#navTop .tp-brand-mod{position:relative;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;
+  width:44px;height:44px;margin:0!important;padding:0;background:none!important;border-radius:0;
+  color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;
+  font-family:'Outfit','Plus Jakarta Sans',sans-serif!important;font-size:14px!important;font-weight:800;letter-spacing:.01em;line-height:1;
+  filter:none;box-shadow:none}
+#navTop .tp-brand-mod.tp-brand-mod-panjang{font-size:11.5px!important;letter-spacing:0}
+#navTop .tp-brand-mod::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(transparent,transparent),
+    linear-gradient(145deg,#fff27a 0%,#ffd60a 45%,#e3b300 100%);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M20.33 4.75 L21.44 0.14 L26.56 0.14 L27.67 4.75 L32.35 6.27 L35.96 3.19 L40.10 6.20 L38.29 10.58 L41.18 14.56 L45.90 14.19 L47.49 19.06 L43.45 21.54 L43.45 26.46 L47.49 28.94 L45.90 33.81 L41.18 33.44 L38.29 37.42 L40.10 41.80 L35.96 44.81 L32.35 41.73 L27.67 43.25 L26.56 47.86 L21.44 47.86 L20.33 43.25 L15.65 41.73 L12.04 44.81 L7.90 41.80 L9.71 37.42 L6.82 33.44 L2.10 33.81 L0.51 28.94 L4.55 26.46 L4.55 21.54 L0.51 19.06 L2.10 14.19 L6.82 14.56 L9.71 10.58 L7.90 6.20 L12.04 3.19 L15.65 6.27 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M20.33 4.75 L21.44 0.14 L26.56 0.14 L27.67 4.75 L32.35 6.27 L35.96 3.19 L40.10 6.20 L38.29 10.58 L41.18 14.56 L45.90 14.19 L47.49 19.06 L43.45 21.54 L43.45 26.46 L47.49 28.94 L45.90 33.81 L41.18 33.44 L38.29 37.42 L40.10 41.80 L35.96 44.81 L32.35 41.73 L27.67 43.25 L26.56 47.86 L21.44 47.86 L20.33 43.25 L15.65 41.73 L12.04 44.81 L7.90 41.80 L9.71 37.42 L6.82 33.44 L2.10 33.81 L0.51 28.94 L4.55 26.46 L4.55 21.54 L0.51 19.06 L2.10 14.19 L6.82 14.56 L9.71 10.58 L7.90 6.20 L12.04 3.19 L15.65 6.27 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+  transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+#navTop .nav-brand:hover .tp-brand-mod::before{transform:rotate(36deg)}
+@media (prefers-reduced-motion:reduce){#navTop .tp-brand-mod::before{transition:none}}
+#navTop .tp-brand-teks{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;min-width:0}
+#navTop .tp-brand-mk{display:block;font-family:'Outfit','Plus Jakarta Sans',sans-serif!important;font-size:16px!important;font-weight:800;
+  letter-spacing:.01em;color:#fff!important;-webkit-text-fill-color:#fff!important;white-space:nowrap}
+#navTop .tp-brand-lbl,#navTop .tp-brand-lbl.tp-min{display:block;font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;font-size:11px!important;
+  font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ffd60a!important;-webkit-text-fill-color:#ffd60a!important;white-space:nowrap}
+@media (max-width:1200px) and (min-width:701px){#navTop .nav-brand>span:not(.pulse){font-size:14px!important}}
+@media (max-width:1260px) and (min-width:701px){
+  #navTop .nav-brand>span:not(.pulse){gap:9px}
+  #navTop .tp-brand-mk{font-size:14px!important}
+  #navTop .tp-brand-teks{gap:4px}
+}
+@media (max-width:700px){
+  #navTop .nav-brand>span:not(.pulse){font-size:14px!important}
+  #navTop .tp-brand-mod{width:40px;height:40px;font-size:13px!important}
+  #navTop .tp-brand-mod.tp-brand-mod-panjang{font-size:10.5px!important}
+  /* Ponsel: merek selebar tetap dengan nama dan label pendek (data-pendek dari ikon.js);
+     tab mengisi sisa ruang dan digulir. */
+  #navTop .nav-brand{flex:0 0 auto}
+  #navTop .nav-brand>span:not(.pulse){gap:8px}
+  #navTop .tp-brand-teks{gap:4px;max-width:104px}
+  #navTop .tp-brand-mk,#navTop .tp-brand-mk.tp-min,#navTop .tp-brand-lbl,#navTop .tp-brand-lbl.tp-min{font-size:0!important;letter-spacing:0;
+    overflow:hidden;text-overflow:ellipsis;max-width:104px}
+  #navTop .tp-brand-mk::before{content:attr(data-pendek);font-size:13px;letter-spacing:.01em}
+  #navTop .tp-brand-lbl::before{content:attr(data-pendek);font-size:10.5px;letter-spacing:.1em}
+  #navTop .nav-tabs{min-width:0;flex:1 1 auto}
+  #navTop .tp-brand-mod::before{background:linear-gradient(transparent,transparent),
+    linear-gradient(145deg,#fff27a 0%,#ffd60a 45%,#e3b300 100%)}
+}
+
+/* v2.8 — label tab panjang dua baris (20 Des 2026, permintaan dosen "agar hemat tempat"):
+   "Setup Python", "Pembagian Kelompok", "Setup FreeCAD" dipecah ikon.js menjadi kata pertama dan
+   sisanya (.tp-tab-dua) di dalam tab setinggi 36 px. Roda gigi cover kiri bawah: periode pasangan
+   dibuat tepat (roda_gigi.py) supaya tidak lama-lama bergeser. */
+#navTop .nav-tab .tp-tab-dua,#navTop .nav-tab .tp-tab-dua.tp-min{display:inline-block;white-space:nowrap;text-align:left;
+  font-size:12px!important;line-height:1.12;letter-spacing:.01em}
+/* TEMA-PREMIUM ADMIN v1 (2 Jan 2027, permintaan dosen "terapkan juga desain yang sama ke halaman
+   Admin"): enam alat di Admin/. Bilah atas dan roda gigi diambil terapkan.py dari tema-premium.css
+   seperti pada halaman OBE; berkas ini berisi cover, kartu isian, tombol, hasil, dan tabel. Tanpa
+   pemetaan warna di peramban. Hijau, kuning, dan merah pada hasil adalah makna (berhasil,
+   peringatan, gagal), jadi dipertahankan. */
+:root{
+  --tp-hitam:#0a0a0a; --tp-arang:#141414; --tp-kartu:#1a1a1b; --tp-kartu-2:#222224;
+  --tp-garis:#3a3a3e; --tp-garis-2:#55555b; --tp-kuning:#ffd60a; --tp-kuning-2:#ffc300;
+  --tp-teks:#f5f5f5; --tp-abu:#d1d1d6; --tp-abu-2:#a1a1a6;
+  --bg:#0a0a0a; --surface:#141414; --border:#3a3a3e; --cyan:#ffd60a; --green:#4ade80;
+  --amber:#ffd60a; --pink:#ff7b7e; --text:#f5f5f5; --muted:#b4b4ba}
+html{background:#0a0a0a;color-scheme:dark;scrollbar-color:#3a3a3e #0a0a0a}
+body{display:block;padding:0;background:#0a0a0a;color:#f5f5f5;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+::selection{background:#ffd60a;color:#0a0a0a}
+.wrap{max-width:900px;margin:0 auto;padding:28px 24px 48px}
+.wrap.tp-lebar{max-width:1180px}
+code{font-family:'JetBrains Mono',monospace!important;font-size:.92em;color:#ffd60a;overflow-wrap:anywhere}
+
+/* Bilah atas: kerangka (rupa merek dari tema-premium.css). */
+#navTop{position:sticky;top:0;z-index:100;height:60px;display:flex;align-items:center}
+#navTop .nav-brand{display:flex;align-items:center}
+#navTop .nav-brand :is(.tp-brand-teks,.tp-brand-mk,.tp-brand-lbl){max-width:none;overflow:visible}
+
+/* Cover */
+.doc-head{--tp-tutup:0px;position:relative;overflow:hidden;background:linear-gradient(160deg,#0e0e0e 0%,#151515 30%,#1a1a1a 60%,#121212 100%);
+  border-radius:0 0 32px 32px;padding:34px 28px 38px;text-align:center}
+.doc-head::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 60px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 60px)}
+.doc-head>:is(.doc-eyebrow,h1,.sub){position:relative;z-index:1}
+.doc-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border:1px solid #55555b;border-radius:999px;background:#121212;
+  color:#d1d1d6;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase}
+.doc-head h1{max-width:900px;margin:20px auto 14px;color:#fff;font-family:'Outfit','Plus Jakarta Sans',sans-serif;
+  font-size:clamp(32px,4.6vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+.doc-head h1 em{font-style:normal;font-weight:700;color:#ffd60a}
+.doc-head .sub{max-width:760px;margin:0 auto;color:#e6e6ea;font-size:15px;line-height:1.65}
+
+/* Kotak keterangan dan kartu */
+.warn,.info{background:#1a1a1b;border:1px solid #3a3a3e;border-left:4px solid #ffd60a;border-radius:18px;
+  padding:16px 20px;color:#f5f5f5;font-size:14px;line-height:1.7;margin-bottom:20px}
+.warn b,.info b{color:#ffd60a}
+.card{background:#141414;border:1px solid #3a3a3e;border-radius:26px;padding:26px;margin-bottom:20px}
+label{color:#f5f5f5;font-size:14px;margin:20px 0 8px}
+.hint,#examNote,#cadNote{color:#b4b4ba!important;font-size:13px;line-height:1.65;margin-top:8px}
+.hint b{color:#f5f5f5}
+.hint>span[id$="Id"]{font-family:'JetBrains Mono',monospace;font-weight:600}
+#examNote,#cadNote{background:#1a1a1b;border:1px solid #3a3a3e;border-left:4px solid #ffd60a;border-radius:14px;padding:12px 16px;color:#f5f5f5!important}
+#examNote b,#cadNote b{color:#ffd60a}
+
+/* Pilihan yang disembunyikan (Modul atau Ujian) tidak menyisakan kolom kosong. */
+.row>div:has(>select[style*="none"]){display:none}
+#summary{margin-top:0}
+#extWrap label{margin-top:20px}
+
+/* Kotak isian */
+input,select,textarea{background-color:#0a0a0a;border:1px solid #55555b;border-radius:999px;color:#f5f5f5;font-size:14.5px;padding:12px 18px;transition:border-color .2s}
+textarea{border-radius:18px;font-size:13.5px}
+select{appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer;background-repeat:no-repeat;background-position:right 18px center;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23ffd60a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E")}
+select option{background:#141414;color:#f5f5f5}
+input::placeholder,textarea::placeholder{color:#8e8e93;opacity:1}
+input:hover,select:hover,textarea:hover{border-color:#8a8a90}
+input:focus,select:focus,textarea:focus{border-color:#ffd60a}
+input[type=checkbox]{flex:none;width:18px;height:18px;padding:0;border-radius:4px;accent-color:#ffd60a}
+.chk{color:#f5f5f5;font-size:14px;margin-top:16px}
+.chk label{font-weight:500}
+#newEndPreview{background:#1a1a1b!important;border:1px solid #8a7720!important;border-radius:14px!important;color:#ffd60a!important;padding:11px 16px!important}
+
+/* Tombol: kuning untuk aksi utama, garis untuk aksi kedua, merah untuk cabut/reset massal */
+button{background:#ffd60a;border:1px solid #ffd60a;border-radius:999px;color:#0a0a0a;font-family:'Plus Jakarta Sans','Noto Emoji',system-ui,sans-serif;font-size:15px;font-weight:700;
+  letter-spacing:.01em;padding:14px 20px;margin-top:24px;transition:background .2s,border-color .2s,color .2s}
+button:hover:not(:disabled){background:#ffc300;border-color:#ffc300}
+:is(button,a,summary,select,.qchip,input[type=checkbox]):focus-visible{outline:2px solid #ffd60a;outline-offset:3px}
+#btnDiag,button.mini{background:transparent!important;border:1px solid #ffd60a!important;color:#fff!important}
+#btnDiag:hover:not(:disabled),button.mini:hover:not(:disabled){background:#2c2812!important}
+button.mini,button.mini-cabut{border-radius:999px;font-size:12.5px;padding:8px 14px;white-space:nowrap}
+button.mini-cabut,button.reset{background:transparent;border:1px solid #a93a3e;color:#ff7b7e}
+button.mini-cabut:hover:not(:disabled),button.reset:hover:not(:disabled){background:#e5484d;border-color:#e5484d;color:#fff}
+button.preset{background:#1a1a1b;border:1px solid #3a3a3e;border-radius:999px;color:#d1d1d6;font-size:13px;font-weight:600;padding:8px 14px;margin:0}
+button.preset:hover:not(:disabled){background:#222224;border-color:#ffd60a;color:#fff}
+
+/* Pemilih soal */
+.qchips{gap:8px}
+.qchip{background:#1a1a1b;border:1px solid #3a3a3e;border-radius:999px;color:#d1d1d6;font-size:13px;font-weight:600;padding:7px 14px;transition:background .2s,border-color .2s}
+.qchip:hover{border-color:#ffd60a;color:#fff}
+.qchip.on{background:#ffd60a;border-color:#ffd60a;color:#0a0a0a}
+.all-questions{background:#1a1a1b;border:1px solid #3a3a3e;border-radius:16px;padding:13px 18px;margin:8px 0 10px}
+.all-questions:hover{border-color:#ffd60a}
+.all-questions span{color:#f5f5f5;font-size:14px}
+.all-questions small{color:#b4b4ba;font-size:12.5px}
+
+/* Hasil */
+.result,.err,.okbox,.summary{border-radius:18px;padding:18px 20px;font-size:13.5px;line-height:1.7;overflow-wrap:anywhere}
+.result.ok,.okbox{background:#12211a;border:1px solid #2f7d50;color:#a7f3c5}
+.result.bad,.err,.result.err{background:#2a1416;border:1px solid #a93a3e;color:#ff9a9c}
+.result.progress,.summary{background:#1a1a1b;border:1px solid #8a7720;color:#ffe766}
+.status{color:#ffd60a}
+
+/* Tabel */
+#tabelWrap,.tp-gulir{overflow-x:auto}
+:is(#tbl,.tbl,#bobotReference table){border:1px solid #3a3a3e!important;border-collapse:separate!important;border-spacing:0;border-radius:18px!important;overflow:hidden;
+  background:#1a1a1b!important;font-size:13px}
+:is(#tbl,.tbl):empty{display:none}
+:is(#tbl,.tbl,#bobotReference) th{background:#ffd60a;border:0;color:#0a0a0a;font-family:'Outfit','Plus Jakarta Sans',sans-serif;font-size:13.5px;font-weight:700;
+  letter-spacing:.01em;text-transform:none;padding:11px 12px!important}
+:is(#tbl,.tbl,#bobotReference) td{border-bottom:1px solid #303034;padding:10px 12px!important}
+:is(#tbl,.tbl,#bobotReference) tr:last-child td{border-bottom:0}
+:is(#tbl,.tbl,#bobotReference) tr:nth-child(even) td{background:#1f1f21}
+#bobotReference{font-size:13px}
+#bobotReference thead tr{background:#ffd60a!important;color:#0a0a0a!important}
+.badge{border-radius:999px;padding:3px 10px;white-space:nowrap}
+.b-victim{background:#12211a;color:#a7f3c5}
+.b-wrong{background:#2a2a2d;color:#d1d1d6}
+.b-weird{background:#2c2812;color:#ffe766}
+tr.victim td{color:#a7f3c5}
+tr.wrong td{color:#b4b4ba}
+tr.weird td{color:#ffe766}
+details{background:#1a1a1b;border:1px solid #3a3a3e;border-radius:18px;padding:14px 18px;margin-top:16px}
+summary{color:#f5f5f5;font-size:14px}
+summary::marker{color:#ffd60a}
+details p,details li{color:#d1d1d6;font-size:13.5px;line-height:1.65}
+
+@media (max-width:640px){
+  .doc-head{padding:26px 18px 30px;border-radius:0 0 26px 26px}
+  .doc-eyebrow{letter-spacing:.14em;padding:7px 16px}
+  .wrap{padding:20px 14px 36px}
+  .card{padding:20px 16px;border-radius:22px}
+  .row{flex-direction:column;gap:10px}
+  .row>div{min-width:0}
+  #tabelWrap .tbl,#tbl{min-width:760px}
+}
+
+</style>
+<style id="tema-premium-ikon">
+/* TEMA-PREMIUM: emoji berwarna -> ikon garis satu warna berdetail (font Noto Emoji,
+   monokrom). Putih di latar gelap, hitam di latar kuning: kuning disisakan untuk
+   aksen utama (tombol, tab aktif, kata kunci judul). */
+.tp-emoji{font-family:'Noto Emoji',sans-serif!important;font-weight:600!important;font-style:normal!important;color:#f5f5f5!important;-webkit-text-fill-color:#f5f5f5!important;font-variant-emoji:text;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;text-shadow:none!important;filter:none!important}
+.tp-emoji.tp-emoji-gelap{color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important}
+/* Teks di atas latar kuning: hitam pekat (ditandai ikon.js, plus aturan pasti). */
+.tp-teks-gelap,.tp-teks-gelap>strong,.tp-teks-gelap>b{color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;text-shadow:none!important}
+#previewModeBanner,#previewModeBanner *:not(.tp-emoji){color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important}
+#previewModeBanner button:not(.tp-emoji),#previewModeBanner button:not(.tp-emoji) *:not(.tp-emoji){background:#0a0a0a!important;color:#ffd60a!important;-webkit-text-fill-color:#ffd60a!important;border:0!important;border-radius:999px!important;font-weight:700!important}
+.sp-dot{color:#0a0a0a!important;-webkit-text-fill-color:#0a0a0a!important;font-weight:800!important}
+/* Batas bawah ukuran teks (ditandai ikon.js untuk teks < 12 px). */
+.tp-min{font-size:12px!important}
+/* Fokus keyboard: garis tepi tegas pengganti cincin bayangan yang dihapus. */
+:focus-visible{outline:2px solid #ffd60a!important;outline-offset:2px!important}
+.tp-teks-gelap:focus-visible,.nav-tab.active:focus-visible{outline-color:#fff!important}
+</style><!-- /TEMA-PREMIUM:KEPALA -->
+</head>
+<body>
+<div class="wrap">
+  <h1>🔄 Recompute Exam Points (poin OBE)</h1>
+  <div class="sub">Admin-only. Recompute <code style="color:var(--cyan);font-family:monospace">visitor.points</code> untuk SEMUA mahasiswa di satu exam, pakai skema poin proporsional bobot Sub-CPMK (Σ = 100).</div>
+
+  <div class="info">
+    <b>Kapan dipakai:</b> (1) migrasi data lama (visitor.points masih skala /70), (2) refresh setelah ubah mapping / bobot di <code>OBE_EXAM_CONFIG</code>, atau (3) perbaiki inkonsistensi attempts.
+    Aman dipanggil berulang — idempotent. Field <code>visitor.obeScore</code> (legacy) juga dibersihkan.
+  </div>
+
+  <div class="card">
+    <label>Mata Kuliah</label>
+    <select id="course">
+      <option value="getaran-mekanik">Getaran Mekanik</option>
+      <option value="math4">Matematika 4</option>
+      <option value="optoauto">Optimalisasi &amp; Automasi</option>
+      <option value="sistem_kendali_cerdas">Sistem Kendali Cerdas</option>
+      <option value="teknik_tenaga_listrik">Teknik Tenaga Listrik
+        <option value="pemodelan_cad">Pemodelan CAD</option>
+    </select>
+
+    <label>Exam</label>
+    <select id="exam">
+      <option value="uts">UTS</option>
+      <option value="uas">UAS</option>
+    </select>
+    <div class="hint">examId: <span id="examId" style="color:var(--cyan);font-family:monospace">getaran-mekanik-uts</span></div>
+
+    <label>Password Admin (Dosen)</label>
+    <input id="pw" type="password" placeholder="Password admin" autocomplete="off">
+
+    <button id="btn" onclick="doRecompute()">Recompute Exam Points</button>
+    <div class="result" id="result"></div>
+
+    <details>
+      <summary>Bagaimana cara kerjanya?</summary>
+      <ul>
+        <li>List semua mahasiswa yang punya record di <code>visitors/&lt;course&gt;/&lt;exam&gt;</code> (RTDB).</li>
+        <li>Per mahasiswa: baca attempts dari Firestore <code>examAttempts/&lt;examId&gt;/students/&lt;nim&gt;/qs/*</code>.</li>
+        <li>Hitung Σ poin = jumlah <code>scoreDelta</code> per soal correct (poin per soal = bobot Sub-CPMK / Σ bobot × 100 / jumlah soal).</li>
+        <li>Stamp ke <code>visitor.points</code> (skala 0-100, di-cap pada <code>cfg.totalPoints</code>).</li>
+        <li>Tab Hasil exam HTML pakai <code>v.points</code> langsung (= nilai 0-100).</li>
+        <li>Mapping & bobot di-define di <code>OBE_EXAM_CONFIG</code> server-side, sinkron dgn <code>DEFAULT_MAPPING</code> + <code>FORMS</code> di Dokumen OBE HTML.</li>
+      </ul>
+    </details>
+
+    <details style="margin-top:10px">
+      <summary>Bobot Sub-CPMK per exam (referensi)</summary>
+      <div id="bobotReference"></div>
+    </details>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-functions.js";
+import { getAuth, signInWithCustomToken, setPersistence, browserSessionPersistence } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDvgpxKxXSOFHwFTxWZeCA9IxmgYBM6lW8",
+  authDomain: "getaran-mekanik.firebaseapp.com",
+  databaseURL: "https://getaran-mekanik-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "getaran-mekanik",
+  storageBucket: "getaran-mekanik.firebasestorage.app",
+  messagingSenderId: "430886299733",
+  appId: "1:430886299733:web:0edecd5d4adf73e7440cdc",
+  measurementId: "G-NBMYLXXF18"
+};
+const app = initializeApp(firebaseConfig);
+const functions = getFunctions(app, 'asia-southeast1');
+const auth = getAuth(app);
+const createAdminSession = httpsCallable(functions, 'createAdminSession');
+async function authenticateAdmin(password){
+  const result = await createAdminSession({ password });
+  if(!result.data || !result.data.token) throw new Error('Token sesi admin tidak diterima');
+  await setPersistence(auth, browserSessionPersistence);
+  await signInWithCustomToken(auth, result.data.token);
+}
+const recomputeExamPoints = httpsCallable(functions, 'recomputeExamPoints');
+
+
+const courseEl = document.getElementById('course');
+const examEl   = document.getElementById('exam');
+const examIdEl = document.getElementById('examId');
+
+function refreshExamId(){ examIdEl.textContent = `${courseEl.value === 'sistem_kendali_cerdas' ? 'sisken' : courseEl.value === 'teknik_tenaga_listrik' ? 'teknik-tenaga-listrik' : courseEl.value === 'pemodelan_cad' ? 'pemodelan-cad' : courseEl.value}-${examEl.value}`; }
+courseEl.onchange = refreshExamId;
+examEl.onchange   = refreshExamId;
+refreshExamId();
+
+// ── Referensi bobot Sub-CPMK per exam (mirror OBE_EXAM_CONFIG di functions/index.js) ──
+const OBE_REF = [
+  { id:"optoauto-uts",         label:"Optimalisasi & Automasi · UTS", total:20,
+    rows:[["1.1",5,"Q1-11"],["1.2",5,"Q12-22"],["1.3",4,"Q23-31"],["2.2",3,"Q32-38"],["2.3",3,"Q39-45"]] },
+  { id:"optoauto-uas",         label:"Optimalisasi & Automasi · UAS", total:20,
+    rows:[["3.1",4,"Q1-9"],["3.2",3,"Q10-16"],["3.3",3,"Q17-23"],["4.1",3,"Q24-30"],["4.2",3,"Q31-36"],["4.3",4,"Q37-45"]] },
+  { id:"getaran-mekanik-uts",  label:"Getaran Mekanik · UTS", total:25,
+    rows:[["1.1",5,"Q1-9"],["1.2",4,"Q10-16"],["1.3",2,"Q17-20"],["2.1",3,"Q21-26"],["2.2",3,"Q27-31"],["3.1",5,"Q32-40"],["3.2",3,"Q41-45"]] },
+  { id:"getaran-mekanik-uas",  label:"Getaran Mekanik · UAS", total:24,
+    rows:[["3.3",2,"Q1-4"],["4.1",3,"Q5-10"],["4.2",3,"Q11-16"],["5.1",4,"Q17-24"],["6.1",4,"Q25-31"],["6.2",4,"Q32-38"],["6.3",4,"Q39-45"]] },
+  { id:"math4-uts",            label:"Matematika 4 · UTS", total:31,
+    rows:[["1.1",5,"Q1-7"],["1.2",6,"Q8-16"],["2.1",5,"Q17-23"],["2.2",10,"Q24-38"],["2.3",5,"Q39-45"]] },
+  { id:"math4-uas",            label:"Matematika 4 · UAS", total:30,
+    rows:[["3.1",20,"Q1-30"],["4.1",2,"Q31-33"],["4.2",3,"Q34-38"],["5.1",5,"Q39-45"]] },
+  { id:"sisken-uts",           label:"Sistem Kendali Cerdas · UTS", total:22,
+    rows:[["1.1",4,"Q1-8"],["1.2",10,"Q9-29"],["2.1",4,"Q30-37"],["2.2",4,"Q38-45"]] },
+  { id:"sisken-uas",           label:"Sistem Kendali Cerdas · UAS", total:30,
+    rows:[["4.1",6,"Q1-9"],["4.2",5,"Q10-17"],["4.3",5,"Q18-25"],["5.1",2,"Q26-28"],["5.2",4,"Q29-34"],["5.3",4,"Q35-40"],["5.4",4,"Q41-45"]] },
+  { id:"teknik-tenaga-listrik-uts", label:"Teknik Tenaga Listrik · UTS", total:25,
+    rows:[["1.1",2,"Q1-4"],["1.2",3,"Q5-8, 11-13"],["1.3",5,"Q9-10, 14-19, 31-33"],["2.1",7,"Q20-25, 34-37, 41-42"],["3.1",8,"Q26-30, 38-40, 43-45"]] },
+  { id:"teknik-tenaga-listrik-uas", label:"Teknik Tenaga Listrik · UAS", total:32,
+    rows:[["3.2",2,"Q1-2, 11-12, 31"],["4.1",7,"Q3-4, 13-16, 32-33, 41"],["4.2",4,"Q5, 17-18, 34, 42"],["5.2",7,"Q6-7, 19-22, 35-36, 43"],["6.1",4,"Q8, 23-24, 37, 44"],["7.1",4,"Q9, 25-27, 38, 45"],["7.2",4,"Q10, 28-30, 39-40"]] },
+];
+function renderBobotReference(){
+  const wrap = document.getElementById('bobotReference');
+  wrap.innerHTML = OBE_REF.map(ex => {
+    const rows = ex.rows.map(([sub,b,q]) =>
+      `<tr><td style="padding:3px 8px">${sub}</td><td align="right" style="padding:3px 8px">${b}%</td><td align="right" style="padding:3px 8px;color:var(--muted)">${q}</td></tr>`
+    ).join('');
+    return `
+      <div style="margin-top:14px">
+        <div style="font-weight:600;color:var(--cyan);font-size:13px;margin-bottom:4px">${ex.label} <span style="color:var(--muted);font-weight:400;font-family:monospace">(${ex.id})</span></div>
+        <div style="font-size:11.5px;color:var(--muted);margin-bottom:4px">Total bobot Σ <b>${ex.total}%</b> dari nilai akhir mata kuliah</div>
+        <table style="width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:12px;background:#020a18;border-radius:6px;overflow:hidden">
+          <thead><tr style="background:rgba(0,229,255,.08);color:#a6efff"><th align="left" style="padding:5px 8px">Sub-CPMK</th><th align="right" style="padding:5px 8px">Bobot</th><th align="right" style="padding:5px 8px">Soal</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }).join('');
+}
+renderBobotReference();
+
+window.doRecompute = async function(){
+  const btn = document.getElementById('btn');
+  const res = document.getElementById('result');
+  res.className='result';
+
+  const examId = examIdEl.textContent;
+  const pw     = document.getElementById('pw').value;
+
+  if(!pw){ showErr('Password admin wajib diisi.'); return; }
+
+  btn.disabled=true; btn.textContent='Memproses...';
+  res.className='result progress'; res.textContent=`⏳ Memproses recompute untuk ${examId} — mungkin butuh 30s–2 menit tergantung jumlah mahasiswa...`;
+
+  try{
+    await authenticateAdmin(pw);
+    const r = await recomputeExamPoints({ examId });
+    const d = r.data;
+    const lines = [
+      `✅ Recompute selesai — ${d.examId}`,
+      '',
+      `Diproses:  ${d.processed} mahasiswa`,
+      `Di-update: ${d.updated} (visitor.points ter-stamp ulang dgn skema 100-poin)`,
+      `Di-skip:   ${d.skipped} (belum ada attempt / nimKey invalid)`,
+      '',
+      'Tab Hasil exam HTML sekarang menampilkan nilai 0-100 langsung.',
+      'Refresh halaman exam untuk lihat perubahan.'
+    ];
+    res.className='result ok'; res.textContent=lines.join('\n');
+  }catch(e){
+    showErr('Gagal: '+(e.message||e)+(e.code?` [${e.code}]`:''));
+  }finally{
+    btn.disabled=false; btn.textContent='Recompute OBE Score';
+  }
+};
+
+function showErr(msg){
+  const res=document.getElementById('result');
+  res.className='result err'; res.textContent='❌ '+msg;
+}
+</script>
+<script id="tema-premium-admin-js">
+window.__tpGigi = "<div class=\"hero-waves tp-roda-gigi\"><svg class=\"tp-gigi-kanan\" viewBox=\"-290 -165 455 395\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\"><g><g transform=\"rotate(10.00)\"><g class=\"tp-gigi k1-a\" style=\"--tp-putar:60s;--tp-arah:normal\"><path d=\"M127.9 -16.8 L128.7 -9.1 L155.9 -6.1 L155.9 6.1 L128.7 9.1 L127.9 16.8 L126.7 24.5 L152.2 34.4 L149.0 46.3 L121.9 42.1 L119.2 49.4 L116.0 56.4 L138.1 72.6 L131.9 83.2 L106.9 72.2 L102.3 78.5 L97.4 84.5 L114.6 105.9 L105.9 114.6 L84.5 97.4 L78.5 102.3 L72.2 106.9 L83.2 131.9 L72.6 138.1 L56.4 116.0 L49.4 119.2 L42.1 121.9 L46.3 149.0 L34.4 152.2 L24.5 126.7 L16.8 127.9 L9.1 128.7 L6.1 155.9 L-6.1 155.9 L-9.1 128.7 L-16.8 127.9 L-24.5 126.7 L-34.4 152.2 L-46.3 149.0 L-42.1 121.9 L-49.4 119.2 L-56.4 116.0 L-72.6 138.1 L-83.2 131.9 L-72.2 106.9 L-78.5 102.3 L-84.5 97.4 L-105.9 114.6 L-114.6 105.9 L-97.4 84.5 L-102.3 78.5 L-106.9 72.2 L-131.9 83.2 L-138.1 72.6 L-116.0 56.4 L-119.2 49.4 L-121.9 42.1 L-149.0 46.3 L-152.2 34.4 L-126.7 24.5 L-127.9 16.8 L-128.7 9.1 L-155.9 6.1 L-155.9 -6.1 L-128.7 -9.1 L-127.9 -16.8 L-126.7 -24.5 L-152.2 -34.4 L-149.0 -46.3 L-121.9 -42.1 L-119.2 -49.4 L-116.0 -56.4 L-138.1 -72.6 L-131.9 -83.2 L-106.9 -72.2 L-102.3 -78.5 L-97.4 -84.5 L-114.6 -105.9 L-105.9 -114.6 L-84.5 -97.4 L-78.5 -102.3 L-72.2 -106.9 L-83.2 -131.9 L-72.6 -138.1 L-56.4 -116.0 L-49.4 -119.2 L-42.1 -121.9 L-46.3 -149.0 L-34.4 -152.2 L-24.5 -126.7 L-16.8 -127.9 L-9.1 -128.7 L-6.1 -155.9 L6.1 -155.9 L9.1 -128.7 L16.8 -127.9 L24.5 -126.7 L34.4 -152.2 L46.3 -149.0 L42.1 -121.9 L49.4 -119.2 L56.4 -116.0 L72.6 -138.1 L83.2 -131.9 L72.2 -106.9 L78.5 -102.3 L84.5 -97.4 L105.9 -114.6 L114.6 -105.9 L97.4 -84.5 L102.3 -78.5 L106.9 -72.2 L131.9 -83.2 L138.1 -72.6 L116.0 -56.4 L119.2 -49.4 L121.9 -42.1 L149.0 -46.3 L152.2 -34.4 L126.7 -24.5 Z\"/><circle r=\"110.9\"/><circle r=\"54.2\"/><circle r=\"20.6\"/><circle cx=\"87.7\" cy=\"0.0\" r=\"18.1\"/><circle cx=\"43.9\" cy=\"76.0\" r=\"18.1\"/><circle cx=\"-43.9\" cy=\"76.0\" r=\"18.1\"/><circle cx=\"-87.7\" cy=\"0.0\" r=\"18.1\"/><circle cx=\"-43.9\" cy=\"-76.0\" r=\"18.1\"/><circle cx=\"43.9\" cy=\"-76.0\" r=\"18.1\"/></g></g><g transform=\"translate(-186.8 130.8)\"><g transform=\"rotate(3.57)\"><g class=\"tp-gigi k1-b\" style=\"--tp-putar:35s;--tp-arah:reverse\"><path d=\"M67.3 -15.4 L68.5 -8.3 L95.8 -6.5 L95.8 6.5 L68.5 8.3 L67.3 15.4 L65.3 22.2 L89.1 35.7 L83.5 47.4 L58.1 37.2 L53.9 43.0 L49.2 48.4 L64.8 70.9 L54.7 78.9 L36.2 58.8 L29.9 62.2 L23.4 64.9 L27.6 91.9 L15.0 94.8 L7.1 68.6 L0.0 69.0 L-7.1 68.6 L-15.0 94.8 L-27.6 91.9 L-23.4 64.9 L-29.9 62.2 L-36.2 58.8 L-54.7 78.9 L-64.8 70.9 L-49.2 48.4 L-53.9 43.0 L-58.1 37.2 L-83.5 47.4 L-89.1 35.7 L-65.3 22.2 L-67.3 15.4 L-68.5 8.3 L-95.8 6.5 L-95.8 -6.5 L-68.5 -8.3 L-67.3 -15.4 L-65.3 -22.2 L-89.1 -35.7 L-83.5 -47.4 L-58.1 -37.2 L-53.9 -43.0 L-49.2 -48.4 L-64.8 -70.9 L-54.7 -78.9 L-36.2 -58.8 L-29.9 -62.2 L-23.4 -64.9 L-27.6 -91.9 L-15.0 -94.8 L-7.1 -68.6 L-0.0 -69.0 L7.1 -68.6 L15.0 -94.8 L27.6 -91.9 L23.4 -64.9 L29.9 -62.2 L36.2 -58.8 L54.7 -78.9 L64.8 -70.9 L49.2 -48.4 L53.9 -43.0 L58.1 -37.2 L83.5 -47.4 L89.1 -35.7 L65.3 -22.2 Z\"/><circle r=\"59.3\"/><circle r=\"29.0\"/><circle r=\"11.0\"/></g></g></g></g></svg><svg class=\"tp-gigi-kiri\" viewBox=\"-128 -188 335 316\" aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\"><g><g transform=\"rotate(0.00)\"><g class=\"tp-gigi k2-a\" style=\"--tp-putar:45s;--tp-arah:normal\"><path d=\"M91.6 -16.1 L92.6 -8.8 L119.8 -6.3 L119.8 6.3 L92.6 8.8 L91.6 16.1 L90.0 23.4 L114.8 35.1 L110.5 46.9 L84.0 39.9 L80.5 46.5 L76.6 52.8 L95.8 72.2 L87.8 81.8 L65.3 66.2 L59.8 71.2 L53.9 75.8 L65.4 100.6 L54.5 106.9 L38.7 84.6 L31.8 87.4 L24.7 89.7 L27.0 116.9 L14.6 119.1 L7.5 92.7 L0.0 93.0 L-7.5 92.7 L-14.6 119.1 L-27.0 116.9 L-24.7 89.7 L-31.8 87.4 L-38.7 84.6 L-54.5 106.9 L-65.4 100.6 L-53.9 75.8 L-59.8 71.2 L-65.3 66.2 L-87.8 81.8 L-95.8 72.2 L-76.6 52.8 L-80.5 46.5 L-84.0 39.9 L-110.5 46.9 L-114.8 35.1 L-90.0 23.4 L-91.6 16.1 L-92.6 8.8 L-119.8 6.3 L-119.8 -6.3 L-92.6 -8.8 L-91.6 -16.1 L-90.0 -23.4 L-114.8 -35.1 L-110.5 -46.9 L-84.0 -39.9 L-80.5 -46.5 L-76.6 -52.8 L-95.8 -72.2 L-87.8 -81.8 L-65.3 -66.2 L-59.8 -71.2 L-53.9 -75.8 L-65.4 -100.6 L-54.5 -106.9 L-38.7 -84.6 L-31.8 -87.4 L-24.7 -89.7 L-27.0 -116.9 L-14.6 -119.1 L-7.5 -92.7 L-0.0 -93.0 L7.5 -92.7 L14.6 -119.1 L27.0 -116.9 L24.7 -89.7 L31.8 -87.4 L38.7 -84.6 L54.5 -106.9 L65.4 -100.6 L53.9 -75.8 L59.8 -71.2 L65.3 -66.2 L87.8 -81.8 L95.8 -72.2 L76.6 -52.8 L80.5 -46.5 L84.0 -39.9 L110.5 -46.9 L114.8 -35.1 L90.0 -23.4 Z\"/><circle r=\"80.0\"/><circle r=\"39.1\"/><circle r=\"14.9\"/><circle cx=\"63.2\" cy=\"0.0\" r=\"13.0\"/><circle cx=\"31.6\" cy=\"54.8\" r=\"13.0\"/><circle cx=\"-31.6\" cy=\"54.8\" r=\"13.0\"/><circle cx=\"-63.2\" cy=\"0.0\" r=\"13.0\"/><circle cx=\"-31.6\" cy=\"-54.8\" r=\"13.0\"/><circle cx=\"31.6\" cy=\"-54.8\" r=\"13.0\"/></g></g><g transform=\"translate(128.7 -108.0)\"><g transform=\"rotate(14.00)\"><g class=\"tp-gigi k2-b\" style=\"--tp-putar:25s;--tp-arah:reverse\"><path d=\"M42.8 -13.9 L44.4 -7.6 L71.7 -6.8 L71.7 6.8 L44.4 7.6 L42.8 13.9 L40.3 19.9 L62.0 36.7 L54.0 47.6 L31.4 32.2 L26.5 36.4 L20.9 39.8 L28.6 66.1 L15.7 70.3 L6.5 44.5 L0.0 45.0 L-6.5 44.5 L-15.7 70.3 L-28.6 66.1 L-20.9 39.8 L-26.5 36.4 L-31.4 32.2 L-54.0 47.6 L-62.0 36.7 L-40.3 19.9 L-42.8 13.9 L-44.4 7.6 L-71.7 6.8 L-71.7 -6.8 L-44.4 -7.6 L-42.8 -13.9 L-40.3 -19.9 L-62.0 -36.7 L-54.0 -47.6 L-31.4 -32.2 L-26.5 -36.4 L-20.9 -39.8 L-28.6 -66.1 L-15.7 -70.3 L-6.5 -44.5 L-0.0 -45.0 L6.5 -44.5 L15.7 -70.3 L28.6 -66.1 L20.9 -39.8 L26.5 -36.4 L31.4 -32.2 L54.0 -47.6 L62.0 -36.7 L40.3 -19.9 Z\"/><circle r=\"38.7\"/><circle r=\"18.9\"/><circle r=\"7.2\"/></g></g></g></g></svg></div>";
+/* TEMA-PREMIUM ADMIN: kerangka enam alat Admin/ seperti halaman modul. Isi, id, dan skrip halaman
+   tidak diubah; h1 dan .sub hanya dipindah dari .wrap ke cover selebar layar, emoji judul pindah
+   ke label di atasnya, dan bilah atas #navTop bermerek roda gigi ditambahkan. */
+(function () {
+  var NAMA = {
+    'analyze-victims': 'Analisis Korban', 'berkas-tugas': 'Berkas Tugas CAD', 'recompute-obe-score': 'Recompute Exam',
+    'rescale-deadline': 'Rescale Penalti', 'reset-soal': 'Reset Soal', 'verify-export-code': 'Verifikasi Kode'
+  };
+  var wrap = document.querySelector('.wrap'), h1 = wrap && wrap.querySelector('h1'), sub = wrap && wrap.querySelector('.sub');
+  if (!h1 || !sub || document.getElementById('navTop')) return;
+  function buat(tag, kelas, isi) {
+    var e = document.createElement(tag);
+    if (kelas) e.className = kelas;
+    if (isi) e.textContent = isi;
+    return e;
+  }
+  var berkas = location.pathname.split('/').pop().replace(/\.html$/, '');
+  var kata = h1.textContent.trim().split(/\s+/), emoji = '';
+  if (!/[A-Za-z]/.test(kata[0])) emoji = kata.shift() + ' ';
+  var nama = NAMA.hasOwnProperty(berkas) ? NAMA[berkas] : kata.join(' ');
+
+  var nav = buat('nav'), merek = buat('div', 'nav-brand'), s = buat('span'), teks = buat('span', 'tp-brand-teks');
+  nav.id = 'navTop';
+  var mk = buat('span', 'tp-brand-mk', nama), lbl = buat('span', 'tp-brand-lbl', 'Alat Admin');
+  mk.setAttribute('data-pendek', nama);
+  lbl.setAttribute('data-pendek', 'Alat Admin');
+  s.appendChild(buat('span', 'tp-brand-mod tp-brand-mod-panjang', 'ADM'));
+  teks.appendChild(mk); teks.appendChild(lbl); s.appendChild(teks); merek.appendChild(s); nav.appendChild(merek);
+
+  var cover = buat('header', 'doc-head'), g = buat('div');
+  g.innerHTML = window.__tpGigi || '';
+  if (g.firstChild) cover.appendChild(g.firstChild);
+  cover.appendChild(buat('div', 'doc-eyebrow', emoji + 'Alat Admin'));
+  h1.textContent = kata.shift() + ' ';
+  h1.appendChild(buat('em', '', kata.join(' ')));
+  cover.appendChild(h1);
+  cover.appendChild(sub);
+  document.body.insertBefore(cover, wrap);
+  document.body.insertBefore(nav, cover);
+  if (document.getElementById('tabelWrap') || document.getElementById('tbl')) wrap.classList.add('tp-lebar');
+})();
+</script>
+<script id="tema-premium-ikon-js">
+/* TEMA-PREMIUM: (1) emoji berwarna -> ikon garis satu warna (font Noto Emoji),
+   (2) teks terang di atas latar kuning -> hitam, (3) teks < 12 px -> 12 px.
+   Bekerja bertahap: hanya subpohon yang berubah yang diproses ulang. */
+(function () {
+  var RX = /\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/gu;
+  var LEWATI = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, NOSCRIPT: 1, OPTION: 1 };
+  var SATU = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/;
+  var SEMUA = /rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)/g;
+  function kuning(r, g, b) { return r > 200 && g > 160 && b < 120; }
+
+  /* Latar efektif: warna latar pekat, atau gradien yang semua warnanya kuning pekat. */
+  var cache = new Map();
+  function latar(el) {
+    if (cache.has(el)) return cache.get(el);
+    var hasil = null, cs = getComputedStyle(el);
+    var m = cs.backgroundColor.match(SATU);
+    if (m && (m[4] === undefined || +m[4] > 0.5)) hasil = kuning(+m[1], +m[2], +m[3]);
+    else if (cs.backgroundImage.indexOf('linear-gradient') === 0 &&
+             cs.webkitBackgroundClip !== 'text' && cs.backgroundClip !== 'text' &&
+             cs.backgroundImage.indexOf('), linear') < 0) {
+      var w = cs.backgroundImage.match(SEMUA) || [], semua = w.length > 0;
+      for (var i = 0; i < w.length; i++) {
+        var k = w[i].match(SATU);
+        if (!(k[4] === undefined || +k[4] > 0.5) || !kuning(+k[1], +k[2], +k[3])) { semua = false; break; }
+      }
+      if (semua) hasil = true;
+    }
+    if (hasil === null) hasil = el.parentElement && el.parentElement !== document.documentElement ? latar(el.parentElement) : false;
+    cache.set(el, hasil);
+    return hasil;
+  }
+
+  function bungkus(akar) {
+    var w = document.createTreeWalker(akar, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentElement;
+        if (!p || LEWATI[p.tagName] || p.closest('svg,.tp-emoji,[contenteditable="true"]')) return NodeFilter.FILTER_REJECT;
+        RX.lastIndex = 0;
+        return RX.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    var daftar = [];
+    while (w.nextNode()) daftar.push(w.currentNode);
+    daftar.forEach(function (n) {
+      var teks = n.nodeValue, frag = document.createDocumentFragment(), akhir = 0, m;
+      RX.lastIndex = 0;
+      while ((m = RX.exec(teks))) {
+        if (m.index > akhir) frag.appendChild(document.createTextNode(teks.slice(akhir, m.index)));
+        var s = document.createElement('span');
+        s.className = 'tp-emoji';
+        s.textContent = m[0].replace(/\uFE0F/g, '');
+        frag.appendChild(s);
+        akhir = m.index + m[0].length;
+      }
+      if (akhir < teks.length) frag.appendChild(document.createTextNode(teks.slice(akhir)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+
+  /* Warna ikon, kontras teks, dan ukuran minimum untuk satu subpohon. */
+  function rapikan(akar) {
+    var semua = akar.querySelectorAll ? akar.querySelectorAll('*') : [];
+    for (var i = -1; i < semua.length; i++) {
+      var el = i < 0 ? akar : semua[i];
+      if (!el.classList || LEWATI[el.tagName] || el.closest('svg')) continue;
+      if (el.classList.contains('tp-emoji')) { el.classList.toggle('tp-emoji-gelap', latar(el)); continue; }
+      var adaTeks = false;
+      for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) { adaTeks = true; break; }
+      if (!adaTeks) continue;
+      var cs = getComputedStyle(el);
+      if (latar(el)) {
+        if (cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text') el.classList.add('tp-teks-gelap');
+        else {
+          var c = (cs.color.match(/\d+/g) || [0, 0, 0]).map(Number);
+          if (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] > 140) el.classList.add('tp-teks-gelap');
+        }
+      } else if (el.classList.contains('tp-teks-gelap')) el.classList.remove('tp-teks-gelap');
+      if (!el.classList.contains('tp-min') && parseFloat(cs.fontSize) < 12 &&
+          !el.closest('.katex,math,sup,sub')) el.classList.add('tp-min');
+    }
+  }
+
+  /* Merek bilah atas "NAMA // KODE" menjadi logo: lambang roda gigi kuning berisi kode
+     (.tp-brand-mod, bertitik hidup) dan wordmark dua baris: nama mata kuliah (.tp-brand-mk) dan
+     label kode (.tp-brand-lbl). Nama diambil dari folder mata kuliah di alamat halaman. */
+  var NAMA_MK = {
+    'Engineering-Mathematics': 'Matematika 4', 'Getaran-Mekanik': 'Getaran Mekanik',
+    'Optimalisasi-dan-Automasi': 'Optimalisasi & Otomasi', 'Pemodelan-Computer-Aided-Design': 'Pemodelan CAD',
+    'Sistem-Kendali-Cerdas': 'Sistem Kendali Cerdas', 'Teknik-Tenaga-Listrik': 'Teknik Tenaga Listrik'
+  };
+  /* Nama dan label pendek untuk ponsel (dipakai CSS lewat data-pendek). */
+  var NAMA_PENDEK = {
+    'Teknik Tenaga Listrik': 'Tenaga Listrik', 'Optimalisasi & Otomasi': 'Optimalisasi',
+    'Sistem Kendali Cerdas': 'Kendali Cerdas'
+  };
+  function labelPendek(k) {
+    if (k === 'UTS') return 'Ujian Tengah';
+    if (k === 'UAS') return 'Ujian Akhir';
+    return labelKode(k);
+  }
+  function namaMK(cadangan) {
+    var seg = decodeURIComponent(location.pathname).split('/');
+    for (var k = 0; k < seg.length; k++) if (NAMA_MK.hasOwnProperty(seg[k])) return NAMA_MK[seg[k]];
+    return cadangan;
+  }
+  function labelKode(k) {
+    var m = /^M(\d+)$/.exec(k);
+    if (m) return 'Modul ' + m[1];
+    if (k === 'UTS') return 'Ujian Tengah Semester';
+    if (k === 'UAS') return 'Ujian Akhir Semester';
+    return k;
+  }
+  function merek() {
+    var s = document.querySelector('#navTop .nav-brand > span:not(.pulse)');
+    if (!s || s.querySelector('.tp-brand-mod')) return;
+    var t = s.textContent, i = t.lastIndexOf('//');
+    if (i < 0) return;
+    var kode = t.slice(i + 2).trim(), nama = t.slice(0, i).trim();
+    if (!kode) return;
+    /* Kode diseragamkan (keputusan dosen 20 Des 2026): P1 (Pertemuan) ditampilkan M1 (Modul) seperti
+       mata kuliah lain. Teks sumber "NAMA // P1" tidak diubah karena dibaca skrip lain. */
+    kode = kode.replace(/^P(\d+)$/, 'M$1');
+    var buat = function (kelas, isi) {
+      var e = document.createElement('span');
+      e.className = kelas;
+      if (isi) e.textContent = isi;
+      return e;
+    };
+    var ubin = buat('tp-brand-mod', kode);
+    if (kode.length > 2) ubin.classList.add('tp-brand-mod-panjang');
+    var mk = namaMK(nama), teks = buat('tp-brand-teks');
+    var eMk = buat('tp-brand-mk', mk), eLbl = buat('tp-brand-lbl', labelKode(kode));
+    eMk.setAttribute('data-pendek', NAMA_PENDEK[mk] || mk);
+    eLbl.setAttribute('data-pendek', labelPendek(kode));
+    teks.appendChild(eMk);
+    teks.appendChild(eLbl);
+    s.textContent = '';
+    s.title = mk + ' \u2014 ' + labelKode(kode);
+    s.appendChild(ubin);
+    s.appendChild(teks);
+  }
+
+  /* Label tab dua kata atau lebih (Setup Python, Pembagian Kelompok, Setup FreeCAD) ditulis dua
+     baris supaya hemat tempat (permintaan dosen 20 Des 2026): kata pertama, lalu sisanya. */
+  function tabDuaBaris() {
+    var tab = document.querySelectorAll('#navTop :is(#tab-setup,#tab-kelompok,#tab-python)');
+    for (var i = 0; i < tab.length; i++) {
+      var t = tab[i];
+      if (t.querySelector('.tp-tab-dua')) continue;
+      var simpul = [];
+      for (var c = t.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.nodeValue.trim()) simpul.push(c);
+      if (simpul.length !== 1) continue;
+      var kata = simpul[0].nodeValue.trim().split(/\s+/);
+      var emoji = /^[^A-Za-z0-9]+$/.test(kata[0]) ? kata.shift() + ' ' : '';
+      if (kata.length < 2) continue;
+      var w = document.createElement('span');
+      w.className = 'tp-tab-dua';
+      w.appendChild(document.createTextNode(kata[0]));
+      w.appendChild(document.createElement('br'));
+      w.appendChild(document.createTextNode(kata.slice(1).join(' ')));
+      simpul[0].nodeValue = emoji;
+      t.insertBefore(w, simpul[0].nextSibling);
+      if (!t.title) t.title = kata.join(' ');
+    }
+  }
+
+  /* Tab bilah atas yang meluap (layar sempit) digulir: tepi yang masih menyimpan tab dipudarkan
+     (.tp-gulir-kiri / .tp-gulir-kanan), hanya saat memang ada yang tersembunyi. */
+  function tepiTab() {
+    var t = document.querySelector('#navTop .nav-tabs');
+    if (!t) return;
+    var f = function () {
+      t.classList.toggle('tp-gulir-kiri', t.scrollLeft > 2);
+      t.classList.toggle('tp-gulir-kanan', t.scrollLeft + t.clientWidth < t.scrollWidth - 2);
+    };
+    f();
+    t.addEventListener('scroll', f, { passive: true });
+    window.addEventListener('resize', f);
+    if (window.ResizeObserver) new ResizeObserver(f).observe(t);
+    new MutationObserver(f).observe(t, { attributes: true, subtree: true, childList: true, attributeFilter: ['style', 'class'] });
+  }
+
+  function proses(akar) { bungkus(akar); rapikan(akar); }
+
+  var antre = new Set(), tunggu = null;
+  function jadwal(el) {
+    if (!el || el.nodeType !== 1) return;
+    antre.add(el);
+    if (tunggu) return;
+    tunggu = setTimeout(function () {
+      tunggu = null;
+      cache = new Map();
+      var daftar = Array.from(antre);
+      antre.clear();
+      /* Buang simpul yang sudah tercakup leluhurnya atau sudah lepas dari dokumen. */
+      daftar = daftar.filter(function (a) {
+        if (!a.isConnected) return false;
+        for (var j = 0; j < daftar.length; j++) if (daftar[j] !== a && daftar[j].contains(a)) return false;
+        return true;
+      });
+      if (daftar.length > 40) daftar = [document.body];
+      daftar.forEach(proses);
+    }, 520);  /* sesudah transisi warna latar (.3 s) selesai */
+  }
+
+  function bersih(kelas) { return (kelas || '').replace(/\s*\btp-(?:teks-gelap|min|emoji-gelap|gulir-kiri|gulir-kanan|brand-mod-panjang)\b/g, '').trim(); }
+
+  function mulai() {
+    merek();
+    tabDuaBaris();
+    tepiTab();
+    proses(document.body);
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var m = ms[i], t = m.target;
+        if (m.type === 'childList') {
+          if (t.classList && t.classList.contains('tp-emoji')) continue;
+          if (m.addedNodes.length) jadwal(t);
+        } else if (m.type === 'characterData') {
+          if (t.parentElement && !t.parentElement.classList.contains('tp-emoji')) jadwal(t.parentElement);
+        } else if (t.classList && !t.classList.contains('tp-emoji') &&
+                   bersih(m.oldValue) !== bersih(t.getAttribute('class'))) jadwal(t);
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeOldValue: true, attributeFilter: ['class'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mulai);
+  else mulai();
+
+  /* Jarak atas cover: bilah navigasi tetap (+ subnav, + banner Mode Preview) bisa
+     setinggi 60-140 px tergantung lebar layar, jadi bagian cover yang tertutup
+     dihitung dari ukuran nyata dan dipasang sebagai --tp-tutup pada tiap cover. */
+  var COVER = '#page-modul .academic-hero,.sp-hero,.hero[data-tab]';
+  var tungguCover = null;
+  function aturCover() {
+    tungguCover = null;
+    var nav = document.getElementById('navTop');
+    if (!nav) return;
+    var bawahNav = nav.getBoundingClientRect().bottom;
+    /* Subnav bagian modul adalah bilah tetap tersendiri di bawah navigasi. */
+    var sub = document.getElementById('modulSubnav');
+    if (sub && sub.getClientRects().length) {
+      var cs = getComputedStyle(sub), rs = sub.getBoundingClientRect();
+      if (cs.visibility !== 'hidden' && +cs.opacity > 0.1 && rs.height > 0) bawahNav = Math.max(bawahNav, rs.bottom);
+    }
+    var daftar = document.querySelectorAll(COVER);
+    for (var i = 0; i < daftar.length; i++) {
+      var h = daftar[i];
+      if (!h.getClientRects().length) continue;
+      var atasDok = h.getBoundingClientRect().top + window.scrollY;
+      h.style.setProperty('--tp-tutup', Math.max(0, Math.round(bawahNav - atasDok)) + 'px');
+    }
+  }
+  function jadwalCover() { if (!tungguCover) tungguCover = setTimeout(aturCover, 60); }
+  function mulaiCover() {
+    aturCover();
+    window.addEventListener('resize', jadwalCover);
+    window.addEventListener('load', jadwalCover);
+    var nav = document.getElementById('navTop');
+    if (window.ResizeObserver && nav) new ResizeObserver(jadwalCover).observe(nav);
+    var sub = document.getElementById('modulSubnav');
+    if (window.ResizeObserver && sub) new ResizeObserver(jadwalCover).observe(sub);
+    var banner = document.getElementById('previewModeBanner');
+    if (window.ResizeObserver && banner) new ResizeObserver(jadwalCover).observe(banner);
+    /* Pindah tab menampilkan cover lain. */
+    new MutationObserver(jadwalCover).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'], attributeOldValue: false });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mulaiCover);
+  else mulaiCover();
+})();
+</script>
+</body>
+</html>
