@@ -48,7 +48,7 @@ SANS = "'Inter',system-ui,sans-serif"
 # potongan sesudahnya dibungkus <tspan dy> yang mengembalikan garis dasar. Hanya teks yang
 # memuat penanda yang diubah, jadi nama berkas, alias Spreadsheet, dan kode tetap apa adanya.
 _PENANDA = re.compile(r"<(sub|sup)>(.*?)</\1>", re.S)
-SUB_SKALA, SUB_MIN, SUB_TURUN, SUP_NAIK = 0.72, 8, 0.22, 0.38
+SUB_SKALA, SUB_MIN, SUB_TURUN, SUP_NAIK = 0.72, 9, 0.22, 0.38
 
 
 class Kode(str):
@@ -211,8 +211,108 @@ def lubangi_kisi(body, pad=3):
     return _KISI.sub(potong, body)
 
 
+PAKAI_UKURAN = True      # dimatikan cari_ukuran_teks.py supaya ia mengukur gambar asal
+_UKURAN = None
+
+
+def besarkan_teks(body, label):
+    """Terapkan ukuran_teks.json (hasil cari_ukuran_teks.py): teks gambar yang kecil dibesarkan dan digeser sedikit."""
+    global _UKURAN
+    if not PAKAI_UKURAN:
+        return body
+    if _UKURAN is None:
+        import json
+        import pathlib
+        _UKURAN = json.loads((pathlib.Path(__file__).resolve().parent / "ukuran_teks.json").read_text(encoding="utf-8"))
+    data, no = _UKURAN.get(label), -1
+    if data is None:
+        raise ValueError(f"ukuran_teks.json belum memuat {label!r}: jalankan cari_ukuran_teks.py")
+
+    def ubah(m):
+        nonlocal no
+        if not _html.unescape(re.sub(r"<[^>]*>", "", m.group(2))).strip():
+            return m.group(0)
+        no += 1
+        isi, d = m.group(2), data.get(str(no))
+        if d:
+            assert _html.unescape(re.sub(r"<[^>]*>", "", isi)) == d[0], f"{label}: teks ke-{no} berubah ({d[0]!r}); jalankan cari_ukuran_teks.py"
+        lama, baru, dx, dy = d[1:] if d else (float(re.search(r'font-size="([\d.]+)"', m.group(1)).group(1)),) * 2 + (0, 0)
+        f, atr = baru / lama, m.group(1)
+        kecil = max(baru * SUB_SKALA, min(baru * 0.9, SUB_MIN))
+        if d:
+            atr = re.sub(r'\bfont-size="[\d.]+"', f'font-size="{baru:g}"', atr)
+            atr = re.sub(r'\bx="([-\d.]+)"', lambda q: f'x="{float(q.group(1)) + dx:.1f}"', atr, count=1)
+            atr = re.sub(r'\by="([-\d.]+)"', lambda q: f'y="{float(q.group(1)) + dy:.1f}"', atr, count=1)
+        isi = re.sub(r'<tspan dy="([-\d.]+)"( font-size="[\d.]+")?', lambda q: f'<tspan dy="{_g(float(q.group(1)) * f)}"' + (f' font-size="{_g(kecil)}"' if q.group(2) else ""), isi)
+        return f"<text{atr}>{isi}</text>"
+    return _TEKS.sub(ubah, body)
+
+
+KET_UKURAN, KET_MAKS = 12.5, 90
+
+
+def _penanda_lagi(isi):
+    """Kebalikan rumus_svg: tspan → <sub>/<sup>."""
+    d = 0.0
+
+    def ubah(m):
+        nonlocal d
+        d += float(m.group(1))
+        return f"<{'sub' if d > 0 else 'sup'}>{m.group(3)}</{'sub' if d > 0 else 'sup'}>" if m.group(2) else m.group(3)
+    return re.sub(r'<tspan dy="([-\d.]+)"( font-size="[\d.]+")?>(.*?)</tspan>', ubah, isi, flags=re.S)
+
+
+def keterangan_dasar(w, h, body):
+    """Keterangan panjang di dasar gambar (di tengah, paling bawah) ditulis 12,5 satuan dan dipecah menjadi baris yang seimbang;
+    tinggi gambar ditambah seperlunya. Baris yang berakhir dengan ; , : disambung dengan baris berikutnya."""
+    ket = []
+    for m in _TEKS.finditer(body):
+        a = dict(_ATR.findall(m.group(1)))
+        if "transform" not in a and a.get("text-anchor") == "middle" and abs(float(a["x"]) - w / 2) < 3 and float(a["y"]) > h - 48 and float(a["font-size"]) < 13:
+            ket.append((float(a["y"]), m, a))
+    ket.sort(key=lambda q: q[0])
+    panjang = [len(tanpa_penanda(_html.unescape(_penanda_lagi(m.group(2))))) for _, m, _ in ket]
+    if not ket or max(panjang) < 70 or any(b[0] - a[0] > 20 or b[0] == a[0] for a, b in zip(ket, ket[1:])):
+        return h, body
+    if any(float(y) > ket[0][0] + 2 for m in _TEKS.finditer(body) if all(m.start() != k[1].start() for k in ket) for y in re.findall(r'\by="([-\d.]+)"', m.group(1))):
+        return h, body
+    par = []
+    for _, m, a in ket:
+        isi = _penanda_lagi(m.group(2)).strip()
+        if par and par[-1][0][-1] in ";,:":
+            par[-1][0] += " " + isi
+        else:
+            par.append([isi, a])
+    for _, m, _ in reversed(sorted(ket, key=lambda q: q[1].start())):
+        body = body[:m.start()] + body[m.end():]
+    y, out = ket[0][0] + 3, ""
+    for isi, a in par:
+        L = len(tanpa_penanda(_html.unescape(isi)))
+        n = -(-L // KET_MAKS)
+        while True:
+            baris, kini, sasaran = [], "", L / n
+            kata = [q.group(0) for q in re.finditer(r"(?:<(su[bp])>.*?</\1>|\S| (?=[=≈→·×] )|(?<=[=≈→·×]) |(?<=\d) (?=(?:[kM]?(?:W|V|VA|VAR|A|m)|pu|km|s|th|Hz|juta|M|mm²|µS)\b|[%Ω]))+", isi)]
+            for k in kata:
+                coba = (kini + " " + k).strip()
+                pj = len(tanpa_penanda(_html.unescape(coba)))
+                if kini and len(baris) < n - 1 and pj - sasaran > sasaran - len(tanpa_penanda(_html.unescape(kini))):
+                    baris.append(kini)
+                    kini = k
+                else:
+                    kini = coba
+            baris.append(kini)
+            if max(len(tanpa_penanda(_html.unescape(b))) for b in baris) <= KET_MAKS + 2 or n > 5:
+                break
+            n += 1
+        for b in baris:
+            out += t(w / 2, y, b, KET_UKURAN, a["fill"], "middle", a.get("font-weight", ""))
+            y += 16
+    return max(h, round(y - 16 + 12)), body + out
+
+
 def svg(w, h, body, label):
-    body = lubangi_kisi(body)
+    h, body = keterangan_dasar(w, h, body)
+    body = lubangi_kisi(besarkan_teks(body, teks_aria(label)))
     return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{teks_aria(label)}" preserveAspectRatio="xMidYMid meet">'
             f'<rect x="0" y="0" width="{w}" height="{h}" fill="{BG}"/>{body}</svg>')
 

@@ -71,18 +71,18 @@ def kawat(x1, y1, x2, y2, c=AX, w=2):
 
 def gambar1():
     b = ""
-    kolom = [("SUTT 70 / 150 kV", "menara baja kisi 22–40 m", "1 konduktor/fasa, ACSR 150–340 mm²", "5–12 piring/rentengan", "20–200 km, 20–150 MW/sirkit", "#22d3ee"),
-             ("SUTET 275 / 500 kV", "menara 40–70 m, dua sirkit", "berkas 2–4 × ACSR 240–430 mm²", "16–26 piring", "100–500 km, 400–3000 MW", "#f59e0b"),
-             ("SKTT 150 kV (kabel)", "kabel XLPE 1 inti, ditanam/laut", "tembaga 630–2000 mm²", "isolasi padat, C besar", "5–40 km, kota padat/laut", "#a855f7")]
+    kolom = [("SUTT 70 / 150 kV", "menara baja kisi 22–40 m", "1 konduktor per fasa", "ACSR 150–340 mm²", "5–12 piring/rentengan", "20–200 km, 20–150 MW/sirkit", "#22d3ee"),
+             ("SUTET 275 / 500 kV", "menara 40–70 m, dua sirkit", "berkas 2–4 konduktor", "ACSR 240–430 mm²", "16–26 piring", "100–500 km, 400–3000 MW", "#f59e0b"),
+             ("SKTT 150 kV (kabel)", "kabel XLPE, ditanam/laut", "satu inti tembaga", "630–2000 mm²", "isolasi padat, C besar", "5–40 km, kota padat/laut", "#a855f7")]
     foto = [Foto(8, "sutt").di(120, 206, 0.44), Foto(8, "sutet").di(334, 206, 0.44), Foto(8, "sktt").pas(454, 82, 188, 96)]   # kedua menara berskala sama
-    for i, (judul, a1, a2, a3, a4, c) in enumerate(kolom):
+    for i, (judul, *baris5, c) in enumerate(kolom):
         x = 20 + i * 214
-        b += f'<rect x="{x}" y="20" width="200" height="266" rx="10" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>'
+        b += f'<rect x="{x}" y="20" width="200" height="284" rx="10" fill="{BOX}" stroke="{c}" stroke-width="1.6"/>'
         b += t(x + 100, 44, judul, 12.5, c, "middle", "700") + foto[i].svg()
-        for j, baris in enumerate([a1, a2, a3, a4]):
-            b += t(x + 100, 228 + j * 15, baris, 9.5, AX if j else TX, "middle", "600" if not j else "")
-    b += t(330, 306, "Klasifikasi menurut tegangan dan konstruksi (SPLN/PLN): SUTT dan SUTET saluran udara, SKTT/SKLT kabel tanah/laut", 11, AX)
-    return svg(660, 316, b, "Gambar 1 — Klasifikasi saluran transmisi di Indonesia")
+        for j, baris in enumerate(baris5):
+            b += t(x + 100, 229 + j * 16, baris, 12, AX if j else TX, "middle", "600" if not j else "")
+    b += t(330, 324, "Klasifikasi menurut tegangan dan konstruksi (SPLN/PLN): SUTT dan SUTET saluran udara, SKTT/SKLT kabel tanah/laut", 11, AX)
+    return svg(660, 334, b, "Gambar 1 — Klasifikasi saluran transmisi di Indonesia")
 
 
 def gambar2():
@@ -135,21 +135,21 @@ def gambar4():
     for i in range(N_PIRING):
         idx = i                                                   # piring 1 di lengan menara, piring terakhir memegang konduktor (Persamaan 3)
         y = ytop + dy * (i + 0.66)
-        b += t(x0 + 36, y + 4, f"piring {idx + 1}: {ind(V_ISO[idx] / sum(V_ISO) * V_FASA_150, 2)} kV ({ind(V_ISO[idx] / sum(V_ISO) * 100, 1)} %)", 10, TX, "start", "600")
-    b += t(x0 + 36, ytop + dy * N_PIRING + 25, f"konduktor 150 kV ({ind(V_FASA_150, 1)} kV fasa)", 10, "#f59e0b", "start", "600")
+        b += t(x0 + 36, y + 4, f"piring {idx + 1}: {ind(V_ISO[idx] / sum(V_ISO) * V_FASA_150, 2)} kV ({ind(V_ISO[idx] / sum(V_ISO) * 100, 1)} %)", 12.5, TX, "start", "600")
+    b += t(x0 + 36, ytop + dy * N_PIRING + 25, f"konduktor 150 kV ({ind(V_FASA_150, 1)} kV fasa)", 12.5, "#f59e0b", "start", "600")
     # kanan: kapasitansi
     bx = 430
     b += t(bx + 80, 22, "Mengapa tidak merata?", 12, TX, "middle", "700")
     for i in range(3):
         y = 50 + i * 42
-        b += f'<rect x="{bx}" y="{y}" width="40" height="14" rx="3" fill="{BOX}" stroke="#22d3ee" stroke-width="1.6"/>' + t(bx + 20, y + 11, "C", 9, "#22d3ee", "middle", "600")
-        b += kawat(bx + 20, y + 14, bx + 20, y + 42, "#94a3b8", 1.5) if i < 2 else ""
-        b += kawat(bx + 40, y + 7, bx + 90, y + 7, "#94a3b8", 1.2) + f'<rect x="{bx + 90}" y="{y}" width="24" height="14" rx="3" fill="{BOX}" stroke="#a855f7" stroke-width="1.4"/>' + t(bx + 102, y + 11, "kC", 8.5, "#a855f7", "middle", "600") + kawat(bx + 114, y + 7, bx + 150, y + 7, "#94a3b8", 1.2)
+        b += f'<rect x="{bx}" y="{y}" width="40" height="20" rx="4" fill="{BOX}" stroke="#22d3ee" stroke-width="1.6"/>' + t(bx + 20, y + 14.5, "C", 12.5, "#22d3ee", "middle", "600")
+        b += kawat(bx + 20, y + 20, bx + 20, y + 42, "#94a3b8", 1.5) if i < 2 else ""
+        b += kawat(bx + 40, y + 10, bx + 86, y + 10, "#94a3b8", 1.2) + f'<rect x="{bx + 86}" y="{y}" width="32" height="20" rx="4" fill="{BOX}" stroke="#a855f7" stroke-width="1.4"/>' + t(bx + 102, y + 14.5, "kC", 12.5, "#a855f7", "middle", "600") + kawat(bx + 118, y + 10, bx + 150, y + 10, "#94a3b8", 1.2)
     b += kawat(bx + 150, 40, bx + 150, 150, "#94a3b8", 3) + t(bx + 158, 100, "menara", 9.5, AX, "start")
     b += t(bx + 80, 176, "arus bocor lewat kC ke menara membuat", 9.5, AX) + t(bx + 80, 190, "arus C tidak sama: piring bawah paling terbebani", 9.5, AX)
-    b += t(330, 252, f"k = {ind(K_ISO, 2)}, {N_PIRING} piring: piring terdekat konduktor {ind(max(V_ISO) / sum(V_ISO) * 100, 1)} % vs rata-rata {ind(100 / N_PIRING, 0)} %;", 11, AX)
-    b += t(330, 266, f"efisiensi rentengan {ind(EFF_ISO, 1)} %; cincin perata (grading ring) menaikkannya", 11, AX)
-    return svg(660, 276, b, "Gambar 4 — Distribusi tegangan pada rentengan isolator piring")
+    b += t(330, 256, f"k = {ind(K_ISO, 2)}, {N_PIRING} piring: piring terdekat konduktor {ind(max(V_ISO) / sum(V_ISO) * 100, 1)} % vs rata-rata {ind(100 / N_PIRING, 0)} %;", 11, AX)
+    b += t(330, 272, f"efisiensi rentengan {ind(EFF_ISO, 1)} %; cincin perata (grading ring) menaikkannya", 11, AX)
+    return svg(660, 284, b, "Gambar 4 — Distribusi tegangan pada rentengan isolator piring")
 
 
 def gambar5():
@@ -759,8 +759,7 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height = W < 560 ? 220 : 180;
-  const ctx = cv.getContext('2d');
+  const L = cv.clientWidth, { ctx, W, H } = _ttlUkur(cv, L > 0 && L < 560 ? 220 : 180);
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const P = 300e6, pf = 0.9, R = 0.12 * 120, sempit = W < 560, fmt = (v, d) => v.toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });

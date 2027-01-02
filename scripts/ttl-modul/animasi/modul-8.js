@@ -10,8 +10,7 @@ function _t8N(v,d){return v.toLocaleString('id-ID',{minimumFractionDigits:d||0,m
 // _ttlKanvas dengan tinggi khusus ponsel; s = layar sempit.
 function _t8Kanvas(id,hPonsel){
   const cv=document.getElementById(id); if(!cv) return null;
-  const h0=cv.__h0||(cv.__h0=cv.height), W=cv.clientWidth||cv.width, h=W<560?hPonsel:h0; if(cv.height!==h) cv.height=h;
-  const k=_ttlKanvas(id); return k&&{...k,s:k.W<560};
+  const L=cv.clientWidth, k=_ttlKanvas(id,L>0&&L<560?hPonsel:0); return k&&{...k,s:k.W<560};
 }
 function _t8Teks(ctx,t,x,y,warna,font,rata){ctx.fillStyle=warna; ctx.font=font||_T8_F10; ctx.textAlign=rata||'left'; ctx.fillText(t,x,y);}
 const _t8R=v=>_t8N(v,Math.abs(v)>=1000?0:1);   // nilai besar tanpa desimal supaya muat

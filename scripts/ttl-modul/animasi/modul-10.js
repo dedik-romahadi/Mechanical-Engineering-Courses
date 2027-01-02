@@ -82,7 +82,7 @@ function drawHarian(){
   // kurva beban penyulang industri: P(t) kW dan Q(t) kVAR
   const P=t=>1500+2500*Math.exp(-Math.pow((t-13)/4.5,2))+(t>=7&&t<=18?600:0);
   const Q=t=>0.75*P(t)+200;
-  const padL=60,padR=20,padT=24,padB=34,plotW=W-padL-padR,plotH=H-padT-padB;
+  const padL=60,padR=20,padT=44,padB=34,plotW=W-padL-padR,plotH=H-padT-padB;
   const X=t=>padL+t/24*plotW, Y=v=>padT+plotH-v/4000*plotH;
   _ttlGaris(ctx,padL,padT,padL,padT+plotH,'rgba(148,163,184,.45)',1.2); _ttlGaris(ctx,padL,padT+plotH,padL+plotW,padT+plotH,'rgba(148,163,184,.45)',1.2);
   ctx.font="10px 'JetBrains Mono',monospace"; ctx.fillStyle='rgba(148,163,184,.7)'; ctx.textAlign='right'; for(let v=0;v<=4000;v+=1000){_ttlGaris(ctx,padL,Y(v),padL+plotW,Y(v),'rgba(148,163,184,.12)',1); ctx.fillText(v+' kVAR',padL-4,Y(v)+4);}
@@ -96,8 +96,8 @@ function drawHarian(){
   ctx.beginPath(); for(let i=0;i<=240;i++){const t=i/10; const q=Q(t)-Qcap(t); i?ctx.lineTo(X(t),Y(Math.max(0,q))):ctx.moveTo(X(t),Y(Math.max(0,q)));} ctx.lineTo(X(24),Y(0)); ctx.lineTo(X(0),Y(0)); ctx.closePath(); ctx.fillStyle='rgba(255,179,0,.18)'; ctx.fill();
   let pfMin=1,pfMax=0,jamLead=0,tMin=0; for(let i=0;i<240;i++){const t=i/10; const q=Q(t)-Qcap(t); const pf=P(t)/Math.hypot(P(t),q); if(q<0) jamLead+=0.1; if(pf<pfMin){pfMin=pf;tMin=t;} if(pf>pfMax) pfMax=pf;}
   const tNow=(_hrFrame*0.05)%24; const qNow=Q(tNow)-Qcap(tNow); ctx.fillStyle=qNow<0?'rgba(239,68,68,.95)':'#00e5ff'; ctx.beginPath(); ctx.arc(X(tNow),Y(Q(tNow)),5,0,Math.PI*2); ctx.fill();
-  ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('Q beban',padL+6,padT+12); ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('Q kapasitor (tetap + switched)',padL+70,padT+12); ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('Q dari jaringan',padL+280,padT+12);
-  ctx.fillStyle=qNow<0?'rgba(239,68,68,.95)':'#e2e8f0'; ctx.fillText(tNow.toFixed(1)+' h: P '+P(tNow).toFixed(0)+' kW, Q beban '+Q(tNow).toFixed(0)+', Q<sub>C</sub> '+Qcap(tNow).toFixed(0)+' → jaringan '+qNow.toFixed(0)+' kVAR, pf '+(P(tNow)/Math.hypot(P(tNow),qNow)).toFixed(3)+(qNow<0?' MENDAHULUI ⚠':''),padL+6,padT+26);
+  ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('Q beban',padL+6,14); ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('Q kapasitor (tetap + switched)',padL+70,14); ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('Q dari jaringan',padL+280,14);
+  ctx.fillStyle=qNow<0?'rgba(239,68,68,.95)':'#e2e8f0'; ctx.fillText(tNow.toFixed(1)+' h: P '+P(tNow).toFixed(0)+' kW, Q beban '+Q(tNow).toFixed(0)+', Q<sub>C</sub> '+Qcap(tNow).toFixed(0)+' → jaringan '+qNow.toFixed(0)+' kVAR, pf '+(P(tNow)/Math.hypot(P(tNow),qNow)).toFixed(3)+(qNow<0?' MENDAHULUI ⚠':''),padL+6,30);
   _ttlTulis('harianInfo','Kapasitor tetap '+Qf+' kVAR + switched '+Qs+' kVAR ('+jamOn+':00–'+jamOff+':00)   |   pf di titik sambung: minimum '+pfMin.toFixed(3)+' pada '+tMin.toFixed(1)+' h, maksimum '+pfMax.toFixed(3)+'; jam dengan pf mendahului (Q negatif, tegangan naik): '+jamLead.toFixed(1)+' jam/hari   |   aturan praktis: tetap ≈ Q minimum malam, switched menutup selisih siang; kendali waktu/tegangan/VAR');
   if(_ttlJalan('harian')){_hrFrame++; requestAnimationFrame(drawHarian);}
 }

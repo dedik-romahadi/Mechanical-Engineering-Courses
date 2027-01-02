@@ -4,7 +4,7 @@
 import math
 
 from foto import Foto
-from pustaka import pecah_rumus  # noqa: E402  (titik patah baris rumus bernomor; Pedoman §2 butir (24))
+from pustaka import pecah_rumus, svg  # noqa: E402  (titik patah baris rumus bernomor; Pedoman §2 butir (24))
 
 SQ3 = math.sqrt(3)
 
@@ -45,11 +45,6 @@ def box(x, y, w, h, lines, stroke, size=12.5):
         yy = y + h / 2 + (i - (n - 1) / 2) * (size + 3) + size / 3
         out += t(x + w / 2, yy, ln, size, TX if i == 0 else AX, weight="600" if i == 0 else "")
     return out
-
-
-def svg(w, h, body, label):
-    return (f'<svg viewBox="0 0 {w} {h}" role="img" aria-label="{label}" preserveAspectRatio="xMidYMid meet">'
-            f'<rect x="0" y="0" width="{w}" height="{h}" fill="{BG}"/>{body}</svg>')
 
 
 def figure(num, judul, keterangan, svg_markup):

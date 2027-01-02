@@ -771,8 +771,7 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = (typeof _ttlRumusKtx === 'function' ? _ttlRumusKtx : c => c)(cv.getContext('2d'));  // notasi <sub>/<sup> (animasi/dasar.js)
+  const { ctx, W, H } = _ttlUkur(cv); _ttlRumusKtx(ctx);  // notasi <sub>/<sup> (animasi/dasar.js)
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const Sb = 100, Xsrc = Sb / 500, Xt1 = 0.06 * Sb / 2, Xt2 = 0.04 * Sb / 1.6, Sstart = 6 * 0.3 / 0.8, PMT = 50;
@@ -781,7 +780,7 @@ function drawForumCanvas() {
     ['dua trafo paralel (2 MVA 6 % ‖ 1,6 MVA 4 %)', Xsrc + Xt1 * Xt2 / (Xt1 + Xt2), 'rgba(255,179,0,.85)'],
     ['rel tak berhingga di 20 kV, satu trafo', Xt1, 'rgba(0,229,255,.85)'],
   ];
-  const padL = 260, padR = 20, padT = 22, barH = 28, gap = 16, plotW = W - padL - padR, maks = 110;
+  const padL = 260, padR = 20, padT = 22, barH = 28, gap = 16, plotW = W - padL - padR, maks = 210;
   const X = (i) => padL + i / maks * plotW;
   ctx.strokeStyle = 'rgba(236,72,153,.9)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(X(PMT), padT - 6); ctx.lineTo(X(PMT), padT + 3 * (barH + gap) + 2); ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle = 'rgba(236,72,153,.95)'; ctx.font = '600 10px JetBrains Mono'; ctx.textAlign = 'center'; ctx.fillText('PMT 50 kA', X(PMT), padT - 8);
@@ -789,7 +788,7 @@ function drawForumCanvas() {
     const Ssc = Sb / Xth, Isc = Ssc / (Math.sqrt(3) * 0.4), dV = Sstart / Ssc * 100, y = padT + i * (barH + gap);
     ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'right'; ctx.fillText(label, padL - 8, y + barH / 2 + 4);
     ctx.fillStyle = Isc > PMT ? 'rgba(239,68,68,.8)' : warna; ctx.fillRect(padL, y, X(Math.min(Isc, maks)) - padL, barH);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText(Isc.toFixed(1) + ' kA · ' + Ssc.toFixed(1) + ' MVA · ΔV start ' + dV.toFixed(1) + ' %' + (Isc > PMT ? ' ⚠' : ''), Math.min(X(Isc), X(maks) - 230) + 6, y + barH / 2 + 4);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText(Isc.toFixed(1) + ' kA · ' + Ssc.toFixed(1) + ' MVA · ΔV start ' + dV.toFixed(1) + ' %' + (Isc > PMT ? ' ⚠' : ''), X(Math.max(Isc, PMT)) + 6, y + barH / 2 + 4);
   });
   ctx.fillStyle = 'rgba(148,163,184,.7)'; ctx.font = '9px JetBrains Mono'; ctx.textAlign = 'center';
   ctx.fillText('basis 100 MVA; X<sub>th</sub> = X<sub>sumber</sub> + X<sub>trafo</sub>; I<sub>sc</sub> = S<sub>sc</sub>/(√3·0,4 kV); merah bila melampaui PMT', W / 2, H - 8);

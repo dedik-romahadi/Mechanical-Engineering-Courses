@@ -35,7 +35,7 @@ def p_beban(RL, E=24.0, r=1.0):
 
 # ─────────────────────────── gambar ───────────────────────────
 def gambar1():
-    b = '<g transform="translate(-56,0)">'
+    b = '<g transform="translate(-62,20)">'
     # sumber, kawat, resistor
     b += f'<line x1="120" y1="60" x2="120" y2="106" stroke="{AX}" stroke-width="2"/><line x1="120" y1="134" x2="120" y2="180" stroke="{AX}" stroke-width="2"/>'
     b += '<line x1="100" y1="112" x2="140" y2="112" stroke="#f59e0b" stroke-width="4"/><line x1="110" y1="128" x2="130" y2="128" stroke="#f59e0b" stroke-width="4"/>'
@@ -49,10 +49,10 @@ def gambar1():
     b += t(270, 210, "P = V·I = I²·R = V²/R", 13, TX, "middle", "700") + "</g>"
     for i, (judul, isi, c) in enumerate([("Tegangan V", "beda potensial yang mendorong muatan (volt)", "#f59e0b"), ("Arus I", "laju aliran muatan (ampere)", "#00e09e"),
                                           ("Resistansi R", "hambatan terhadap aliran (ohm)", "#22d3ee"), ("Daya P", "laju energi yang diubah (watt)", "#a855f7")]):
-        y = 22 + i * 50
-        b += f'<rect x="488" y="{y}" width="162" height="46" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.4"/>'
-        b += t(496, y + 15, judul, 11.5, TX, "start", "600") + teks2(496, y + 28, isi, 9, AX, "start", maks=28, jarak=11)
-    return svg(660, 226, b, "Gambar 1 — Rangkaian DC satu sumber, satu beban")
+        y = 12 + i * 62
+        b += f'<rect x="480" y="{y}" width="168" height="56" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.4"/>'
+        b += t(490, y + 17, judul, 12.5, TX, "start", "600") + teks2(490, y + 32, isi, 12, AX, "start", maks=24, jarak=15)
+    return svg(660, 264, b, "Gambar 1 — Rangkaian DC satu sumber, satu beban")
 
 
 def gambar2():
@@ -704,8 +704,7 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = cv.getContext('2d');
+  const { ctx, W, H } = _ttlUkur(cv);
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
 

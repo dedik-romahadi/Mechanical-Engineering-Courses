@@ -725,8 +725,7 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = cv.getContext('2d');
+  const { ctx, W, H } = _ttlUkur(cv);
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const L = 12, r = 0.4, x = 0.35, P = 6e6, pf = 0.78, Vf = 20e3 / Math.sqrt(3), n = 60;
@@ -735,7 +734,7 @@ function drawForumCanvas() {
   const profil = (withC, gain) => { const V = [gain]; let v = gain; for (let s = 0; s < n; s++) { const pos = s / n; const iq = Iq * (1 - pos) - (withC && pos < 2 / 3 ? Ic : 0); v -= (r * L / n * Ip * (1 - pos) + x * L / n * iq) / Vf; V.push(v); } return V; };
   const V0 = profil(false, 1), V1 = profil(true, 1);
   const nReg = Math.ceil(Math.log(0.99 / V0[n]) / Math.log(1.00625)), V2 = profil(false, Math.pow(1.00625, nReg));
-  const padL = 56, padR = 150, padT = 16, padB = 26, plotW = W - padL - padR, plotH = H - padT - padB;
+  const padL = 56, padR = 250, padT = 16, padB = 26, plotW = W - padL - padR, plotH = H - padT - padB;
   const X = (i) => padL + i / n * plotW, Y = (v) => padT + plotH - (v - 0.9) / 0.18 * plotH;
   ctx.fillStyle = 'rgba(236,72,153,.10)'; ctx.fillRect(padL, Y(1.05), plotW, Y(0.95) - Y(1.05));
   ctx.strokeStyle = 'rgba(148,163,184,.45)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH); ctx.lineTo(padL + plotW, padT + plotH); ctx.stroke();

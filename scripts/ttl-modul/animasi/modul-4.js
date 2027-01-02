@@ -8,14 +8,14 @@ function _ttlResistor(ctx,xa,ya,xb,yb,label,warna){
   ctx.strokeStyle=warna; ctx.lineWidth=2.4; ctx.beginPath(); ctx.moveTo(xa,ya);
   for(let i=1;i<=8;i++){const t=i/9, s=(i%2?1:-1)*7; ctx.lineTo(xa+dx*t+nx*s,ya+dy*t+ny*s);} ctx.lineTo(xb,yb); ctx.stroke();
   if(label){ctx.fillStyle=warna; ctx.font="600 11px 'JetBrains Mono',monospace"; 
-    if(Math.abs(dy)>Math.abs(dx)){const ka=xa<ctx.canvas.width*0.7; ctx.textAlign=ka?'left':'right'; ctx.fillText(label,xa+(ka?14:-14),(ya+yb)/2+4);} // tegak: di samping, ke arah dalam gambar
+    if(Math.abs(dy)>Math.abs(dx)){const ka=xa<ctx.__W*0.7; ctx.textAlign=ka?'left':'right'; ctx.fillText(label,xa+(ka?14:-14),(ya+yb)/2+4);} // tegak: di samping, ke arah dalam gambar
     else{ctx.textAlign='center'; ctx.fillText(label,(xa+xb)/2+nx*17,(ya+yb)/2+ny*17+4);}}
 }
 function _ttlSumber(ctx,x,y,label,warna,tegak){
   if(tegak){_ttlGaris(ctx,x-14,y-6,x+14,y-6,warna,3); _ttlGaris(ctx,x-7,y+6,x+7,y+6,warna,3);}
   else{_ttlGaris(ctx,x-6,y-14,x-6,y+14,warna,3); _ttlGaris(ctx,x+6,y-7,x+6,y+7,warna,3);}
   ctx.fillStyle=warna; ctx.font="600 11px 'JetBrains Mono',monospace"; 
-  if(tegak){const ka=x<ctx.canvas.width*0.7; ctx.textAlign=ka?'left':'right'; ctx.fillText(label,x+(ka?20:-20),y+4);} // di samping, tidak memotong kawat
+  if(tegak){const ka=x<ctx.__W*0.7; ctx.textAlign=ka?'left':'right'; ctx.fillText(label,x+(ka?20:-20),y+4);} // di samping, tidak memotong kawat
   else{ctx.textAlign='center'; ctx.fillText(label,x,y+26);}
 }
 function _ttlPartikel(ctx,path,arus,frame,warna){

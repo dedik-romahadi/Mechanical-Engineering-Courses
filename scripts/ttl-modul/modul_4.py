@@ -782,8 +782,7 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = cv.getContext('2d');
+  const { ctx, W, H } = _ttlUkur(cv);
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const rel = (E, r, RL) => { const G = E.map((_, i) => 1 / r[i]).reduce((a, b) => a + b, 0) + 1 / RL; const V = E.map((e, i) => e / r[i]).reduce((a, b) => a + b, 0) / G; return [V, E.map((e, i) => (e - V) / r[i]), V / RL]; };
@@ -801,7 +800,7 @@ function drawForumCanvas() {
     baris.forEach(([label, I, warna], i) => {
       const y = padT + i * (barH + gap);
       ctx.fillStyle = 'rgba(148,163,184,.85)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'right'; ctx.fillText(label, x0 - 6, y + barH / 2 + 4);
-      const w = I / maks * plotW * 0.7; ctx.fillStyle = I < 0 ? 'rgba(239,68,68,.85)' : warna;
+      const w = I / maks * plotW * 0.58; ctx.fillStyle = I < 0 ? 'rgba(239,68,68,.85)' : warna;
       ctx.fillRect(Math.min(xz, xz + w), y, Math.abs(w), barH);
       ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText(I.toFixed(1) + ' A' + (I < 0 ? ' (diisi)' : ''), Math.max(xz, xz + w) + 6, y + barH / 2 + 4);
     });

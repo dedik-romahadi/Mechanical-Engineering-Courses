@@ -105,12 +105,12 @@ def gambar3():
     b += f'<path d="M {ox + 36} {oy} A 36 36 0 0 0 {ox + 36 * math.cos(math.radians(PHI_Z)):.1f} {oy - 36 * math.sin(math.radians(PHI_Z)):.1f}" fill="none" stroke="#a855f7" stroke-width="1.8"/>' + t(ox + 46, oy - 12, "φ", 11.5, "#a855f7", "start", "700")
     for i, (judul, isi, c) in enumerate([("Daya aktif P (W)", "kerja nyata: panas, cahaya, putaran motor", "#22d3ee"), ("Daya reaktif Q (VAR)", "bolak-balik ke medan magnet/listrik; rata-rata nol", "#f59e0b"),
                                           ("Daya semu S (VA)", "V·I; ukuran trafo, kabel, dan generator", "#00e09e"), ("Faktor daya cos φ", "P/S; 1 = seluruh arus menghasilkan kerja", "#a855f7")]):
-        y = 30 + i * 44
-        b += f'<rect x="420" y="{y}" width="222" height="36" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.4"/>'
-        b += t(428, y + 15, judul, 11.5, TX, "start", "600") + t(428, y + 29, isi, 9, AX, "start")
-    b += t(230, 224, f"Beban RL Gambar 2 pada {ind(V_RMS, 0)} V: S² = P² + Q² → {ind(S_Z, 0)}² = {ind(P_Z, 0)}² + {ind(Q_Z, 0)}²", 11.5, AX)
-    b += t(230, 238, f"φ = {ind(PHI_Z, 1)}°; faktor daya pf = cos φ = P/S = {ind(math.cos(math.radians(PHI_Z)), 2)}", 11.5, AX)
-    return svg(660, 250, b, "Gambar 3 — Segitiga daya beban RL")
+        y = 18 + i * 49
+        b += f'<rect x="318" y="{y}" width="330" height="42" rx="8" fill="{BOX}" stroke="{c}" stroke-width="1.4"/>'
+        b += t(328, y + 17, judul, 12.5, TX, "start", "600") + t(328, y + 33, isi, 12, AX, "start")
+    b += t(250, 232, f"Beban RL Gambar 2 pada {ind(V_RMS, 0)} V: S² = P² + Q² → {ind(S_Z, 0)}² = {ind(P_Z, 0)}² + {ind(Q_Z, 0)}²", 11.5, AX)
+    b += t(250, 248, f"φ = {ind(PHI_Z, 1)}°; faktor daya pf = cos φ = P/S = {ind(math.cos(math.radians(PHI_Z)), 2)}", 11.5, AX)
+    return svg(660, 260, b, "Gambar 3 — Segitiga daya beban RL")
 
 
 def gambar4():
@@ -740,8 +740,7 @@ FORUM_KANVAS = r"""// ═══════════════════�
 // ════════════════════════════════════════════════════════════
 function drawForumCanvas() {
   const cv = document.getElementById('cvForum'); if (!cv) return;
-  const W = cv.clientWidth; if (W > 0) cv.width = W; const H = cv.height;
-  const ctx = cv.getContext('2d');
+  const { ctx, W, H } = _ttlUkur(cv);
   const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#020812'); bg.addColorStop(1, '#061e1a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const tanpf = (pf) => Math.tan(Math.acos(pf));
@@ -752,7 +751,7 @@ function drawForumCanvas() {
     ['+ kapasitor ' + Qc.toFixed(1) + ' kVAR', P, Q1 - Qc, 'rgba(0,224,158,.85)'],
     ['+ motor CNC 20 kW pf 0,8', P + 20, Q1 - Qc + 20 * tanpf(0.8), 'rgba(255,179,0,.85)'],
   ];
-  const padL = 190, padR = 120, padT = 20, barH = 30, gap = 16, plotW = W - padL - padR, maks = 130;
+  const padL = 190, padR = 120, padT = 20, barH = 30, gap = 16, plotW = W - padL - padR, maks = 145;
   const X = (s) => padL + s / maks * plotW;
   ctx.strokeStyle = 'rgba(148,163,184,.4)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + 3 * (barH + gap)); ctx.stroke();
   ctx.strokeStyle = 'rgba(236,72,153,.9)'; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(X(trafo), padT - 6); ctx.lineTo(X(trafo), padT + 3 * (barH + gap) + 4); ctx.stroke(); ctx.setLineDash([]);
@@ -762,7 +761,7 @@ function drawForumCanvas() {
     ctx.fillStyle = 'rgba(226,232,240,.9)'; ctx.font = '10px JetBrains Mono'; ctx.textAlign = 'right'; ctx.fillText(label, padL - 8, y + barH / 2 + 4);
     ctx.fillStyle = 'rgba(0,229,255,.6)'; ctx.fillRect(padL, y, X(Pk) - padL, barH);
     ctx.fillStyle = S > trafo ? 'rgba(239,68,68,.75)' : warna; ctx.fillRect(X(Pk), y, X(S) - X(Pk), barH);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText('S ' + S.toFixed(1) + ' kVA · pf ' + pf.toFixed(2) + ' · ' + I.toFixed(0) + ' A' + (S > trafo ? ' ⚠' : ''), X(S) + 6, y + barH / 2 + 4);
+    ctx.textAlign = 'left'; ctx.fillStyle = '#e2e8f0'; ctx.fillText('S ' + S.toFixed(1) + ' kVA · pf ' + pf.toFixed(2) + ' · ' + I.toFixed(0) + ' A' + (S > trafo ? ' ⚠' : ''), X(Math.max(S, trafo)) + 6, y + barH / 2 + 4);
     ctx.fillStyle = 'rgba(2,8,18,.9)'; ctx.fillText('P ' + Pk + ' kW', padL + 6, y + barH / 2 + 4);
   });
   ctx.fillStyle = 'rgba(148,163,184,.7)'; ctx.font = '9px JetBrains Mono'; ctx.textAlign = 'center';
