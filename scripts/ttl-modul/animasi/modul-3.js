@@ -42,7 +42,7 @@ function drawSeriParalel(){
     }
   });
   ctx.textAlign='left'; ctx.fillStyle='rgba(148,163,184,.85)'; ctx.font="11px 'JetBrains Mono',monospace";
-  ctx.fillText('I = '+I.toFixed(3)+' A',xR1a,yAtas-22); ctx.fillText('I₂ = '+I2.toFixed(3)+' A',xR2-40,yR2-22); ctx.fillText('I₃ = '+I3.toFixed(3)+' A',xR3-40,yR3+30);
+  ctx.fillText('I = '+I.toFixed(3)+' A',xR1a,yAtas-22); ctx.fillText('I₂ = '+I2.toFixed(3)+' A',xR2-40,yR2-22); ctx.fillText('I₃ = '+I3.toFixed(3)+' A',xR3-40,yR3-16);
   _ttlTulis('seriParalelInfo','R<sub>par</sub> = '+Rp.toFixed(3)+' Ω, R<sub>total</sub> = '+Rt.toFixed(3)+' Ω   |   I = '+I.toFixed(3)+' A; V₁ = '+V1.toFixed(2)+' V, V<sub>par</sub> = '+Vp.toFixed(2)+' V (V₁ + V<sub>par</sub> = '+(V1+Vp).toFixed(2)+' V)   |   I₂ + I₃ = '+(I2+I3).toFixed(3)+' A = I   |   P<sub>total</sub> = '+(V*I).toFixed(2)+' W');
   if(_ttlJalan('seriparalel')){_spFrame++; requestAnimationFrame(drawSeriParalel);}
 }
@@ -73,7 +73,7 @@ function drawTransfer(){
   const RLnow=0.01+((_tdFrame*0.004)%1)*RLmax;
   ctx.fillStyle='#00e5ff'; ctx.beginPath(); ctx.arc(X(RLnow),Yp(PL(RLnow)),4.5,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#ffb300'; ctx.beginPath(); ctx.arc(X(RLnow),Ye(eta(RLnow)),4.5,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('■ daya beban P<sub>L</sub>',x0+8,padT+12); ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('■ efisiensi η',x0+8,padT+26);
+  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('■ daya beban P<sub>L</sub>',x0+8,padT-10); ctx.fillStyle='rgba(255,179,0,.95)'; ctx.fillText('■ efisiensi η',x0+140,padT-10);
   _ttlTulis('transferInfo','R<sub>L</sub> = '+RLnow.toFixed(2)+' Ω → I = '+(E/(r+RLnow)).toFixed(3)+' A, P<sub>L</sub> = '+PL(RLnow).toFixed(2)+' W, η = '+eta(RLnow).toFixed(1)+' %   |   P<sub>maks</sub> = E²/(4r) = '+Pmax.toFixed(2)+' W pada R<sub>L</sub> = '+r.toFixed(2)+' Ω');
   if(_ttlJalan('transfer')){_tdFrame++; requestAnimationFrame(drawTransfer);}
 }
@@ -95,16 +95,18 @@ function drawKabel(){
   ctx.font="10px 'JetBrains Mono',monospace";
   for(let i=0;i<=4;i++){const v=yMax*i/4; _ttlGaris(ctx,x0,Y(v),x0+plotW,Y(v),'rgba(148,163,184,.10)',1); ctx.fillStyle='rgba(148,163,184,.65)'; ctx.fillText(v.toFixed(1)+' V',4,Y(v)+4);}
   _ttlGaris(ctx,x0,padT,x0,y0,'rgba(148,163,184,.45)',1.2); _ttlGaris(ctx,x0,y0,x0+plotW,y0,'rgba(148,163,184,.45)',1.2);
-  const denyut=1+0.04*Math.sin(_kbFrame*0.1);
+  const denyut=1+0.04*Math.sin(_kbFrame*0.1), angka=[];
   _KABEL.forEach((A,i)=>{
     const v=dV(A), x=x0+kolom*i+kolom*0.2, w=kolom*0.6, ok=v<=dVmaks, ter=A===pilih;
     ctx.fillStyle=ter?'rgba(0,224,158,.95)':ok?'rgba(34,211,238,.45)':'rgba(239,68,68,.7)';
     ctx.fillRect(x,Y(v*(ter?denyut:1)),w,y0-Y(v*(ter?denyut:1)));
     ctx.textAlign='center'; ctx.fillStyle=ter?'#6ee7b7':'rgba(148,163,184,.85)'; ctx.fillText(A+' mm²',x+w/2,y0+14);
-    ctx.fillStyle='#e2e8f0'; ctx.fillText(v.toFixed(2)+' V',x+w/2,Y(Math.min(v,yMax))-6);
+    angka.push([v.toFixed(2)+' V',x+w/2,Y(Math.min(v,yMax))-6]);
   });
   _ttlGaris(ctx,x0,Y(dVmaks),x0+plotW,Y(dVmaks),'rgba(239,68,68,.85)',1.5,[6,4]);
-  ctx.textAlign='left'; ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('batas '+batas.toFixed(1)+'% = '+dVmaks.toFixed(2)+' V',x0+6,Y(dVmaks)-6);
+  // angka batang sesudah garis batas supaya tidak terpotong; label batas di kanan, di atas batang yang rendah
+  ctx.textAlign='center'; ctx.fillStyle='#e2e8f0'; angka.forEach(([t,x,y])=>ctx.fillText(t,x,y));
+  ctx.textAlign='right'; ctx.fillStyle='rgba(239,68,68,.95)'; _ttlBebas(ctx,'batas '+batas.toFixed(1)+'% = '+dVmaks.toFixed(2)+' V',x0+plotW-4,Y(dVmaks)-7,-1); ctx.textAlign='left';
   const rugi=A=>I*dV(A), eta=A=>V*I/(V*I+rugi(A))*100;
   _ttlTulis('kabelInfo','A minimum = 2ρLI/ΔV<sub>maks</sub> = '+Amin.toFixed(2)+' mm² → kabel '+(pilih?pilih+' mm²':'> 50 mm²')+(pilih?': ΔV = '+dV(pilih).toFixed(2)+' V ('+(dV(pilih)/V*100).toFixed(2)+'%), rugi '+rugi(pilih).toFixed(1)+' W, η = '+eta(pilih).toFixed(2)+'%':'')+'   |   beban '+(V*I).toFixed(0)+' W pada '+V+' V, '+L.toFixed(0)+' m');
   if(_ttlJalan('kabel')){_kbFrame++; requestAnimationFrame(drawKabel);}
@@ -133,7 +135,7 @@ function drawSumber(){
   const Inow=Iplot*((_snFrame*0.004)%1);
   ctx.fillStyle='#00e5ff'; ctx.beginPath(); ctx.arc(X(Inow),Yv(Vt(Inow)),4.5,0,Math.PI*2); ctx.fill();
   ctx.fillStyle='#00e09e'; ctx.beginPath(); ctx.arc(X(Inow),Yp(PL(Inow)),4.5,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='rgba(34,211,238,.95)'; ctx.fillText('■ V<sub>t</sub> = E − I·r',x0+8,padT+12); ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('■ P<sub>beban</sub> = V<sub>t</sub>·I',x0+8,padT+26);
+  ctx.fillStyle='rgba(34,211,238,.95)'; ctx.fillText('■ V<sub>t</sub> = E − I·r',x0+8,padT-10); ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('■ P<sub>beban</sub> = V<sub>t</sub>·I',x0+150,padT-10);
   _ttlTulis('sumberInfo','I = '+Inow.toFixed(1)+' A → V<sub>t</sub> = '+Vt(Inow).toFixed(3)+' V (turun '+(Inow*r).toFixed(3)+' V), P<sub>beban</sub> = '+PL(Inow).toFixed(1)+' W, rugi dalam = '+(Inow*Inow*r).toFixed(1)+' W   |   I hubung singkat = E/r = '+Isc.toFixed(0)+' A; P<sub>maks</sub> = '+Pmax.toFixed(0)+' W pada '+(Isc/2).toFixed(0)+' A');
   if(_ttlJalan('sumber')){_snFrame++; requestAnimationFrame(drawSumber);}
 }

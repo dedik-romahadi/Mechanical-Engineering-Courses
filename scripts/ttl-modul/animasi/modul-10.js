@@ -36,7 +36,7 @@ function drawPenyulang(){
   kurva(V0,'rgba(239,68,68,.9)',2); kurva(V1,'rgba(0,224,158,.95)',2.6);
   // kapasitor
   const a=0.5+0.5*Math.sin(_pyFrame*0.08); _ttlGaris(ctx,X(pos*seg),padT,X(pos*seg),padT+plotH,'rgba(168,85,247,'+a.toFixed(2)+')',1.6,[4,3]);
-  ctx.fillStyle='rgba(168,85,247,.95)'; ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText('C '+Qc+' kVAR @ '+(pos*L).toFixed(1)+' km',X(pos*seg)+4,padT+12);
+  ctx.fillStyle='rgba(168,85,247,.95)'; ctx.textAlign='left'; ctx.font="600 10px 'JetBrains Mono',monospace"; const tC='C '+Qc+' kVAR @ '+(pos*L).toFixed(1)+' km', kiC=X(pos*seg)+6+ctx.measureText(tC).width>W-4; ctx.textAlign=kiC?'right':'left'; ctx.fillText(tC,X(pos*seg)+(kiC?-6:6),padT-8); ctx.textAlign='left';
   ctx.fillStyle='rgba(239,68,68,.95)'; ctx.fillText('tanpa kapasitor: V<sub>ujung</sub> '+(V0[seg]*20).toFixed(2)+' kV, rugi '+P0.toFixed(1)+' kW',padL+6,padT+plotH-30);
   ctx.fillStyle='rgba(0,224,158,.95)'; ctx.fillText('dengan kapasitor: V<sub>ujung</sub> '+(V1[seg]*20).toFixed(2)+' kV, rugi '+P1.toFixed(1)+' kW',padL+6,padT+plotH-16);
   const Qb=_SQ3_10*20*Iq;
@@ -66,7 +66,7 @@ function drawDuaPertiga(){
   let best={v:-1,p:0};
   ukuran.forEach(([cf,warna],idx)=>{ctx.strokeStyle=warna; ctx.lineWidth=cf===c?2.8:1.6; ctx.beginPath(); for(let i=0;i<=100;i++){const p=i/100; const red=1-rugiRel(cf,p)/base; if(cf===c&&red>best.v) best={v:red,p}; const yy=Y(Math.max(0,red)); i?ctx.lineTo(X(p),yy):ctx.moveTo(X(p),yy);} ctx.stroke(); ctx.fillStyle=warna; ctx.textAlign='left'; ctx.font="10px 'JetBrains Mono',monospace"; ctx.fillText('C = '+(cf*100).toFixed(0)+' % I<sub>Q</sub>',padL+6,padT+12+idx*13);});
   const a=0.5+0.5*Math.sin(_dpFrame*0.08); ctx.fillStyle='rgba(0,224,158,'+(0.5+0.5*a).toFixed(2)+')'; ctx.beginPath(); ctx.arc(X(best.p),Y(best.v),6,0,Math.PI*2); ctx.fill();
-  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText('optimum: '+(best.p*100).toFixed(0)+' %, pengurangan '+(best.v*100).toFixed(1)+' %',X(best.p)+8,Y(best.v)-8);
+  ctx.fillStyle='rgba(0,224,158,.95)'; ctx.font="600 10px 'JetBrains Mono',monospace"; ctx.fillText('● optimum: '+(best.p*100).toFixed(0)+' %, pengurangan '+(best.v*100).toFixed(1)+' %',padL+6,padT+12+ukuran.length*13);
   _ttlTulis('duaPertigaInfo','Sebaran beban λ = '+lam.toFixed(2)+' ('+(lam>0.99?'merata':lam<0.01?'terpusat di ujung':'campuran')+')   |   kapasitor '+(c*100).toFixed(0)+' % I<sub>Q</sub>: letak optimum '+(best.p*100).toFixed(0)+' % panjang, pengurangan rugi reaktif '+(best.v*100).toFixed(1)+' %   |   teori beban merata: C = 2/3 I<sub>Q</sub> di 2/3 panjang → 88,9 % (8/9); beban terpusat: C = 100 % di ujung → 100 %   |   kapasitor terlalu besar/terlalu jauh justru menaikkan rugi (arus kapasitif berlebih)');
   if(_ttlJalan('duapertiga')){_dpFrame++; requestAnimationFrame(drawDuaPertiga);}
 }
