@@ -425,7 +425,7 @@ repo publik ini.
   `terapkan.py` hanya memasang dua blok bertanda. Jalankan
   `python scripts/tema-premium/terapkan.py --semua` **paling akhir** dalam rantai
   regenerasi (sesudah `draft-modul.mjs`, juga sesudah `cad-exam/bangun.py`); `--periksa`
-  dijalankan CI. OBE dan Admin belum memakai tema. Aturan lengkap: Pedoman §6.9.
+  dijalankan CI. OBE memakai varian `obe.css`/`obe.js` sejak 2 Januari 2027; Admin belum memakai tema. Aturan lengkap: Pedoman §6.9.
 - **Modul HTML besar dan ber-emoji**; pakai `grep -a`/`git grep` atau skrip
   Node/Python untuk suntingan batch, dan lakukan lewat skrip di `scripts/`
   yang idempoten, bukan suntingan manual per berkas.

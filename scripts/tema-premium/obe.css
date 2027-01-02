@@ -1,0 +1,167 @@
+/* TEMA-PREMIUM OBE v1 (2 Jan 2027, permintaan dosen "sama seperti desain modul"): halaman
+   <Course>/OBE/Penilaian-OBE.htm. Bilah atas (v2.6-v2.8) dan roda gigi (v2.0) diambil terapkan.py
+   dari tema-premium.css, jadi selalu sama dengan halaman modul; berkas ini berisi bagian khas OBE:
+   cover, tab, tabel nilai, kotak isian, tombol, layar login, dan cetak. Tidak ada pemetaan warna
+   di peramban: semua warna halaman ini sedikit dan ditulis langsung di sini. Warna nilai (hijau
+   baik, kuning cukup, merah kurang) dan tombol hapus merah adalah makna, jadi dipertahankan. */
+html{background:#0a0a0a;scrollbar-color:#3a3a3e #0a0a0a}
+body.obe-theme{
+  --tp-hitam:#0a0a0a; --tp-arang:#141414; --tp-kartu:#1a1a1b; --tp-kartu-2:#222224;
+  --tp-garis:#3a3a3e; --tp-garis-2:#55555b; --tp-kuning:#ffd60a; --tp-kuning-2:#ffc300;
+  --tp-teks:#f5f5f5; --tp-abu:#d1d1d6; --tp-abu-2:#a1a1a6;
+  --bg:#0a0a0a; --panel:#141414; --panel2:#1a1a1b; --border:#3a3a3e; --cyan:#ffd60a; --teal:#ffd60a;
+  --amber:#ffd60a; --text:#f5f5f5; --muted:#d1d1d6; --bad:#ff5c5c;
+  display:block;padding:0;background:#0a0a0a;color:#f5f5f5;animation:none;
+  font-family:'Plus Jakarta Sans','Source Sans 3',system-ui,sans-serif}
+body.obe-theme ::selection{background:#ffd60a;color:#0a0a0a}
+.obe-theme .wrap{max-width:1320px;margin:0 auto;padding:28px 24px 40px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0a0a}
+::-webkit-scrollbar-thumb{background:#3a3a3e;border-radius:999px;border:2px solid #0a0a0a}
+::-webkit-scrollbar-thumb:hover{background:#ffd60a}
+
+/* Bilah atas: kerangka (rupa tombol dan merek dari tema-premium.css). */
+#navTop{position:sticky;top:0;z-index:100;height:60px;display:flex;align-items:center}
+#navTop .nav-brand{display:flex;align-items:center}
+#navTop .nav-tabs{display:flex;width:auto}
+#navTop .nav-tab,#navTop .nav-logout{cursor:pointer}
+@media (max-width:700px){#navTop .nav-badge,#navTop .nav-tab .tp-emoji{display:none}}
+
+/* Cover */
+.obe-theme .doc-head{--tp-tutup:0px;background:linear-gradient(160deg,#0e0e0e 0%,#151515 30%,#1a1a1a 60%,#121212 100%);
+  border:0;border-radius:0 0 32px 32px;box-shadow:none;margin:0;padding:36px 28px 40px;text-align:center}
+.obe-theme .doc-head::before{top:0;right:0;bottom:0;left:0;height:auto;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 60px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 60px)}
+.obe-theme .doc-head::after{display:none}
+.obe-theme .doc-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;border:1px solid #55555b;border-radius:999px;
+  color:#d1d1d6;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;letter-spacing:.24em}
+.obe-theme .doc-eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:#ffd60a}
+.obe-theme .doc-title{margin:20px 0 12px;background:none;color:#fff;-webkit-text-fill-color:#fff;
+  font-family:'Outfit','Plus Jakarta Sans',sans-serif;font-size:clamp(34px,5.2vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+.obe-theme .doc-title em{font-style:normal;font-weight:700;color:#ffd60a;-webkit-text-fill-color:#ffd60a}
+.obe-theme .doc-sub{color:#f5f5f5;font-size:16px;line-height:1.6}
+.obe-theme .doc-meta{justify-content:center;gap:10px;margin-top:22px}
+.obe-theme .doc-meta .chip:nth-child(n){background:#1a1a1b;border:1px solid #3a3a3e;border-radius:999px;color:#f5f5f5;
+  font-size:13px;font-weight:600;padding:7px 15px;overflow-wrap:anywhere}
+
+/* Tab */
+.obe-theme .tabbar{gap:6px;margin-bottom:18px}
+.obe-theme .tab{background:#1a1a1b;border:1px solid #3a3a3e;border-radius:999px;color:#d1d1d6;font-size:13px;font-weight:600;padding:10px 12px;
+  box-shadow:none;transition:background .2s,color .2s,border-color .2s}
+.obe-theme .tab:hover{background:#222224;border-color:#ffd60a;color:#fff}
+.obe-theme .tab.active,.obe-theme .tab.active:hover{background:#ffd60a;border-color:#ffd60a;color:#0a0a0a;font-weight:700;box-shadow:none}
+
+/* Panel dan tabel */
+.obe-theme .panel{background:#141414;border:1px solid #3a3a3e;border-radius:26px;padding:20px;box-shadow:none}
+.obe-theme table{font-size:14px;border:1px solid #3a3a3e;border-radius:20px;overflow:hidden;background:#1a1a1b}
+.obe-theme caption{background:none;border:0;color:#fff;text-shadow:none;text-align:left;padding:4px 4px 14px;
+  font-family:'Outfit','Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.obe-theme thead th,.obe-theme thead th.subhdr{background:#ffd60a!important;border:0;color:#0a0a0a;font-family:'Outfit','Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:700;letter-spacing:.1px;line-height:1.3;padding:12px 10px}
+.obe-theme thead tr:first-child th.subhdr{border-bottom:1px solid rgba(10,10,10,.28)}
+.obe-theme thead th span{color:#0a0a0a!important;font-size:12px!important;font-weight:600}
+.obe-theme thead th code{font-family:'JetBrains Mono',monospace}
+.obe-theme thead tr:first-child th:first-child{border-top-left-radius:19px}
+.obe-theme thead tr:first-child th:last-child{border-top-right-radius:19px}
+.obe-theme tbody td{border-bottom:1px solid #303034;color:#f5f5f5;padding:11px 10px;vertical-align:middle}
+.obe-theme tbody tr:last-child td{border-bottom:0}
+.obe-theme tbody tr:nth-child(odd) td{background:#1a1a1b}
+.obe-theme tbody tr:nth-child(even) td{background:#1f1f21}
+.obe-theme tbody tr:hover td{background:#2a2a2d}
+.obe-theme tbody td.code{color:#ffd60a;font-size:13px}
+.obe-theme tbody td.desc{color:#f5f5f5;max-width:520px;line-height:1.55}
+.obe-theme tbody td .zero,.obe-theme tbody td.zero{color:#8e8e93}
+.obe-theme tbody td.val,.obe-theme tbody td .val{color:#f5f5f5}
+.obe-theme tbody td.sum{color:#ffd60a;text-shadow:none;font-size:14px}
+.obe-theme .nim{color:#d1d1d6;font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:600}
+.obe-theme .nama{color:#fff;font-size:14px;font-weight:600}
+.obe-theme tfoot tr{background:#0f0f10}
+.obe-theme tfoot td{background:#0f0f10;border-top:2px solid #ffd60a;color:#fff;font-size:13.5px}
+
+/* Kotak isian */
+/* Form nilai Tugas bisa 14 kolom: sel dirapatkan supaya muat di layar laptop. */
+.obe-theme :is(#n2,#n3,#n4) :is(th,td).num{padding-left:4px;padding-right:4px}
+.obe-theme :is(#n2,#n3,#n4) tbody td:nth-child(2){min-width:170px}
+.obe-theme :is(#n2,#n3,#n4) tbody td:nth-child(3){min-width:40px}
+.obe-theme .scoreinput{width:54px;padding:7px 2px;appearance:textfield;-moz-appearance:textfield;background:#0a0a0a;border:1px solid #55555b;border-radius:10px;color:#f5f5f5;font-size:13px}
+/* Tanpa tombol naik-turun, yang menutupi angka di kotak sempit. */
+.obe-theme .scoreinput::-webkit-inner-spin-button,.obe-theme .scoreinput::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.obe-theme .scoreinput.has{border-color:#8a7720;color:#ffd60a}
+.obe-theme .scoreinput:focus{background:#0a0a0a;border-color:#ffd60a;box-shadow:none}
+.obe-theme .scoreinput:disabled{background:#141414;border-color:#3a3a3e;color:#8e8e93}
+.obe-theme .scoreinput.has:disabled{color:#f5f5f5}
+.obe-theme .mapinput{background:#0a0a0a!important;border:1px solid #55555b!important;border-radius:999px!important;color:#f5f5f5!important;font-size:13px!important;padding:9px 16px!important}
+.obe-theme .mapinput:focus{border-color:#ffd60a!important}
+.obe-theme .mapinput[readonly],.obe-theme .mapinput:disabled{background:#141414!important;border-color:#3a3a3e!important;color:#d1d1d6!important;opacity:1!important}
+
+/* Bilah aksi dan tombol: kuning untuk aksi utama, garis untuk aksi kedua, merah untuk hapus */
+.obe-theme .actbar{background:#1a1a1b;border:1px solid #3a3a3e;border-left:4px solid #ffd60a;border-radius:18px;padding:14px 18px;gap:12px;margin-bottom:20px}
+.obe-theme .actleft{color:#f5f5f5;font-size:13.5px;line-height:1.6;flex:1 1 320px}
+.obe-theme .actleft b{color:#ffd60a}
+.obe-theme .actleft .stat{color:#ffd60a}
+.obe-theme .actright{gap:8px}
+.obe-theme .btn{border-radius:999px;padding:10px 18px;font-size:13px;font-weight:700;letter-spacing:.01em;justify-content:center;gap:7px;transition:background .2s,border-color .2s,color .2s}
+.obe-theme .btn:hover{filter:none}
+.obe-theme .btn-export{background:#ffd60a;border:1px solid #ffd60a;color:#0a0a0a}
+.obe-theme .btn-export:hover{background:#ffc300;border-color:#ffc300}
+.obe-theme .btn-import{background:transparent;border:1px solid #ffd60a;color:#fff}
+.obe-theme .btn-import:hover{background:#2c2812}
+.obe-theme .btn-clear{background:transparent;border:1px solid #a93a3e;color:#ff7b7e}
+.obe-theme .btn-clear:hover{background:#e5484d;border-color:#e5484d;color:#fff}
+.obe-theme .note{color:#d1d1d6;font-size:13px;font-style:normal;line-height:1.65;margin-top:16px}
+.obe-theme .foot{background:none;border:0;border-top:1px solid #3a3a3e;border-radius:0;color:#a1a1a6;font-size:13px;justify-content:center;margin-top:32px;padding:20px 0 0}
+.obe-theme .toast{background:#ffd60a;color:#0a0a0a;border-radius:999px;box-shadow:none;padding:12px 22px;max-width:calc(100vw - 32px)}
+
+/* Layar login (dibuat showModal dengan gaya sebaris) */
+#authOverlay{background:#0a0a0a!important}
+#authOverlay>div{background:#141414!important;border:1px solid #3a3a3e!important;border-radius:32px!important;padding:32px 30px!important;max-width:420px!important;
+  color:#f5f5f5!important;font-family:'Plus Jakarta Sans',system-ui,sans-serif!important}
+#authOverlay h3{font-family:'Outfit','Plus Jakarta Sans',sans-serif;font-size:24px!important;font-weight:600;letter-spacing:-.02em;color:#fff}
+#authOverlay p{color:#d1d1d6!important;font-size:13.5px!important}
+#authOverlay a{color:#ffd60a!important;font-size:13px!important}
+#authOverlay input{background:#0a0a0a!important;border:1px solid #55555b!important;border-radius:999px!important;color:#f5f5f5!important;padding:13px 18px!important}
+#authOverlay input:focus{border-color:#ffd60a!important}
+#authOverlay .btn{padding:13px!important;font-size:14px;background:#ffd60a;border:1px solid #ffd60a;color:#0a0a0a}
+#authOverlay .btn:hover{background:#ffc300}
+#authOverlay .btn[onclick="loginAsDosen()"]{background:transparent;color:#fff}
+#authOverlay .btn[onclick="loginAsDosen()"]:hover{background:#2c2812}
+#authOverlay #loginErr{background:#2a1416!important;border-color:#a93a3e!important;border-radius:16px!important;color:#ff9a9c!important;font-size:13px!important}
+.obe-theme .loading-students{color:#d1d1d6;font-size:12px}
+.obe-theme .loading-dot:nth-child(n){background:#ffd60a}
+
+@media (max-width:640px){
+  .obe-theme .doc-head{padding:28px 18px 32px;border-radius:0 0 26px 26px}
+  .obe-theme .doc-eyebrow{letter-spacing:.14em;padding:7px 16px}
+  .obe-theme .doc-sub{font-size:15px}
+  .obe-theme .wrap{padding:20px 14px 32px}
+  /* Tab satu baris yang digulir, supaya tabel langsung terlihat. */
+  .obe-theme .tabbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 16px;padding:0 14px}
+  .obe-theme .tabbar::-webkit-scrollbar{display:none}
+  .obe-theme .tab{flex:0 0 auto}
+  .obe-theme .panel{padding:14px;border-radius:20px}
+  /* Tabel 2-3 kolom muat tanpa digulir. */
+  .obe-theme :is(#s1,#s5,#s6,#s7,#n5) table{min-width:0}
+  .obe-theme :is(#s1,#s5,#s6,#s7,#n5) :is(th,td){white-space:normal!important}
+  .obe-theme caption{font-size:19px}
+  .obe-theme .actright{width:100%}
+  .obe-theme .actright .btn{flex:1 1 auto}
+}
+
+/* Cetak: lembar putih, hanya tab yang sedang dibuka. */
+@media print{
+  html,body.obe-theme{background:#fff!important;color:#000!important}
+  #navTop,.tp-roda-gigi,.obe-theme .tabbar,.obe-theme .actbar,.obe-theme .toast,.obe-theme .foot{display:none!important}
+  .obe-theme .doc-head,.obe-theme .panel,.obe-theme .wrap{background:#fff!important;border:0!important;padding:0 0 10px!important;max-width:none}
+  .obe-theme .doc-head::before{display:none}
+  .obe-theme .doc-head *,.obe-theme caption,.obe-theme .note,.obe-theme td,.obe-theme td *,.obe-theme th,.obe-theme th *{color:#000!important;-webkit-text-fill-color:#000!important}
+  .obe-theme .doc-title{font-size:26px;margin:8px 0 4px}
+  .obe-theme .doc-meta .chip:nth-child(n),.obe-theme .doc-eyebrow{background:#fff;border-color:#999}
+  .obe-theme .panel{overflow:visible}
+  .obe-theme table{min-width:0;font-size:11px;background:#fff;border-color:#999;border-radius:0;overflow:visible}
+  .obe-theme thead th,.obe-theme thead th.subhdr{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:11px;padding:6px}
+  .obe-theme tbody tr:nth-child(n) td,.obe-theme tfoot tr,.obe-theme tfoot td{background:#fff;border-color:#bbb;padding:5px 6px;font-size:11px}
+  .obe-theme .scoreinput{width:44px;border:0;background:#fff;color:#000!important;padding:0;font-size:11px}
+  .obe-theme tr{break-inside:avoid}
+  .obe-theme td.num{white-space:nowrap}
+}
