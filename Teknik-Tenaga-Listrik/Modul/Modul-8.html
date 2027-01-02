@@ -13520,8 +13520,9 @@ function _t8Kanvas(id,hPonsel){
 function _t8Teks(ctx,t,x,y,warna,font,rata){ctx.fillStyle=warna; ctx.font=font||_T8_F10; ctx.textAlign=rata||'left'; ctx.fillText(t,x,y);}
 const _t8R=v=>_t8N(v,Math.abs(v)>=1000?0:1);   // nilai besar tanpa desimal supaya muat
 // Teks di atas pelat gelap, di kanan garis x; pindah ke kiri bila tidak muat sampai batas x1.
-function _t8Label(ctx,t,x,y,x0,x1,warna){
-  ctx.font=_T8_T10; ctx.textAlign='left'; const w=ctx.measureText(t).width; let q=x+5; if(q+w>x1) q=x-5-w; q=Math.max(x0+3,Math.min(q,x1-w));
+// hindar = x garis tegak lain: bila label di kanan akan memotongnya, label dipindah ke kiri garisnya sendiri.
+function _t8Label(ctx,t,x,y,x0,x1,warna,hindar){
+  ctx.font=_T8_T10; ctx.textAlign='left'; const w=ctx.measureText(t).width; let q=x+5; if(q+w>x1||(hindar>x&&hindar<q+w+4&&x-5-w>x0)) q=x-5-w; q=Math.max(x0+3,Math.min(q,x1-w));
   ctx.fillStyle='rgba(10,10,12,.88)'; ctx.fillRect(q-2,y-10,w+4,14); _t8Teks(ctx,t,q,y,warna,_T8_T10);
 }
 // Konduktor atau kawat berbayang sepanjang titik-titik layar: sisi gelap, badan, dan kilap atas.
@@ -13665,8 +13666,9 @@ function drawKorona(){
   const a=0.5+0.5*Math.sin(_koFrame*0.1), lewat=Vf>Vc;
   _ttlGaris(ctx,X(Vc),padT,X(Vc),padT+plotH,'rgba(255,179,0,.9)',1.5,[5,4]);
   _ttlGaris(ctx,X(Vf),padT,X(Vf),padT+plotH,lewat?'rgba(239,68,68,'+a.toFixed(2)+')':'rgba(0,224,158,.9)',2);
-  _t8Label(ctx,'V<sub>c</sub> = '+_t8N(Vc,1)+' kV',X(Vc),padT+14,padL,padL+plotW,'rgba(255,179,0,.95)');
-  _t8Label(ctx,'V<sub>fasa</sub> = '+_t8N(Vf,1)+' kV'+(lewat?' ⚠ KORONA':' aman'),X(Vf),padT+34,padL,padL+plotW,lewat?'rgba(239,68,68,.95)':'rgba(0,224,158,.95)');
+  _t8Label(ctx,'V<sub>c</sub> = '+_t8N(Vc,1)+' kV',X(Vc),padT+14,padL,padL+plotW,'rgba(255,179,0,.95)',X(Vf));
+  const tf='V<sub>fasa</sub> = '+_t8N(Vf,1)+' kV'+(lewat?' ⚠ KORONA':' aman'), wf=lewat?'rgba(239,68,68,.95)':'rgba(0,224,158,.95)';
+  if(s) _t8Label(ctx,tf,X(Vf),padT+34,padL,padL+plotW,wf,X(Vc)); else _t8Teks(ctx,tf,X(Vf),padT-9,wf,_T8_T10,'center');   // layar lebar: di atas bidang grafik, bebas dari garis dan kurva
   // berkas dilihat dari ujung: penampang ACSR berbayang, bingkai pemisah, dan pendar korona
   const cx=s?70:W-80, cy=s?54:H/2-14, R=nb>1?26:0, q=Array.from({length:nb},(_,i)=>{const t=2*Math.PI*i/nb+(nb===4?Math.PI/4:nb===3?-Math.PI/2:0); return [cx+R*Math.cos(t),cy+R*Math.sin(t)];});
   _lgAsli(ctx,()=>{
